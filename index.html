@@ -3681,15 +3681,16 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(grandOpen,200
 document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{homeHealthCheck(true);}catch(e){}},400);});document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{iabBanner();}catch(e){}},2000);});document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{a2hsTip();}catch(e){}},2600);});setTimeout(function(){try{homeHealthCheck(true);}catch(e){}},600);
 function restoreFromUrl(){
  try{
+  if(window.__restoreDone)return;
   if((location.hash||'').indexOf('#w=')===0){if(frImportFromHash())return;}
   var P=new URLSearchParams(location.search);
   var lg=P.get('lang');if(lg==='en'&&LANG!=='en'){LANG='en';try{localStorage.setItem('apexLang','en');}catch(e){}try{document.documentElement.setAttribute('lang','en');}catch(e){}try{applyStatic();}catch(e){}}
   var dParam=P.get('d');
   if(dParam){var ok=(typeof XDIAGS!=='undefined'&&XDIAGS[dParam])||['sh','ng','ub','ts','rl','lk','du','tr','ga','pt','mt','sp','iq','mg','nl','bg','pg','ag','rip','kk','bs'].indexOf(dParam)>=0;
-   if(ok){try{if(window.track&&!window.__landingTracked){window.__landingTracked=1;track('landing_d',dParam);}}catch(e){}_fromPop=true;try{open_('diag');}catch(e){}try{openDiag(dParam);}catch(e){}_fromPop=false;return;}}
+   if(ok){window.__restoreDone=1;try{if(window.track&&!window.__landingTracked){window.__landingTracked=1;track('landing_d',dParam);}}catch(e){}_fromPop=true;try{open_('diag');}catch(e){}try{openDiag(dParam);}catch(e){}_fromPop=false;return;}}
   var v=P.get('v');
-  if(v){_fromPop=true;try{if(v==='home'){home();}else if(document.getElementById('v-'+v)){open_(v);}}catch(e){}_fromPop=false;return;}
-  var r=P.get('r');if(!r)return;
+  if(v){window.__restoreDone=1;_fromPop=true;try{if(v==='home'){home();}else if(document.getElementById('v-'+v)){open_(v);}}catch(e){}_fromPop=false;return;}
+  var r=P.get('r');if(!r){window.__restoreDone=1;return;}
   var m=r.match(/^([a-z]{2,3})(\d{1,3})$/);if(!m)return;
   var code=m[1],pct=Math.max(0,Math.min(100,Number(m[2])));
   try{if(window.track&&!window.__landingTracked){window.__landingTracked=1;track('landing',code);}}catch(e){}
@@ -3699,7 +3700,7 @@ function restoreFromUrl(){
    else if(code==='ng'&&typeof LEGNG!=='undefined'&&LEGNG[idx]){var g2=LEGNG[idx];ic=g2.e;ttl='絶対に使っちゃダメなのは「'+g2.n+'」';desc=g2.roast;cta='🚫 あなたは誰が出る？診断する（約1分）';}
    else if(code==='ts'&&typeof TRANK!=='undefined'&&TRANK[idx]){var rk=TRANK[idx];ic='🔥';ttl='激辛診断の適正ランクは「'+rk.n+'」';desc=rk.cm;cta='🔥 あなたは何級？判定する（約30秒）';}
    else return;
-   open_('diag');DIAG_R=r;
+   window.__restoreDone=1;open_('diag');DIAG_R=r;
    $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 フレンドの診断結果</div><div class="ic">'+ic+'</div><div class="tn">'+ttl+'</div><div class="desc">'+desc+'</div><button class="btn primary" onclick="openDiag(\''+code+'\')">'+cta+'</button>'+recoBlock(code)+'</div>';
    $('diagArea').scrollIntoView();return;
   }
@@ -3707,7 +3708,7 @@ function restoreFromUrl(){
   var band=BANDF[code](pct);
   var num=code==='iq'?(70+Math.round(pct*0.9)):pct;
   var suf=code==='iq'?'IQ':code==='kk'?'/100':'/100';
-  open_('diag');
+  window.__restoreDone=1;open_('diag');
   DIAG_R=code+pct;
   $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 シェアされた診断結果</div><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn primary" onclick="openDiag(\''+code+'\')">自分も診断してみる</button>'+recoBlock(code)+'</div>';
   $('diagArea').scrollIntoView();
