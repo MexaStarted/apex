@@ -1073,8 +1073,8 @@ function adDelete(uid){return;/*disabled*/if(!confirm('この広告を削除し�
 function adRenderSiteStat(){
   var el=$g('adSiteStat');if(!el)return;
   var sd=(typeof D!=='undefined'&&D&&D.siteDaily)?D.siteDaily:{};
-  var apex=sd.apex?sd.apex.totalV||0:0, guide=sd.guide?sd.guide.totalV||0:0, resuba=sd.resuba?sd.resuba.totalV||0:0;
-  el.innerHTML='📊 サイト別の累計訪問：🎮本体 <b>'+adNf(apex)+'</b> ・ 📖教科書 <b>'+adNf(guide)+'</b> ・ 🗡️英雄 <b>'+adNf(resuba)+'</b>';
+  var apex=sd.apex?sd.apex.totalV||0:0, resuba=sd.resuba?sd.resuba.totalV||0:0;
+  el.innerHTML='📊 サイト別の累計訪問：🎮本体 <b>'+adNf(apex)+'</b> ・ 🗡️英雄 <b>'+adNf(resuba)+'</b>';
 }
 
 
