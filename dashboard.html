@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'self\'; form-action \'self\'">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -210,14 +213,6 @@ html:not(.light) .neon2 .sec{box-shadow:0 0 22px rgba(25,227,255,.08)}
   <div class="adbox">
     <div class="adbox-h">🎁 スペシャルオファー広告管理</div>
     <p class="adbox-note">公開版では広告の追加・変更・削除はできません（閲覧専用）。管理は運営のローカル管理ツールから行います。</p>
-    <label class="ad-lb">A8タグ（&lt;a&gt;…&lt;img&gt;…&lt;/a&gt; を丸ごと貼付）</label>
-    <textarea id="adfTag" disabled class="ad-ta" rows="4" placeholder="&lt;a href=&quot;https://px.a8.net/...&quot;&gt;&lt;img src=&quot;...&quot;&gt;&lt;/a&gt;"></textarea>
-    <label class="ad-lb">説明文</label>
-    <input id="adfDesc" disabled class="ad-in" type="text" placeholder="例: 台湾発のPCメーカー【Acer公式】">
-    <label class="ad-lb">終了日時（空欄なら10時間後）</label>
-    <input id="adfEnd" disabled class="ad-in" type="text" placeholder="例: 2026-08-31 23:59">
-    <button id="adfAdd" class="ad-btn-add" disabled style="opacity:.45;cursor:not-allowed">🔒 公開版では追加できません</button>
-    <div id="adfMsg" class="ad-msg"></div>
   </div>
   <div class="adbox">
     <div class="adbox-h">📋 登録済みの広告 <button class="ad-refresh" onclick="adLoadList()">↻ 更新</button></div>
@@ -1013,6 +1008,8 @@ loadData(false);
 
 /* ========== 広告管理＋英雄パネル（既存Dデータ＋GAS） ========== */
 function adJsonp(params,cb){
+  /* 公開版は閲覧専用：読み取り(adList)以外は送信しない */
+  if(!params||params.action!=='adList'){cb({ok:false,error:'公開版では実行できません'});return;}
   var url=KNOWN_URL+(KNOWN_URL.indexOf('?')>=0?'&':'?');
   var qs=[];for(var k in params){if(params.hasOwnProperty(k))qs.push(encodeURIComponent(k)+'='+encodeURIComponent(params[k]));}
   var cbn='__adcb_'+Date.now()+'_'+Math.floor(Math.random()*1e4);qs.push('callback='+cbn);
@@ -1026,16 +1023,6 @@ function adJsonp(params,cb){
 }
 function adEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function adNf(n){return (Number(n)||0).toLocaleString();}
-function adAddSubmit(){alert('公開版では広告管理はできません');return;/*disabled*/
-  var tag=$g('adfTag').value.trim(),desc=$g('adfDesc').value.trim(),end=$g('adfEnd').value.trim();
-  var msg=$g('adfMsg');
-  if(!tag){msg.className='ad-msg err';msg.textContent='A8タグを入力してください';return;}
-  msg.className='ad-msg';msg.textContent='送信中…';
-  adJsonp({action:'adAdd',a8tag:tag,desc:desc,end:end},function(d){
-    if(d&&d.ok){msg.className='ad-msg ok';msg.textContent='✅ 追加しました';$g('adfTag').value='';$g('adfDesc').value='';$g('adfEnd').value='';adLoadList();}
-    else{msg.className='ad-msg err';msg.textContent='❌ 失敗: '+((d&&d.error)||'不明');}
-  });
-}
 function adLoadList(){
   var box=$g('adList');if(!box)return;
   box.innerHTML='<div class="ad-empty">読み込み中…</div>';
@@ -1043,7 +1030,7 @@ function adLoadList(){
   adJsonp({action:'adList'},function(d){
     if(!d||!d.ok){box.innerHTML='<div class="ad-empty">読み込み失敗: '+adEsc((d&&d.error)||'不明')+'</div>';return;}
     var ads=d.ads||[];
-    if(!ads.length){box.innerHTML='<div class="ad-empty">🎁 まだ広告がありません。上のフォームから追加してください。</div>';return;}
+    if(!ads.length){box.innerHTML='<div class="ad-empty">🎁 まだ広告がありません。</div>';return;}
     box.innerHTML=ads.map(function(a){
       var st=adStats[a.uid]||{view:0,click:0,ctr:0};
       var badge=a.expired?'<span class="ad-badge-st exp">期限切れ</span>':(a.active?'<span class="ad-badge-st on">配信中</span>':'<span class="ad-badge-st off">停止中</span>');
@@ -1059,17 +1046,6 @@ function adLoadList(){
     }).join('');
   });
 }
-function adToggle(uid){return;/*disabled*/adJsonp({action:'adToggle',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('切替失敗');});}
-function adExtend(uid){return;/*disabled*/
-  var days=prompt('何日間 延長しますか？（期限を今日から数えて再設定します）','365');
-  if(days===null)return;
-  days=parseInt(days,10); if(!days||days<1)days=365;
-  adJsonp({action:'adExtend',uid:uid,days:days},function(d){
-    if(d&&d.ok){adLoadList();}
-    else{alert('延長に失敗しました: '+((d&&d.error)||'不明'));}
-  });
-}
-function adDelete(uid){return;/*disabled*/if(!confirm('この広告を削除しますか？'))return;adJsonp({action:'adDelete',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('削除失敗');});}
 function adRenderSiteStat(){
   var el=$g('adSiteStat');if(!el)return;
   var sd=(typeof D!=='undefined'&&D&&D.siteDaily)?D.siteDaily:{};

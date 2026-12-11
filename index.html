@@ -2336,7 +2336,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
   ]
 }
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script><script>try{if(localStorage.getItem('apexSkin')==='simple')document.documentElement.setAttribute('data-skin','simple');}catch(e){}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script>try{if(localStorage.getItem('apexSkin')==='simple')document.documentElement.setAttribute('data-skin','simple');}catch(e){}</script>
 </head>
 <body>
 <!-- ★解放演出ガード：演出が出る日は、ページ表示の瞬間に全画面ブロッカーを出して
@@ -3700,7 +3700,7 @@ function restoreFromUrl(){
    else if(code==='ng'&&typeof LEGNG!=='undefined'&&LEGNG[idx]){var g2=LEGNG[idx];ic=g2.e;ttl='絶対に使っちゃダメなのは「'+g2.n+'」';desc=g2.roast;cta='🚫 あなたは誰が出る？診断する（約1分）';}
    else if(code==='ts'&&typeof TRANK!=='undefined'&&TRANK[idx]){var rk=TRANK[idx];ic='🔥';ttl='激辛診断の適正ランクは「'+rk.n+'」';desc=rk.cm;cta='🔥 あなたは何級？判定する（約30秒）';}
    else return;
-   window.__restoreDone=1;open_('diag');DIAG_R=r;
+   window.__restoreDone=1;open_('diag');try{document.body.setAttribute('data-diag-open','1');var _g=document.querySelector('#v-diag .hubgrid');if(_g)_g.innerHTML='';var _bb2=document.getElementById('diagBack');if(_bb2)_bb2.style.display='block';}catch(e){}DIAG_R=r;
    $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 フレンドの診断結果</div><div class="ic">'+ic+'</div><div class="tn">'+ttl+'</div><div class="desc">'+desc+'</div><button class="btn primary" onclick="openDiag(\''+code+'\')">'+cta+'</button>'+recoBlock(code)+'</div>';
    $('diagArea').scrollIntoView();return;
   }
@@ -3708,7 +3708,7 @@ function restoreFromUrl(){
   var band=BANDF[code](pct);
   var num=code==='iq'?(70+Math.round(pct*0.9)):pct;
   var suf=code==='iq'?'IQ':code==='kk'?'/100':'/100';
-  window.__restoreDone=1;open_('diag');
+  window.__restoreDone=1;open_('diag');try{document.body.setAttribute('data-diag-open','1');var _g=document.querySelector('#v-diag .hubgrid');if(_g)_g.innerHTML='';var _bb2=document.getElementById('diagBack');if(_bb2)_bb2.style.display='block';}catch(e){}
   DIAG_R=code+pct;
   $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 シェアされた診断結果</div><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn primary" onclick="openDiag(\''+code+'\')">自分も診断してみる</button>'+recoBlock(code)+'</div>';
   $('diagArea').scrollIntoView();
@@ -11215,7 +11215,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   var DEFAULT_OFFERS = [
     {
       uid:'acer_default',
-      a8tag:'<a href="https://px.a8.net/svt/ejp?a8mat=4B85OY+APSWS2+5G54+5YZ75" rel="nofollow" target="_blank"><img border="0" width="300" height="250" alt="Acer公式オンラインストア" src="https://www28.a8.net/svt/bgt?aid=260721106648&wid=001&eno=01&mid=s00000025420001003000&mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B85OY+APSWS2+5G54+5YZ75" alt="">',
+      a8tag:'<a href="https://px.a8.net/svt/ejp?a8mat=4B85OY+APSWS2+5G54+5YZ75" rel="nofollow noopener noreferrer" target="_blank"><img border="0" width="300" height="250" alt="Acer公式オンラインストア" src="https://www28.a8.net/svt/bgt?aid=260721106648&wid=001&eno=01&mid=s00000025420001003000&mc=1"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B85OY+APSWS2+5G54+5YZ75" alt="">',
       desc:'世界160か国以上で展開する台湾発のPCメーカー【Acer公式オンラインストア】',
       end: Date.now()+3*86400000
     }
@@ -11297,16 +11297,33 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   }
 
   /* ---- リンクURLをA8タグから抽出（CTAボタン用）---- */
+  function safeHttps(u){try{var x=new URL(String(u||''),location.href);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
   function extractHref(tag){
-    var m=tag.match(/<a[^>]*href=["']([^"']+)["']/i);
-    return m?m[1]:'#';
+    var m=String(tag||'').match(/<a[^>]*href=["']([^"']+)["']/i);
+    return (m&&safeHttps(m[1]))||'#';
+  }
+  /* 広告タグは生HTML挿入しない。a[href]+img[src]だけをhttps検証してDOM再構築（保存型XSS対策） */
+  function safeRenderAdTag(box,tag){
+    box.textContent='';
+    try{
+      var doc=new DOMParser().parseFromString(String(tag||''),'text/html');
+      var a=doc.querySelector('a'),img=doc.querySelector('img');
+      var href=a&&safeHttps(a.getAttribute('href'));
+      var src=img&&safeHttps(img.getAttribute('src'));
+      if(!href&&!src)return false;
+      var im=null;
+      if(src){im=document.createElement('img');im.src=src;im.alt=(img.getAttribute('alt')||'PR').slice(0,80);im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';}
+      if(href){var link=document.createElement('a');link.href=href;link.target='_blank';link.rel='sponsored nofollow noopener noreferrer';if(im)link.appendChild(im);box.appendChild(link);}
+      else if(im){box.appendChild(im);}
+      return true;
+    }catch(e){return false;}
   }
 
   var curTimer=null;
   function renderOffer(o){
     /* 画像バナー（A8タグを丸ごと挿入）*/
     adImg.classList.remove('img-fail');
-    adImg.innerHTML=o.a8tag;
+    safeRenderAdTag(adImg,o.a8tag);
     /* 画像ロード失敗のフォールバック */
     var img=adImg.querySelector('img');
     if(img){img.onerror=function(){this.style.display='none';adImg.classList.add('img-fail');};}
