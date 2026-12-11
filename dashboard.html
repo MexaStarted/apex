@@ -205,6 +205,10 @@ html:not(.light) .neon2 .sec{box-shadow:0 0 22px rgba(25,227,255,.08)}
   <div class="pane" id="p-ins"></div>
   <div class="pane" id="p-set"></div>
 <div class="pane" id="p-ad">
+  <div class="adbox" id="diagDailyBox">
+    <div class="adbox-h">🧪 今日の診断内訳（日別・診断別／確定） <button class="ad-refresh" onclick="renderDiagDaily(true)">↻ 更新</button></div>
+    <div id="diagDailyBody" class="ad-site-stat">読み込み中…</div>
+  </div>
   <div class="adbox" id="funnelBox">
     <div class="adbox-h">🔻 診断→SHOP→商品クリック ファネル</div>
     <div id="funnelBody" class="ad-site-stat">読み込み中…</div>
@@ -833,7 +837,7 @@ function helpMode(){alert('各セクションの見出しタップで開閉。KP
 function secToggle(h){var sec=h.closest('.sec');sec.classList.toggle('closed');var key='sec_'+(sec.getAttribute('data-sec')||h.textContent.slice(0,6));var st=lsGet('dash2secs',{});st[key]=sec.classList.contains('closed')?1:0;lsSet('dash2secs',st);}
 function applySecState(){var st=lsGet('dash2secs',{});document.querySelectorAll('.sec').forEach(function(sec){var h=sec.querySelector('h2');if(!h)return;var key='sec_'+(sec.getAttribute('data-sec')||h.textContent.slice(0,6));if(st[key])sec.classList.add('closed');});}
 function tab(t,btn){
-  if(t==='ad'){setTimeout(function(){try{adLoadList();}catch(e){}try{renderFunnel();}catch(e){}},50);}
+  if(t==='ad'){setTimeout(function(){try{adLoadList();}catch(e){}try{renderFunnel();}catch(e){}try{renderDiagDaily();}catch(e){}},50);}
   if(t==='hero'){setTimeout(function(){try{renderHero();}catch(e){}},50);}document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});$g('p-'+t).classList.add('on');document.querySelectorAll('.tabbar button').forEach(function(b){b.classList.remove('on');});if(btn)btn.classList.add('on');else{var b=document.querySelector('.tabbar button[data-tab="'+t+'"]');if(b)b.classList.add('on');}
  try{history.replaceState(null,'','#'+t);}catch(e){}window.scrollTo(0,lsGet('dash2scroll_'+t,0));vib();}
 function bindKpi(){
@@ -1059,6 +1063,57 @@ function adRenderSiteStat(){
   el.innerHTML='📊 サイト別の累計訪問：🎮本体 <b>'+adNf(apex)+'</b> ・ 🗡️英雄 <b>'+adNf(resuba)+'</b>';
 }
 
+
+/* ===== 2026-12-11 診断内訳（日別・診断別／確定） =====
+   index側が診断完了ごとに SiteAnalytics へ site=apexdiag-YYYYMMDD-<code> で送る。
+   その集計JSONの slug 件数＝その日のその診断の完了数。旧GASの features 上位200件制限を受けない。 */
+var DIAGDAILY_URL='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+var DIAGDAILY_CACHE=null;
+function renderDiagDaily(force){
+  var el=$g('diagDailyBody');if(!el)return;
+  function draw(data){
+    try{
+      var sites=(data&&data.sites)||{};
+      var byDate={};
+      Object.keys(sites).forEach(function(slug){
+        var m=slug.match(/^apexdiag-(\d{4})(\d{2})(\d{2})-([a-z0-9]+)$/);if(!m)return;
+        var date=m[1]+'-'+m[2]+'-'+m[3], code=m[4];
+        var n=(sites[slug]&&sites[slug].total&&sites[slug].total.pv)||0;
+        if(!byDate[date])byDate[date]={};
+        byDate[date][code]=(byDate[date][code]||0)+n;
+      });
+      var today=jstDate(0);
+      var dates=Object.keys(byDate).sort().reverse().slice(0,14);
+      if(dates.indexOf(today)<0)dates.unshift(today);
+      var html='';
+      dates.forEach(function(date){
+        var rows=Object.keys(byDate[date]||{}).map(function(c){return {c:c,n:byDate[date][c]};})
+          .sort(function(a,b){return b.n-a.n;});
+        var total=rows.reduce(function(a,r){return a+r.n;},0);
+        html+='<div style="margin:10px 0 4px;font-weight:800;font-size:13px">'
+          +(date===today?'今日（':'')+esc(date)+'（'+WDN[wd(date)]+'）'+(date===today?'）':'')
+          +' 診断完了 <b>'+fmtN(total)+'</b>件</div>';
+        if(!rows.length){
+          html+='<div style="font-size:12px;color:var(--sub,#7e8db0)">'
+            +(date===today?'まだ記録なし（2026-12-11夜の計測改修以降の完了分から記録されます）':'記録なし')+'</div>';
+        }else{
+          html+=rows.map(function(r){
+            return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0"><span>'
+              +esc(nEmo(r.c))+' '+esc(nName(r.c))+' <span style="color:var(--sub,#7e8db0)">('+esc(r.c)+')</span></span><b>'+fmtN(r.n)+'件</b></div>';
+          }).join('');
+        }
+      });
+      html+='<div style="font-size:11px;color:var(--sub,#7e8db0);margin-top:8px">※診断結果画面まで到達した完了数です（開いただけは含みません）。計測開始は2026-12-11夜で、それ以前の内訳は遡れません。</div>';
+      el.innerHTML=html;
+    }catch(e){el.textContent='診断内訳表示エラー: '+e.message;}
+  }
+  if(DIAGDAILY_CACHE&&!force){draw(DIAGDAILY_CACHE);return;}
+  el.textContent='読み込み中…';
+  fetch(DIAGDAILY_URL+'?_t='+Date.now(),{cache:'no-store'})
+    .then(function(r){return r.json();})
+    .then(function(d){DIAGDAILY_CACHE=d;draw(d);})
+    .catch(function(e){el.textContent='診断内訳の取得に失敗しました（通信エラー）。↻更新で再試行してください。';});
+}
 
 /* ===== 2026-12-11 ファネル可視化（診断→SHOP→商品クリック） ===== */
 function renderFunnel(){

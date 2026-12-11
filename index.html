@@ -3758,6 +3758,32 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send();});
 })();
 
+/* ===== 診断完了の日別・診断別確定計測（2026-12-11） =====
+   旧解析GASの features は上位200件（最小42件）までしか返らず、
+   diag_done:<code> のような少数イベントはJSONに出てこないため内訳が確定できなかった。
+   そこで診断完了のたびに、所有GAS SiteAnalytics へ
+   site=apexdiag-YYYYMMDD-<code>（JST日付×診断コード）で1件送る。
+   SiteAnalytics の集計JSONは slug ごとに件数を返すので、
+   dashboard が slug を読むだけで「今日どの診断が何件か」を日別に確定できる。
+   旧GASへの diag_done イベントも従来どおり送る（既存計測は壊さない）。 */
+(function(){
+ var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+ function jstYmd(){var d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,10).replace(/-/g,'');}
+ window.diagDoneTrack=function(code){
+  try{
+   code=String(code||'').toLowerCase();
+   if(!/^[a-z0-9]{2,8}$/.test(code))return;
+   try{if(window.track)track('diag_done',code);}catch(e){}
+   var vid='';try{vid=localStorage.getItem('apexUid')||'';}catch(e){}
+   var sid='dg'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+   var payload={id:sid,site:'apexdiag-'+jstYmd()+'-'+code,vid:vid,isNew:false,t0:Date.now(),dur:0,phase:'start',ref:'',utm:'',lang:(window.LANG||'ja'),dev:'',os:'',br:'',sw:0,sh:0,ev:[['diag_done',code]]};
+   var body=JSON.stringify(payload),ok=false;
+   try{if(navigator.sendBeacon)ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}catch(e){}
+   if(!ok&&window.fetch){try{fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
+  }catch(e){}
+ };
+})();
+
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
  {d:'2026-12-11',tag:'new',f:'diag',t:'人気診断3種の結果に「一言ラベル」を追加',x:'「使うべきキャラ」「絶対に使うな」「強さ診断（激辛）」の結果に、あなたを一言で表すラベル（例：「止まったら死ぬと思ってる人」）を表示。シェア文とフレンドの結果画面にも入ります。強さ診断にも「結果リンクをコピー」を追加しました'},
@@ -4041,6 +4067,7 @@ function dxRichTail(area){
  var tnEl=res.querySelector('.tn')||res.querySelector('.rk');if(!tnEl)return;
  res.setAttribute('data-hist','1');
  var title=(tnEl.textContent||'').trim();var code=diagState.cur||'';
+ try{if(code&&!res.querySelector('.sharedby')&&!res.querySelector('.gauge')&&code!=='ub'&&code!=='ng'&&code!=='ts'&&window.diagDoneTrack)diagDoneTrack(code);}catch(e){}
  try{if(window.grantCoin){var _dg=grantCoin(1,{daily:'diag_'+(code||'x'),perDay:1});if(_dg&&window.coinToast)coinToast('🪙 診断プレイ +'+_dg);}}catch(e){}
  var shBtn=res.querySelector('[data-sharetxt]');var shTxt=shBtn?shBtn.getAttribute('data-sharetxt'):('診断結果「'+title+'」');
  if(!res.querySelector('.gauge')){diagHistSave({c:code,n:title,sh:shTxt,t:Date.now()});}
@@ -6947,7 +6974,7 @@ var LEGNG=[{n:"レイス",e:"🌀",sig:{AGG:2,RNG:1,RISK:1},roast:"ポータル�
 var ngA,ngi;
 function ngStart(){ngA=new Array(NGQ.length).fill(null);ngi=0;ngRender();}
 function ngRender(){var q=NGQ[ngi];$('diagArea').innerHTML='<div class="qnum">Q '+(ngi+1)+' / '+NGQ.length+'</div><div class="bar"><i style="width:'+Math.round(ngi/NGQ.length*100)+'%"></i></div><div class="q">'+q.q+'</div>'+q.a.map(function(o,i){return '<div class="opt" onclick="ngPick('+i+')">'+o[0]+'</div>';}).join('')+'<div class="navrow"><button onclick="ngPrev()" style="visibility:'+(ngi>0?'visible':'hidden')+'">← 戻る</button><button onclick="openDiag(\'ng\')">最初から</button></div>';}
-function ngPick(i){ngA[ngi]=i;if(ngi<NGQ.length-1){ngi++;ngRender();}else{var L=bestList(LEGNG,profile(ngA,NGQ),true)[0].t;DIAG_R='ng'+LEGNG.indexOf(L);try{if(window.track)track('diag_done','ng');}catch(e){}$('diagArea').innerHTML='<div class="res"><div class="ic">'+L.e+'</div><div class="ts" style="color:var(--down)">YOU MUST NOT USE</div><div class="tn ng">'+L.n+'</div><div style="text-align:center">'+resLabel(NG_LAB[LEGNG.indexOf(L)])+'</div><div class="desc" style="border-color:#5a2630;background:#1c1216">😈 <b>絶対に使うな。</b><br>'+L.roast+'</div><button class="btn x" onclick="share(\'俺が絶対に使っちゃダメなのは「'+L.n+'」だった😇 「'+NG_LAB[LEGNG.indexOf(L)]+'」らしい。あなたは誰が出る？\',true)">𝕏 シェア</button><button class="btn" onclick="copyResUrl()">🔗 結果リンクをコピー</button><button class="btn primary" onclick="openDiag(\'ng\')">もう一度</button>'+recoBlock('ng')+'</div>';}}
+function ngPick(i){ngA[ngi]=i;if(ngi<NGQ.length-1){ngi++;ngRender();}else{var L=bestList(LEGNG,profile(ngA,NGQ),true)[0].t;DIAG_R='ng'+LEGNG.indexOf(L);try{if(window.diagDoneTrack)diagDoneTrack('ng');}catch(e){}$('diagArea').innerHTML='<div class="res"><div class="ic">'+L.e+'</div><div class="ts" style="color:var(--down)">YOU MUST NOT USE</div><div class="tn ng">'+L.n+'</div><div style="text-align:center">'+resLabel(NG_LAB[LEGNG.indexOf(L)])+'</div><div class="desc" style="border-color:#5a2630;background:#1c1216">😈 <b>絶対に使うな。</b><br>'+L.roast+'</div><button class="btn x" onclick="share(\'俺が絶対に使っちゃダメなのは「'+L.n+'」だった😇 「'+NG_LAB[LEGNG.indexOf(L)]+'」らしい。あなたは誰が出る？\',true)">𝕏 シェア</button><button class="btn" onclick="copyResUrl()">🔗 結果リンクをコピー</button><button class="btn primary" onclick="openDiag(\'ng\')">もう一度</button>'+recoBlock('ng')+'</div>';}}
 function ngPrev(){if(ngi>0){ngi--;ngRender();}}
 
 /* 絶対に使うな2（武器辛口） ng2 : 10Q/12weapon ＋立ち回り批評 */
@@ -7009,7 +7036,7 @@ var UBL=[{n:"オクタン",e:"💉",role:"高機動アタッカー",sig:{AGG:2,R
 var ubA,ubi;
 function ubStart(){ubA=new Array(UBQ.length).fill(null);ubi=0;ubRender();}
 function ubRender(){var q=UBQ[ubi];$('diagArea').innerHTML='<div class="qnum">Q '+(ubi+1)+' / '+UBQ.length+'</div><div class="bar"><i style="width:'+Math.round(ubi/UBQ.length*100)+'%"></i></div><div class="q">'+q.q+'</div>'+q.a.map(function(o,i){return '<div class="opt" onclick="ubPick('+i+')">'+o[0]+'</div>';}).join('')+'<div class="navrow"><button onclick="ubPrev()" style="visibility:'+(ubi>0?'visible':'hidden')+'">← 戻る</button><button onclick="openDiag(\'ub\')">最初から</button></div>';}
-function ubPick(i){ubA[ubi]=i;if(ubi<UBQ.length-1){ubi++;ubRender();}else{var s=bestList(UBL,profile(ubA,UBQ),false);var b=s[0].t,a1=s[1].t,a2=s[2].t;DIAG_R='ub'+UBL.indexOf(b);try{if(window.track)track('diag_done','ub');}catch(e){}$('diagArea').innerHTML='<div class="res"><div class="ic">'+b.e+'</div><div class="ts">YOU SHOULD MAIN</div><div class="tn">'+b.n+'</div><div style="text-align:center">'+resLabel(UB_LAB[UBL.indexOf(b)])+'</div><div style="font-size:12px;color:var(--sub);margin-top:4px">'+b.role+'</div><div class="gc" style="margin-top:14px"><div class="good"><div class="t">💪 メリット</div><p>'+b.m+'</p></div><div class="care"><div class="t">⚠ デメリット</div><p>'+b.d+'</p></div></div><div style="font-size:12px;color:var(--sub);margin-bottom:6px">次点の相性</div><div class="chips"><span class="chip">'+a1.e+' '+a1.n+'</span><span class="chip">'+a2.e+' '+a2.n+'</span></div><button class="btn x" onclick="share(\'使うべきレジェンドは「'+b.n+'」だった🧭 「'+UB_LAB[UBL.indexOf(b)]+'」らしい。あなたは何が出る？\',true)">𝕏 シェア</button><button class="btn" onclick="copyResUrl()">🔗 結果リンクをコピー</button><button class="btn primary" onclick="openDiag(\'ub\')">もう一度</button>'+recoBlock('ub')+'</div>';}}
+function ubPick(i){ubA[ubi]=i;if(ubi<UBQ.length-1){ubi++;ubRender();}else{var s=bestList(UBL,profile(ubA,UBQ),false);var b=s[0].t,a1=s[1].t,a2=s[2].t;DIAG_R='ub'+UBL.indexOf(b);try{if(window.diagDoneTrack)diagDoneTrack('ub');}catch(e){}$('diagArea').innerHTML='<div class="res"><div class="ic">'+b.e+'</div><div class="ts">YOU SHOULD MAIN</div><div class="tn">'+b.n+'</div><div style="text-align:center">'+resLabel(UB_LAB[UBL.indexOf(b)])+'</div><div style="font-size:12px;color:var(--sub);margin-top:4px">'+b.role+'</div><div class="gc" style="margin-top:14px"><div class="good"><div class="t">💪 メリット</div><p>'+b.m+'</p></div><div class="care"><div class="t">⚠ デメリット</div><p>'+b.d+'</p></div></div><div style="font-size:12px;color:var(--sub);margin-bottom:6px">次点の相性</div><div class="chips"><span class="chip">'+a1.e+' '+a1.n+'</span><span class="chip">'+a2.e+' '+a2.n+'</span></div><button class="btn x" onclick="share(\'使うべきレジェンドは「'+b.n+'」だった🧭 「'+UB_LAB[UBL.indexOf(b)]+'」らしい。あなたは何が出る？\',true)">𝕏 シェア</button><button class="btn" onclick="copyResUrl()">🔗 結果リンクをコピー</button><button class="btn primary" onclick="openDiag(\'ub\')">もう一度</button>'+recoBlock('ub')+'</div>';}}
 function ubPrev(){if(ubi>0){ubi--;ubRender();}}
 
 /* 強さ (form) */
@@ -7032,7 +7059,7 @@ function tsJudge(){var kd=tsv('ts_kd'),dmg=tsv('ts_dmg'),pred=tsv('ts_pred'),gam
   else if(kd>=0.8){idx=1;need="ゴールドには KD1.1・ダメ450。";}
   else{idx=0;need="まずは KD0.8、デスを減らす立ち回りから。";}
   if(peak+1<idx){idx=Math.max(peak,0);need="申告の最高ランクを超える判定は出せない。まずそこに到達を。";}
-  var thin=games<10,R=TRANK[idx];DIAG_R='ts'+idx;try{if(window.track)track('diag_done','ts');}catch(e){}var mk=function(ok){return ok?'<span class="mk" style="color:var(--ok)">✓</span>':'<span class="mk" style="color:var(--down)">✗</span>';};
+  var thin=games<10,R=TRANK[idx];DIAG_R='ts'+idx;try{if(window.diagDoneTrack)diagDoneTrack('ts');}catch(e){}var mk=function(ok){return ok?'<span class="mk" style="color:var(--ok)">✓</span>':'<span class="mk" style="color:var(--down)">✗</span>';};
   $('diagArea').innerHTML='<div class="verdict" style="--rk:'+R.c+'"><div class="lab">YOUR TRUE RANK</div><div class="rk" style="--rk:'+R.c+'">'+R.n+'</div><div style="text-align:center">'+resLabel(TS_LAB[idx])+'</div><div class="cm">'+(thin?'<b style="color:var(--down)">※今季'+games+'戦では材料が薄い（参考値）。</b><br>':'')+R.cm+'</div></div>'
     +'<div class="hud" style="margin-bottom:12px"><div class="eyebrow" style="margin:0 0 8px">採点の内訳</div><div class="li"><span class="k">ランクKD</span>'+mk(kd>=2)+'<span class="v mono">'+kd.toFixed(1)+'</span></div><div class="li"><span class="k">平均ダメージ</span>'+mk(dmg>=750)+'<span class="v mono">'+dmg+'</span></div><div class="li"><span class="k">プレ到達</span>'+mk(pred>=1)+'<span class="v mono">'+pred+'回</span></div><div class="li"><span class="k">今季試合数</span>'+mk(games>=50)+'<span class="v mono">'+games+'</span></div></div>'
     +(need?'<div class="need">📈 上を目指すなら：'+need+'</div>':'')
@@ -7185,7 +7212,7 @@ function recoBlock(code){
  html+='<div class="recowrap"><div class="recottl">あわせて遊ぶ</div><div class="recos">'+diagChips+'<button class="reco shop" onclick="home();open_(\'shop\')">🛒 デバイス一覧</button></div></div>';try{if(typeof dnSupportStrip==='function')html+=dnSupportStrip();}catch(e){}
  return html;
 }
-function gaugeRes(pct,num,suf,band,ts,shareTxt,code){DIAG_R=code+pct;try{if(window.track)track('diag_done',code);}catch(e){}window.__lastTs=ts;window.__lastRes={pct:pct,num:num,suf:suf,band:band,code:code};diagHistSave({c:code,n:band.n,num:num,suf:suf,pct:pct,sh:shareTxt,t:Date.now()});return '<div class="res"><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="ts">'+ts+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn x" onclick="openShareImageFromLast()">🖼️ 結果カードを作ってシェア</button><button class="btn primary" onclick="openDiag(\''+code+'\')">もう一度</button>'+recoBlock(code)+'</div>';}
+function gaugeRes(pct,num,suf,band,ts,shareTxt,code){DIAG_R=code+pct;try{if(window.diagDoneTrack)diagDoneTrack(code);}catch(e){}window.__lastTs=ts;window.__lastRes={pct:pct,num:num,suf:suf,band:band,code:code};diagHistSave({c:code,n:band.n,num:num,suf:suf,pct:pct,sh:shareTxt,t:Date.now()});return '<div class="res"><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="ts">'+ts+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn x" onclick="openShareImageFromLast()">🖼️ 結果カードを作ってシェア</button><button class="btn primary" onclick="openDiag(\''+code+'\')">もう一度</button>'+recoBlock(code)+'</div>';}
 /* 直近の診断結果からリッチ画像を開く */
 function openShareImageFromLast(){var r=window.__lastRes;if(!r){return;}try{openShareImage(r.code,r.pct,r.num,r.suf,r.band);}catch(e){}}
 
