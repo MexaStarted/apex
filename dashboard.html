@@ -244,7 +244,7 @@ html:not(.light) .neon2 .sec{box-shadow:0 0 22px rgba(25,227,255,.08)}
 <script>
 /* ===== 基盤: 設定・ユーティリティ・データ ===== */
 'use strict';
-var KNOWN_URL='https://script.google.com/macros/s/AKfycbwhQANT_5kognL_CxJVOjg3nsvy-su4jb1W5dIoQvrveqvGcBtlQSvqe_bIwgwDtn5Txw/exec';
+var KNOWN_URL='https://script.google.com/macros/s/AKfycbwSF3v0hCeZb4KpynjfXITY-FGL7lOZSj7vdkIQU85WGswdpnAzaROXV_jyVFXHYn78/exec';
 var D=null, PREV=null, FETCH_MS=0, FETCH_AT=0, AUTO=null, AUTO_LEFT=0, RETRY=0;
 function $g(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -355,6 +355,12 @@ function growthBody(){
  h+='<div style="font-weight:800;font-size:13px;margin:6px 0 6px">継続率（新規のうち、また来た割合）</div><div class="bars">'
    +ret.map(function(r){return '<div class="bar"><div class="bl">'+r.lbl+'</div><div class="bt"><i style="width:'+r.pct+'%"></i></div><div class="bv">'+r.pct+'%（'+fmtN(r.n)+'）</div></div>';}).join('')
    +'</div>';
+ var done=fsum('diag_done:'), shd=fsum('share_diag:'), land=fsum('landing:')+fsum('landing_d:');
+ h+='<div style="font-weight:800;font-size:13px;margin:6px 0 6px">診断シェア・ファネル（2026-12-11計測開始）</div><div class="bars">'
+  +'<div class="bar"><div class="bl">診断完了</div><div class="bt"><i style="width:100%"></i></div><div class="bv">'+fmtN(done)+'</div></div>'
+  +'<div class="bar"><div class="bl">シェア（完了比 '+(done?Math.round(shd/done*100):0)+'%）</div><div class="bt"><i style="width:'+(done?Math.min(100,Math.round(shd/done*100)):0)+'%"></i></div><div class="bv">'+fmtN(shd)+'</div></div>'
+  +'<div class="bar"><div class="bl">シェア着地</div><div class="bt"><i style="width:'+(shd?Math.min(100,Math.round(land/shd*100)):0)+'%"></i></div><div class="bv">'+fmtN(land)+'</div></div></div>'
+  +'<div class="note">完了あたりシェア率＝シェア÷診断完了。着地は?r=/?d=経由。母数が貯まるまで数日は参考値。</div>';
  h+='<div class="note">k-factor＝新規1人が連れてくる新規の数。1.0以上で自走的に増殖。継続率＝新規のうちN日後以降にまた来た割合。<b>公開直後は値が低めに出ます（既存ユーザーの扱い・経過日数のため）。安定まで数日〜数週間</b>。シェアは結果リンク(?r=)経由の新規のみ帰属。</div>';
  return h;
 }
@@ -589,7 +595,7 @@ function renderLists(){
  var feats=d.features||[];
  function fgrp(pre){return feats.filter(function(x){return String(x.k).indexOf(pre+':')===0;}).map(function(x){return {k:String(x.k).slice(pre.length+1)||'(無題)',c:x.c};});}
  var tapG=fgrp('tap'),shareG=fgrp('share'),gearG=fgrp('gear'),battleG=fgrp('battle'),recruitG=fgrp('recruit');
- var otherG=feats.filter(function(x){return !/^(view|diag|product|tap|share|gear|battle|recruit|bk|cta|search|pw|ui|pwa|depth|q|modal):/.test(String(x.k));}).map(function(x){return {k:x.k,c:x.c};});
+ var otherG=feats.filter(function(x){return !/^(view|diag|product|tap|share|gear|battle|recruit|bk|cta|search|pw|ui|pwa|depth|q|modal|diag_done|share_diag|landing|landing_d|rescue):/.test(String(x.k));}).map(function(x){return {k:x.k,c:x.c};});
  if(tapG.length)    h+=listSec('タップ操作（パネル/ボタン）','👆',tapG,'tapG',{foot:'各パネルやボタンのタップ数。新しいパネルや要素を足すと、ここに自動で出ます'});
  if(shareG.length)  h+=listSec('シェア（画像/テキスト）','📤',shareG,'shareG',{});
  if(gearG.length)   h+=listSec('デバイス選び','🖱',gearG,'gearG',{});

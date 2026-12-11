@@ -2567,8 +2567,9 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
   <div class="view" id="v-update"><button class="back" data-i18n="back" onclick="home()">← ホーム</button>
     <div class="caption"><h2 data-i18n="cap_upd_h">🆕 アップデート情報まとめ</h2><span class="d" data-i18n="cap_upd_d">公式パッチノートへのリンク集</span></div>
     <div class="updlist">
+      <div class="updrow primary" style="cursor:default"><div class="ur-ic">🔐</div><div class="ur-tx"><div class="ur-t">シーズン31「Cipher」環境メモ（12/11時点）</div><div class="ur-s" style="line-height:1.8">・クリプトが大幅リワーク（ドローン常時運用・EMP強化）でランク採用が増加<br>・レヴナント／ライフライン強化、ローバはクールダウン延長<br>・12/9調整：C.A.R. SMGとネメシスが弱体化<br>・ダイヤ以上はレジェンドBANあり＝サブメインを用意しておくと安心<br>※環境評価は時期で変わります。最新は下の公式パッチノートで確認を。</div></div></div>
       <a class="updrow primary" href="https://www.ea.com/en/games/apex-legends/apex-legends/news" target="_blank" rel="noopener noreferrer"><div class="ur-ic">📰</div><div class="ur-tx"><div class="ur-t">公式パッチノート＆ニュース一覧</div><div class="ur-s">常に最新の更新がここに（EA公式）</div></div><div class="ur-go">↗</div></a>
-      <a class="updrow" href="https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-patch-notes" target="_blank" rel="noopener noreferrer"><div class="ur-ic">⚡</div><div class="ur-tx"><div class="ur-t">Overclocked パッチノート</div><div class="ur-s">Season 29（最新シーズン）</div></div><div class="ur-go">↗</div></a>
+      <a class="updrow" href="https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-patch-notes" target="_blank" rel="noopener noreferrer"><div class="ur-ic">⚡</div><div class="ur-tx"><div class="ur-t">Overclocked パッチノート</div><div class="ur-s">Season 29</div></div><div class="ur-go">↗</div></a>
       <a class="updrow" href="https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event" target="_blank" rel="noopener noreferrer"><div class="ur-ic">🌋</div><div class="ur-tx"><div class="ur-t">Aftershock ミッドシーズン</div><div class="ur-s">Season 28 中間アップデート</div></div><div class="ur-go">↗</div></a>
       <a class="updrow" href="https://www.ea.com/games/apex-legends/apex-legends/news/breach-patch-notes" target="_blank" rel="noopener noreferrer"><div class="ur-ic">🛠️</div><div class="ur-tx"><div class="ur-t">Breach パッチノート</div><div class="ur-s">Season 28</div></div><div class="ur-go">↗</div></a>
       <a class="updrow" href="https://www.ea.com/en/games/apex-legends/apex-legends/news/amped-patch-notes" target="_blank" rel="noopener noreferrer"><div class="ur-ic">🔌</div><div class="ur-tx"><div class="ur-t">Amped パッチノート</div><div class="ur-s">Season 27</div></div><div class="ur-go">↗</div></a>
@@ -2856,7 +2857,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 /* ===== config ===== */
 var APEX_GAS_URL="https://apex-proxy.clasickout06.workers.dev";
 var SHOW_AD=true, SHARE_TAG="APEX激やばツール";
-var ANALYTICS_URL="https://script.google.com/macros/s/AKfycbwhQANT_5kognL_CxJVOjg3nsvy-su4jb1W5dIoQvrveqvGcBtlQSvqe_bIwgwDtn5Txw/exec";  /* デプロイした解析GASのURL */
+var ANALYTICS_URL="https://script.google.com/macros/s/AKfycbwSF3v0hCeZb4KpynjfXITY-FGL7lOZSj7vdkIQU85WGswdpnAzaROXV_jyVFXHYn78/exec";  /* デプロイした解析GASのURL */
 /* ===== A8広告ローテーション =====
    各要素 = A8の「300×250バナー」リンクの <a ...><img ...></a> 部分。
    追加方法: A8でバナー素材をコピー → 末尾の <img …0.gif…> は省いてOK → 下に ',' 区切りで足す。
@@ -3747,6 +3748,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+ {d:'2026-12-11',tag:'new',f:'diag',t:'「ランクが上がらない人へ」レスキュー枠＋シーズン31環境メモ',x:'診断一覧の上部に、停滞原因を特定する3診断（伸び悩み／ランク沼り度／強さ診断・激辛）への近道を追加。アップデート情報にはシーズン31「Cipher」の環境メモ（クリプト刷新・12/9武器調整・ダイヤ以上のBAN対策）を掲載し、古いシーズン表記も修正'},
  {d:'2026-06-17',tag:'new',f:'all',t:'新機能「仕事探し」を開放しました',x:'課金代・デバイス代を自分で稼ぐための「仕事探し」を公開。まずは無料で始められる転職・キャリア系を中心に掲載しています（PR・アフィリエイトを含みます。報酬・条件は各リンク先をご確認ください）。'},
  {d:'2026-06-17',tag:'new',f:'all',t:'右上ワンボタンで「シンプル表示」に切り替え可能に',x:'画面右上のボタンで、装飾を抑えた明るい「シンプル表示」と通常の「激やば表示」をワンタップで切り替えられます（切り替え時に短い広告を挟みます）。選んだ表示は次回も保持されます。'},
  {d:'2026-06-17',tag:'upd',f:'all',t:'各画面の広告レイアウトを整理（上・中・下の3か所に統一）＋広告の種類を追加',x:'①すべての画面で広告の位置を「最上部・中ほど・最下部」の3か所に共通化し、表示を整理しました ②開いた画面だけ広告を読み込む方式にして、端末の発熱・通信を抑えています ③紹介する広告の種類を追加しました（運営費はサーバー代・開発の継続に充てています🙏）'},
@@ -5293,6 +5295,7 @@ function hubSearch(v){
 function diagRandom(){var codes=Object.keys(DIAGREG);var c=codes[Math.floor(Math.random()*codes.length)];openDiag(c);}
 function diagNextNew(){var done=diagDone();var todo=Object.keys(DIAGREG).filter(function(c){return !done[c];});if(!todo.length){alert('全診断コンプ済み！おめでとう🎉');return;}openDiag(todo[Math.floor(Math.random()*todo.length)]);}
 
+function rescueGo(c){try{if(window.track)track('rescue',c);}catch(e){}openDiag(c);}
 function renderHub(){
  var grid=document.querySelector('#v-diag .hubgrid');if(!grid)return;
  // 診断中は一覧を出さない
@@ -5339,7 +5342,8 @@ function renderHub(){
      +'<span class="dcfav'+(isFav?' on':'')+'" onclick="diagToggleFav(\''+c+'\',event)">'+(isFav?'★':'☆')+'</span>'
      +'<span class="dcbadge '+(isDone?'done':'new')+'">'+(isDone?'済':'未')+'</span></div>';
  }).join('');
- grid.innerHTML=tb+'<div class="dchips">'+(tiles||'<div class="note">該当する診断がありません</div>')+'</div>';
+ var rescue=(!q&&(HUBSTATE.cat==='ranking'||HUBSTATE.cat==='all'))?'<div style="margin:10px 0 4px;padding:14px;border:1px solid rgba(212,175,106,.45);border-radius:14px;background:linear-gradient(160deg,rgba(212,175,106,.12),rgba(212,175,106,.03))"><div style="font-weight:800;font-size:15px">🛟 ランクが上がらない人へ</div><div style="font-size:12.5px;opacity:.85;line-height:1.7;margin:4px 0 10px">同じ帯で止まってる原因は、たいてい1つに絞れる。まず自分の停滞タイプを特定しよう（各約1分）。</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hubcat" onclick="rescueGo(\'nobi\')">⏳ 伸び悩み診断</button><button class="hubcat" onclick="rescueGo(\'numa\')">🕳️ ランク沼り度</button><button class="hubcat" onclick="rescueGo(\'ts\')">🔥 強さ診断（激辛）</button></div></div>':'';
+ grid.innerHTML=tb+rescue+'<div class="dchips">'+(tiles||'<div class="note">該当する診断がありません</div>')+'</div>';
 }
 
 function applyTheme(){var th=localStorage.getItem('apexTheme')||'dark';document.documentElement.setAttribute('data-theme',th);var b=document.getElementById('themeBtn');if(b)b.textContent=th==='light'?'🌙':th==='night'?'🌃':'🌗';}
@@ -11208,7 +11212,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
 /* ===== スペシャルオファー（画像バナー版・GAS配信・24hキャッシュ・フォールバック）===== */
 (function(){
   /* ▼▼▼ GASのデプロイURLをここに貼る（未設定なら内蔵デフォルトのみで動作）▼▼▼ */
-  var SO_GAS_URL = 'https://script.google.com/macros/s/AKfycbwhQANT_5kognL_CxJVOjg3nsvy-su4jb1W5dIoQvrveqvGcBtlQSvqe_bIwgwDtn5Txw/exec';
+  var SO_GAS_URL = 'https://script.google.com/macros/s/AKfycbwSF3v0hCeZb4KpynjfXITY-FGL7lOZSj7vdkIQU85WGswdpnAzaROXV_jyVFXHYn78/exec';
   /* ▲▲▲ 例: https://script.google.com/macros/s/xxxxx/exec ▲▲▲ */
 
   /* 内蔵デフォルト広告（GASが無い/失敗/空の時のフォールバック。Acerを初期登録）*/
