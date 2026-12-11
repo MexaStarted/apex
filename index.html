@@ -3701,7 +3701,7 @@ function restoreFromUrl(){
    else if(code==='ts'&&typeof TRANK!=='undefined'&&TRANK[idx]){var rk=TRANK[idx];ic='🔥';ttl='激辛診断の適正ランクは「'+rk.n+'」';desc=rk.cm;cta='🔥 あなたは何級？判定する（約30秒）';}
    else return;
    window.__restoreDone=1;open_('diag');try{document.body.setAttribute('data-diag-open','1');var _g=document.querySelector('#v-diag .hubgrid');if(_g)_g.innerHTML='';var _bb2=document.getElementById('diagBack');if(_bb2)_bb2.style.display='block';}catch(e){}DIAG_R=r;
-   $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 フレンドの診断結果</div><div class="ic">'+ic+'</div><div class="tn">'+ttl+'</div><div class="desc">'+desc+'</div><button class="btn primary" onclick="openDiag(\''+code+'\')">'+cta+'</button>'+recoBlock(code)+'</div>';
+   $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 フレンドの診断結果</div><div class="ic">'+ic+'</div><div class="tn">'+ttl+'</div><div class="desc">'+desc+'</div><button class="btn primary" onclick="openDiag(\''+code+'\')">'+cta+'</button>'+(function(){try{return recoBlock(code);}catch(e){return '';}})()+'</div>';
    $('diagArea').scrollIntoView();return;
   }
   if(!BANDF[code])return;
@@ -3710,12 +3710,12 @@ function restoreFromUrl(){
   var suf=code==='iq'?'IQ':code==='kk'?'/100':'/100';
   window.__restoreDone=1;open_('diag');try{document.body.setAttribute('data-diag-open','1');var _g=document.querySelector('#v-diag .hubgrid');if(_g)_g.innerHTML='';var _bb2=document.getElementById('diagBack');if(_bb2)_bb2.style.display='block';}catch(e){}
   DIAG_R=code+pct;
-  $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 シェアされた診断結果</div><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn primary" onclick="openDiag(\''+code+'\')">自分も診断してみる</button>'+recoBlock(code)+'</div>';
+  $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 シェアされた診断結果</div><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+num+'</div><div class="o">'+suf+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(code,pct,band)+'<button class="btn primary" onclick="openDiag(\''+code+'\')">自分も診断してみる</button>'+(function(){try{return recoBlock(code);}catch(e){return '';}})()+'</div>';
   $('diagArea').scrollIntoView();
  }catch(e){}
 }
 
-document.addEventListener('DOMContentLoaded',restoreFromUrl);setTimeout(function(){try{restoreFromUrl();}catch(e){}},0);
+document.addEventListener('DOMContentLoaded',restoreFromUrl);if(document.readyState!=='loading'){try{restoreFromUrl();}catch(e){}}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{pwHomeIntroMaybe();}catch(e){}},1800);});
 setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style.display!=='none'){_h.classList.add('vltopen');setTimeout(function(){_h.classList.remove('vltopen');},1500);}}catch(e){}},260);
 
