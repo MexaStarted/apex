@@ -202,17 +202,21 @@ html:not(.light) .neon2 .sec{box-shadow:0 0 22px rgba(25,227,255,.08)}
   <div class="pane" id="p-ins"></div>
   <div class="pane" id="p-set"></div>
 <div class="pane" id="p-ad">
+  <div class="adbox" id="funnelBox">
+    <div class="adbox-h">🔻 診断→SHOP→商品クリック ファネル</div>
+    <div id="funnelBody" class="ad-site-stat">読み込み中…</div>
+  </div>
   <div class="adbox adbox-stat"><div id="adSiteStat" class="ad-site-stat">サイト訪問数を読み込み中…</div></div>
   <div class="adbox">
     <div class="adbox-h">🎁 スペシャルオファー広告管理</div>
-    <p class="adbox-note">A8などの広告タグを貼って追加すると、サイトのスペシャルオファーに表示されます。</p>
+    <p class="adbox-note">公開版では広告の追加・変更・削除はできません（閲覧専用）。管理は運営のローカル管理ツールから行います。</p>
     <label class="ad-lb">A8タグ（&lt;a&gt;…&lt;img&gt;…&lt;/a&gt; を丸ごと貼付）</label>
-    <textarea id="adfTag" class="ad-ta" rows="4" placeholder="&lt;a href=&quot;https://px.a8.net/...&quot;&gt;&lt;img src=&quot;...&quot;&gt;&lt;/a&gt;"></textarea>
+    <textarea id="adfTag" disabled class="ad-ta" rows="4" placeholder="&lt;a href=&quot;https://px.a8.net/...&quot;&gt;&lt;img src=&quot;...&quot;&gt;&lt;/a&gt;"></textarea>
     <label class="ad-lb">説明文</label>
-    <input id="adfDesc" class="ad-in" type="text" placeholder="例: 台湾発のPCメーカー【Acer公式】">
+    <input id="adfDesc" disabled class="ad-in" type="text" placeholder="例: 台湾発のPCメーカー【Acer公式】">
     <label class="ad-lb">終了日時（空欄なら10時間後）</label>
-    <input id="adfEnd" class="ad-in" type="text" placeholder="例: 2026-08-31 23:59">
-    <button id="adfAdd" class="ad-btn-add" onclick="adAddSubmit()">＋ この広告を追加</button>
+    <input id="adfEnd" disabled class="ad-in" type="text" placeholder="例: 2026-08-31 23:59">
+    <button id="adfAdd" class="ad-btn-add" disabled style="opacity:.45;cursor:not-allowed">🔒 公開版では追加できません</button>
     <div id="adfMsg" class="ad-msg"></div>
   </div>
   <div class="adbox">
@@ -828,7 +832,7 @@ function helpMode(){alert('各セクションの見出しタップで開閉。KP
 function secToggle(h){var sec=h.closest('.sec');sec.classList.toggle('closed');var key='sec_'+(sec.getAttribute('data-sec')||h.textContent.slice(0,6));var st=lsGet('dash2secs',{});st[key]=sec.classList.contains('closed')?1:0;lsSet('dash2secs',st);}
 function applySecState(){var st=lsGet('dash2secs',{});document.querySelectorAll('.sec').forEach(function(sec){var h=sec.querySelector('h2');if(!h)return;var key='sec_'+(sec.getAttribute('data-sec')||h.textContent.slice(0,6));if(st[key])sec.classList.add('closed');});}
 function tab(t,btn){
-  if(t==='ad'){setTimeout(function(){try{adLoadList();}catch(e){}},50);}
+  if(t==='ad'){setTimeout(function(){try{adLoadList();}catch(e){}try{renderFunnel();}catch(e){}},50);}
   if(t==='hero'){setTimeout(function(){try{renderHero();}catch(e){}},50);}document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});$g('p-'+t).classList.add('on');document.querySelectorAll('.tabbar button').forEach(function(b){b.classList.remove('on');});if(btn)btn.classList.add('on');else{var b=document.querySelector('.tabbar button[data-tab="'+t+'"]');if(b)b.classList.add('on');}
  try{history.replaceState(null,'','#'+t);}catch(e){}window.scrollTo(0,lsGet('dash2scroll_'+t,0));vib();}
 function bindKpi(){
@@ -1022,7 +1026,7 @@ function adJsonp(params,cb){
 }
 function adEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function adNf(n){return (Number(n)||0).toLocaleString();}
-function adAddSubmit(){
+function adAddSubmit(){alert('公開版では広告管理はできません');return;/*disabled*/
   var tag=$g('adfTag').value.trim(),desc=$g('adfDesc').value.trim(),end=$g('adfEnd').value.trim();
   var msg=$g('adfMsg');
   if(!tag){msg.className='ad-msg err';msg.textContent='A8タグを入力してください';return;}
@@ -1051,14 +1055,12 @@ function adLoadList(){
         +'<div class="ad-stat"><b>'+(st.ctr||0)+'%</b><span>CTR</span></div></div>'
         +'<div class="ad-item-end">終了: '+adEsc(a.endText)+'</div>'
         +'<div class="ad-item-tag">'+adEsc((a.a8tag||'').slice(0,180))+((a.a8tag||'').length>180?'…':'')+'</div>'
-        +'<div class="ad-item-acts"><button onclick="adToggle(\''+adEsc(a.uid)+'\')">'+(a.active?'停止する':'配信する')+'</button>'
-        +'<button onclick="adExtend(\''+adEsc(a.uid)+'\')">'+(a.expired?'復活(延長)':'期限を延長')+'</button>'
-        +'<button class="del" onclick="adDelete(\''+adEsc(a.uid)+'\')">削除</button></div></div>';
+        +'</div>';
     }).join('');
   });
 }
-function adToggle(uid){adJsonp({action:'adToggle',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('切替失敗');});}
-function adExtend(uid){
+function adToggle(uid){return;/*disabled*/adJsonp({action:'adToggle',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('切替失敗');});}
+function adExtend(uid){return;/*disabled*/
   var days=prompt('何日間 延長しますか？（期限を今日から数えて再設定します）','365');
   if(days===null)return;
   days=parseInt(days,10); if(!days||days<1)days=365;
@@ -1067,12 +1069,53 @@ function adExtend(uid){
     else{alert('延長に失敗しました: '+((d&&d.error)||'不明'));}
   });
 }
-function adDelete(uid){if(!confirm('この広告を削除しますか？'))return;adJsonp({action:'adDelete',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('削除失敗');});}
+function adDelete(uid){return;/*disabled*/if(!confirm('この広告を削除しますか？'))return;adJsonp({action:'adDelete',uid:uid},function(d){if(d&&d.ok)adLoadList();else alert('削除失敗');});}
 function adRenderSiteStat(){
   var el=$g('adSiteStat');if(!el)return;
   var sd=(typeof D!=='undefined'&&D&&D.siteDaily)?D.siteDaily:{};
   var apex=sd.apex?sd.apex.totalV||0:0, guide=sd.guide?sd.guide.totalV||0:0, resuba=sd.resuba?sd.resuba.totalV||0:0;
   el.innerHTML='📊 サイト別の累計訪問：🎮本体 <b>'+adNf(apex)+'</b> ・ 📖教科書 <b>'+adNf(guide)+'</b> ・ 🗡️英雄 <b>'+adNf(resuba)+'</b>';
+}
+
+
+/* ===== 2026-12-11 ファネル可視化（診断→SHOP→商品クリック） ===== */
+function renderFunnel(){
+  var el=$g('funnelBody');if(!el)return;
+  try{
+    var d=(typeof D!=='undefined'&&D)?D:{};
+    var sum=function(arr){return (arr||[]).reduce(function(a,x){return a+(Number(x.c)||0);},0);};
+    var diagViews=sum(d.diags);
+    var views=d.views||[];
+    var shopViews=0,diagHubViews=0;
+    views.forEach(function(v){if(v.k==='shop')shopViews+=Number(v.c)||0;if(v.k==='diag')diagHubViews+=Number(v.c)||0;});
+    var prodClicks=sum(d.products);
+    var feats=d.features||[];
+    var shareN=0;feats.forEach(function(f){if(f.k==='share')shareN+=Number(f.c)||0;});
+    var pct=function(a,b){return b?Math.round(a/b*1000)/10:0;};
+    var row=function(label,n,base){
+      var w=base?Math.max(2,Math.min(100,n/base*100)):2;
+      return '<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>'+label+'</span><b>'+adNf(n)+'</b></div>'
+        +'<div style="height:12px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:linear-gradient(90deg,#19e3ff,#8a5cff);border-radius:6px"></div></div></div>';
+    };
+    var topDiags=(d.diags||[]).slice().sort(function(a,b){return (b.c||0)-(a.c||0);}).slice(0,5)
+      .map(function(x){return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0"><span>'+adEsc(x.k)+'</span><b>'+adNf(x.c)+'</b></div>';}).join('');
+    var topProds=(d.products||[]).slice().sort(function(a,b){return (b.c||0)-(a.c||0);}).slice(0,5)
+      .map(function(x){return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0"><span>'+adEsc(String(x.k).slice(0,34))+'</span><b>'+adNf(x.c)+'</b></div>';}).join('');
+    el.innerHTML=
+      row('🧪 診断ハブ表示',diagHubViews,diagHubViews)
+      +row('🎯 診断プレイ（合計）',diagViews,diagHubViews||diagViews)
+      +row('🛒 SHOP表示',shopViews,diagHubViews||diagViews)
+      +row('🖱 商品クリック（合計）',prodClicks,diagHubViews||diagViews)
+      +'<div style="font-size:12px;margin-top:8px;line-height:1.7">'
+      +'診断プレイ→SHOP表示率 <b>'+pct(shopViews,diagViews)+'%</b> ／ SHOP表示→商品クリック率 <b>'+pct(prodClicks,shopViews)+'%</b> ／ 診断プレイ→商品クリック率 <b>'+pct(prodClicks,diagViews)+'%</b>'
+      +(shareN?' ／ シェア <b>'+adNf(shareN)+'</b>':'')
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">'
+      +'<div><div style="font-size:11px;font-weight:800;margin-bottom:4px">人気診断TOP5</div>'+(topDiags||'<div style="font-size:12px">データなし</div>')+'</div>'
+      +'<div><div style="font-size:11px;font-weight:800;margin-bottom:4px">商品クリックTOP5</div>'+(topProds||'<div style="font-size:12px">データなし</div>')+'</div>'
+      +'</div>'
+      +'<div style="font-size:11px;color:var(--sub,#7e8db0);margin-top:8px">※診断ごとの商品クリック内訳は現行の集計（診断別・商品別の個別集計）では取れないため、全体ファネル＋TOP5で表示しています。診断別に分けるにはGAS側で「診断コード×商品クリック」の記録追加が必要です（手順はレポート参照）。</div>';
+  }catch(e){el.textContent='ファネル表示エラー: '+e.message;}
 }
 
 /* ===== 英雄パネル ===== */
