@@ -8,7 +8,7 @@
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'self\'; form-action \'self\'">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -574,7 +574,7 @@ function listSec(title,emo,items,key,opts){
  var rows=top.map(function(x,i){
   var ch=rc[x.k];var chMark=ch==='up'?'<span class="rkch up">▲</span>':ch==='dn'?'<span class="rkch dn">▼</span>':ch==='new'?'<span class="rkch new">NEW</span>':'';
   var label=(i<3?medals[i]+' ':'')+(opts.nameMap?nEmo(x.k)+' ':'')+esc(String(x.n).length>16?String(x.n).slice(0,8)+'…'+String(x.n).slice(-5):x.n);
-  return '<div class="bar"><div class="bl" title="'+esc(x.n)+'">'+label+chMark+'</div><div class="bt"><i style="width:'+Math.round(x.c/(max||1)*100)+'%"></i></div><div class="bv" onclick="copyTxt(\''+x.c+'\')">'+fmtN(x.c)+'</div></div>';
+  return '<div class="bar"><div class="bl" title="'+esc(x.n)+'">'+label+chMark+'</div><div class="bt"><i style="width:'+Math.round(x.c/(max||1)*100)+'%"></i></div><div class="bv" onclick="copyTxt(\''+(Number(x.c)||0)+'\')">'+fmtN(x.c)+'</div></div>';
  }).join('');
  if(rest.length){var restSum=rest.reduce(function(a,x){return a+x.c;},0);
   rows+='<div class="bar" style="opacity:.75;cursor:pointer" onclick="LISTSTATE.n=999;lsSet(\'dash2list\',LISTSTATE);renderLists()"><div class="bl">その他 '+rest.length+'件（タップで展開）</div><div class="bt"><i style="width:'+Math.round(restSum/(max||1)*100)+'%;background:var(--line)"></i></div><div class="bv">'+fmtN(restSum)+'</div></div>';}
@@ -998,7 +998,7 @@ setInterval(function(){if(FETCH_AT)$g('lastupd').textContent='更新 '+Math.roun
 /* タイムゾーン注意 */
 (function(){try{var off=-new Date().getTimezoneOffset()/60;if(off!==9)$g('tzwarn').textContent='(端末はUTC'+(off>=0?'+':'')+off+'、表示はJST)';}catch(e){}})();
 /* PWA */
-if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw_apex.js');}catch(e){}}
 (function(){
  var isiOS=/iPhone|iPad/.test(navigator.userAgent);var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(isiOS&&!standalone&&!lsGet('dash2a2hs',0)){

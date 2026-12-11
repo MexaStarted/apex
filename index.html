@@ -3021,6 +3021,8 @@ function iabBanner(){
  }catch(e){}
 }
 function esc(s){return String(s).replace(/[<>&"']/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});}
+function safeHttpsUrl(u){try{var x=new URL(String(u||''),location.href);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
+function safeNum(v){var n=Number(v);return isFinite(n)?n:0;}
 function jesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/[\r\n\t]/g,' ');}
 /* ===== i18n ===== */
 var LANG="ja";
@@ -3150,11 +3152,11 @@ function mj(n){return (MAPS[n]||{}).j||n||"-";}function mi(n){return (MAPS[n]||{
 var mapTimers=[];
 function fmt(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0");}
 function loadMap(){gasCached('map',60000).then(function(d){if(!d||d.error){dataErrMaybe(loadMap);$('mapHud').innerHTML='<div class="loading">'+t('fail')+'</div>';return;}renderMap(d);}).catch(function(){dataErrMaybe(loadMap);$('mapHud').innerHTML='<div class="loading">'+t('fail')+'</div>';});}
-function mrow(mode,o,modeColor){if(!o||!o.current)return '';var cur=o.current,nx=o.next||{};var ev=cur.eventName?(cur.eventName+" / "):"";
+function mrow(mode,o,modeColor){if(!o||!o.current)return '';var cur=o.current,nx=o.next||{};var ev=cur.eventName?(esc(cur.eventName)+" / "):"";
   var id='cd_'+Math.random().toString(36).slice(2,7);
   if(cur.remainingSecs!=null)mapTimers.push({id:id,t:cur.remainingSecs});
   return '<div class="mrow"><div class="mic" style="background:linear-gradient(135deg,'+mc(cur.map)+'44,#0c1018)">'+mi(cur.map)+'</div>'
-    +'<div><div class="mmode">'+mode+'</div><div class="mname">'+ev+mapName(cur.map)+'</div><div class="mnext">NEXT → '+mapName(nx.map)+'</div></div>'
+    +'<div><div class="mmode">'+mode+'</div><div class="mname">'+ev+esc(mapName(cur.map))+'</div><div class="mnext">NEXT → '+esc(mapName(nx.map))+'</div></div>'
     +'<div class="mtm"><span class="l">'+t('remain')+'</span><b class="mono" id="'+id+'">'+(cur.remainingSecs!=null?fmt(cur.remainingSecs):'-')+'</b></div></div>';}
 function renderMap(d){mapTimers=[];var h='';
   h+=mrow('CASUAL / BR',d.battle_royale);
@@ -3414,8 +3416,8 @@ function findRender(d,name,plat){
   FIND_RAW=d;
   var g=d.global||{},rt=d.realtime||{},sel=(d.legends&&d.legends.selected)||{},rank=g.rank||{},arena=g.arena||{};
   var rec=findDBmerge(d)||{legends:{},rankHist:[]};
-  var lvl=g.level!=null?g.level:(rec.lvl||0),rp=rank.rankScore!=null?Number(rank.rankScore):0;
-  var prestige=g.levelPrestige||0;
+  var lvl=safeNum(g.level!=null?g.level:(rec.lvl||0)),rp=rank.rankScore!=null?Number(rank.rankScore):0;
+  var prestige=safeNum(g.levelPrestige);
   /* 集計（total が正） */
   var careerKills=findTotal(d,'career_kills');
   var brKills=findTotal(d,'kills');if(brKills==null)brKills=findTotal(d,'specialEvent_kills');
@@ -3461,7 +3463,7 @@ function findRender(d,name,plat){
     +statCell('RP',rp?rp.toLocaleString():'—')
     +'</div>'
     +'<div class="note" style="margin-top:8px">※数値はals/EAが集計した「装備中トラッカー」由来です。設定がない項目は「—」になります。レジェンド別・解析タブにより細かいデータがあります。</div>'
-    +'<button class="btn" type="button" onclick="findCopyRaw()" style="width:100%;margin-top:10px;font-size:12px;opacity:.85">🧬 生データをコピー（開発用）</button></div>';
+    +'</div>';
   /* レジェンド別 */
   H+='<div class="spane'+(FIND_TAB==='l'?' on':'')+'" id="fp-l">'+(legArr.length?legArr.slice(0,14).map(function(l){
       var lmax=legArr[0].kills||1;
@@ -3492,7 +3494,7 @@ function findRender(d,name,plat){
     +((arK||arDmg||arWins)?fcard('🏟️ アリーナ詳細','<div style="font-size:13px;color:var(--sub)">キル <b class="mono" style="color:var(--ink)">'+nfmt(arK)+'</b> ・ ダメージ <b class="mono" style="color:var(--ink)">'+nfmt(arDmg)+'</b> ・ 勝利 <b class="mono" style="color:var(--ink)">'+nfmt(arWins)+'</b></div>'):'')
     +'<div class="note" style="margin-top:8px">グラフはこの検索で取得したデータから生成。検索を重ねるほどRP推移が伸びます。</div></div>';
   /* ランク */
-  H+='<div class="spane'+(FIND_TAB==='r'?' on':'')+'" id="fp-r"><div class="rankcard"><div class="e">🏆</div><div class="r">'+rankDisp+' ・ <span class="rp mono">'+(rp?rp.toLocaleString():'-')+' RP</span></div>'+(nr?'<div class="t" style="margin-top:6px;color:var(--sub)">次のランク：<b style="color:var(--ink)">'+esc(nr.label)+'</b></div>':'')+'</div>'
+  H+='<div class="spane'+(FIND_TAB==='r'?' on':'')+'" id="fp-r"><div class="rankcard"><div class="e">🏆</div><div class="r">'+esc(rankDisp)+' ・ <span class="rp mono">'+(rp?rp.toLocaleString():'-')+' RP</span></div>'+(nr?'<div class="t" style="margin-top:6px;color:var(--sub)">次のランク：<b style="color:var(--ink)">'+esc(nr.label)+'</b></div>':'')+'</div>'
     +'<div class="rankcard" style="margin-top:8px"><div class="e">⭐</div><div style="font-weight:800;color:#e9dcae;margin-bottom:2px">最高到達ランク</div>'+peakHtml+'</div>'
     +(arenaDisp?'<div class="rankcard" style="margin-top:8px"><div class="e">⚔️</div><div class="r">アリーナ：'+esc(arenaDisp)+'</div></div>':'')
     +'<div class="note">'+t('note_rank')+'</div></div>';
@@ -3583,7 +3585,7 @@ function gearData(){return SHOPDATA||PRODUCTS;}
 function gearEnsure(cb){if(SHOPDATA){cb();return;}gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?d.items.concat(PRODUCTS):PRODUCTS;cb();}).catch(function(){SHOPDATA=PRODUCTS;cb();});}
 function priceNum(p){var s=String(p&&p.price||'').replace(/[^0-9]/g,'');return s?parseInt(s,10):999999;}
 function gearPick(keys,cap,cheap,ex){var SRC=gearData();var m=SRC.filter(function(p){if(!p.url||p.url==='#')return false;var txt=(String(p.cat||'')+' '+String(p.name||'')).toLowerCase();if(ex&&ex.some(function(e){return txt.indexOf(e.toLowerCase())>=0;}))return false;return keys.some(function(k){return txt.indexOf(k.toLowerCase())>=0;});});if(!m.length)return null;var under=m.filter(function(p){return priceNum(p)<=cap;});var pool=under.length?under:m;pool.sort(function(a,b){return priceNum(a)-priceNum(b);});return cheap?pool[0]:pool[pool.length-1];}
-function gearCard(p){if(!p)return '<a class="gfind" href="#" onclick="home();open_(\'shop\');return false;">🛒 ショップで探す</a>';var thumb=p.img?('<div class="pthumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var btn='<a class="pbtn" href="'+p.url+'" target="_blank" rel="sponsored nofollow noopener">'+t('shop_buy')+' ↗</a>';return '<div class="pcard gcard"><span class="pcrown">♛</span>'+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}
+function gearCard(p){if(!p)return '<a class="gfind" href="#" onclick="home();open_(\'shop\');return false;">🛒 ショップで探す</a>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var btn='<a class="pbtn" href="'+esc(safeHttpsUrl(p.url)||'#')+'" target="_blank" rel="sponsored nofollow noopener">'+t('shop_buy')+' ↗</a>';return '<div class="pcard gcard"><span class="pcrown">♛</span>'+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}
 var BUDGET=[
  {name:'〜3万円：まず始める入門構成',slots:[{l:'モニター',k:['モニター'],cap:16500},{l:'マウス（PC勢）',k:['マウス'],cap:5500,ex:['パッド','pad']},{l:'エイム補助',k:['フリーク'],cap:2500},{l:'有線LAN',k:['lan','ケーブル'],cap:2000}]},
  {name:'3〜6万円：標準おすすめ構成',slots:[{l:'モニター',k:['モニター'],cap:23000},{l:'マウス（PC勢）',k:['マウス'],cap:13000,ex:['パッド','pad']},{l:'ヘッドセット/イヤホン',k:['ヘッドセット','イヤホン'],cap:15000},{l:'デスク',k:['デスク'],cap:12000}]},
@@ -3774,7 +3776,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
  var AURL=window.ANALYTICS_URL||'';
  function uid(){try{var u=localStorage.getItem('apexUid');if(!u){u=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('apexUid',u);}return u;}catch(e){return 'anon';}}
  var AN={id:uid(),t0:new Date().toISOString(),start:Date.now(),ev:[],sent:false};
- function push(t,v){try{if(AN.ev.length<80)AN.ev.push({t:t,v:(v==null?'':String(v))});}catch(e){}}
+ function push(t,v){try{if(AN.ev.length<80)AN.ev.push({t:String(t||'').slice(0,40),v:(v==null?'':String(v).slice(0,80))});}catch(e){}}
  window.track=push;
  function ua(){var u=navigator.userAgent||'';return {dev:/iPad|Tablet/.test(u)?'tablet':/Mobi|Android|iPhone/.test(u)?'mobile':'desktop',os:/iPhone|iPad|iPod|iOS/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'other',br:/CriOS/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Edg/.test(u)?'Edge':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'other'};}
  function wrap(name,fn){if(typeof window[name]==='function'){var _o=window[name];window[name]=function(){try{fn.apply(null,arguments);}catch(e){}return _o.apply(this,arguments);};}}
@@ -3790,7 +3792,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
  /* 将来ノーメンテ：新パネル/ボタンも自動計測。新要素は data-ev を付けるだけ（無くても.tile/.btnは自動でラベル取得） */
  document.addEventListener('click',function(e){try{var t=e.target&&e.target.closest?e.target.closest('[data-ev],.tile,.btn,.botnav button'):null;if(!t)return;var lbl=t.getAttribute&&t.getAttribute('data-ev');if(!lbl){var nm=t.querySelector&&t.querySelector('.nm');lbl=((nm?nm.textContent:t.textContent)||'').replace(/\s+/g,' ').trim().slice(0,38);}if(lbl)push('tap',lbl);}catch(x){}},true);
  function param(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
- function send(){if(AN.sent||!AURL)return;AN.sent=true;var e=ua();var p={id:AN.id,site:'apex',t0:AN.t0,dur:Date.now()-AN.start,ref:document.referrer||'',utm:param('utm'),lang:(window.LANG||'ja'),dev:e.dev,os:e.os,br:e.br,sw:screen.width,sh:screen.height,ev:AN.ev};try{var blob=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon){navigator.sendBeacon(AURL,blob);}else{fetch(AURL,{method:'POST',body:JSON.stringify(p),keepalive:true,mode:'no-cors'});}}catch(e2){}}
+ function send(){if(AN.sent||!AURL)return;AN.sent=true;var e=ua();var p={id:AN.id,site:'apex',t0:AN.t0,dur:Date.now()-AN.start,ref:String(document.referrer||'').slice(0,200),utm:param('utm').slice(0,64),lang:(window.LANG||'ja'),dev:e.dev,os:e.os,br:e.br,sw:screen.width,sh:screen.height,ev:AN.ev};try{var blob=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon){navigator.sendBeacon(AURL,blob);}else{fetch(AURL,{method:'POST',body:JSON.stringify(p),keepalive:true,mode:'no-cors'});}}catch(e2){}}
  window.addEventListener('pagehide',send);
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send();});
 })();
@@ -3811,9 +3813,8 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
    code=String(code||'').toLowerCase();
    if(!/^[a-z0-9]{2,8}$/.test(code))return;
    try{if(window.track)track('diag_done',code);}catch(e){}
-   var vid='';try{vid=localStorage.getItem('apexUid')||'';}catch(e){}
    var sid='dg'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-   var payload={id:sid,site:'apexdiag-'+jstYmd()+'-'+code,vid:vid,isNew:false,t0:Date.now(),dur:0,phase:'start',ref:'',utm:'',lang:(window.LANG||'ja'),dev:'',os:'',br:'',sw:0,sh:0,ev:[['diag_done',code]]};
+   var payload={id:sid,site:'apexdiag-'+jstYmd()+'-'+code,vid:sid,isNew:false,t0:Date.now(),dur:0,phase:'start',ref:'',utm:'',lang:(window.LANG||'ja'),dev:'',os:'',br:'',sw:0,sh:0,ev:[['diag_done',code]]};
    var body=JSON.stringify(payload),ok=false;
    try{if(navigator.sendBeacon)ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}catch(e){}
    if(!ok&&window.fetch){try{fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
@@ -5703,7 +5704,7 @@ function teamRender(results){
  var sorted=results.slice().sort(function(x,y){return (y.score||0)-(x.score||0);});
  box.innerHTML='<div class="teamttl">📊 固定パ戦闘力ランキング</div>'+sorted.map(function(p,i){
   if(!p.ok)return '<div class="teamrow off"><span class="teamrk">'+(i+1)+'</span><div class="teambody"><b>'+esc(p.name)+'</b><small>取得できず</small></div></div>';
-  return '<div class="teamrow"><span class="teamrk">'+(i+1)+'</span><div class="teambody"><b>'+esc(p.name)+'</b><small>'+(p.rankName||'')+' ・ RP'+(p.rp||0).toLocaleString()+'</small></div><div class="teamscore">'+(p.score||0)+'<span>戦闘力</span></div></div>';
+  return '<div class="teamrow"><span class="teamrk">'+(i+1)+'</span><div class="teambody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'')+' ・ RP'+safeNum(p.rp).toLocaleString()+'</small></div><div class="teamscore">'+safeNum(p.score)+'<span>戦闘力</span></div></div>';
  }).join('');
 }
 function renderTeam(){
@@ -6678,7 +6679,7 @@ function renderSettings(){
 }
 function dataExport(){
  var dump={_app:'apex-gekiyaba',_v:APP_VERSION,_t:Date.now(),data:{}};
- APEX_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!=null)dump.data[k]=v;});
+ APEX_KEYS.forEach(function(k){if(k==='apexUid'||k==='dk_voter')return;var v=localStorage.getItem(k);if(v!=null)dump.data[k]=v;});
  var blob=new Blob([JSON.stringify(dump)],{type:'application/json'});
  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;
  a.download='apex-gekiyaba-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -6689,13 +6690,23 @@ function dataImportPick(){var f=$('setImportFile');if(f)f.click();}
 function dataImportFile(input){
  var file=input.files&&input.files[0];if(!file)return;
  var msg=$('setImportMsg');
+ if(file.size>1048576){msg.innerHTML='<div class="seterr">❌ ファイルが大きすぎます（上限1MB）。</div>';input.value='';return;}
  var rd=new FileReader();
  rd.onload=function(){
   try{
    var obj=JSON.parse(rd.result);
-   if(!obj||obj._app!=='apex-gekiyaba'||!obj.data)throw new Error('形式が違います');
-   var n=0;for(var k in obj.data){if(APEX_KEYS.indexOf(k)>=0){localStorage.setItem(k,obj.data[k]);n++;}}
-   msg.innerHTML='<div class="setok">✅ '+n+'件のデータを復元しました。反映するにはページを再読み込みしてください。</div>';
+   if(!obj||obj._app!=='apex-gekiyaba'||!obj.data||typeof obj.data!=='object')throw new Error('形式が違います');
+   var entries=[];
+   for(var k in obj.data){
+    if(APEX_KEYS.indexOf(k)<0||k==='apexUid'||k==='dk_voter')continue;
+    var v=obj.data[k];
+    if(typeof v!=='string'||v.length>204800)continue;
+    entries.push([k,v]);
+   }
+   if(!entries.length)throw new Error('復元できるデータがありません');
+   if(!confirm(entries.length+'件のデータを上書きして復元します。よろしいですか？')){input.value='';return;}
+   entries.forEach(function(e){localStorage.setItem(e[0],e[1]);});
+   msg.innerHTML='<div class="setok">✅ '+entries.length+'件のデータを復元しました。反映するにはページを再読み込みしてください。</div>';
    toast2('復元完了！再読み込みしてね');
   }catch(e){msg.innerHTML='<div class="seterr">❌ 読み込めませんでした（'+esc(e.message)+'）。このサイトで書き出したバックアップファイルを選んでください。</div>';}
   input.value='';
@@ -7276,7 +7287,7 @@ var RECO_MAP={
  _def:[41,'道具を変えると、自分の伸びしろが見える。まずは定番の軽量マウスから']
 };
 /* 商品クリック計測（diag経由を明示） */
-function recoGo(idx,code){try{recoClick(idx,code);}catch(e){}try{var p=PRODUCTS[idx];if(p)window.open(p.url,'_blank','noopener');}catch(e){}}
+function recoGo(idx,code){try{recoClick(idx,code);}catch(e){}try{var p=PRODUCTS[idx];var u=p&&safeHttpsUrl(p.url);if(u)window.open(u,'_blank','noopener');}catch(e){}}
 function recoClick(idx,code){try{var p=PRODUCTS[idx];if(p&&window.track)window.track('product','diag:'+code+'/'+p.name);}catch(e){}}
 function recoBlock(code){
  var rec=RECO_MAP[code]||RECO_MAP._def;
@@ -7470,14 +7481,14 @@ function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;va
  if(SHOPBUDGET>0)list=list.filter(function(p){var n=shopPriceNum(p.price);return n>0&&n<=SHOPBUDGET;});
  if(shopCat==='all'&&!sq&&SHOPSORT==='default'){
   var prio=['コントローラー','アクセサリ','その他','マウス','ヘッドセット','イヤホン','マウスパッド','モニター','デスク','周辺機器','本体'];
-  var buckets={};list.forEach(function(p){var c=(p.cat||'').trim()||'その他';(buckets[c]=buckets[c]||[]).push(p);});
+  var buckets=Object.create(null);list.forEach(function(p){var c=(p.cat||'').trim()||'その他';(buckets[c]=buckets[c]||[]).push(p);});
   var order=prio.filter(function(c){return buckets[c];}).concat(Object.keys(buckets).filter(function(c){return prio.indexOf(c)<0;}));
   var mixed=[],added=true;
   while(added){added=false;order.forEach(function(c){if(buckets[c].length){mixed.push(buckets[c].shift());added=true;}});}
   list=mixed;
  }
  if(!list.length){box.innerHTML='<div class="note">'+t('shop_empty')+'（0件）予算・検索条件を変えてみてね<br><button class="schip" style="margin-top:8px" onclick="SHOPBUDGET=0;shopClearQ();">条件をリセット</button></div>';return;}
- box.innerHTML=shopGuideHtml()+'<div style="grid-column:1/-1;font-size:12px;opacity:.8">'+list.length+'件表示中'+(SHOPBUDGET>0?'（〜¥'+SHOPBUDGET.toLocaleString()+'）':'')+(sq?'（「'+esc(SHOPQ)+'」で検索中）':'')+'</div>'+list.map(function(p){var isFav=shopFav().indexOf(p.name)>=0;var favBtn='<button class="pfav'+(isFav?' on':'')+'" onclick="return shopToggleFav(\''+String(p.name||'').replace(/\x27/g,'')+'\',event)">'+(isFav?'♥':'♡')+'</button>';var thumb=p.img?('<div class="pthumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var who=p.who?('<span class="pwho">'+esc(p.who)+'</span>'):'';var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var dead=(!p.url||p.url==='#');var btn=dead?('<span class="pbtn off">'+t('shop_soon')+'</span>'):('<a class="pbtn" href="'+p.url+'" target="_blank" rel="sponsored nofollow noopener">'+t('shop_buy')+' ↗</a>');return '<div class="pcard"><span class="pcrown">♛</span>'+favBtn+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+who+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}).join('');
+ box.innerHTML=shopGuideHtml()+'<div style="grid-column:1/-1;font-size:12px;opacity:.8">'+list.length+'件表示中'+(SHOPBUDGET>0?'（〜¥'+SHOPBUDGET.toLocaleString()+'）':'')+(sq?'（「'+esc(SHOPQ)+'」で検索中）':'')+'</div>'+list.map(function(p){var isFav=shopFav().indexOf(p.name)>=0;var favBtn='<button class="pfav'+(isFav?' on':'')+'" onclick="return shopToggleFav(\''+jesc(p.name||'')+'\',event)">'+(isFav?'♥':'♡')+'</button>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var who=p.who?('<span class="pwho">'+esc(p.who)+'</span>'):'';var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var dead=!safeHttpsUrl(p.url);var btn=dead?('<span class="pbtn off">'+t('shop_soon')+'</span>'):('<a class="pbtn" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener">'+t('shop_buy')+' ↗</a>');return '<div class="pcard"><span class="pcrown">♛</span>'+favBtn+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+who+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}).join('');
  try{(list||[]).slice(0,12).forEach(function(p){mpProdView(p.name,p.cat);});}catch(e){}
  if(shopCat==='all'&&!sq&&SHOPSORT==='default'){
   var recent=(function(){try{return JSON.parse(localStorage.getItem('apexProdView')||'[]');}catch(e){return [];}})().slice(0,8);
@@ -9836,11 +9847,11 @@ window.monsAskHome=function(){ var ov=document.getElementById('pwOv'); if(ov)ov.
   var list=src.filter(svIsEnergy);if(!list.length)return '';
   var cards=list.map(function(p){
    var short=String(p.name||'').split('（')[0].split('(')[0].trim();
-   var dead=(!p.url||p.url==='#');
-   var thumb=p.img?('<div class="svp-thumb"><img src="'+p.img+'" alt="'+esc(short)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.textContent=\'🥤\'"></div>'):('<div class="svp-thumb ph">🥤</div>');
+   var dead=!safeHttpsUrl(p.url);
+   var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="svp-thumb"><img src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(short)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.textContent=\'🥤\'"></div>'):('<div class="svp-thumb ph">🥤</div>');
    var btn=dead?'<span class="svp-btn off">準備中</span>':'<span class="svp-btn">買う ↗</span>';
    var inner='<span class="svp-crown">♛</span>'+thumb+'<div class="svp-body"><div class="svp-cat">'+esc(p.cat||'エナドリ')+'</div><div class="svp-name">'+esc(short)+'</div>'+(p.note?'<div class="svp-note">'+esc(p.note)+'</div>':'')+'<div class="svp-row"><span class="svp-price">'+esc(p.price||'')+'</span>'+btn+'</div></div>';
-   return dead?('<div class="svp">'+inner+'</div>'):('<a class="svp" href="'+p.url+'" target="_blank" rel="sponsored nofollow noopener">'+inner+'</a>');
+   return dead?('<div class="svp">'+inner+'</div>'):('<a class="svp" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener">'+inner+'</a>');
   }).join('');
   return '<div class="svshop"><div class="svshop-head"><span class="t"><span class="e">⚡</span>エナジードリンク</span><a class="more" href="javascript:void(0)" onclick="try{open_(\'shop\')}catch(e){}">すべて見る →</a></div><div class="svshop-rail">'+cards+'<a class="svp-tail" href="javascript:void(0)" onclick="try{open_(\'shop\')}catch(e){}"><span class="arw">→</span>ショップで<br>すべて見る</a></div></div>';
  }
@@ -9954,8 +9965,8 @@ function dkProds(list){return list.map(function(p){return {tag:p.cat||'おすす
 function renderProducts(elId,list){
   var h='';
   for(var i=0;i<list.length;i++){var p=list[i];
-    h+='<a class="pcard" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-cat="'+esc(p.tag)+'" data-nm="'+esc(p.title)+'">'
-      +'<div class="pimg"'+(p.img?(' style="background-image:url('+p.img+')"'):'')+'>'+(p.img?'':p.emoji)+'</div>'
+    h+='<a class="pcard" href="'+esc(safeHttpsUrl(p.url)||'#')+'" target="_blank" rel="noopener" data-cat="'+esc(p.tag)+'" data-nm="'+esc(p.title)+'">'
+      +'<div class="pimg"'+((p.img&&safeHttpsUrl(p.img))?(' style="background-image:url(&quot;'+esc(safeHttpsUrl(p.img))+'&quot;)"'):'')+'>'+(p.img?'':p.emoji)+'</div>'
       +'<div class="pbody"><div class="ptag">'+esc(p.tag)+'</div><div class="ptitle">'+esc(p.title)+'</div>'
       +'<div class="pdesc">'+esc(p.desc)+'</div><div class="pprice">'+esc(p.price)+'</div>'
       +'<div class="pbuy">買う ↗</div></div></a>';
@@ -9975,18 +9986,18 @@ function render(){
     $('list').innerHTML='<div style="text-align:center;color:var(--mut);padding:40px 16px;border:1px dashed var(--line);border-radius:14px"><div style="font-size:30px">🚪</div><p style="margin:10px 0 0;line-height:1.7">まだ業者が登録されていません。<br>「業者登録」から最初の登録をどうぞ。</p></div>';return;}
   $('countTxt').innerHTML='登録 <b>'+DATA.length+'</b> 件';
   $('modeTxt').textContent=mode==='like'?'★ イイネが多い順':(mode==='bad'?'☠ バッドが多い順':'最新の登録順');
-  for(var i=0;i<a.length;i++){var v=a[i],ranked=mode!=='new';
+  for(var i=0;i<a.length;i++){var v=a[i],ranked=mode!=='new';var vt=TAGLABEL[v.type]?v.type:'etc';
     var cls='ban'+(v.pr?' pr':'')+(v.flag?' flag':'')+(mode==='bad'?' bad':'');
-    var rkn=ranked?('<span class="n'+(i===0?' g1':'')+'">'+(i+1)+'</span>'):('<span class="n" style="color:var(--mut2);font-size:15px">'+TAGLABEL[v.type]+'</span>');
+    var rkn=ranked?('<span class="n'+(i===0?' g1':'')+'">'+(i+1)+'</span>'):('<span class="n" style="color:var(--mut2);font-size:15px">'+TAGLABEL[vt]+'</span>');
     var rkh=ranked?'<span class="h">RANK</span>':'<span class="h">TYPE</span>';
-    var tags='<span class="tag '+v.type+'">'+TAGLABEL[v.type]+'</span>'+(v.pr?'<span class="tag pr">PR</span>':'')+(v.flag?'<span class="tag" style="color:var(--red2);border-color:rgba(255,46,77,.4)">⚠ 低評価</span>':'');
+    var tags='<span class="tag '+vt+'">'+TAGLABEL[vt]+'</span>'+(v.pr?'<span class="tag pr">PR</span>':'')+(v.flag?'<span class="tag" style="color:var(--red2);border-color:rgba(255,46,77,.4)">⚠ 低評価</span>':'');
     var rec=v.rec?'<div class="recpill">🤝 オススメ紹介あり</div>':'';
     var msgLine=v.msg?'<div class="dkmsg">“'+esc(v.msg)+'”</div>':'';
-    h+='<button class="'+cls+'" onclick="dkOpenDetail('+v.id+')">'
+    h+='<button class="'+cls+'" onclick="dkOpenDetail('+safeNum(v.id)+')">'
       +'<div class="rk">'+rkh+rkn+'</div>'
       +'<div class="bd"><div class="nm">'+esc(v.name)+'</div><div class="tags">'+tags+'</div>'
       +'<div class="xh">𝕏 '+esc(xhandle(v.x))+'</div>'+msgLine+rec+'</div>'
-      +'<div class="vt"><div class="v like"><span class="e">👍</span>'+likeTier(v.likes)+'</div><div class="v bad"><span class="e">👎</span>'+badTier(v.bads)+'</div></div>'
+      +'<div class="vt"><div class="v like"><span class="e">👍</span>'+likeTier(safeNum(v.likes))+'</div><div class="v bad"><span class="e">👎</span>'+badTier(safeNum(v.bads))+'</div></div>'
       +'<div class="chev">›</div></button>';
   }
   $('list').innerHTML=h;
@@ -9997,23 +10008,23 @@ window.dkSetMode=function(m){mode=m;try{if(window.track)track('dk','sort_'+m);}c
 
 function byId(id){for(var i=0;i<DATA.length;i++)if(DATA[i].id===id)return DATA[i];return null;}
 
-window.dkOpenDetail=function(id){var v=byId(id);if(!v)return;var mv=votedMap[id];try{if(window.track)track('dk','detail_open');}catch(e){}
+window.dkOpenDetail=function(id){id=safeNum(id);var v=byId(id);if(!v)return;var vt=TAGLABEL[v.type]?v.type:'etc';var mv=votedMap[id];try{if(window.track)track('dk','detail_open');}catch(e){}
   var recH='';
   if(v.rec){recH='<div class="dt-rec"><span class="ic">🤝</span><div class="t"><div class="l">この業者様よりオススメされたユーザーです</div><div class="v">'+esc(xhandle(v.rec))+'</div></div><span class="go">𝕏 開く ›</span></div>';}
   var links='';
-  links+='<a class="linkbtn" href="'+esc(v.x)+'" target="_blank" rel="noopener" data-dk="xlink"><span class="lic">𝕏</span><div class="lt"><div class="a">X（旧Twitter）</div><div class="b">'+esc(xhandle(v.x))+'</div></div><span class="arr">↗</span></a>';
-  if(v.other)links+='<a class="linkbtn" href="'+esc(v.other)+'" target="_blank" rel="noopener" data-dk="otherlink"><span class="lic">🔗</span><div class="lt"><div class="a">その他リンク</div><div class="b">'+esc(v.other)+'</div></div><span class="arr">↗</span></a>';
+  if(safeHttpsUrl(v.x))links+='<a class="linkbtn" href="'+esc(safeHttpsUrl(v.x))+'" target="_blank" rel="noopener" data-dk="xlink"><span class="lic">𝕏</span><div class="lt"><div class="a">X（旧Twitter）</div><div class="b">'+esc(xhandle(v.x))+'</div></div><span class="arr">↗</span></a>';
+  if(v.other&&safeHttpsUrl(v.other))links+='<a class="linkbtn" href="'+esc(safeHttpsUrl(v.other))+'" target="_blank" rel="noopener" data-dk="otherlink"><span class="lic">🔗</span><div class="lt"><div class="a">その他リンク</div><div class="b">'+esc(v.other)+'</div></div><span class="arr">↗</span></a>';
   $('detailModal').innerHTML=
     '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/detail</div><button class="x" onclick="dkCloseModal()">✕</button></div>'
     +'<div class="mbody">'
     +'<div class="dt-name">'+esc(v.name)+'</div>'
-    +'<div class="dt-tags"><span class="tag '+v.type+'">'+TAGLABEL[v.type]+'</span>'+(v.pr?'<span class="tag pr">PR</span>':'')+(v.flag?'<span class="tag" style="color:var(--red2);border-color:rgba(255,46,77,.4)">⚠ 低評価が多い業者</span>':'')+'</div>'
+    +'<div class="dt-tags"><span class="tag '+vt+'">'+TAGLABEL[vt]+'</span>'+(v.pr?'<span class="tag pr">PR</span>':'')+(v.flag?'<span class="tag" style="color:var(--red2);border-color:rgba(255,46,77,.4)">⚠ 低評価が多い業者</span>':'')+'</div>'
     +(v.msg?'<div class="dt-msg">“'+esc(v.msg)+'”</div>':'')
     +recH
     +'<div class="dt-sec">リンク</div>'+links
     +'<div class="dt-sec">この業者を評価</div>'
-    +'<div class="votes"><button class="vbtn like'+(mv==='like'?' on':'')+'" onclick="dkVote('+id+',\'like\')"><span class="e">👍</span><span class="c" id="dLike">'+v.likes+'</span><span class="k">イイネ</span></button>'
-    +'<button class="vbtn bad'+(mv==='bad'?' on':'')+'" onclick="dkVote('+id+',\'bad\')"><span class="e">👎</span><span class="c" id="dBad">'+v.bads+'</span><span class="k">バッド</span></button></div>'
+    +'<div class="votes"><button class="vbtn like'+(mv==='like'?' on':'')+'" onclick="dkVote('+id+',\'like\')"><span class="e">👍</span><span class="c" id="dLike">'+safeNum(v.likes)+'</span><span class="k">イイネ</span></button>'
+    +'<button class="vbtn bad'+(mv==='bad'?' on':'')+'" onclick="dkVote('+id+',\'bad\')"><span class="e">👎</span><span class="c" id="dBad">'+safeNum(v.bads)+'</span><span class="k">バッド</span></button></div>'
     +'<div class="safety"><b>⚠ 安全のために</b><br>・<b>パスワードやアカウント情報は絶対に渡さないでください。</b>乗っ取り被害が多発しています。<br>・前払い・即決を迫る相手、実績不明の相手に注意。<br>・代行/同行はゲーム規約違反でBANの可能性があります。</div>'
     +'</div>';
   dkScrim('detailScrim');
@@ -10177,9 +10188,10 @@ window.dkReload=loadList;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}}
   function emb(p,vid,auto){
-    if(p==='youtube')return 'https://www.youtube.com/embed/'+vid+'?playsinline=1&rel=0&modestbranding=1'+(auto?'&autoplay=1':'');
-    if(p==='x')return 'https://platform.twitter.com/embed/Tweet.html?id='+vid;
-    if(p==='tiktok')return 'https://www.tiktok.com/embed/v2/'+vid;
+    vid=String(vid==null?'':vid);
+    if(p==='youtube'&&/^[A-Za-z0-9_-]{6,20}$/.test(vid))return 'https://www.youtube.com/embed/'+vid+'?playsinline=1&rel=0&modestbranding=1'+(auto?'&autoplay=1':'');
+    if(p==='x'&&/^[0-9]{5,25}$/.test(vid))return 'https://platform.twitter.com/embed/Tweet.html?id='+vid;
+    if(p==='tiktok'&&/^[0-9]{5,25}$/.test(vid))return 'https://www.tiktok.com/embed/v2/'+vid;
     return '';
   }
   function jsonp(action){
@@ -10199,7 +10211,7 @@ window.dkReload=loadList;
       if(r&&r.ok&&r.videos&&r.videos.length){
         VF=r.videos.slice(); shuffle(VF);
         var f=VF[0];
-        var im=$id('vfCardImg'); if(im){ if(f.thumb){im.src=f.thumb;im.style.display='block';} else {im.style.display='none';} }
+        var im=$id('vfCardImg'); if(im){ if(f.thumb&&safeHttpsUrl(f.thumb)){im.src=safeHttpsUrl(f.thumb);im.style.display='block';} else {im.style.display='none';} }
         var t=$id('vfCardTitle'); if(t)t.textContent=f.title||'みんなの爆笑クリップ';
         var cta=$id('vfCardCta'); if(cta)cta.textContent='タップして全画面で見る ・ '+VF.length+'本 →';
       } else {
@@ -10219,8 +10231,8 @@ window.dkReload=loadList;
       return;
     }
     sc.innerHTML=VF.map(function(v,i){
-      var th=v.thumb?'<img src="'+esc(v.thumb)+'" alt="">':'';
-      var sub=(v.author?esc(v.author)+' ・ ':'')+'<a href="'+esc(v.url)+'" target="_blank" rel="noopener">元動画 &#8599;</a>';
+      var th=(v.thumb&&safeHttpsUrl(v.thumb))?'<img src="'+esc(safeHttpsUrl(v.thumb))+'" alt="">':'';
+      var sub=(v.author?esc(v.author)+' ・ ':'')+(safeHttpsUrl(v.url)?'<a href="'+esc(safeHttpsUrl(v.url))+'" target="_blank" rel="noopener">元動画 &#8599;</a>':'');
       return '<div class="vf-slide" data-i="'+i+'">'
         +'<div class="vf-embed"></div>'
         +'<div class="vf-tap" data-play="'+i+'">'+th+'<div class="pb">&#9654;</div></div>'
@@ -10233,7 +10245,7 @@ window.dkReload=loadList;
     var v=VF[i]; if(!v)return;
     var e=slide.querySelector('.vf-embed');
     if(e&&!e.querySelector('iframe')){
-      e.innerHTML='<iframe src="'+emb(v.platform,v.vid,true)+'" allow="autoplay;encrypted-media;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe>';
+      var _src=emb(v.platform,v.vid,true);if(!_src)return;e.innerHTML='<iframe src="'+_src+'" allow="autoplay;encrypted-media;picture-in-picture;web-share;fullscreen" allowfullscreen></iframe>';
       var tp=slide.querySelector('.vf-tap'); if(tp)tp.style.display='none';
       try{if(window.track)track('bk:play',v.platform);}catch(e2){}
     }
@@ -12486,7 +12498,7 @@ function diagSeo(code){
   var d=(typeof DIAGREG!=='undefined'&&DIAGREG[code])||PREMIUM[code];if(!d)return;
   var ttl='Apex '+d.n+'｜無料'+(PREMIUM[code]?'プレミアム診断 全10問':'診断')+' - 激やばツール';
   var desc='Apex Legendsの'+d.n+'。'+(d.ds||'')+'。全問無料・登録不要、結果は画像カードでXやThreadsにシェアできます。全186種のApex診断のひとつです。';
-  var url='https://mexastarted.github.io/apex/?d='+code;
+  var url='https://mexastarted.github.io/apex/?d='+encodeURIComponent(code);
   document.title=ttl;
   if(typeof setMeta==='function'){setMeta('meta[name="description"]','content',desc);setMeta('meta[property="og:title"]','content',ttl);setMeta('meta[property="og:description"]','content',desc);setMeta('meta[property="og:url"]','content',url);setMeta('meta[name="twitter:title"]','content',ttl);setMeta('meta[name="twitter:description"]','content',desc);}
   if(typeof setLink==='function')setLink('canonical',url);
@@ -12531,8 +12543,8 @@ try{
    var ps=themeProducts(code,3);
    if(ps.length){
     html+='<div class="recoprod"><div class="recoprod-h">🛒 この診断のテーマに合うデバイス（PR）</div>'
-     +ps.map(function(p){return '<div class="recoprod-card" onclick="window.open(\''+String(p.url).replace(/'/g,'')+'\',\'_blank\');try{window.track&&window.track(\'product_theme\',\''+code+'\')}catch(e){}">'
-      +'<div class="recoprod-img"><img loading="lazy" decoding="async" src="'+p.img+'" alt="" onerror="this.style.display=\'none\'"></div>'
+     +ps.map(function(p){return '<div class="recoprod-card" onclick="window.open(\''+jesc(safeHttpsUrl(p.url)||'#')+'\',\'_blank\',\'noopener\');try{window.track&&window.track(\'product_theme\',\''+jesc(code)+'\')}catch(e){}">'
+      +'<div class="recoprod-img"><img loading="lazy" decoding="async" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="" onerror="this.style.display=\'none\'"></div>'
       +'<div class="recoprod-body"><div class="recoprod-name">'+esc(p.name)+'</div>'
       +'<div class="recoprod-pitch">'+esc(p.cat||'')+'</div>'
       +'<div class="recoprod-price">'+esc(p.price||'')+' <span class="recoprod-go">楽天で見る →</span></div></div></div>';}).join('')
