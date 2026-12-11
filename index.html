@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="google-site-verification" content="TLLXqn_keVoDKLSakrUyYTUuGmSkghTq-ylSOPZRuFo" />
 <title>Apexプレデターボーダー今シーズン｜サーバー状態・マップ・戦績・診断186種 - 激やばツール</title>
-<meta name="description" content="Apex Legendsの現在のプレデターボーダー（到達RP）をリアルタイム表示。サーバー障害の確認・マップローテ・戦績検索・186種の診断・ランク停滞の原因特定・FPS/ラグ改善・試合前チェック・試合後ふりかえりまで、Apexの「今」と「困った」がわかるツールを全部無料で。">
+<meta name="description" content="Apex Legendsの現在のプレデターボーダー（到達RP）をリアルタイム表示。サーバー障害の確認・マップローテ・戦績検索・186種の診断・ランク停滞の原因特定・FPS/ラグ改善・試合前チェック・試合後ふりかえり・1週間プランまで、Apexの「今」と「困った」がわかるツールを全部無料で。">
 <meta name="keywords" content="apex プレデターボーダー 現在,apex プレデターボーダー 今シーズン,apex サーバー 落ちてる,apex 鯖落ち 今,apex サーバー 状態,apex マップ ローテ,apex 戦績 検索,apex 診断,エペ 診断,Apex Legends ツール">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="沼サイト製作所">
@@ -36,7 +36,7 @@
 <meta property="og:site_name" content="APEX激やばツール">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:updated_time" content="2026-12-12T01:55:00+09:00">
+<meta property="og:updated_time" content="2026-12-12T02:55:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Apexプレデターボーダー今シーズン｜激やばツール">
 <meta name="twitter:description" content="現在のプレデターボーダーをリアルタイム表示。サーバー障害の確認・マップ・戦績検索・186種の診断が全部無料。">
@@ -2390,7 +2390,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
       <div class="mh-rule"><span class="mh-ln"></span><span class="mh-d">◆</span><span class="mh-ln r"></span></div>
     </div>
     <div id="homeMap"></div><div id="homeOnline"></div><div id="predWidget"></div><div id="dailyMount"></div><div id="rankWidget"></div><div id="homeNotice"></div><div class="rprt-entry" onclick="rprtOpen()"><div class="rprt-entry-ic">🚨</div><div class="rprt-entry-tx"><div class="rprt-entry-t">害悪プレイヤーをEAに通報</div><div class="rprt-entry-d">公式アンチチート担当 @SatoshiRSPN へ正式に報告</div></div><div class="rprt-entry-go">›</div></div>
-    <div class="homesearch"><input id="globalq" type="search" enterkeyhint="search" aria-label="機能・診断・商品を検索" placeholder="🔍 機能・診断・商品を検索（例：試合前、停滞、募集）" oninput="globalSearch(this.value)" autocomplete="off"><div id="globalRes" class="globalres"></div></div>
+    <div class="homesearch"><input id="globalq" type="search" enterkeyhint="search" aria-label="機能・診断・商品を検索" placeholder="🔍 機能・診断・商品を検索（例：1週間プラン、停滞、募集）" oninput="globalSearch(this.value)" autocomplete="off"><div id="globalRes" class="globalres"></div></div>
     <div id="popularRank"></div>
     <div id="vfCard" class="vf-card" onclick="vfOpen()">
       <div class="vf-card-eyebrow">🎬 APEX爆笑動画集</div>
@@ -2411,6 +2411,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
         <button class="hubcat" onclick="try{if(window.track)track('rescue_home','recruit');}catch(e){}open_('recruit');">🌿 怒らない人と募集する</button>
         <button class="hubcat" onclick="try{if(window.track)track('rescue_home','pre');}catch(e){}open_('learn');setTimeout(function(){try{learnTab('pre');}catch(e){}},60);">✅ 試合前チェック12項目</button>
         <button class="hubcat" onclick="try{if(window.track)track('rescue_home','post');}catch(e){}open_('learn');setTimeout(function(){try{learnTab('post');}catch(e){}},60);">📝 試合後ふりかえり12項目</button>
+        <button class="hubcat" onclick="try{if(window.track)track('rescue_home','week');}catch(e){}open_('learn');setTimeout(function(){try{learnTab('week');}catch(e){}},60);">🗓️ 1週間ランク上げプラン</button>
       </div>
     </div>
     <div class="hubgrid">
@@ -2451,7 +2452,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 <details><summary>FPSが出ない・ラグで巻き戻る・アイテムが拾えない</summary><div class="seoa"><a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('fps');},60);return false;">上達ガイド「FPS改善」チェック</a>で、Hz設定・垂直同期・電源・温度から有線比較・ルーター再起動・サーバーpingまで16項目を順に切り分けできます。まず<a href="?v=srv" onclick="open_('srv');return false;">サーバー状態</a>で障害かどうかも確認を。</div></details>
 <details><summary>診断結果をフレンドと比べられますか？</summary><div class="seoa">結果画面の「結果リンクをコピー」やシェアで送ると、フレンドが開いた画面にあなたの結果が表示されます。フレンド自身も同じ診断をやっていれば「あなた vs フレンド」の比較と相性も出ます。<a href="?v=mypage" onclick="open_('mypage');return false;">マイページ</a>の履歴から👥ボタンで比較リンクを送ることもできます。</div></details>
 <details><summary>怒らない人・エンジョイ勢と募集したい</summary><div class="seoa"><a href="?v=recruit" onclick="open_('recruit');return false;">募集テンプレ</a>の「雰囲気」で「怒らない人・エンジョイ歓迎」「初心者歓迎」「無言OK・気楽に」を選ぶと、そのまま募集文に入ります。文字数カウンタ付きでX投稿にもそのまま使えます。</div></details>
-<details><summary>負けた理由が分からない・振り返り方が知りたい</summary><div class="seoa">上達ガイド「試合後ふりかえり」で、初動・安置移動・対面・フォーカスなど12項目から原因を1つに絞れます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>漁夫に毎回やられる</summary><div class="seoa">安置移動が遅れていないか、戦闘が長引いていないかを試合後ふりかえりで確認。次は移動を1つ早める目標がおすすめです。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>安置移動でいつも検問に遭う</summary><div class="seoa">移動タイミングとルートの振り返りを。マップ画面で次の安置方向を早めに確認する習慣も効きます。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>ミリ残しで対面に負ける</summary><div class="seoa">詰める距離とリロード管理の見直しを。試合後ふりかえりの対面項目と、強さ診断の結果も参考に。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>ウルトを使わず負けてしまう</summary><div class="seoa">温存しすぎが続くなら「この場面では切る」基準を1つ決めるのがおすすめ。ふりかえり項目にも入れました。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>漁りすぎて順位が伸びない</summary><div class="seoa">物資が足りているのに順位が低い試合は、漁る時間を区切る目標を試合前チェックに入れましょう。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>深夜・朝活で募集したい</summary><div class="seoa">募集テンプレのひとこと定型チップに「深夜帯です」「朝活です」などを追加しました。タップで募集文に入ります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>同ランク帯の人と組みたい</summary><div class="seoa">募集ひとことチップ「同帯希望」を追加。ランク帯と合わせて書くとマッチしやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>デバイスを買う前に注意点を知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、買う前の注意点（接続方式・サイズ・保証など）を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>次の試合の目標が決まらない</summary><div class="seoa">試合後ふりかえりの最後に「次の目標を1つ決めた」項目があります。決めた目標は試合前チェックに持ち込めます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>試合前にやることをまとめて確認したい</summary><div class="seoa">上達ガイド「試合前チェック」で、目標・降下候補・ウォームアップ・連敗時の止め基準など12項目をチェックできます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>連敗が止まらない・RPが溶ける</summary><div class="seoa">試合前チェックで「連敗したら止める基準」を先に決めるのがおすすめ。原因の切り分けは伸び悩み診断・ランク沼り度からどうぞ。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>初動で毎回負ける・被せられる</summary><div class="seoa">降下候補を2つ決めておくことと、被った時の逃げ先を先に決めることが対策になります。試合前チェックにも項目があります。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>募集で味方と役割が被る</summary><div class="seoa">募集テンプレの雰囲気・ひとことに「IGLできます」「サポート希望」などを書くと被りにくくなります。定型チップも追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>感度を変えたら当たらなくなった</summary><div class="seoa">直前に変えた感度は射撃訓練場で慣らしてからランクへ。感度変換は便利ツールで計算できます。 <a href="?v=tools" onclick="open_('tools');return false;">こちら</a></div></details> <details><summary>マイクが聞こえないと言われる</summary><div class="seoa">試合前チェックのVC・マイク・音量確認を。募集文に「VCあり」と書く前にテストを。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>今日のマップで降りる場所を決めたい</summary><div class="seoa">マップ画面で現在・次のマップと残り時間を確認してから降下候補を2つ決めるのがおすすめです。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>ショップで何を買えばいいか分からない</summary><div class="seoa">ショップ上部にカテゴリ別の選び方ガイドを追加しました。予算チップで金額を絞ってから比べるのがおすすめです。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>診断のお気に入りだけ見たい</summary><div class="seoa">診断ハブの「★ お気に入り」チップで絞り込めます。検索では「停滞」「相性」などの言葉でも引っかかります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>結果を画像でシェアしたい</summary><div class="seoa">人気診断の結果画面から結果カード画像を作れます。一言ラベル入りで、URLもapexサイトへ直接つながります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>診断は何種類？料金や登録は必要？</summary><div class="seoa"><a href="?v=diag" onclick="open_('diag');return false;">診断</a>は立ち回り・強さ・キャンパー度・煽り耐性など全186種。すべて完全無料・登録不要で楽しめます。</div></details>
+<details><summary>ランク上げの練習メニューが欲しい</summary><div class="seoa">上達ガイド「1週間プラン」で、現状把握からふりかえりまで12項目を1週間の流れでチェックできます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>毎日何を意識すればいいか分からない</summary><div class="seoa">1週間プランのDay1〜Day7で、その日のテーマを1つに絞る形にしました。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>感度を毎日変えてしまう</summary><div class="seoa">今週は感度固定をプラン項目に入れました。変えるなら週の頭に射撃訓練場で慣らしてから。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>固定メンバーを探したい</summary><div class="seoa">募集ひとことチップに「固定メンバー探し」「毎日21時から」などを追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>社会人・学生で時間帯が合う人と組みたい</summary><div class="seoa">募集チップ「社会人です」「学生です」を追加。時間帯と合わせて書くとマッチしやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>復帰勢で久しぶりにランクを回したい</summary><div class="seoa">募集チップ「復帰勢です」と、1週間プランのDay1現状把握から始めるのがおすすめです。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>順位重視・キルムーブ練習の募集をしたい</summary><div class="seoa">募集チップに「順位重視」「キルムーブ練習」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>1週間プランの進捗を共有したい</summary><div class="seoa">未チェック項目コピーで、進捗と残りをそのまま貼れる文にできます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>デバイスが自分に合うか知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに「向いてる人」を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>来週の目標の決め方が知りたい</summary><div class="seoa">1週間プランDay7と試合後ふりかえりで、原因を1つに絞って次週テーマにできます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('week');},60);return false;">こちら</a></div></details> <details><summary>負けた理由が分からない・振り返り方が知りたい</summary><div class="seoa">上達ガイド「試合後ふりかえり」で、初動・安置移動・対面・フォーカスなど12項目から原因を1つに絞れます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>漁夫に毎回やられる</summary><div class="seoa">安置移動が遅れていないか、戦闘が長引いていないかを試合後ふりかえりで確認。次は移動を1つ早める目標がおすすめです。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>安置移動でいつも検問に遭う</summary><div class="seoa">移動タイミングとルートの振り返りを。マップ画面で次の安置方向を早めに確認する習慣も効きます。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>ミリ残しで対面に負ける</summary><div class="seoa">詰める距離とリロード管理の見直しを。試合後ふりかえりの対面項目と、強さ診断の結果も参考に。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>ウルトを使わず負けてしまう</summary><div class="seoa">温存しすぎが続くなら「この場面では切る」基準を1つ決めるのがおすすめ。ふりかえり項目にも入れました。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>漁りすぎて順位が伸びない</summary><div class="seoa">物資が足りているのに順位が低い試合は、漁る時間を区切る目標を試合前チェックに入れましょう。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>深夜・朝活で募集したい</summary><div class="seoa">募集テンプレのひとこと定型チップに「深夜帯です」「朝活です」などを追加しました。タップで募集文に入ります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>同ランク帯の人と組みたい</summary><div class="seoa">募集ひとことチップ「同帯希望」を追加。ランク帯と合わせて書くとマッチしやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>デバイスを買う前に注意点を知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、買う前の注意点（接続方式・サイズ・保証など）を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>次の試合の目標が決まらない</summary><div class="seoa">試合後ふりかえりの最後に「次の目標を1つ決めた」項目があります。決めた目標は試合前チェックに持ち込めます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('post');},60);return false;">こちら</a></div></details> <details><summary>試合前にやることをまとめて確認したい</summary><div class="seoa">上達ガイド「試合前チェック」で、目標・降下候補・ウォームアップ・連敗時の止め基準など12項目をチェックできます。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>連敗が止まらない・RPが溶ける</summary><div class="seoa">試合前チェックで「連敗したら止める基準」を先に決めるのがおすすめ。原因の切り分けは伸び悩み診断・ランク沼り度からどうぞ。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>初動で毎回負ける・被せられる</summary><div class="seoa">降下候補を2つ決めておくことと、被った時の逃げ先を先に決めることが対策になります。試合前チェックにも項目があります。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>募集で味方と役割が被る</summary><div class="seoa">募集テンプレの雰囲気・ひとことに「IGLできます」「サポート希望」などを書くと被りにくくなります。定型チップも追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>感度を変えたら当たらなくなった</summary><div class="seoa">直前に変えた感度は射撃訓練場で慣らしてからランクへ。感度変換は便利ツールで計算できます。 <a href="?v=tools" onclick="open_('tools');return false;">こちら</a></div></details> <details><summary>マイクが聞こえないと言われる</summary><div class="seoa">試合前チェックのVC・マイク・音量確認を。募集文に「VCあり」と書く前にテストを。 <a href="?v=learn" onclick="open_('learn');setTimeout(function(){learnTab('pre');},60);return false;">こちら</a></div></details> <details><summary>今日のマップで降りる場所を決めたい</summary><div class="seoa">マップ画面で現在・次のマップと残り時間を確認してから降下候補を2つ決めるのがおすすめです。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>ショップで何を買えばいいか分からない</summary><div class="seoa">ショップ上部にカテゴリ別の選び方ガイドを追加しました。予算チップで金額を絞ってから比べるのがおすすめです。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>診断のお気に入りだけ見たい</summary><div class="seoa">診断ハブの「★ お気に入り」チップで絞り込めます。検索では「停滞」「相性」などの言葉でも引っかかります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>結果を画像でシェアしたい</summary><div class="seoa">人気診断の結果画面から結果カード画像を作れます。一言ラベル入りで、URLもapexサイトへ直接つながります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>診断は何種類？料金や登録は必要？</summary><div class="seoa"><a href="?v=diag" onclick="open_('diag');return false;">診断</a>は立ち回り・強さ・キャンパー度・煽り耐性など全186種。すべて完全無料・登録不要で楽しめます。</div></details>
 </section>
 <div class="ad" id="adHome"></div>
     <nav aria-label="サイト内リンク" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px"><button class="hubcat" onclick="open_('learn')">📚 上達ガイド</button><button class="hubcat" onclick="open_('diag')">🧪 診断186種</button><button class="hubcat" onclick="open_('shop')">🛒 ショップ</button><button class="hubcat" onclick="open_('recruit')">📋 募集テンプレ</button><button class="hubcat" onclick="open_('siteupd')">🔔 サイト更新情報</button></nav>
@@ -2614,8 +2615,8 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <div class="field"><label>VC</label><select id="rcVc" aria-label="ボイスチャットの有無"><option>VCあり</option><option>VC無し</option><option>聞き専OK</option><option>どちらでも</option></select></div>
     <div class="field"><label>環境</label><select id="rcPlat" aria-label="募集のプラットフォーム"><option>指定なし</option><option>PC</option><option>PS</option><option>Switch</option><option>クロスプレイ</option></select></div>
     <div class="field"><label>雰囲気</label><select id="rcVibe" aria-label="募集の雰囲気"><option>指定なし</option><option>怒らない人・エンジョイ歓迎</option><option>初心者歓迎</option><option>無言OK・気楽に</option><option>ガチ・指示歓迎</option></select></div>
-    <div class="field"><label>時間・ひとこと（任意・下のチップでも入力できます）</label><input id="rcNote" maxlength="60" aria-label="時間・ひとこと" placeholder="例：今すぐ〜2時間／初心者歓迎"></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">今すぐ〜2時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者歓迎</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">エンジョイ勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">無言OK・気楽に</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">IGLできます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">サポート希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">火力枠希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCあり・聞き専OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗したら休憩します</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">深夜帯です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">朝活です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末メイン</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">同帯希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ランク上げたい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアルで練習</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">射撃訓練場から</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">2時間ほど</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">毎日この時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">通話はDiscord</button></div><button class="btn primary" onclick="recruitGen()">📝 募集文を作る</button>
+    <div class="field"><label>時間・ひとこと（任意・下のチップでも入力できます）</label><input id="rcNote" maxlength="60" aria-label="時間・ひとこと" placeholder="例：今すぐ〜2時間／固定メンバー探し"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">今すぐ〜2時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者歓迎</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">エンジョイ勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">無言OK・気楽に</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">IGLできます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">サポート希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">火力枠希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCあり・聞き専OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗したら休憩します</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">深夜帯です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">朝活です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末メイン</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">同帯希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ランク上げたい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアルで練習</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">射撃訓練場から</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">2時間ほど</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">毎日この時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">通話はDiscord</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">固定メンバー探し</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">毎日21時から</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末ランク</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアル回し</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位重視</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">キルムーブ練習</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">復帰勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">社会人です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">学生です</button></div><button class="btn primary" onclick="recruitGen()">📝 募集文を作る</button>
     <div id="rcResult" style="display:none;margin-top:14px">
       <textarea id="rcOut" rows="8" class="rcout" readonly aria-label="生成した募集文"></textarea><div id="rcCount" style="font-size:12px;opacity:.8;margin:6px 0"></div>
       <div class="rcbtns"><button class="btn" id="rcCopyBtn" onclick="recruitCopy()">📋 コピー</button><button class="btn x" onclick="recruitPost()">𝕏 で投稿</button></div>
@@ -2651,7 +2652,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
       <div class="seaf"><label>募集</label><select id="stNum" aria-label="募集人数"><option>@1</option><option>@2</option><option>あと2人</option></select></div></div>
       <button class="btn primary" style="width:100%" onclick="statusGen()">📡 ステータス文を作る</button>
       <div id="stResult" style="display:none;margin-top:12px">
-        <textarea id="stOut" rows="5" class="rcout" readonly></textarea>
+        <textarea id="stOut" aria-label="募集文の出力" rows="5" class="rcout" readonly></textarea>
         <div class="rcbtns"><button class="btn" onclick="statusCopy()">📋 コピー</button><button class="btn x" onclick="statusPost()">𝕏 で投稿</button></div>
       </div>
     </div>
@@ -2774,7 +2775,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <div id="toolsSeason"><div id="seasonBox"></div></div>
     <div id="toolsSens" style="display:none">
       <div class="seacard"><div class="seacardttl">🎯 感度変換ツール</div>
-        <div class="field"><label>変換元のゲーム</label><select id="sensFrom" onchange="sensConvert()"><option value="valorant">VALORANT</option><option value="cs2">CS2 / CS:GO</option><option value="ow2">Overwatch 2</option><option value="apex">Apex（eDPI確認用）</option></select></div>
+        <div class="field"><label>変換元のゲーム</label><select id="sensFrom" aria-label="感度変換元のゲーム" onchange="sensConvert()"><option value="valorant">VALORANT</option><option value="cs2">CS2 / CS:GO</option><option value="ow2">Overwatch 2</option><option value="apex">Apex（eDPI確認用）</option></select></div>
         <div class="seafields"><div class="seaf"><label>DPI</label><input id="sensDpi" aria-label="DPI" type="number" inputmode="numeric" placeholder="800" oninput="sensConvert()"></div>
         <div class="seaf"><label>ゲーム内感度</label><input id="sensVal" aria-label="ゲーム内感度" type="number" inputmode="decimal" placeholder="0.40" oninput="sensConvert()"></div></div>
       </div>
@@ -2783,7 +2784,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <div class="ad adSlot"></div>
   </div>
   <div class="view" id="v-learn"><button class="back" onclick="home()">← ホーム</button>
-    <div class="caption"><h2>📚 上達ガイド</h2><span class="d">試合前チェック・試合後ふりかえり・FPS/ラグ改善・コンボ・プロ設定</span></div>
+    <div class="caption"><h2>📚 上達ガイド</h2><span class="d">1週間プラン・試合前チェック・試合後ふりかえり・FPS/ラグ改善・コンボ・プロ設定</span></div>
     <div class="rctabs">
       <button class="rctab on" id="lntab_combo" onclick="learnTab('combo')">🔗 コンボ集</button>
       <button class="rctab" id="lntab_miss" onclick="learnTab('miss')">❌ ミス改善</button>
@@ -2794,6 +2795,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
       <button class="rctab" id="lntab_fps" onclick="learnTab('fps')">🖥️ FPS改善</button>
       <button class="rctab" id="lntab_pre" onclick="learnTab('pre')">✅ 試合前チェック</button>
       <button class="rctab" id="lntab_post" onclick="learnTab('post')">📝 試合後ふりかえり</button>
+      <button class="rctab" id="lntab_week" onclick="learnTab('week')">🗓️ 1週間プラン</button>
     </div>
     <div id="lnPane_combo"><div id="comboBox"></div></div>
     <div id="lnPane_miss" style="display:none"><div id="missBox"></div></div>
@@ -2807,6 +2809,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <div id="lnPane_fps" style="display:none"><div id="fpsBox"></div></div>
     <div id="lnPane_pre" style="display:none"><div id="preBox"></div></div>
     <div id="lnPane_post" style="display:none"><div id="postBox"></div></div>
+    <div id="lnPane_week" style="display:none"><div id="weekBox"></div></div>
     <div class="ad adSlot"></div>
   </div>
   <div class="view" id="v-settings"><button class="back" onclick="home()">← ホーム</button>
@@ -2822,7 +2825,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <div class="caption"><h2 data-i18n="cap_cd_h">🏷️ プレイヤー名刺メーカー</h2><span class="d" data-i18n="cap_cd_d">戦績＆ランク入りの名刺カード画像を生成</span></div>
     <div class="note" style="margin-bottom:10px">「ID」とは、Apexの<b>ゲーム内で表示される自分の名前</b>（プレイヤー名）のこと。ロビー画面の左上や、戦績画面に出ている名前をそのまま入力してね（大文字・小文字も正確に）。</div>
     <div class="field"><label>ID（ゲーム内の名前）</label><input id="cdName" aria-label="名刺の名前" placeholder="例：ApexPlayer123"></div>
-    <div class="field"><label>プラットフォーム</label><select id="cdPlat"><option value="PC">PC</option><option value="PS4">PS</option><option value="X1">Xbox</option></select></div>
+    <div class="field"><label>プラットフォーム</label><select id="cdPlat" aria-label="名刺のプラットフォーム"><option value="PC">PC</option><option value="PS4">PS</option><option value="X1">Xbox</option></select></div>
     <button class="btn primary" style="width:100%" onclick="cardMake()">🏷️ 名刺を作る</button>
     <div id="cdOut" style="margin-top:14px"></div>
     <div class="ad adSlot"></div>
@@ -3827,6 +3830,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+  {d:'2026-12-12',tag:'kai',f:'learn',t:'1週間ランク上げプランと105項目の改修',x:'上達ガイドに「1週間プラン」タブ（Day1現状把握〜Day7ふりかえり＋毎日・連敗基準・感度固定など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに向いてる人を追記、入力欄・選択欄のaria整備など105項目を更新しました'},
   {d:'2026-12-12',tag:'kai',f:'learn',t:'試合後ふりかえり12項目と114項目の改修',x:'上達ガイドに「試合後ふりかえり」タブ（負けた原因・初動・安置移動・対面・フォーカス・連敗時の止め基準など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに買う前の注意点、入力欄・選択欄のaria整備など114項目を更新しました'},
   {d:'2026-12-12',tag:'kai',f:'learn',t:'試合前チェック12項目と105項目の改修',x:'上達ガイドに「試合前チェック」タブ（目標・降下候補・ウォームアップ・連敗時の止め基準など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語30語、募集ひとこと定型チップ10種、ショップのカテゴリ別選び方ガイド、入力欄のaria整備など105項目を更新しました'},
  {d:'2026-12-11',tag:'kai',f:'diag',t:'フレンド比較と今日のおすすめ診断を追加（22項目）',x:'シェアされた診断結果の画面で、自分の結果とフレンドの結果を比べて相性まで表示。マイページ履歴から比較リンク送信・履歴検索・今週の診断数、ホームに日替わり「今日のおすすめ診断」3件、診断ハブにお気に入り絞り込みと「停滞」「相性」等の言葉検索、募集文の文字数カウンタ、ショップの件数表示と検索クリア、FPS未チェック項目コピー、サーバー画面からFPSチェックへの導線など22項目を更新しました'},
@@ -5415,7 +5419,7 @@ function renderHub(){
    if(HUBSTATE.cat==='新着'){if(DIAGNEW.indexOf(c)<0)return false;}
    else if(HUBSTATE.cat==='fav'){if(fav.indexOf(c)<0)return false;}
    else if(HUBSTATE.cat!=='all'&&HUBSTATE.cat!=='ranking'&&d.cat!==HUBSTATE.cat)return false;
-   var SYN={'停滞':['nobi','numa','ts'],'上がらない':['nobi','numa','ts'],'沼':['numa','nobi'],'相性':['du','ub'],'比べる':['du'],'フレンド':['du'],'キャラ':['ub','ng'],'使うな':['ng'],'強さ':['ts'],'連敗':['nobi','numa'],'原因':['nobi'],'適正':['ts'],'ランク':['ts','numa'],'味方':['nobi','du'],'対面':['ts','nobi'],'ムーブ':['nobi'],'メンタル':['numa'],'初心者':['ub'],'おすすめ':['ub'],'使うべき':['ub'],'激辛':['ts'],'性格':['ub'],'運勢':['ub'],'今日':['ub'],'反省':['nobi'],'負け癖':['nobi','numa'],'安置':['nobi'],'漁夫':['nobi'],'初動':['nobi','ts'],'降下':['nobi'],'役割':['ub','du'],'感度':['ts'],'募集':['du'],'休憩':['numa']};
+   var SYN={'停滞':['nobi','numa','ts'],'上がらない':['nobi','numa','ts'],'沼':['numa','nobi'],'相性':['du','ub'],'比べる':['du'],'フレンド':['du'],'キャラ':['ub','ng'],'使うな':['ng'],'強さ':['ts'],'連敗':['nobi','numa'],'原因':['nobi'],'適正':['ts'],'ランク':['ts','numa'],'味方':['nobi','du'],'対面':['ts','nobi'],'ムーブ':['nobi'],'メンタル':['numa'],'初心者':['ub'],'おすすめ':['ub'],'使うべき':['ub'],'激辛':['ts'],'性格':['ub'],'運勢':['ub'],'今日':['ub'],'反省':['nobi'],'負け癖':['nobi','numa'],'安置':['nobi'],'漁夫':['nobi'],'初動':['nobi','ts'],'降下':['nobi'],'役割':['ub','du'],'感度':['ts'],'募集':['du'],'休憩':['numa'],'週間':['nobi'],'プラン':['nobi'],'練習':['ts'],'習慣':['numa'],'目標':['nobi'],'毎日':['numa'],'固定':['du'],'復帰':['ub'],'社会人':['du'],'学生':['du']};
    if(q&&String(d.n).toLowerCase().indexOf(q)<0&&String(d.cat).indexOf(q)<0&&String(d.ds||'').toLowerCase().indexOf(q)<0&&!(SYN[q]&&SYN[q].indexOf(c)>=0))return false;
    return true;
  });
@@ -5474,7 +5478,7 @@ function globalSearch(v){
  var res=document.getElementById('globalRes');if(!res)return;
  var q=(v||'').trim().toLowerCase();if(!q){res.innerHTML='';res.classList.remove('on');return;}
  var hits=[];
- var feats=[['map','🗺️','マップ','現在/次のマップ','安置 ローテ'],['pred','👑','プレデター','到達RPボーダー','プレデター rp ボーダー'],['srv','📡','サーバー状態','障害・稼働','鯖落ち 落ちてる 障害 ラグ ping サーバー'],['find','🔍','スタッツ検索','戦績＆戦闘力採点','戦績 kd 検索'],['frank','👥','プレイヤーウォッチ','推し・フレンドのランク','フレンド 推し オンライン'],['diag','🧪','診断・あそび','186種の診断','停滞 上がらない 沼 キャラ 相性 比べる フレンド 今日のおすすめ お気に入り 連敗 原因 適正ランク 負け癖 立ち回り 安置 漁夫 反省'],['learn','📚','上達ガイド','試合前チェック・FPS/ラグ改善・コンボ・設定','fps ラグ 巻き戻る 設定 感度 上達 試合前 連敗 初動 ウォームアップ 降下 目標 役割 VC マイク 射撃訓練場 止める基準 ふりかえり 反省 振り返り 負けた理由 次の試合'],['recruit','📋','募集テンプレ','X募集を作成','募集 怒らない エンジョイ フレンド 文字数 テンプレ 定型 ひとこと IGL サポート 初心者 無言 深夜 朝活 週末 ランク帯 同帯'],['shop','🛒','ショップ','ゲーミングデバイス','デバイス 買う 予算 選び方 ガイド コントローラー モニター ヘッドセット'],['gear','🧰','デバイス選び','予算別＆ガイド','マウス キーボード ヘッドセット'],['tools','🛠️','便利ツール','シーズン残り・感度変換','感度変換 シーズン'],['gen','🎲','ジェネレーター','言い訳・やめます・あるある','言い訳 あるある'],['repcard','📋','Apex通信簿','総合レポート画像','通信簿 レポート'],['card','🏷️','名刺メーカー','戦績カード画像','名刺 カード'],['battle','⚔️','対決バトル','戦闘力で自動対決','対決 バトル'],['update','🆕','アップデート情報','公式パッチノート集','パッチ 環境 シーズン'],['links','🔗','他有益サイト','Apex便利サイト50選','サイト リンク'],['survey','📊','アンケート結果','みんなの環境・デバイス傾向','アンケート 環境'],['job','💸','仕事探し','課金代は自分で稼ぐ','仕事 バイト'],['mypage','📊','マイページ','履歴＆記録','履歴 記録'],['settings','⚙️','設定・データ管理','バックアップ・初期化','設定 バックアップ'],['siteupd','🔔','更新情報','新機能・修正','更新 新機能']];
+ var feats=[['map','🗺️','マップ','現在/次のマップ','安置 ローテ'],['pred','👑','プレデター','到達RPボーダー','プレデター rp ボーダー'],['srv','📡','サーバー状態','障害・稼働','鯖落ち 落ちてる 障害 ラグ ping サーバー'],['find','🔍','スタッツ検索','戦績＆戦闘力採点','戦績 kd 検索'],['frank','👥','プレイヤーウォッチ','推し・フレンドのランク','フレンド 推し オンライン'],['diag','🧪','診断・あそび','186種の診断','1週間プラン 停滞 上がらない 沼 キャラ 相性 比べる フレンド 今日のおすすめ お気に入り 連敗 原因 適正ランク 負け癖 立ち回り 安置 漁夫 反省 週間プラン 練習 習慣 目標設定'],['learn','📚','上達ガイド','1週間プラン・試合前チェック・試合後ふりかえり・FPS/ラグ改善','fps ラグ 巻き戻る 設定 感度 上達 試合前 連敗 初動 ウォームアップ 降下 目標 役割 VC マイク 射撃訓練場 止める基準 ふりかえり 反省 振り返り 負けた理由 次の試合 週間 1週間 プラン 練習メニュー 毎日 習慣'],['recruit','📋','募集テンプレ','X募集を作成','募集 固定メンバー 怒らない エンジョイ フレンド 文字数 テンプレ 定型 ひとこと IGL サポート 初心者 無言 深夜 朝活 週末 ランク帯 同帯 固定メンバー 社会人 学生 復帰勢 毎日21時'],['shop','🛒','ショップ','ゲーミングデバイス','デバイス 買う 予算 選び方 ガイド 向いてる人 コントローラー モニター ヘッドセット'],['gear','🧰','デバイス選び','予算別＆ガイド','マウス キーボード ヘッドセット'],['tools','🛠️','便利ツール','シーズン残り・感度変換','感度変換 シーズン'],['gen','🎲','ジェネレーター','言い訳・やめます・あるある','言い訳 あるある'],['repcard','📋','Apex通信簿','総合レポート画像','通信簿 レポート'],['card','🏷️','名刺メーカー','戦績カード画像','名刺 カード'],['battle','⚔️','対決バトル','戦闘力で自動対決','対決 バトル'],['update','🆕','アップデート情報','公式パッチノート集','パッチ 環境 シーズン'],['links','🔗','他有益サイト','Apex便利サイト50選','サイト リンク'],['survey','📊','アンケート結果','みんなの環境・デバイス傾向','アンケート 環境'],['job','💸','仕事探し','課金代は自分で稼ぐ','仕事 バイト'],['mypage','📊','マイページ','履歴＆記録','履歴 記録'],['settings','⚙️','設定・データ管理','バックアップ・初期化','設定 バックアップ'],['siteupd','🔔','更新情報','新機能・修正','更新 新機能']];
  feats.forEach(function(ff){if(ff[2].toLowerCase().indexOf(q)>=0||ff[3].toLowerCase().indexOf(q)>=0||(ff[4]||'').indexOf(q)>=0)hits.push('<div class="gres" onclick="globalGo(\''+ff[0]+'\')"><span>'+ff[1]+'</span><div><b>'+ff[2]+'</b><small>'+ff[3]+'</small></div></div>');});
  try{for(var c in DIAGREG){var d=DIAGREG[c];if(String(d.n).toLowerCase().indexOf(q)>=0||String(d.cat).indexOf(q)>=0){hits.push('<div class="gres" onclick="globalGoDiag(\''+c+'\')"><span>'+d.e+'</span><div><b>'+esc(d.n)+'</b><small>診断 ・ '+d.cat+'</small></div></div>');}}}catch(e){}
  res.innerHTML=hits.length?hits.slice(0,12).join(''):'<div class="gres none">該当なし。人気の入口はこちら</div><div class="gres" onclick="globalGo(\'learn\')"><span>🖥️</span><div><b>FPS・ラグ改善</b><small>上達ガイド</small></div></div><div class="gres" onclick="globalGo(\'diag\')"><span>🛟</span><div><b>ランク停滞の原因診断</b><small>診断186種</small></div></div><div class="gres" onclick="globalGo(\'srv\')"><span>📡</span><div><b>サーバー状態</b><small>障害・稼働</small></div></div>';
@@ -5933,7 +5937,7 @@ function frShareOpen(){
  var url=frShareUrl(),n=(L.players||[]).length,box=$('frShareBox');if(!box)return;
  box.innerHTML='<div class="frmh"><b>🔗 「'+esc(L.name)+'」を共有</b><button class="frhx" type="button" onclick="frShareClose()">✕</button></div>'
   +'<div class="note" style="margin:6px 0 10px">'+n+'人ぶんをリンクに埋め込みました。LINE・DM・Xで送れます。受け取った人は好きなリストに上書きで取り込めます。</div>'
-  +'<input id="frShareUrl" class="frshareurl" readonly value="'+esc(url)+'">'
+  +'<input id="frShareUrl" aria-label="共有URL" class="frshareurl" readonly value="'+esc(url)+'">'
   +'<div class="note" style="margin:2px 2px 10px;font-size:11px">リンク長：'+url.length+'文字</div>'
   +'<button class="btn frimgshare" type="button" onclick="frShareImg()" style="width:100%;margin-top:0;background:linear-gradient(95deg,#19e3ff,#5ad1ff);color:#04121a;font-weight:900">🖼️ 画像つきでシェア</button><button class="btn" type="button" onclick="frShareCopy()" style="width:100%;margin-top:0">📋 リンクをコピー</button>'
   +'<button class="btn x" type="button" onclick="frShareX()" style="width:100%">𝕏 でシェア</button>'
@@ -5966,7 +5970,7 @@ function frImpRender(dec){
  var box=$('frImpBox');if(!box)return;
  box.innerHTML='<div class="frmh"><b>📥 リストを受け取る</b><button class="frhx" type="button" onclick="frImpClose()">✕</button></div>'
   +'<div class="note" style="margin:6px 0 10px">「<b>'+esc(dec.name)+'</b>」（'+dec.players.length+'人）を受け取ります。<b>上書き先</b>を選んでね（選んだリストの中身は置き換わります）。</div>'
-  +'<select id="frImpTarget" class="frimpsel">'+opts+'</select>'
+  +'<select id="frImpTarget" aria-label="インポート先" class="frimpsel">'+opts+'</select>'
   +'<div class="note" style="margin:8px 2px;font-size:11px">※既定はサブリスト。マイを選ぶと今の内容が消えるので注意。</div>'
   +'<button class="btn primary" type="button" onclick="frImpDo()" style="width:100%">このリストに上書きで取り込む</button>'
   +'<button class="btn ghost" type="button" onclick="frImpClose()" style="width:100%">キャンセル</button>';
@@ -6496,11 +6500,40 @@ function statusCopy(){var v=$('stOut')?$('stOut').value:'';if(v){try{navigator.c
 
 /* ===== 上達コンテンツ（v-learn） ===== */
 function learnTab(t){
- ['combo','pro','miss','road','watch','bind','fps','pre','post'].forEach(function(k){var p=$('lnPane_'+k);if(p)p.style.display=(k===t)?'block':'none';var b=document.getElementById('lntab_'+k);if(b)b.classList.toggle('on',k===t);});
- if(t==='combo')renderCombo();if(t==='miss')renderMiss();if(t==='road')renderRoad();if(t==='watch')renderWatch();if(t==='bind')renderBind();if(t==='fps')renderFps();if(t==='pre')renderPre();if(t==='post')renderPost();
+ ['combo','pro','miss','road','watch','bind','fps','pre','post','week'].forEach(function(k){var p=$('lnPane_'+k);if(p)p.style.display=(k===t)?'block':'none';var b=document.getElementById('lntab_'+k);if(b)b.classList.toggle('on',k===t);});
+ if(t==='combo')renderCombo();if(t==='miss')renderMiss();if(t==='road')renderRoad();if(t==='watch')renderWatch();if(t==='bind')renderBind();if(t==='fps')renderFps();if(t==='pre')renderPre();if(t==='post')renderPost();if(t==='week')renderWeek();
 }
 
 
+
+
+/* ===== 1週間ランク上げプラン 2026-12-12（声:停滞・連敗への受け皿） ===== */
+var WEEKCHECKS=[
+ ['Day1 現状把握：停滞原因を診断した','伸び悩み診断・ランク沼り度で、今週直すテーマを1つに絞る日から'],
+ ['Day2 初動：降下候補2つと逃げ先を決めた','被せ・物資負けを減らす日。マップで現在・次のマップを確認してから'],
+ ['Day3 安置移動：1つ早い移動を意識した','漁夫・検問に遭う人は移動タイミングがテーマ。漁る時間を区切る'],
+ ['Day4 対面：射撃訓練場でウォームアップした','ランク前に感度とリコイルを確認。感度は今週固定がおすすめ'],
+ ['Day5 役割：味方とフォーカスを合わせた','ピン・声かけのタイミングを決めて、別々の敵を撃たない日'],
+ ['Day6 募集：同帯・怒らない人と組んだ','募集テンプレの定型チップで条件を伝えて、固定メンバー探しも'],
+ ['Day7 ふりかえり：次週の目標を1つ決めた','試合後ふりかえりで原因を1つに絞り、来週のDay1テーマにする'],
+ ['毎日：試合前チェックを通した','目標・役割・連敗時の止め基準を先に決めてから回す'],
+ ['連敗時の止め基準を守った','基準を超えて回した日はRPが溶けやすい。休憩もプランのうち'],
+ ['感度・設定を今週は変えなかった','毎日変えると当たらなくなる原因が分からなくなる。変えるなら週の頭に'],
+ ['睡眠・休憩を削らなかった','深夜の連敗は判断が鈍りがち。止める勇気もランク上げの一部'],
+ ['記録を残した（診断履歴・ふりかえり）','マイページの履歴と未チェックコピーで、来週の自分に引き継ぐ']
+];
+function weekState(){try{return JSON.parse(localStorage.getItem('apexWeekCheck')||'{}');}catch(e){return{};}}
+function weekToggle(i){var st=weekState();st['w'+i]=!st['w'+i];try{localStorage.setItem('apexWeekCheck',JSON.stringify(st));}catch(e){}renderWeek();}
+function weekReset(){try{localStorage.removeItem('apexWeekCheck');}catch(e){}try{if(window.track)track('week','reset');}catch(e){}renderWeek();}
+function weekCopyLeft(){var st=weekState(),left=[],done=0;WEEKCHECKS.forEach(function(it,i){if(st['w'+i])done++;else left.push('・'+it[0]);});var t='1週間ランク上げプラン '+done+'/'+WEEKCHECKS.length+' 済み'+(left.length?'\n未チェック:\n'+left.join('\n'):'\n全部達成。次週の目標を1つ決めよう');try{if(window.track)track('week','copy_left');}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('コピーした！');},function(){prompt('この文をコピー',t);});}else prompt('この文をコピー',t);}
+function renderWeek(){var box=$('weekBox');if(!box)return;var st=weekState();var done=WEEKCHECKS.filter(function(_,i){return st['w'+i];}).length;var pct=Math.round(done/WEEKCHECKS.length*100);
+ try{if(window.track&&!window.__weekTracked){window.__weekTracked=1;track('week','open');}}catch(e){}
+ box.innerHTML='<div class="note" style="margin-bottom:10px">停滞を抜けるための1週間プラン12項目。全部やる必要はなく、今週のテーマに合うものだけチェックしてね。状態はこの端末に保存されます。</div>'
+ +'<div style="font-weight:800;margin:6px 0">1週間プラン '+done+'/'+WEEKCHECKS.length+'（'+pct+'%）</div>'
+ +'<div role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#d4af6a,#ffb43d)"></div></div>'
+ +WEEKCHECKS.map(function(it,i){var on=!!st['w'+i];return '<label style="display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid rgba(212,175,106,.3);border-radius:12px;margin-bottom:8px;cursor:pointer;opacity:'+(on?.65:1)+'"><input type="checkbox" '+(on?'checked':'')+' onchange="weekToggle('+i+')" aria-label="'+esc(it[0])+'" style="margin-top:3px;width:18px;height:18px"><span><b style="font-size:14px">'+esc(it[0])+'</b><br><span style="font-size:12.5px;opacity:.85;line-height:1.6">'+esc(it[1])+'</span></span></label>';}).join('')
+ +(done===WEEKCHECKS.length?'<div style="padding:14px;border:1px solid rgba(212,175,106,.5);border-radius:14px;margin:10px 0"><b>🗓️ 1週間プラン完了</b><div style="font-size:12.5px;opacity:.85;margin:4px 0 10px">ふりかえりで次週の目標を決めよう。</div><button class="hubcat" onclick="learnTab(\'post\')">📝 試合後ふりかえりへ</button> <button class="hubcat" onclick="open_(\'diag\')">🧪 停滞原因を診断</button></div>':'')
+ +'<button class="btn" style="margin-top:8px" onclick="weekCopyLeft()">📋 未チェック項目をコピー</button> <button class="btn" style="margin-top:8px" onclick="weekReset()">チェックをリセット</button>';}
 
 /* ===== 試合後ふりかえり 2026-12-12（声:連敗・停滞への受け皿） ===== */
 var POSTCHECKS=[
@@ -6701,7 +6734,7 @@ function renderSettings(){
  // ストレージ使用量
  H+='<div class="setcard"><div class="setttl">💾 データ使用量</div><div class="setbig">'+fmtBytes(bytes)+'</div><div class="setbar"><i style="width:'+Math.min(100,Math.round(bytes/5242880*100))+'%"></i></div><div class="sethint">目安上限5MB中。'+luStr+' 最終更新</div>'+(rows?'<div class="setbreak">'+rows+'</div>':'')+'</div>';
  // エクスポート/インポート
- H+='<div class="setcard"><div class="setttl">📦 バックアップ</div><div class="sethint" style="margin-bottom:10px">機種変や万一のデータ消失に備えて、設定・履歴をファイルに書き出せます。</div><div class="setbtns"><button class="btn primary" onclick="dataExport()">⬇ エクスポート</button><button class="btn" onclick="dataImportPick()">⬆ インポート</button></div><input type="file" id="setImportFile" accept="application/json" style="display:none" onchange="dataImportFile(this)"><div id="setImportMsg"></div></div>';
+ H+='<div class="setcard"><div class="setttl">📦 バックアップ</div><div class="sethint" style="margin-bottom:10px">機種変や万一のデータ消失に備えて、設定・履歴をファイルに書き出せます。</div><div class="setbtns"><button class="btn primary" onclick="dataExport()">⬇ エクスポート</button><button class="btn" onclick="dataImportPick()">⬆ インポート</button></div><input type="file" id="setImportFile" aria-label="設定インポートファイル" accept="application/json" style="display:none" onchange="dataImportFile(this)"><div id="setImportMsg"></div></div>';
  // 個別削除・一括
  H+='<div class="setcard"><div class="setttl">🗑️ 履歴の削除</div><div class="setbtns" style="flex-wrap:wrap"><button class="btn" onclick="clearKey(\'apexDiagHist\')">診断履歴</button><button class="btn" onclick="clearKey(\'apexFindHist\')">検索履歴</button><button class="btn" onclick="clearKey(\'apexLfg\')">募集履歴</button><button class="btn" onclick="clearKey(\'apexProdView\')">見た商品</button></div><button class="btn" style="width:100%;margin-top:8px;border-color:var(--warn);color:var(--warn)" onclick="clearAllHistory()">📋 履歴をまとめて削除</button></div>';
  // 初期化
@@ -7175,12 +7208,12 @@ function ubPrev(){if(ubi>0){ubi--;ubRender();}}
 /* 強さ (form) */
 var TRANK=[{n:"ブロンズ",c:"#cd7f32",cm:"まずは生き残ること。漁夫と安置から。"},{n:"シルバー",c:"#c0c0c0",cm:"伸びしろの塊。基礎を固めれば上がる。"},{n:"ゴールド",c:"#ffd34d",cm:"平均ど真ん中。ここが分かれ道。"},{n:"プラチナ",c:"#39c6ff",cm:"平均より上。だが人口が溜まる沼。数字で抜け出せ。"},{n:"ダイヤ",c:"#7fd4ff",cm:"上手い部類。だが安定して数字を出せて本物。"},{n:"マスター",c:"#c062ff",cm:"強い。だがプレの壁(KD3/ダメ1000)はまだ高い。"},{n:"プレデター",c:"#ff4d3d",cm:"本物の頂点。だがその座は一瞬で溶ける。"}];
 function tsStart(){$('diagArea').innerHTML='<div class="warnbox">⚠️ ネタ込みの激辛採点。プレデター認定は「ランクKD3超＋平均ダメ1000超＋プレ到達経験＋今季100戦」を全部満たして初めて。</div>'
-  +'<div class="field"><label>最高到達ランク</label><select id="ts_peak"><option value="0">未/ブロンズ</option><option value="1">シルバー</option><option value="2">ゴールド</option><option value="3" selected>プラチナ</option><option value="4">ダイヤ</option><option value="5">マスター</option><option value="6">プレデター</option></select></div>'
+  +'<div class="field"><label>最高到達ランク</label><select id="ts_peak" aria-label="最高ランク"><option value="0">未/ブロンズ</option><option value="1">シルバー</option><option value="2">ゴールド</option><option value="3" selected>プラチナ</option><option value="4">ダイヤ</option><option value="5">マスター</option><option value="6">プレデター</option></select></div>'
   +'<div class="field"><label>ランクのKD<span class="hint">キル÷デス</span></label><input id="ts_kd" aria-label="キルレシオ" type="number" step="0.1" inputmode="decimal" value="2.1"></div>'
   +'<div class="field"><label>平均ダメージ<span class="hint">1試合</span></label><input id="ts_dmg" aria-label="平均ダメージ" type="number" inputmode="numeric" value="640"></div>'
   +'<div class="field"><label>プレデター到達回数</label><input id="ts_pred" aria-label="プレデター到達回数" type="number" inputmode="numeric" value="0"></div>'
   +'<div class="field"><label>今季ランク試合数</label><input id="ts_games" aria-label="試合数" type="number" inputmode="numeric" value="120"></div>'
-  +'<div class="field"><label>優勝/バッジ</label><select id="ts_extra"><option value="0">ほぼ無い</option><option value="1" selected>そこそこ</option><option value="2">よくある</option></select></div>'
+  +'<div class="field"><label>優勝/バッジ</label><select id="ts_extra" aria-label="追加情報"><option value="0">ほぼ無い</option><option value="1" selected>そこそこ</option><option value="2">よくある</option></select></div>'
   +'<button class="btn hot" onclick="tsJudge()">🔥 容赦なく判定する</button>';}
 function tsv(id){return parseFloat($(id).value)||0;}
 function tsJudge(){var kd=tsv('ts_kd'),dmg=tsv('ts_dmg'),pred=tsv('ts_pred'),games=tsv('ts_games'),peak=tsv('ts_peak'),extra=tsv('ts_extra');var idx,need="";
@@ -7495,7 +7528,7 @@ function catIcon(c){c=String(c||"").toLowerCase();var M=[["マウスパッド","
 function shopImgErr(im){var d=im.parentNode;if(d){d.className='pthumb ph';d.textContent=im.getAttribute('data-emoji')||'🛒';}}
 
 /* SHOPカテゴリ選び方ガイド 2026-12-12 */
-var SHOPGUIDE={'コントローラー':'背面ボタン・スティックの硬さで選ぶ。まずは予算内で握り心地重視。注意：対応機種（PC/PS/Xbox）と有線・無線の接続方式を購入前に確認','モニター':'Hzと応答速度、サイズは24〜27型が定番。FPSチェックのHz設定も忘れずに。注意：ケーブルと端子（HDMI/DP）の対応Hzを確認','マウス':'重さと持ち方（つまみ/かぶせ）で選ぶ。DPIは感度変換ツールで合わせを。注意：センサー性能より形が合うかを優先','ヘッドセット':'足音の聞き取りやすさとマイク品質。VC募集する人はマイク重視。注意：接続端子とマイクの有無を確認','イヤホン':'軽さと装着感。長時間は疲れにくさで選ぶ。注意：遅延が気になる人は有線か低遅延モデルを','マウスパッド':'滑りと止めのバランス。サイズは振り向き幅に合わせて。注意：デスクの奥行きに収まるサイズか確認','キーボード':'ラピッドトリガー有無と打鍵感。キー配置タブも参考に。注意：日本語配列か英語配列かを確認','デスク':'奥行きと高さ調整。モニターアームと合わせると姿勢が安定。注意：搬入経路と天板の耐荷重を確認','周辺機器':'ケーブル・充電・収納など地味に効く小物から。注意：規格（USB-C等）が手持ち機器と合うか確認','その他':'まずは予算チップで絞って、カテゴリ分散の並びから気になる物を。注意：価格と在庫はリンク先で最新を確認'};
+var SHOPGUIDE={'コントローラー':'背面ボタン・スティックの硬さで選ぶ。まずは予算内で握り心地重視。注意：対応機種（PC/PS/Xbox）と有線・無線の接続方式を購入前に確認。向いてる人：背面ボタンでジャンプ・しゃがみを分けたい人','モニター':'Hzと応答速度、サイズは24〜27型が定番。FPSチェックのHz設定も忘れずに。注意：ケーブルと端子（HDMI/DP）の対応Hzを確認。向いてる人：FPSを活かして索敵・対面を速くしたい人','マウス':'重さと持ち方（つまみ/かぶせ）で選ぶ。DPIは感度変換ツールで合わせを。注意：センサー性能より形が合うかを優先。向いてる人：手首エイム・腕エイムで持ち方を固めたい人','ヘッドセット':'足音の聞き取りやすさとマイク品質。VC募集する人はマイク重視。注意：接続端子とマイクの有無を確認。向いてる人：VC募集で声かけを増やしたい人','イヤホン':'軽さと装着感。長時間は疲れにくさで選ぶ。注意：遅延が気になる人は有線か低遅延モデルを。向いてる人：長時間でも耳が疲れにくい環境にしたい人','マウスパッド':'滑りと止めのバランス。サイズは振り向き幅に合わせて。注意：デスクの奥行きに収まるサイズか確認。向いてる人：ローセンシで大きく振る人','キーボード':'ラピッドトリガー有無と打鍵感。キー配置タブも参考に。注意：日本語配列か英語配列かを確認。向いてる人：キャラコン・キー配置を詰めたい人','デスク':'奥行きと高さ調整。モニターアームと合わせると姿勢が安定。注意：搬入経路と天板の耐荷重を確認。向いてる人：モニターアームで姿勢を安定させたい人','周辺機器':'ケーブル・充電・収納など地味に効く小物から。注意：規格（USB-C等）が手持ち機器と合うか確認。向いてる人：ケーブル周りの地味なストレスを減らしたい人','その他':'まずは予算チップで絞って、カテゴリ分散の並びから気になる物を。注意：価格と在庫はリンク先で最新を確認。向いてる人：まず予算内で環境を整えたい人'};
 function shopGuideHtml(){try{var g=SHOPGUIDE[shopCat];if(!g)return '';return '<div style="grid-column:1/-1;padding:12px;border:1px solid rgba(212,175,106,.4);border-radius:12px;font-size:12.5px;line-height:1.7"><b>🧭 '+esc(shopCat)+'の選び方</b><br>'+esc(g)+'</div>';}catch(e){return '';}}
 function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;var SRC=SHOPDATA||PRODUCTS;
  var cats=[];SRC.forEach(function(p){var c=(p.cat||"").trim();if(c&&cats.indexOf(c)<0)cats.push(c);});
@@ -7812,7 +7845,7 @@ home:function(){var pv=predVal(),sp=srvPill();var upd='';try{if(typeof SITEUPD!=
 find:function(){return bar('戦績検索',1)
  +band('検索条件')
  +'<div class="field"><label>プレイヤー名（PCはOrigin名）</label><input id="sFindName" aria-label="検索する名前" placeholder="名前を入力" autocomplete="off"></div>'
- +'<div class="field"><label>プラットフォーム</label><select id="sFindPlat"><option value="PC">PC</option><option value="PS4">PS</option><option value="X1">Xbox</option><option value="SWITCH">Switch</option></select></div>'
+ +'<div class="field"><label>プラットフォーム</label><select id="sFindPlat" aria-label="検索のプラットフォーム"><option value="PC">PC</option><option value="PS4">PS</option><option value="X1">Xbox</option><option value="SWITCH">Switch</option></select></div>'
  +'<div class="pad"><button class="btn" onclick="sFindRun()">'+ic('search')+'検索する</button></div>'
  +'<div id="sFindRes"></div>';},
 frank:function(){var a=[];try{a=frGet();}catch(e){a=[];}
@@ -11278,13 +11311,13 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
 <div class="rprt-warn">⚠️ プレイヤーIDは <b>1文字でも間違うと無関係の人が通報されます</b>。正確に入力してください。虚偽・私怨の通報はしないでください。</div>
 <div class="rprt-field"><label class="rprt-label">対象プレイヤーの表示名<span class="req">*</span></label><input class="rprt-input" id="rprtName" aria-label="通報するプレイヤー名" placeholder="例: [THE] Adam Bradley" autocomplete="off"><div class="rprt-hint2">観戦画面の<b>左下</b>に出る名前。キルされた時に画面に出る名前でもOK</div></div>
 <div class="rprt-field"><label class="rprt-label">EA ID（数字）</label><input class="rprt-input" id="rprtEAID" aria-label="EA ID" placeholder="例: 116045689975160647077" autocomplete="off" inputmode="numeric"><div class="rprt-hint2">観戦画面の<b>右下</b>「ID: …」の数字。あると確実に特定できます（任意）</div></div>
-<div class="rprt-field"><label class="rprt-label">通報理由<span class="req">*</span></label><select class="rprt-sel" id="rprtREASON"><option value="">選択してください</option><option value="cheat">チート（エイムボット/ウォール等）</option><option value="conv">コンバーター（変換器）使用</option><option value="afk">放置・AFK</option><option value="grief">故意の妨害（チーミング/邪魔）</option><option value="abuse">暴言・ハラスメント</option><option value="other">その他</option></select></div>
+<div class="rprt-field"><label class="rprt-label">通報理由<span class="req">*</span></label><select class="rprt-sel" id="rprtREASON" aria-label="通報理由"><option value="">選択してください</option><option value="cheat">チート（エイムボット/ウォール等）</option><option value="conv">コンバーター（変換器）使用</option><option value="afk">放置・AFK</option><option value="grief">故意の妨害（チーミング/邪魔）</option><option value="abuse">暴言・ハラスメント</option><option value="other">その他</option></select></div>
 <div class="rprt-field"><label class="rprt-label">発生日時</label><input class="rprt-input" id="rprtDT" aria-label="発生日時" type="datetime-local"></div>
 <div class="rprt-field"><label class="rprt-label">マッチID</label><input class="rprt-input" id="rprtMID" aria-label="マッチID" placeholder="マッチID（任意・あると調査が速い）" autocomplete="off"></div>
-<div class="rprt-field"><label class="rprt-label">プラットフォーム</label><select class="rprt-sel" id="rprtPLAT"><option value="PC">PC</option><option value="PS">PlayStation</option><option value="Xbox">Xbox</option><option value="Switch">Switch</option></select></div>
-<div class="rprt-field"><label class="rprt-label">ゲームモード</label><select class="rprt-sel" id="rprtMODE"><option value="ランク">ランク</option><option value="カジュアル">カジュアル</option><option value="ミックステープ">ミックステープ</option><option value="その他">その他</option></select></div>
-<div class="rprt-field"><label class="rprt-label">該当箇所（動画の何秒から）</label><input class="rprt-input" id="rprtSEC" placeholder="例: 0:42" autocomplete="off"></div>
-<div class="rprt-field"><label class="rprt-label">補足（任意）</label><textarea class="rprt-ta" id="rprtNOTE" placeholder="例: 明らかにエイムが吸い付いていた / 開幕から一切動かず放置"></textarea></div>
+<div class="rprt-field"><label class="rprt-label">プラットフォーム</label><select class="rprt-sel" id="rprtPLAT" aria-label="通報対象のプラットフォーム"><option value="PC">PC</option><option value="PS">PlayStation</option><option value="Xbox">Xbox</option><option value="Switch">Switch</option></select></div>
+<div class="rprt-field"><label class="rprt-label">ゲームモード</label><select class="rprt-sel" id="rprtMODE" aria-label="通報対象のモード"><option value="ランク">ランク</option><option value="カジュアル">カジュアル</option><option value="ミックステープ">ミックステープ</option><option value="その他">その他</option></select></div>
+<div class="rprt-field"><label class="rprt-label">該当箇所（動画の何秒から）</label><input class="rprt-input" id="rprtSEC" aria-label="発生秒数" placeholder="例: 0:42" autocomplete="off"></div>
+<div class="rprt-field"><label class="rprt-label">補足（任意）</label><textarea class="rprt-ta" id="rprtNOTE" aria-label="通報の詳細" placeholder="例: 明らかにエイムが吸い付いていた / 開幕から一切動かず放置"></textarea></div>
 <button class="rprt-build" onclick="rprtBuild()">通報を作成する</button>
 <div class="rprt-result" id="rprtResult" hidden>
 <div class="rprt-steps">投稿手順：<b>①下の画像を保存</b> → <b>②証拠の動画を用意</b> → <b>③𝕏を開く</b>（画像と動画を添付して投稿）</div>
@@ -11954,7 +11987,7 @@ function twShow(text, regenFn, kind){
     m=document.createElement('div'); m.id='twgModal'; m.className='twg-ov';
     m.innerHTML='<div class="twg-box">'
       +'<div class="twg-h"><b>📝 ツイート文ができました</b><button class="twg-x" onclick="twClose()">✕</button></div>'
-      +'<div class="twg-body"><textarea id="twgText" class="twg-ta" rows="7"></textarea>'
+      +'<div class="twg-body"><textarea id="twgText" aria-label="投稿文" class="twg-ta" rows="7"></textarea>'
       +'<div class="twg-cnt" id="twgCnt"></div></div>'
       +'<div class="twg-acts">'
       +'<button class="twg-btn post" onclick="twPostNow()">𝕏 この内容で投稿画面へ</button>'
@@ -12726,9 +12759,9 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
+   ['🗓️','1週間ランク上げプラン ― 停滞を抜ける12項目','learn-week'],
    ['📝','試合後ふりかえり12項目 ― 負けた理由を次に活かす','learn-post'],
-   ['✅','試合前チェック12項目 ― ランクを回す前の確認に','learn-pre'],
-   ['📋','募集チップ追加 ― 深夜・朝活・同帯希望など','recruit']
+   ['📋','募集チップ追加 ― 固定メンバー・社会人・復帰勢など','recruit']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
   var ov=document.createElement('div');ov.id='ndOv';
@@ -12748,7 +12781,7 @@ try{
   document.getElementById('ndLater').addEventListener('click',ndClose);
   ov.querySelectorAll('[data-ndgo]').forEach(function(b){b.addEventListener('click',function(){
    var go=b.getAttribute('data-ndgo');ndClose();
-   try{if(go==='learn-fps'){open_('learn');if(typeof learnTab==='function')learnTab('fps');}else if(go==='learn-pre'){open_('learn');if(typeof learnTab==='function')learnTab('pre');}else if(go==='learn-post'){open_('learn');if(typeof learnTab==='function')learnTab('post');}else if(go==='diag-ts'){open_('diag');setTimeout(function(){try{openDiag('ts');}catch(e){}},60);}else open_(go);}catch(e){}
+   try{if(go==='learn-fps'){open_('learn');if(typeof learnTab==='function')learnTab('fps');}else if(go==='learn-pre'){open_('learn');if(typeof learnTab==='function')learnTab('pre');}else if(go==='learn-post'){open_('learn');if(typeof learnTab==='function')learnTab('post');}else if(go==='learn-week'){open_('learn');if(typeof learnTab==='function')learnTab('week');}else if(go==='diag-ts'){open_('diag');setTimeout(function(){try{openDiag('ts');}catch(e){}},60);}else open_(go);}catch(e){}
   });});
  }
  function ndCheck(retry){
