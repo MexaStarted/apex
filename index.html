@@ -2314,6 +2314,29 @@ body.g31compact .pcard .pnote{display:none}body.g31compact .g31{padding:10px}
 body.g32contrast.g32,body.g32contrast.g31{background:#0b0f1e;color:#fff;border-color:#ffc94d}
 .pcard img{aspect-ratio:4/3;object-fit:contain;background:#fff}
 .adSlot{position:relative}.adSlot::before{content:"PR / 広告";display:block;font-size:10px;opacity:.65;text-align:left;margin-bottom:2px}
+
+/* ===== 成長33 ヒーロー/仮想スクロール/フォルダ/分布 ===== */
+.g33{border:1px solid rgba(212,175,106,.45);border-radius:16px;padding:14px;margin:12px 0;background:linear-gradient(160deg,rgba(212,175,106,.08),rgba(255,92,106,.05));text-align:left}
+.g33 h3{margin:0 0 8px;font-size:16px}.g33 h4{margin:16px 0 6px;font-size:13.5px}
+.g33 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.g33 .chip{border:1px solid var(--line,#444);background:rgba(255,255,255,.06);color:inherit;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer;min-height:36px;text-decoration:none;display:inline-block}
+.g33 .chip.on{background:#d4af6a;color:#1a1304;font-weight:800;border-color:#d4af6a}
+.g33 .chip:focus-visible,.g33 button:focus-visible,.g33 input:focus-visible,.g33 select:focus-visible{outline:2px solid #ffc94d;outline-offset:2px}
+.g33 select,.g33 input[type=number],.g33 input[type=text],.g33 input[type=date],.g33 textarea{background:var(--panel2,#12172a);color:inherit;border:1px solid var(--line,#444);border-radius:10px;padding:8px;font-size:13px;max-width:100%}
+.g33 .mini{font-size:12px;opacity:.88;line-height:1.7}.g33 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.g33 .card{border:1px solid var(--line,#444);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.18);content-visibility:auto;contain-intrinsic-size:auto 180px}
+.g33 .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.g33 .price{color:#ffc94d;font-weight:800;font-size:15px}
+.g33 .pr{display:inline-block;background:#ffc94d;color:#1a1304;font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px}
+.g33 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.g33 .hero button{border:0;border-radius:14px;padding:14px 10px;color:#fff;text-align:left;cursor:pointer;min-height:76px;font-size:13px;line-height:1.5}
+.g33 .hero button b{font-size:15px;display:block}
+.g33 table{width:100%;border-collapse:collapse;font-size:12px}.g33 td,.g33 th{border-bottom:1px solid rgba(255,255,255,.12);padding:6px 4px;text-align:left;vertical-align:top}
+.g33 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;min-width:70px}.g33 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c6a,#ffc94d)}
+.g33 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}.g33 .heat span{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:9px}
+.g33 .heat span.on{background:rgba(255,92,106,.75);color:#fff;font-weight:800}
+@media (prefers-reduced-motion:reduce){.g33 *{transition:none!important;animation:none!important}}
+@media print{.g33 .chip{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -3943,6 +3966,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+ {d:'2026-12-13',tag:'new',f:'shop',t:'カテゴリヒーロー・高速カタログとウォッチ分布',x:'ショップにカテゴリ別ヒーロー（点数・最安表示）、少しずつ描画する高速カタログ（検索・並び替え・価格帯・プリセット・保存検索）、欲しいものフォルダ4種（合計・シェア・書き出し/取り込み）、予算配分・環境計算（距離/ケーブル/電池/総コスト）、互換性チェッカー、ギフト候補、値下げ検知と価格アラート、重み付けスコア、カテゴリ別価格統計を追加。プレイヤーウォッチにはランク帯分布、「今誘うならこの順」、タグ別サマリー、活動ヒートマップ、セッション記録、ライバル対戦メモ、RP目標シミュレーター、記念日カウントダウン、リスト健全性、CSV/JSON書き出しを追加しました'},
  {d:'2026-12-13',tag:'new',f:'shop',t:'困りごとから選ぶ環境提案と戦績スナップショット',x:'ショップに困りごと（エイム・音・ラグ・視認性など8種）×予算×ポイント還元で候補3点を出す提案、ランク帯×プレイスタイル別提案、価格履歴、感度計算（eDPI・DPI変換）、型番・故障ポイント、感想メモを追加。プレイヤーウォッチには戦績スナップショット（KD・平均ダメージ・優勝回数・得意キャラ等）、プレデターボーダー差、スプリット成績保存と前回比較、シーズン総括コピー、推し活カレンダー、スワイプ操作を追加しました'},
   {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ／ウォッチ深掘り200項目',x:'ショップに機種・接続方式・予算スライダー、詳細モーダル（互換性・弱点・上位/下位提案）、今週の注目、カテゴリ別迷ったらこれ、目的別セット、価格帯マップ、最近見た・値下げウォッチ、端末内ダッシュボードを追加。ウォッチに週間MVP・急落チェック、KD/ダメージ等の登録者内ランキング、昇格ペース・降格ライン、今誘える人、ライバル対決・お祝いシェア、並び替え・削除取り消し・自動更新間隔などを追加しました'},
   {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ比較表・予算別セットとウォッチ絞り込みを追加',x:'ショップに⚖比較（2〜3商品の横並び比較表・シェア）、1万／3万／5万円の予算別セット自動提案、同義語検索（パッド・鯖など）、目的別チップ、お気に入りだけ表示、カテゴリ件数、価格帯と1日あたり表示、クリック人気順を追加。プレイヤーウォッチにはオンラインだけ表示、名前・タグ検索、週間RP増減ランキング、目標RP到達率、一括登録、書き出し／取り込み、自分とのRP差、メモ欄を追加しました'},
@@ -12801,8 +12825,8 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
-   ['🧭','困りごとから選ぶ環境提案 ― 弱点・帯・スタイルで候補3点','shop'],
-   ['📊','戦績スナップショット＆シーズン総括 ― KD・優勝回数も記録','frank'],
+   ['🎨','カテゴリヒーロー＆高速カタログ ― 欲しいものフォルダ付き','shop'],
+   ['📈','ウォッチ分布＆今誘うならこの順 ― セッション記録も','frank'],
    ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
@@ -13594,6 +13618,349 @@ if(q.get('v')==='frank')setTimeout(renderWatch32,700);}catch(e){}
 document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String(e.key||'').toLowerCase();if(k==='s'){e.preventDefault();open_('shop');bump('key_shop');}else if(k==='w'){e.preventDefault();open_('frank');bump('key_watch');}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 setTimeout(init,1400);
+})();
+</script>
+
+<script>
+/* ===== 成長33: カテゴリヒーロー/仮想スクロール/欲しいものフォルダ/ウォッチ分布・記録 ===== */
+(function(){
+var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var stats=LS.get('apex33stats',{});
+function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex33stats',stats);try{if(window.track)track('g33',k);}catch(e){}}
+function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function Q(n){return "'"+String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";}
+function src(){try{if(typeof SHOPDATA!=='undefined'&&SHOPDATA&&SHOPDATA.length)return SHOPDATA;}catch(e){}
+ try{if(typeof PRODUCTS!=='undefined'&&PRODUCTS)return PRODUCTS;}catch(e){} return [];}
+function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):(parseInt(String(p.price||'').replace(/[^0-9]/g,''),10)||999999);}
+function hay(p){return (String(p.name||'')+' '+String(p.cat||'')+' '+String(p.note||'')+' '+String(p.who||'')).toLowerCase();}
+function yen(n){return '¥'+Math.round(n).toLocaleString();}
+function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||'コピーした！');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
+function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
+ else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener');}
+function dl(name,text,type){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}catch(e){copyTxt(text,'コピーした！');}}
+function byName(n){return src().filter(function(p){return p.name===n;})[0];}
+function card(p,tag){return '<div class="card">'+(p.img?'<img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy" decoding="async">':'')
+ +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
+ +'<div class="row">'+(typeof g31Detail==='function'?'<button class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
+ +'<button class="chip" onclick="g33WishAdd('+Q(p.name)+')">フォルダへ</button>'
+ +(p.url&&p.url!=='#'?'<a class="chip" href="'+E(p.url)+'" target="_blank" rel="sponsored nofollow noopener" onclick="g33Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
+window.g33Buy=function(n){bump('buy');var c=LS.get('apexShopClicks',{});c[n]=(c[n]||0)+1;LS.set('apexShopClicks',c);};
+
+/* --- 状態 --- */
+var st=LS.get('apex33st',{cat:'all',q:'',sort:'click',band:0,page:12,shown:12,folder:'want',giftWho:'friend',giftCap:10000,dev:'ps',conn:'wireless',alert:5000});
+function saveSt(){LS.set('apex33st',st);}
+var FOLDERS={want:'⭐ 欲しい',cmp:'⚖ 比較中',sale:'🏷 セール待ち',gift:'🎁 プレゼント候補'};
+function wish(){return LS.get('apex33wish',{want:[],cmp:[],sale:[],gift:[]});}
+window.g33Set=function(k,v){st[k]=v;if(k==='cat'||k==='q'||k==='band'||k==='sort')st.shown=st.page;saveSt();bump('set_'+k);renderShop33();};
+window.g33Page=function(n){st.page=n;st.shown=n;saveSt();bump('page_'+n);renderShop33();};
+window.g33More=function(){st.shown+=st.page;bump('more');renderShop33();};
+window.g33WishAdd=function(n){var w=wish();if(!w[st.folder])w[st.folder]=[];
+ if(w[st.folder].indexOf(n)<0)w[st.folder].push(n);LS.set('apex33wish',w);bump('wish_add');
+ if(typeof toast2==='function')toast2(FOLDERS[st.folder]+'に入れた！');renderShop33();};
+window.g33WishDel=function(f,n){var w=wish();w[f]=(w[f]||[]).filter(function(x){return x!==n;});LS.set('apex33wish',w);bump('wish_del');renderShop33();};
+window.g33WishClear=function(){if(!confirm(FOLDERS[st.folder]+'を空にしますか？'))return;var w=wish();w[st.folder]=[];LS.set('apex33wish',w);bump('wish_clear');renderShop33();};
+window.g33WishCopy=function(){var w=wish(),items=(w[st.folder]||[]).map(byName).filter(Boolean);
+ copyTxt(FOLDERS[st.folder]+'（PR）\n'+items.map(function(p){return '・'+p.name+' '+p.price;}).join('\n')+'\n合計 '+yen(items.reduce(function(a,p){return a+price(p);},0))+'\n'+location.href.split('?')[0],'フォルダをコピーした！');bump('wish_copy');};
+window.g33WishShare=function(){var w=wish(),items=(w[st.folder]||[]).map(byName).filter(Boolean);
+ shareTxt(FOLDERS[st.folder]+'に'+items.length+'点入れた（PR）\n'+items.slice(0,5).map(function(p){return '・'+p.name;}).join('\n')+'\n'+location.href.split('?')[0]);bump('wish_share');};
+window.g33WishExport=function(){dl('apex-wishlist.json',JSON.stringify(wish(),null,2),'application/json');bump('wish_export');};
+window.g33WishImport=function(){var el=document.getElementById('g33imp');if(!el||!el.value.trim())return;
+ try{var o=JSON.parse(el.value);var w=wish();Object.keys(FOLDERS).forEach(function(f){if(Array.isArray(o[f]))w[f]=o[f].filter(function(x){return typeof x==='string';}).slice(0,100);});
+ LS.set('apex33wish',w);bump('wish_import');renderShop33();}catch(e){alert('JSONの形式を確認してください');}};
+window.g33Preset=function(k){var P={cheap:{band:10000,q:''},sale:{band:0,q:'セール'},wireless:{band:0,q:'無線'},wired:{band:0,q:'有線'}};
+ var p=P[k];if(!p)return;st.band=p.band;st.q=p.q;st.shown=st.page;saveSt();bump('preset_'+k);renderShop33();};
+window.g33SaveSearch=function(){if(!st.q)return;var a=LS.get('apex33searches',[]);if(a.indexOf(st.q)<0)a.unshift(st.q);
+ LS.set('apex33searches',a.slice(0,12));bump('search_save');renderShop33();};
+window.g33DelSearch=function(q){LS.set('apex33searches',LS.get('apex33searches',[]).filter(function(x){return x!==q;}));bump('search_del');renderShop33();};
+window.g33ClearHist=function(){LS.set('apex33qhist',[]);bump('qhist_clear');renderShop33();};
+window.g33Alloc=function(){var total=Number((document.getElementById('g33allocTotal')||{}).value)||30000;
+ var parts=['g33a1','g33a2','g33a3','g33a4'].map(function(id){return Number((document.getElementById(id)||{}).value)||0;});
+ var sum=parts.reduce(function(a,b){return a+b;},0)||1;var names=['入力デバイス','音まわり','画面','デスク・その他'];
+ var txt=names.map(function(n,i){return n+' '+Math.round(parts[i]/sum*100)+'% ≒ '+yen(total*parts[i]/sum);}).join('\n');
+ var el=document.getElementById('g33allocOut');if(el)el.textContent=txt;LS.set('apex33alloc',{total:total,parts:parts});bump('alloc');};
+window.g33AllocCopy=function(){var el=document.getElementById('g33allocOut');if(el&&el.textContent)copyTxt('予算配分メモ\n'+el.textContent,'配分をコピーした！');bump('alloc_copy');};
+window.g33Calc=function(){function v(id,d){var e=document.getElementById(id);return e?Number(e.value)||d:d;}
+ var inch=v('g33inch',24),dw=v('g33dw',120),dd=v('g33dd',60),mah=v('g33mah',1000),use=v('g33use',4),pr=v('g33tcoP',10000),yr=v('g33tcoY',3),cons=v('g33tcoC',2000);
+ var dist=Math.round(inch*2.54*1.4),cable=Math.ceil((dw+dd+40)/50)*50,batt=Math.max(1,Math.round(mah/180/use*10)/10),tco=pr+cons*yr;
+ var txt='モニター距離の目安 約'+dist+'cm ／ ケーブル長 約'+cable+'cm以上 ／ バッテリー 約'+batt+'日（1日'+use+'時間換算・目安） ／ 総コスト '+yen(tco)+'（'+yr+'年・消耗品込み）';
+ var el=document.getElementById('g33calcOut');if(el)el.textContent=txt;
+ LS.set('apex33calc',{inch:inch,dw:dw,dd:dd,mah:mah,use:use,pr:pr,yr:yr,cons:cons});bump('calc');};
+window.g33CalcCopy=function(){var el=document.getElementById('g33calcOut');if(el&&el.textContent)copyTxt('環境計算メモ\n'+el.textContent,'計算結果をコピーした！');bump('calc_copy');};
+window.g33Weights=function(){var w=['g33wP','g33wL','g33wW','g33wC'].map(function(id){return Number((document.getElementById(id)||{}).value)||0;});
+ LS.set('apex33weights',w);bump('weights');renderShop33();};
+window.g33ScoreCopy=function(){var el=document.getElementById('g33scoreOut');if(el)copyTxt('重み付けスコア上位（PR）\n'+el.innerText,'スコアをコピーした！');bump('score_copy');};
+window.g33Csv=function(){var rows=[['name','cat','price','url']].concat(src().map(function(p){return [p.name,p.cat,p.price,p.url];}));
+ dl('apex-shop.csv',rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"';}).join(',');}).join('\n'),'text/csv');bump('csv');};
+window.g33Reset=function(){if(!confirm('成長33の端末内データ（フォルダ・保存検索・記録）を消しますか？'))return;
+ ['apex33wish','apex33searches','apex33qhist','apex33alloc','apex33calc','apex33weights','apex33st'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+ bump('reset');renderShop33();};
+
+var HUES=[['#7c2d3e','#ff5c6a'],['#1d3a5f','#3a86ff'],['#14532d','#22c55e'],['#4a2d6b','#a855f7'],['#6b4a1d','#ffc94d'],['#134e4a','#2dd4bf'],['#5f1d1d','#f97316'],['#1e3a3a','#38bdf8'],['#3f3f1d','#a3e635'],['#4b1d3f','#ec4899'],['#2d2d5f','#818cf8'],['#3a2d1d','#d4af6a']];
+function cats(){var m={};src().forEach(function(p){var c=p.cat||'その他';m[c]=(m[c]||0)+1;});
+ return Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(c){return [c,m[c]];});}
+function filtered(){var clicks=LS.get('apexShopClicks',{});
+ var a=src().filter(function(p){if(st.cat!=='all'&&p.cat!==st.cat)return false;
+  if(st.band&&price(p)>st.band)return false;
+  if(st.q&&hay(p).indexOf(st.q.toLowerCase())<0)return false;return true;});
+ if(st.sort==='asc')a.sort(function(x,y){return price(x)-price(y);});
+ else if(st.sort==='desc')a.sort(function(x,y){return price(y)-price(x);});
+ else if(st.sort==='name')a.sort(function(x,y){return String(x.name).localeCompare(String(y.name),'ja');});
+ else a.sort(function(x,y){return (clicks[y.name]||0)-(clicks[x.name]||0);});
+ return a;}
+function median(a){if(!a.length)return 0;var b=a.slice().sort(function(x,y){return x-y;});return b[Math.floor(b.length/2)];}
+
+function renderShop33(){
+ var view=document.getElementById('v-shop');if(!view)return;
+ var el=document.getElementById('shop33');
+ if(!el){el=document.createElement('section');el.id='shop33';el.className='g33';
+  var g32=document.getElementById('shop32');var grid=document.getElementById('shopGrid');
+  if(g32&&g32.nextSibling)view.insertBefore(el,g32.nextSibling);else view.insertBefore(el,grid);}
+ var S=src();if(!S.length){el.innerHTML='<h3>🎨 カテゴリから探す</h3><div class="mini">商品を読み込み中…少し待ってから開き直してください。</div>';return;}
+ var cs=cats(),clicks=LS.get('apexShopClicks',{}),w=wish();
+ var heroes=cs.slice(0,12).map(function(c,i){var items=S.filter(function(p){return p.cat===c[0];});
+  var mn=Math.min.apply(null,items.map(price).filter(function(n){return n<999999;}).concat([999999]));
+  var hue=HUES[i%HUES.length];
+  return '<button style="background:linear-gradient(140deg,'+hue[0]+','+hue[1]+')" aria-pressed="'+(st.cat===c[0])+'" onclick="g33Set(\'cat\','+Q(st.cat===c[0]?'all':c[0])+')"><b>'+E(c[0])+'</b>'+c[1]+'点 ／ '+(mn<999999?yen(mn)+'〜':'価格はリンク先で')+'</button>';}).join('');
+ var list=filtered(),shown=list.slice(0,st.shown);
+ var folderItems=(w[st.folder]||[]).map(byName).filter(Boolean);
+ var folderTotal=folderItems.reduce(function(a,p){return a+price(p);},0);
+ var searches=LS.get('apex33searches',[]),qhist=LS.get('apex33qhist',[]);
+ var alloc=LS.get('apex33alloc',{total:30000,parts:[40,25,25,10]});
+ var calc=LS.get('apex33calc',{inch:24,dw:120,dd:60,mah:1000,use:4,pr:10000,yr:3,cons:2000});
+ var weights=LS.get('apex33weights',[3,2,2,3]);
+ /* 互換性チェッカー */
+ var DEV={ps:['PS5 / PS4',['ps','playstation','プレイステーション']],xbox:['Xbox',['xbox']],switch:['Switch',['switch','スイッチ']],pc:['PC',['pc','windows','usb']]};
+ var CONN={wired:['有線',['有線','usb','ケーブル']],wireless:['無線',['無線','ワイヤレス','2.4ghz']],bt:['Bluetooth',['bluetooth','ブルートゥース']]};
+ var compat=S.filter(function(p){var h=hay(p);return DEV[st.dev][1].some(function(k){return h.indexOf(k)>=0;})&&CONN[st.conn][1].some(function(k){return h.indexOf(k)>=0;});}).slice(0,3);
+ /* ギフト */
+ var GIFT={friend:['フレンド',['ヘッドセット','コントローラー','イヤホン']],partner:['相方・固定メンバー',['マイク','ヘッドセット']],beginner:['初心者の知り合い',['コントローラー','イヤホン','マウス']],streamer:['配信者',['マイク','照明','キャプチャ']]};
+ var gift=S.filter(function(p){return price(p)<=st.giftCap&&GIFT[st.giftWho][1].some(function(k){return hay(p).indexOf(k)>=0;});})
+  .sort(function(a,b){return price(b)-price(a);}).slice(0,3);
+ /* 値下げ検知（価格履歴） */
+ var ph=LS.get('apex32pricehist',{}),drops=[];
+ Object.keys(ph).forEach(function(n){var a=ph[n];if(a&&a.length>=2){var old=a[a.length-2].p,cur=a[a.length-1].p;
+  if(cur<old)drops.push({n:n,old:old,cur:cur,rate:Math.round((old-cur)/old*100)});}});
+ drops.sort(function(a,b){return b.rate-a.rate;});
+ var alertItems=S.filter(function(p){return price(p)<=st.alert;}).sort(function(a,b){return price(a)-price(b);}).slice(0,5);
+ /* 重み付けスコア */
+ var maxClick=Math.max(1,Math.max.apply(null,Object.keys(clicks).map(function(k){return clicks[k];}).concat([1])));
+ var scored=S.filter(function(p){return price(p)<999999;}).map(function(p){var h=hay(p);
+  var sc=(1-Math.min(price(p),60000)/60000)*weights[0]
+   +((h.indexOf('軽量')>=0||h.indexOf('軽い')>=0)?1:0.3)*weights[1]
+   +((h.indexOf('無線')>=0||h.indexOf('ワイヤレス')>=0)?1:0.2)*weights[2]
+   +((clicks[p.name]||0)/maxClick)*weights[3];
+  return {p:p,sc:Math.round(sc*10)/10};}).sort(function(a,b){return b.sc-a.sc;}).slice(0,5);
+ /* カテゴリ統計 */
+ var catRows=cs.slice(0,12).map(function(c){var ps=S.filter(function(p){return p.cat===c[0];}).map(price).filter(function(n){return n<999999;});
+  return '<tr><td>'+E(c[0])+'</td><td>'+c[1]+'点</td><td>'+(ps.length?yen(Math.min.apply(null,ps)):'-')+'</td><td>'+(ps.length?yen(median(ps)):'-')+'</td><td>'+(ps.length?yen(Math.max.apply(null,ps)):'-')+'</td></tr>';}).join('');
+ var withImg=S.filter(function(p){return p.img;}).length,withUrl=S.filter(function(p){return p.url&&p.url!=='#';}).length,
+     withPrice=S.filter(function(p){return price(p)<999999;}).length;
+ function chips(obj,k){return Object.keys(obj).map(function(v){return '<button class="chip'+(String(st[k])===String(v)?' on':'')+'" aria-pressed="'+(String(st[k])===String(v))+'" onclick="g33Set(\''+k+'\','+(isNaN(Number(v))||v===''||/[a-z]/i.test(v)?Q(v):v)+')">'+E(obj[v][0]||obj[v])+'</button>';}).join('');}
+ el.innerHTML='<h3>🎨 カテゴリヒーロー＆高速カタログ <span class="pr">PR</span></h3>'
+ +'<div class="mini">カテゴリをタップで絞り込み（もう一度で解除）。カタログは少しずつ描画するので商品が増えても重くなりにくい設計です。価格・在庫はリンク先で確認してください。更新 '+new Date().toLocaleDateString('ja-JP')+'</div>'
+ +'<div class="hero" role="group" aria-label="カテゴリ別ヒーロー">'+heroes+'</div>'
+ +'<h4>🔎 高速カタログ（'+list.length+'点中 '+shown.length+'点表示）</h4>'
+ +'<div class="row"><input type="text" aria-label="カタログ検索" placeholder="商品名・カテゴリで検索" value="'+E(st.q)+'" onchange="g33Set(\'q\',this.value)">'
+ +'<button class="chip" onclick="g33SaveSearch()">検索を保存</button>'
+ +'<select aria-label="並び替え" onchange="g33Set(\'sort\',this.value)">'
+ +[['click','クリック人気順'],['asc','価格が安い順'],['desc','価格が高い順'],['name','名前順']].map(function(o){return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
+ +'<div class="row" role="group" aria-label="価格帯">'+chips({0:'価格帯すべて',3000:'〜3,000円',10000:'〜1万円',30000:'〜3万円'},'band')+'</div>'
+ +'<div class="row" role="group" aria-label="プリセット"><button class="chip" onclick="g33Preset(\'cheap\')">1万円以下</button><button class="chip" onclick="g33Preset(\'sale\')">セール</button><button class="chip" onclick="g33Preset(\'wireless\')">無線</button><button class="chip" onclick="g33Preset(\'wired\')">有線</button></div>'
+ +(searches.length?'<div class="row"><span class="mini">保存検索:</span>'+searches.map(function(q){return '<button class="chip" onclick="g33Set(\'q\','+Q(q)+')">'+E(q)+'</button><button class="chip" aria-label="保存検索を削除" onclick="g33DelSearch('+Q(q)+')">×</button>';}).join('')+'</div>':'')
+ +(qhist.length?'<div class="row"><span class="mini">最近の検索: '+qhist.slice(0,5).map(E).join(' / ')+'</span><button class="chip" onclick="g33ClearHist()">履歴を消す</button></div>':'')
+ +'<div class="row" role="group" aria-label="表示件数"><span class="mini">1回の表示:</span>'+[12,24,48,999].map(function(n){return '<button class="chip'+(st.page===n?' on':'')+'" onclick="g33Page('+n+')">'+(n===999?'全部':n+'点')+'</button>';}).join('')+'</div>'
+ +(shown.length?'<div class="grid">'+shown.map(function(p){return card(p);}).join('')+'</div>':'<div class="mini">該当なし。価格帯を広げるか、検索語を短くしてみてください。</div>')
+ +(list.length>shown.length?'<div class="row"><button class="chip" onclick="g33More()">もっと見る（残り '+(list.length-shown.length)+'点）</button></div>':'')
+ +'<h4>🗂 欲しいものフォルダ</h4><div class="row" role="group" aria-label="フォルダ切替">'+chips(FOLDERS,'folder')+'</div>'
+ +'<div class="mini">'+FOLDERS[st.folder]+'：'+folderItems.length+'点 ／ 合計 '+yen(folderTotal)+'（カードの「フォルダへ」で追加）</div>'
+ +(folderItems.length?'<div class="grid">'+folderItems.map(function(p){return '<div class="card"><b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span><div class="row"><button class="chip" onclick="g33WishDel(\''+st.folder+'\','+Q(p.name)+')">外す</button></div></div>';}).join('')+'</div>':'<div class="mini">まだ空です。気になる商品を入れて合計を見ながら選べます。</div>')
+ +'<div class="row"><button class="chip" onclick="g33WishCopy()">フォルダをコピー</button><button class="chip" onclick="g33WishShare()">シェア</button><button class="chip" onclick="g33WishExport()">書き出し</button><button class="chip" onclick="g33WishClear()">空にする</button></div>'
+ +'<div class="row"><textarea id="g33imp" rows="2" style="flex:1" aria-label="フォルダ取り込み" placeholder="書き出したJSONを貼り付け"></textarea><button class="chip" onclick="g33WishImport()">取り込む</button></div>'
+ +'<h4>🧮 予算配分シミュレーター</h4><div class="row"><label class="mini">総予算 <input type="number" id="g33allocTotal" value="'+alloc.total+'" step="1000">円</label>'
+ +['入力デバイス','音まわり','画面','デスク・その他'].map(function(n,i){return '<label class="mini">'+n+' <input type="number" id="g33a'+(i+1)+'" value="'+alloc.parts[i]+'" style="width:64px">%</label>';}).join('')
+ +'<button class="chip" onclick="g33Alloc()">配分する</button><button class="chip" onclick="g33AllocCopy()">コピー</button></div><div class="mini" id="g33allocOut" aria-live="polite"></div>'
+ +'<h4>📐 環境計算（距離・ケーブル・電池・総コスト）</h4><div class="row">'
+ +'<label class="mini">モニター <input type="number" id="g33inch" value="'+calc.inch+'" style="width:64px">インチ</label>'
+ +'<label class="mini">机 幅<input type="number" id="g33dw" value="'+calc.dw+'" style="width:64px">×奥行<input type="number" id="g33dd" value="'+calc.dd+'" style="width:64px">cm</label>'
+ +'<label class="mini">電池 <input type="number" id="g33mah" value="'+calc.mah+'" style="width:80px">mAh</label>'
+ +'<label class="mini">1日 <input type="number" id="g33use" value="'+calc.use+'" style="width:56px">時間</label>'
+ +'<label class="mini">本体 <input type="number" id="g33tcoP" value="'+calc.pr+'" style="width:90px">円</label>'
+ +'<label class="mini">消耗品/年 <input type="number" id="g33tcoC" value="'+calc.cons+'" style="width:80px">円</label>'
+ +'<label class="mini"><input type="number" id="g33tcoY" value="'+calc.yr+'" style="width:56px">年使う</label>'
+ +'<button class="chip" onclick="g33Calc()">計算</button><button class="chip" onclick="g33CalcCopy()">コピー</button></div><div class="mini" id="g33calcOut" aria-live="polite"></div>'
+ +'<h4>🔌 互換性チェッカー（商品説明ベースの目安）</h4><div class="row" role="group" aria-label="機種">'+chips(DEV,'dev')+'</div>'
+ +'<div class="row" role="group" aria-label="接続方式">'+chips(CONN,'conn')+'</div>'
+ +(compat.length?'<div class="grid">'+compat.map(function(p){return card(p,DEV[st.dev][0]+' × '+CONN[st.conn][0]);}).join('')+'</div>'
+   :'<div class="mini">説明文から該当が見つかりませんでした。型番の対応表はリンク先で必ず確認してください。</div>')
+ +'<h4>🎁 ギフト候補（予算内・PR）</h4><div class="row" role="group" aria-label="贈る相手">'+chips(GIFT,'giftWho')+'</div>'
+ +'<div class="row" role="group" aria-label="ギフト予算">'+chips({3000:'〜3,000円',5000:'〜5,000円',10000:'〜1万円',20000:'〜2万円'},'giftCap')+'</div>'
+ +(gift.length?'<div class="grid">'+gift.map(function(p){return card(p,GIFT[st.giftWho][0]+'向け');}).join('')+'</div>':'<div class="mini">予算内の候補がありません。予算を上げてみてください。</div>')
+ +'<h4>📉 値下げ検知＆価格アラート</h4>'
+ +(drops.length?'<table><tr><th>商品</th><th>前回</th><th>最新</th><th>下落率</th></tr>'+drops.slice(0,5).map(function(d){return '<tr><td>'+E(d.n)+'</td><td>'+yen(d.old)+'</td><td>'+yen(d.cur)+'</td><td>-'+d.rate+'%</td></tr>';}).join('')+'</table>'
+   :'<div class="mini">価格履歴で値下がりはまだ検知されていません（訪問ごとに記録が貯まります）。</div>')
+ +'<div class="row"><label class="mini"><input type="number" id="g33alertIn" value="'+st.alert+'" step="500" style="width:90px">円以下を通知枠に表示</label>'
+ +'<button class="chip" onclick="g33Set(\'alert\',Number(document.getElementById(\'g33alertIn\').value)||5000)">設定</button></div>'
+ +(alertItems.length?'<div class="mini">該当 '+alertItems.length+'点以上：'+alertItems.map(function(p){return E(p.name)+' '+E(p.price);}).join(' ／ ')+'</div>':'<div class="mini">しきい値以下の商品はありません。</div>')
+ +'<h4>⚖ 重み付けスコア（自分好みに寄せる）</h4><div class="row">'
+ +[['g33wP','安さ'],['g33wL','軽さ'],['g33wW','無線'],['g33wC','人気']].map(function(o,i){return '<label class="mini">'+o[1]+' <input type="range" id="'+o[0]+'" min="0" max="5" value="'+weights[i]+'" aria-label="'+o[1]+'の重み"></label>';}).join('')
+ +'<button class="chip" onclick="g33Weights()">反映</button><button class="chip" onclick="g33ScoreCopy()">コピー</button></div>'
+ +'<div id="g33scoreOut"><table><tr><th>商品</th><th>価格</th><th>スコア</th></tr>'
+ +scored.map(function(x){return '<tr><td>'+E(x.p.name)+'</td><td>'+E(x.p.price)+'</td><td>'+x.sc+'</td></tr>';}).join('')+'</table></div>'
+ +'<h4>📊 カテゴリ別 価格統計</h4><table><tr><th>カテゴリ</th><th>点数</th><th>最安</th><th>中央値</th><th>最高</th></tr>'+catRows+'</table>'
+ +'<div class="mini">掲載データ：全'+S.length+'点 ／ 画像あり '+withImg+'点 ／ リンクあり '+withUrl+'点 ／ 価格表記あり '+withPrice+'点（取得できる範囲）</div>'
+ +'<div class="row"><button class="chip" onclick="g33Csv()">カタログCSV書き出し</button>'
+ +'<button class="chip" onclick="g33Reset()">成長33データを消す</button></div>';
+ if(st.q){var h=LS.get('apex33qhist',[]);if(h[0]!==st.q){h.unshift(st.q);LS.set('apex33qhist',h.slice(0,10));}}
+}
+
+/* --- ウォッチ --- */
+function frA33(){try{return typeof frGet==='function'?frGet():[];}catch(e){return [];}}
+function nm33(m){return (m.data&&m.data.name)||m.ign||'';}
+function gain33(m){try{var g=typeof frWeekGain==='function'?frWeekGain(m):null;return g?g.gain:null;}catch(e){return null;}}
+window.g33SessionAdd=function(){function v(id){var e=document.getElementById(id);return e?e.value:'';}
+ var d=v('g33sDate')||new Date().toISOString().slice(0,10);
+ var rec={d:d,rp:Number(v('g33sRp'))||0,m:Number(v('g33sM'))||0,w:Number(v('g33sW'))||0};
+ var a=LS.get('apex33sessions',[]);a.unshift(rec);LS.set('apex33sessions',a.slice(0,60));bump('session_add');renderWatch33();};
+window.g33SessionDel=function(i){var a=LS.get('apex33sessions',[]);a.splice(i,1);LS.set('apex33sessions',a);bump('session_del');renderWatch33();};
+window.g33SessionCopy=function(){var a=LS.get('apex33sessions',[]);
+ copyTxt('セッション記録\n'+a.slice(0,10).map(function(r){return r.d+' RP'+(r.rp>=0?'+':'')+r.rp+' / '+r.m+'試合 / 優勝'+r.w;}).join('\n'),'セッション記録をコピーした！');bump('session_copy');};
+window.g33RivalAdd=function(){function v(id){var e=document.getElementById(id);return e?e.value:'';}
+ var name=v('g33rName').trim();if(!name)return;
+ var a=LS.get('apex33rivals',[]);a.unshift({n:name,r:v('g33rRes'),d:new Date().toISOString().slice(0,10)});
+ LS.set('apex33rivals',a.slice(0,60));bump('rival_add');renderWatch33();};
+window.g33RivalDel=function(i){var a=LS.get('apex33rivals',[]);a.splice(i,1);LS.set('apex33rivals',a);bump('rival_del');renderWatch33();};
+window.g33Goal=function(){function v(id,d){var e=document.getElementById(id);return e?Number(e.value)||d:d;}
+ var cur=v('g33gCur',0),tgt=v('g33gTgt',0),per=v('g33gPer',100);
+ var left=Math.max(0,tgt-cur),days=per>0?Math.ceil(left/per):0;
+ var date=new Date(Date.now()+days*86400000);
+ var txt=left<=0?'目標到達済み！':'あと '+left.toLocaleString()+'RP ／ 1日'+per+'RPペースで約'+days+'日（'+date.toLocaleDateString('ja-JP')+'頃）／ 1試合平均+25RP換算で1日約'+Math.max(1,Math.ceil(per/25))+'試合';
+ var el=document.getElementById('g33goalOut');if(el)el.textContent=txt;
+ LS.set('apex33goal',{cur:cur,tgt:tgt,per:per});bump('goal');};
+window.g33GoalCopy=function(){var el=document.getElementById('g33goalOut');if(el&&el.textContent)copyTxt('RP目標メモ\n'+el.textContent,'目標をコピーした！');bump('goal_copy');};
+window.g33AnnivAdd=function(){var n=(document.getElementById('g33aName')||{}).value||'',d=(document.getElementById('g33aDate')||{}).value||'';
+ if(!n.trim()||!d)return;var a=LS.get('apex33anniv',[]);a.push({n:n.trim(),d:d});LS.set('apex33anniv',a.slice(0,30));bump('anniv_add');renderWatch33();};
+window.g33AnnivDel=function(i){var a=LS.get('apex33anniv',[]);a.splice(i,1);LS.set('apex33anniv',a);bump('anniv_del');renderWatch33();};
+window.g33WatchCsv=function(){var a=frA33();
+ var rows=[['name','rp','online','tag']].concat(a.map(function(m){return [nm33(m),(m.data&&m.data.rp)||'',(m.data&&m.data.online)?'1':'0',m.tag||''];}));
+ dl('apex-watch.csv',rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n'),'text/csv');bump('watch_csv');};
+window.g33WatchJson=function(){dl('apex-watch.json',JSON.stringify(frA33().map(function(m){return {name:nm33(m),rp:(m.data&&m.data.rp)||null,tag:m.tag||''};}),null,2),'application/json');bump('watch_json');};
+window.g33WatchCopy=function(){var el=document.getElementById('g33watchSum');if(el)copyTxt(el.innerText,'ウォッチ要約をコピーした！');bump('watch_copy');};
+window.g33WatchShare=function(){var el=document.getElementById('g33watchSum');if(el)shareTxt(el.innerText+'\n'+location.href.split('?')[0]);bump('watch_share');};
+window.g33InviteCopy=function(n){copyTxt(n+'さん、今オンラインみたいなので一緒にランクどうですか？','誘い文をコピーした！');bump('invite_copy');};
+window.g33Hide=function(n){var a=LS.get('apex33hidden',[]);if(a.indexOf(n)<0)a.push(n);LS.set('apex33hidden',a);bump('hide');renderWatch33();};
+window.g33UnhideAll=function(){LS.set('apex33hidden',[]);bump('unhide');renderWatch33();};
+
+function renderWatch33(){
+ var host=document.getElementById('frWatch');if(!host)return;
+ var el=document.getElementById('watch33');
+ if(!el){el=document.createElement('section');el.id='watch33';el.className='g33';
+  var w32=document.getElementById('watch32');var box=document.getElementById('frBox');
+  if(w32&&w32.nextSibling)host.insertBefore(el,w32.nextSibling);else host.insertBefore(el,box);}
+ var a=frA33(),ok=a.filter(function(m){return m.data&&m.data.ok;});
+ var online=ok.filter(function(m){return m.data.online;});
+ var self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ var rps=ok.map(function(m){return m.data.rp||0;}).sort(function(x,y){return x-y;});
+ var avg=rps.length?Math.round(rps.reduce(function(x,y){return x+y;},0)/rps.length):0;
+ var med=rps.length?rps[Math.floor(rps.length/2)]:0;
+ var mx=rps.length?rps[rps.length-1]:0,mn=rps.length?rps[0]:0;
+ var selfPct=self&&rps.length?Math.round(rps.filter(function(r){return r<(self.data.rp||0);}).length/rps.length*100):null;
+ var BANDS=[['ブロンズ',0,3000],['シルバー',3000,5400],['ゴールド',5400,8200],['プラチナ',8200,11400],['ダイヤ',11400,15000],['マスター',15000,999999]];
+ var bandRows=BANDS.map(function(b){var n=ok.filter(function(m){var r=m.data.rp||0;return r>=b[1]&&r<b[2];}).length;
+  var pct=ok.length?Math.round(n/ok.length*100):0;
+  return '<tr><td>'+b[0]+'</td><td>'+n+'人</td><td><div class="bar" role="img" aria-label="'+b[0]+' '+pct+'%"><i style="width:'+pct+'%"></i></div></td><td>'+pct+'%</td></tr>';}).join('');
+ /* 誘い優先度 */
+ var hidden=LS.get('apex33hidden',[]);
+ var invite=ok.filter(function(m){return m.data.online&&hidden.indexOf(nm33(m))<0;}).map(function(m){
+  var sc=50,reasons=['オンライン中'];
+  if(self&&Math.abs((m.data.rp||0)-(self.data.rp||0))<=1500){sc+=30;reasons.push('同帯に近い');}
+  var g=gain33(m);if(g!=null&&g>0){sc+=15;reasons.push('週間+'+g+'RP');}
+  if(m.pin){sc+=10;reasons.push('ピン留め');}
+  if(m.tag){sc+=5;reasons.push(E(m.tag));}
+  return {m:m,sc:sc,reasons:reasons};}).sort(function(x,y){return y.sc-x.sc;}).slice(0,5);
+ /* タグ統計 */
+ var tagMap={};ok.forEach(function(m){var t=m.tag||'未分類';if(!tagMap[t])tagMap[t]={n:0,rp:0,on:0,mx:0};
+  tagMap[t].n++;tagMap[t].rp+=m.data.rp||0;if(m.data.online)tagMap[t].on++;tagMap[t].mx=Math.max(tagMap[t].mx,m.data.rp||0);});
+ var tagRows=Object.keys(tagMap).map(function(t){var x=tagMap[t];
+  return '<tr><td>'+E(t)+'</td><td>'+x.n+'人</td><td>平均 '+Math.round(x.rp/x.n).toLocaleString()+'RP</td><td>最高 '+x.mx.toLocaleString()+'RP</td><td>オンライン '+x.on+'人</td></tr>';}).join('');
+ /* データ健全性 */
+ var names={},dup=0;a.forEach(function(m){var n=nm33(m).toLowerCase();if(names[n])dup++;names[n]=1;});
+ var noTag=a.filter(function(m){return !m.tag;}).length;
+ var noMemo=a.filter(function(m){return !m.memo;}).length;
+ var stale=ok.filter(function(m){var h=Array.isArray(m.hist)?m.hist:[];return h.length<2;}).length;
+ /* 活動ヒートマップ28日 */
+ var dayCount={};ok.forEach(function(m){(Array.isArray(m.hist)?m.hist:[]).forEach(function(h){
+  var d=h.d?String(h.d).slice(0,10):(h.t?new Date(h.t).toISOString().slice(0,10):'');if(d)dayCount[d]=(dayCount[d]||0)+1;});});
+ var heat='',activeDays=0,busiest='',busyN=0;
+ for(var i=27;i>=0;i--){var dt=new Date(Date.now()-i*86400000),key=dt.toISOString().slice(0,10),n=dayCount[key]||0;
+  if(n>0){activeDays++;if(n>busyN){busyN=n;busiest=key;}}
+  heat+='<span class="'+(n>0?'on':'')+'" title="'+key+' '+n+'件">'+dt.getDate()+'</span>';}
+ var sessions=LS.get('apex33sessions',[]),rivals=LS.get('apex33rivals',[]),anniv=LS.get('apex33anniv',[]);
+ var sTotal=sessions.reduce(function(x,r){return x+r.rp;},0),sMatches=sessions.reduce(function(x,r){return x+r.m;},0),
+     sWins=sessions.reduce(function(x,r){return x+r.w;},0);
+ var wins=rivals.filter(function(r){return r.r==='win';}).length;
+ var goal=LS.get('apex33goal',{cur:self?(self.data.rp||0):0,tgt:11400,per:100});
+ var today=new Date().toISOString().slice(0,10);
+ el.innerHTML='<h3>📈 ウォッチ分布＆記録ノート</h3>'
+ +'<div id="g33watchSum" class="mini">登録 '+a.length+'人 ／ 取得OK '+ok.length+'人 ／ オンライン '+online.length+'人（'+(ok.length?Math.round(online.length/ok.length*100):0)+'%）'
+ +' ／ 平均 '+avg.toLocaleString()+'RP ／ 中央値 '+med.toLocaleString()+'RP ／ 最高 '+mx.toLocaleString()+'RP ／ 最低 '+mn.toLocaleString()+'RP'
+ +(self?' ／ 自分は登録者内で上位 '+(100-selfPct)+'%（平均との差 '+(((self.data.rp||0)-avg)>=0?'+':'')+((self.data.rp||0)-avg).toLocaleString()+'RP）':'')+'</div>'
+ +'<h4>🏅 ランク帯分布（登録者内）</h4>'+(ok.length?'<table>'+bandRows+'</table>':'<div class="mini">取得OKの登録者がいると分布が出ます。</div>')
+ +'<h4>📩 今誘うならこの順（オンライン×同帯×勢い）</h4>'
+ +(invite.length?invite.map(function(x){return '<div class="row"><b>'+E(nm33(x.m))+'</b><span class="mini">優先度 '+x.sc+' ／ '+x.reasons.join('・')+'</span>'
+   +'<button class="chip" onclick="g33InviteCopy('+Q(nm33(x.m))+')">誘い文コピー</button>'
+   +'<button class="chip" onclick="g33Hide('+Q(nm33(x.m))+')">この枠から隠す</button></div>';}).join('')
+   :'<div class="mini">オンライン中の登録者がいません。更新してから確認してください。</div>')
+ +(hidden.length?'<div class="row"><span class="mini">非表示中 '+hidden.length+'人</span><button class="chip" onclick="g33UnhideAll()">全員戻す</button></div>':'')
+ +'<h4>🏷 タグ別サマリー</h4>'+(tagRows?'<table>'+tagRows+'</table>':'<div class="mini">タグ付き登録者がいると集計が出ます。</div>')
+ +'<h4>🗓 活動ヒートマップ（直近28日）</h4><div class="heat" role="img" aria-label="直近28日の活動">'+heat+'</div>'
+ +'<div class="mini">記録のある日 '+activeDays+'日'+(busiest?' ／ 最も記録が多い日 '+busiest+'（'+busyN+'件）':'')+'（RP履歴ベース・端末内）</div>'
+ +'<h4>🎮 セッション記録</h4><div class="row">'
+ +'<input type="date" id="g33sDate" value="'+today+'" aria-label="日付">'
+ +'<label class="mini">RP増減 <input type="number" id="g33sRp" value="0" style="width:80px"></label>'
+ +'<label class="mini">試合数 <input type="number" id="g33sM" value="0" style="width:64px"></label>'
+ +'<label class="mini">優勝 <input type="number" id="g33sW" value="0" style="width:56px"></label>'
+ +'<button class="chip" onclick="g33SessionAdd()">記録する</button><button class="chip" onclick="g33SessionCopy()">コピー</button></div>'
+ +'<div class="mini">累計 RP'+(sTotal>=0?'+':'')+sTotal+' ／ '+sMatches+'試合 ／ 優勝'+sWins+'回'+(sMatches?' ／ 優勝率 '+Math.round(sWins/sMatches*100)+'%':'')+(sessions.length?' ／ 1回平均 RP'+Math.round(sTotal/sessions.length):'')+'</div>'
+ +sessions.slice(0,5).map(function(r,i){return '<div class="row"><span class="mini">'+E(r.d)+' RP'+(r.rp>=0?'+':'')+r.rp+' / '+r.m+'試合 / 優勝'+r.w+'</span><button class="chip" onclick="g33SessionDel('+i+')">削除</button></div>';}).join('')
+ +'<h4>⚔ ライバル対戦メモ</h4><div class="row"><input type="text" id="g33rName" placeholder="相手の名前" aria-label="ライバル名">'
+ +'<select id="g33rRes" aria-label="結果"><option value="win">勝ち</option><option value="lose">負け</option><option value="draw">引き分け</option></select>'
+ +'<button class="chip" onclick="g33RivalAdd()">記録する</button></div>'
+ +'<div class="mini">'+rivals.length+'戦 ／ 勝ち '+wins+'（勝率 '+(rivals.length?Math.round(wins/rivals.length*100):0)+'%）</div>'
+ +rivals.slice(0,5).map(function(r,i){return '<div class="row"><span class="mini">'+E(r.d)+' vs '+E(r.n)+'：'+(r.r==='win'?'勝ち':r.r==='lose'?'負け':'引き分け')+'</span><button class="chip" onclick="g33RivalDel('+i+')">削除</button></div>';}).join('')
+ +'<h4>🎯 RP目標シミュレーター</h4><div class="row">'
+ +'<label class="mini">現在 <input type="number" id="g33gCur" value="'+goal.cur+'" style="width:90px">RP</label>'
+ +'<label class="mini">目標 <input type="number" id="g33gTgt" value="'+goal.tgt+'" style="width:90px">RP</label>'
+ +'<label class="mini">1日 <input type="number" id="g33gPer" value="'+goal.per+'" style="width:70px">RP</label>'
+ +'<button class="chip" onclick="g33Goal()">計算</button><button class="chip" onclick="g33GoalCopy()">コピー</button></div>'
+ +'<div class="mini" id="g33goalOut" aria-live="polite"></div>'
+ +'<h4>🎂 記念日カウントダウン</h4><div class="row"><input type="text" id="g33aName" placeholder="名前・記念日" aria-label="記念日名">'
+ +'<input type="date" id="g33aDate" aria-label="記念日"><button class="chip" onclick="g33AnnivAdd()">追加</button></div>'
+ +anniv.map(function(x,i){var diff=Math.ceil((new Date(x.d+'T00:00:00')-new Date(today+'T00:00:00'))/86400000);
+   return '<div class="row"><span class="mini">'+E(x.n)+'（'+E(x.d)+'）'+(diff>0?' あと'+diff+'日':diff===0?' 今日！':' '+(-diff)+'日経過')+'</span><button class="chip" onclick="g33AnnivDel('+i+')">削除</button></div>';}).join('')
+ +'<h4>🩺 リスト健全性</h4><div class="mini">重複候補 '+dup+'件 ／ タグなし '+noTag+'人 ／ メモなし '+noMemo+'人 ／ RP履歴が薄い人 '+stale+'人（取得OK内）</div>'
+ +'<div class="row"><button class="chip" onclick="g33WatchCsv()">CSV書き出し</button><button class="chip" onclick="g33WatchJson()">JSON書き出し</button>'
+ +'<button class="chip" onclick="g33WatchCopy()">要約コピー</button><button class="chip" onclick="g33WatchShare()">要約シェア</button></div>';
+}
+
+/* --- マウント --- */
+function wrap33(name,fn){var orig=window[name];if(typeof orig!=='function'||orig.__g33)return;
+ var f=function(){var r=orig.apply(this,arguments);try{fn();}catch(e){}return r;};f.__g33=true;window[name]=f;}
+function init33(){
+ wrap33('renderShop',renderShop33);wrap33('frRender',renderWatch33);
+ try{var home=document.getElementById('home');
+  if(home&&!document.getElementById('home33')){var d=document.createElement('section');d.id='home33';d.className='g33';
+   d.innerHTML='<h3>🎨 カテゴリヒーロー＆ウォッチ分布</h3><div class="mini">ショップはカテゴリ別ヒーローと高速カタログ、欲しいものフォルダ。ウォッチはランク帯分布と「今誘うならこの順」が使えます（PR含む）。</div>'
+   +'<div class="row"><button class="chip" onclick="open_(\'shop\')">🛒 カタログを見る</button><button class="chip" onclick="open_(\'frank\')">📈 分布を見る</button></div>';
+   home.appendChild(d);}}catch(e){}
+ try{var q=new URLSearchParams(location.search);
+  if(q.get('v')==='shop')setTimeout(renderShop33,900);
+  if(q.get('v')==='frank')setTimeout(renderWatch33,900);}catch(e){}
+}
+document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String(e.key||'').toLowerCase();
+ if(k==='g'){e.preventDefault();if(typeof open_==='function')open_('shop');bump('key_catalog');}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init33);else init33();
+setTimeout(init33,1600);
 })();
 </script>
 </body>
