@@ -408,11 +408,6 @@
 .teamscore{font-family:'Chakra Petch';font-size:26px;font-weight:700;color:var(--cy);text-align:right;line-height:1}
 .teamscore span{display:block;font-size:9px;color:var(--sub)}
 .minitoast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--cy);color:var(--text);padding:10px 16px;border-radius:999px;font-size:12.5px;z-index:9000;max-width:80%;text-align:center;transition:opacity .4s}
-.lncard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px}
-.lncardh{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:14px;line-height:1.4}
-.lntag{flex:none;font-size:10px;font-weight:800;color:var(--cy);border:1px solid var(--cy);border-radius:6px;padding:2px 7px}
-.lnno{flex:none;font-family:'Chakra Petch';font-weight:700;color:var(--warn);width:22px;text-align:center}
-.lncardd{font-size:12.5px;line-height:1.8;color:var(--sub)}
 .setcard{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
 .setcard.safe{border-color:var(--ok);background:rgba(34,227,160,.06)}
 .setsafe{font-size:12.5px;line-height:1.9;color:var(--text)}
@@ -429,10 +424,6 @@
 .setbtns .btn{flex:1}
 .setok{margin-top:10px;font-size:12px;color:var(--ok);line-height:1.6}
 .seterr{margin-top:10px;font-size:12px;color:var(--down);line-height:1.6}
-.lncardd{font-size:12.5px;line-height:1.8;color:var(--sub)}
-.roadlv{font-family:'Chakra Petch';font-size:14px;color:var(--cy);margin-bottom:9px}
-.roadul{margin:0;padding-left:18px}
-.roadul li{font-size:12.5px;line-height:1.9;color:var(--text)}
 .minitoast.out{opacity:0}
 .ttabs{display:flex;gap:8px;margin-bottom:12px}
 .ttab{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--sub);border-radius:11px;padding:10px;font-size:13px;cursor:pointer}
@@ -814,16 +805,16 @@
 #v-job.locked .jobsoon .jstitle{font-family:Georgia,'Times New Roman',serif;font-size:21px;color:#fff;letter-spacing:.06em;margin-top:4px}
 #v-job.locked .jobsoon .jssub{font-size:13px;letter-spacing:.34em;text-indent:.34em;color:#ff9a3d;font-weight:700}
 #v-job.locked .jobsoon .jsnote{font-size:12px;color:#bda788;line-height:1.7;margin-top:6px}
-/* ===== 情報系4画面メゾン化（update/siteupd/links/learn / GOLD VAULT） 2026-06-11 ===== */
-#v-update,#v-siteupd,#v-links,#v-learn{--g0:#d4af6a;--g1:#f0d9a8;--gc:#ece0c8;--gl:rgba(206,170,104,.34);--gl2:rgba(206,170,104,.16);--gtx:#f3ebda;--gsub:#bda788;--gdim:#7d6c4e}
-#v-update>.back,#v-siteupd>.back,#v-links>.back,#v-learn>.back{border-color:var(--gl2);color:var(--gsub)}
+/* ===== 情報系3画面メゾン化（update/siteupd/links / GOLD VAULT） 2026-06-11 ===== */
+#v-update,#v-siteupd,#v-links{--g0:#d4af6a;--g1:#f0d9a8;--gc:#ece0c8;--gl:rgba(206,170,104,.34);--gl2:rgba(206,170,104,.16);--gtx:#f3ebda;--gsub:#bda788;--gdim:#7d6c4e}
+#v-update>.back,#v-siteupd>.back,#v-links>.back{border-color:var(--gl2);color:var(--gsub)}
 /* 共通ヘッダー（scrhead） */
-#v-update .caption,#v-siteupd .caption,#v-links .caption,#v-learn .caption{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:18px 2px 6px}
-#v-update .caption h2,#v-siteupd .caption h2,#v-links .caption h2,#v-learn .caption h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:.04em;margin-top:9px;line-height:1.5}
-#v-update .caption .d,#v-siteupd .caption .d,#v-links .caption .d,#v-learn .caption .d{font-size:10.5px;color:var(--gsub);margin-top:8px;letter-spacing:.04em}
-#v-update .caption::before,#v-siteupd .caption::before,#v-links .caption::before,#v-learn .caption::before{font-family:Georgia,'Times New Roman',serif;font-size:8.5px;letter-spacing:.3em;text-indent:.3em;color:var(--g0);font-weight:700}
-#v-update .caption::before{content:'UPDATES'}#v-siteupd .caption::before{content:'UPDATE LOG'}#v-links .caption::before{content:'USEFUL SITES'}#v-learn .caption::before{content:'THE GUIDE'}
-#v-update .caption::after,#v-siteupd .caption::after,#v-links .caption::after,#v-learn .caption::after{content:'\25C6';display:block;width:210px;margin:12px auto 14px;text-align:center;color:var(--g0);font-size:7px;line-height:1;background:linear-gradient(90deg,transparent,var(--gl)) 0 center/80px 1px no-repeat,linear-gradient(90deg,var(--gl),transparent) 100% center/80px 1px no-repeat}
+#v-update .caption,#v-siteupd .caption,#v-links .caption{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:18px 2px 6px}
+#v-update .caption h2,#v-siteupd .caption h2,#v-links .caption h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:.04em;margin-top:9px;line-height:1.5}
+#v-update .caption .d,#v-siteupd .caption .d,#v-links .caption .d{font-size:10.5px;color:var(--gsub);margin-top:8px;letter-spacing:.04em}
+#v-update .caption::before,#v-siteupd .caption::before,#v-links .caption::before{font-family:Georgia,'Times New Roman',serif;font-size:8.5px;letter-spacing:.3em;text-indent:.3em;color:var(--g0);font-weight:700}
+#v-update .caption::before{content:'UPDATES'}#v-siteupd .caption::before{content:'UPDATE LOG'}#v-links .caption::before{content:'USEFUL SITES'}
+#v-update .caption::after,#v-siteupd .caption::after,#v-links .caption::after{content:'\25C6';display:block;width:210px;margin:12px auto 14px;text-align:center;color:var(--g0);font-size:7px;line-height:1;background:linear-gradient(90deg,transparent,var(--gl)) 0 center/80px 1px no-repeat,linear-gradient(90deg,var(--gl),transparent) 100% center/80px 1px no-repeat}
 /* update（リンク行・額装） */
 #v-update .updrow{background:linear-gradient(160deg,#241a10,#160f08);border:1px solid var(--gl);border-radius:3px;color:var(--gtx);position:relative;overflow:hidden}
 #v-update .updrow::before{content:'';position:absolute;inset:4px;border:1px solid var(--gl2);pointer-events:none;z-index:1}
@@ -856,20 +847,20 @@
 #v-links .lcname{color:#fff}
 #v-links .lcdesc{color:var(--gsub)}
 #v-links .lgo{color:var(--g0)}
-/* learn（タブ・ガイドカード） */
-#v-learn .ttabs button{background:#1f1610;border:1px solid var(--gl2);color:var(--gsub)}
-#v-learn .ttabs button.on{border-color:var(--g0);color:var(--g0)}
-#v-learn .lncard{background:linear-gradient(160deg,#241a10,#160f08);border:1px solid var(--gl);border-radius:3px;position:relative;overflow:hidden}
-#v-learn .lncard::before{content:'';position:absolute;inset:4px;border:1px solid var(--gl2);pointer-events:none;z-index:1}
-#v-learn .lncard .lncardh,#v-learn .lncard .lncardd{position:relative;z-index:2}
-#v-learn .lncardh{color:#fff}
-#v-learn .lncardd{color:var(--gsub)}
-#v-learn .lntag{color:var(--g0);border-color:var(--gl)}
-/* THE VAULT 拡張（情報系4画面） */
-#v-update .updrow::after,#v-siteupd .surow::after,#v-links .lherocard::after,#v-links .lcard::after,#v-learn .lncard::after{content:'';position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(100deg,transparent,rgba(240,217,168,.4),transparent);z-index:1;pointer-events:none;animation:vltShine 6.5s ease-in-out infinite}
-#v-update .updrow:nth-child(3n)::after,#v-links .lcard:nth-child(3n)::after,#v-learn .lncard:nth-child(3n)::after{animation-delay:1.6s}
-#v-update .updrow:active,#v-siteupd .surow:active,#v-links .lherocard:active,#v-links .lcard:active,#v-links .lfchip:active,#v-learn .lncard:active,#v-learn .ttabs button:active{animation:vltGlow .5s ease}
-.vltopen .updrow,.vltopen .surow,.vltopen .lherocard,.vltopen .lcard,.vltopen .lncard{animation:vltIn .5s ease both}
+
+
+
+
+
+
+
+
+
+/* THE VAULT 拡張（情報系3画面） */
+#v-update .updrow::after,#v-siteupd .surow::after,#v-links .lherocard::after,#v-links .lcard::after{content:'';position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(100deg,transparent,rgba(240,217,168,.4),transparent);z-index:1;pointer-events:none;animation:vltShine 6.5s ease-in-out infinite}
+#v-update .updrow:nth-child(3n)::after,#v-links .lcard:nth-child(3n)::after{animation-delay:1.6s}
+#v-update .updrow:active,#v-siteupd .surow:active,#v-links .lherocard:active,#v-links .lcard:active,#v-links .lfchip:active{animation:vltGlow .5s ease}
+.vltopen .updrow,.vltopen .surow,.vltopen .lherocard,.vltopen .lcard{animation:vltIn .5s ease both}
 /* ===== ツール・生成系5画面メゾン化（tools/gen/repcard/card/mypage / GOLD VAULT） 2026-06-11 ===== */
 #v-tools,#v-gen,#v-repcard,#v-card,#v-mypage{--g0:#d4af6a;--g1:#f0d9a8;--gc:#ece0c8;--gl:rgba(206,170,104,.34);--gl2:rgba(206,170,104,.16);--gtx:#f3ebda;--gsub:#bda788;--gdim:#7d6c4e}
 #v-tools>.back,#v-gen>.back,#v-repcard>.back,#v-card>.back,#v-mypage>.back{border-color:var(--gl2);color:var(--gsub)}
@@ -1004,8 +995,8 @@
 #v-shop .shoptabs button.on,#v-shop .schip.on{border-color:var(--g0);color:var(--g0)}
 /* ===== reduce motion：VAULTの常時シャイン＆出現を停止（既存演出と挙動を統一） ===== */
 @media (prefers-reduced-motion:reduce){
- #v-diag .dchip::after,#v-pred .po::after,#v-find .ptop::after,#v-find .stat::after,#v-find .rankcard::after,#v-srv .srvverd::after,#v-srv .banner::after,#v-srv .histbar .hc::after,#v-srv .stile::after,#v-job .jb-merit::after,#home .tile::after,#v-update .updrow::after,#v-siteupd .surow::after,#v-links .lherocard::after,#v-links .lcard::after,#v-learn .lncard::after,#v-tools .seacard::after,#v-gen .gencard::after,#v-mypage .mpc::after{animation:none!important}
- .vltopen .dchip,.vltopen .phero,.vltopen .po,.vltopen .ptop,.vltopen .stat,.vltopen .rankcard,.vltopen .hud,.vltopen .srvverd,.vltopen .banner,.vltopen .histbar .hc,.vltopen .stile,.vltopen .jb-job,.vltopen .jb-merit,.vltopen .jb-pain,.vltopen .jb-titem,.vltopen .tile,.vltopen .updrow,.vltopen .surow,.vltopen .lherocard,.vltopen .lcard,.vltopen .lncard,.vltopen .seacard,.vltopen .gencard,.vltopen .mpc,.vltopen .qtoday,.vltopen .rcout,.vltopen .ranklegend{animation:none!important}
+ #v-diag .dchip::after,#v-pred .po::after,#v-find .ptop::after,#v-find .stat::after,#v-find .rankcard::after,#v-srv .srvverd::after,#v-srv .banner::after,#v-srv .histbar .hc::after,#v-srv .stile::after,#v-job .jb-merit::after,#home .tile::after,#v-update .updrow::after,#v-siteupd .surow::after,#v-links .lherocard::after,#v-links .lcard::after,
+ .vltopen .dchip,.vltopen .phero,.vltopen .po,.vltopen .ptop,.vltopen .stat,.vltopen .rankcard,.vltopen .hud,.vltopen .srvverd,.vltopen .banner,.vltopen .histbar .hc,.vltopen .stile,.vltopen .jb-job,.vltopen .jb-merit,.vltopen .jb-pain,.vltopen .jb-titem,.vltopen .tile,.vltopen .updrow,.vltopen .surow,.vltopen .lherocard,.vltopen .lcard,.vltopen .seacard,.vltopen .gencard,.vltopen .mpc,.vltopen .qtoday,.vltopen .rcout,.vltopen .ranklegend{animation:none!important}
  #home .tile.firetile::before,#home .tile.firetile::after,#home .tile.firetile .b2,#home .tile.firetile .fedge{animation:none!important}
  .lgmodal.on,.lgbox,.lgbox .lgedge{animation:none!important}
  #home .tile.firetile::after,#home .tile.firetile .b2{opacity:0}
@@ -2424,7 +2415,6 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
       <div class="tile" data-feat="gen" style="--g:#ff7a3d" onclick="open_('gen')"><span class="lv">NEW</span><div class="ic">🎲</div><div><div class="nm">ジェネレーター</div><div class="ds">言い訳・やめます・あるある</div></div></div>
       <div class="tile" data-feat="repcard" style="--g:#ffd23d" onclick="open_('repcard')"><span class="lv">NEW</span><div class="ic">📋</div><div><div class="nm">Apex通信簿</div><div class="ds">総合レポート画像を生成</div></div></div>
       <div class="tile" data-feat="tools" style="--g:#39c6ff" onclick="open_('tools')"><span class="lv">NEW</span><div class="ic">🛠️</div><div><div class="nm">便利ツール</div><div class="ds">シーズン残り・感度変換</div></div></div>
-      <div class="tile" data-feat="learn" style="--g:#22e3a0" onclick="open_('learn')"><span class="lv">NEW</span><div class="ic">📚</div><div><div class="nm">上達ガイド</div><div class="ds">コンボ集・ミス改善・ロードマップ</div></div></div>
       <div class="tile" data-feat="links" style="--g:#5dd0ff" onclick="open_('links')"><span class="lv">NEW</span><div class="ic">🔗</div><div><div class="nm">他有益サイト</div><div class="ds">Apex便利サイト50選</div></div></div>
       <div class="tile" data-feat="shop" style="--g:#ffb02e" onclick="open_('shop')"><div class="ic">🛒</div><div><div class="nm" data-i18n="tile_shop_n">商品紹介</div><div class="ds" data-i18n="tile_shop_d">使用デバイス紹介</div></div></div>
       <div class="tile" data-feat="job" style="--g:#ffd23d" onclick="open_('job')"><span class="lv">NEW</span><div class="ic">💸</div><div><div class="nm">仕事探し</div><div class="ds">課金代は自分で稼ぐ</div></div></div>
@@ -2440,18 +2430,10 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     <section class="seofaq" aria-label="Apex 激やばツールについて・よくある質問">
 <h2>Apex 激やばツールとは｜よくある質問</h2>
 <p class="seointro">APEX激やばツールは、<b>Apex Legends</b>の今シーズンの<b>プレデターボーダー（到達RP）</b>、<b>サーバーの障害・稼働状況</b>、現在の<b>マップローテ</b>、<b>戦績検索・戦闘力採点</b>、推し・フレンドの<b>プレイヤーウォッチ</b>、186種の<b>診断</b>を、すべて無料・登録不要でまとめた非公式ファンツールです。</p>
-<details><summary>今シーズンのApexプレデターボーダー（到達RP）は何点？</summary><div class="seoa"><a href="?v=pred" onclick="open_('pred');return false;">プレデターボーダー</a>ページで、現在の到達RPをリアルタイム表示。PC・PS・Xbox・Switchのプラットフォーム別ボーダーと、マスター＋プレデターの人数も確認できます。取得時刻も併記しています。</div></details>
-<details><summary>Apexのサーバーは今落ちてる？障害情報を知りたい</summary><div class="seoa"><a href="?v=srv" onclick="open_('srv');return false;">サーバー状態</a>ページで、Apex Legendsの稼働状況・障害をリアルタイム確認。ログイン・認証など根幹サービスが赤なら障害中、緑なら正常です。自分の回線との切り分け方も案内します。</div></details>
-<details><summary>現在のマップローテ・次のマップ・残り時間は？</summary><div class="seoa"><a href="?v=map" onclick="open_('map');return false;">マップ</a>ページで、現在のマップと次のマップ、切り替わりまでの残り時間がわかります。</div></details>
-<details><summary>推し・フレンドの今のランクやオンライン状況を見るには？</summary><div class="seoa"><a href="?v=frank" onclick="open_('frank');return false;">プレイヤーウォッチ</a>に登録すると、相手の現在ランク・RP・今オンラインかが一目でわかります。登録した全員のRP急上昇ランキングも表示します。</div></details>
-<details><summary>自分の戦績や戦闘力を調べられますか？</summary><div class="seoa"><a href="?v=find" onclick="open_('find');return false;">戦績検索</a>でプレイヤー名とプラットフォームを入力すると、レベル・RP・KD・平均ダメージなどから戦闘力を自動採点します。</div></details>
-<details><summary>ランクが上がらない・同じ帯で停滞しています</summary><div class="seoa">ホームの「ランクが上がらない人へ」から<a href="?v=diag" onclick="open_('diag');return false;">伸び悩み診断・ランク沼り度・強さ診断（激辛）</a>で停滞タイプを特定できます（各約1分・無料）。味方依存・対面・ムーブなど、止まっている原因を1つに絞るための入口です。</div></details>
-<details><summary>診断結果をフレンドと比べられますか？</summary><div class="seoa">結果画面の「結果リンクをコピー」やシェアで送ると、フレンドが開いた画面にあなたの結果が表示されます。フレンド自身も同じ診断をやっていれば「あなた vs フレンド」の比較と相性も出ます。<a href="?v=mypage" onclick="open_('mypage');return false;">マイページ</a>の履歴から👥ボタンで比較リンクを送ることもできます。</div></details>
-<details><summary>怒らない人・エンジョイ勢と募集したい</summary><div class="seoa">文字数カウンタ付きでX投稿にもそのまま使えます。</div></details>
-<details><summary>VCなし・聞き専でも役割に入りたい</summary><div class="seoa">募集チップに「VC聞き専OK」「ピン多めで連携します」を追加。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>IGL希望・サポート寄りで募集したい</summary><div class="seoa">募集チップに「IGL希望」「サポート寄り」「アタッカー寄り」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>スキャン・移動キャラが使えることを伝えたい</summary><div class="seoa">募集チップに「スキャンキャラ使えます」「移動キャラ使えます」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>デバイス選びのチェックポイントが知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに買う前のチェックを追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>ソロ募集・野良と回すコツが知りたい</summary><div class="seoa">募集チップに「ソロ多め」「野良歓迎」などを追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>ピン多め・無言でも回せる募集がしたい</summary><div class="seoa">募集チップに「ピン多めでOK」「無言OK」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>順位重視・安置ムーブで募集したい</summary><div class="seoa">募集チップに「順位重視」「安置ムーブ」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>ソロ向けデバイスのチェックポイントが知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドにソロ向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>連敗した日でも募集で回したい</summary><div class="seoa">募集チップに「連敗リセット中」「まったり回したい」などを追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>集中が切れにくい環境のチェックポイントが知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに集中・疲れにくさの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>固定メンバーを探したい</summary><div class="seoa">募集ひとことチップに「固定メンバー探し」「毎日21時から」などを追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>社会人・学生で時間帯が合う人と組みたい</summary><div class="seoa">停滞の原因は診断で特定して、上達ガイドのミス改善と合わせて見直すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>順位重視・キルムーブ練習の募集をしたい</summary><div class="seoa">募集チップに「順位重視」「キルムーブ練習」を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>デバイスが自分に合うか知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに「向いてる人」を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>安置移動でいつも検問に遭う</summary><div class="seoa">移動タイミングとルートの振り返りを。マップ画面で次の安置方向を早めに確認する習慣も効きます。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>深夜・朝活で募集したい</summary><div class="seoa">募集テンプレのひとこと定型チップに「深夜帯です」「朝活です」などを追加しました。タップで募集文に入ります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>同ランク帯の人と組みたい</summary><div class="seoa">募集ひとことチップ「同帯希望です」「昇格まであと少し」を追加。ランク帯と合わせて書くとマッチしやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>デバイスを買う前に注意点を知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、買う前の注意点（接続方式・サイズ・保証など）を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>連敗が止まらない・RPが溶ける</summary><div class="seoa">原因の切り分けは伸び悩み診断・ランク沼り度からどうぞ。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>募集で味方と役割が被る</summary><div class="seoa">募集テンプレの雰囲気・ひとことに「IGLできます」「サポート希望」などを書くと被りにくくなります。定型チップも追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>感度を変えたら当たらなくなった</summary><div class="seoa">直前に変えた感度は射撃訓練場で慣らしてからランクへ。感度変換は便利ツールで計算できます。 <a href="?v=tools" onclick="open_('tools');return false;">こちら</a></div></details> <details><summary>今日のマップで降りる場所を決めたい</summary><div class="seoa">マップ画面で現在・次のマップと残り時間を確認してから降下候補を2つ決めるのがおすすめです。 <a href="?v=map" onclick="open_('map');return false;">こちら</a></div></details> <details><summary>ショップで何を買えばいいか分からない</summary><div class="seoa">ショップ上部にカテゴリ別の選び方ガイドを追加しました。予算チップで金額を絞ってから比べるのがおすすめです。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>診断のお気に入りだけ見たい</summary><div class="seoa">診断ハブの「★ お気に入り」チップで絞り込めます。検索では「停滞」「相性」などの言葉でも引っかかります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>結果を画像でシェアしたい</summary><div class="seoa">人気診断の結果画面から結果カード画像を作れます。一言ラベル入りで、URLもapexサイトへ直接つながります。 <a href="?v=diag" onclick="open_('diag');return false;">こちら</a></div></details> <details><summary>今日何を意識して回せばいいか分からない</summary><div class="seoa">停滞の原因は診断で特定して、上達ガイドのミス改善と合わせて見直すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>量を増やしても疲弊するだけで伸びない</summary><div class="seoa">試合数よりテーマを1つに絞る方が続きます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>初動で即死する日のテーマが欲しい</summary><div class="seoa">悩みに「初動で即死する」を選ぶと、降下と味方の位置をテーマにした文が出ます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>対面で撃ち負ける日のテーマが欲しい</summary><div class="seoa">悩みに「対面で撃ち負ける」を選ぶと、遮蔽を確保してから顔を出すテーマが出ます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>安置移動・検問対策のテーマが欲しい</summary><div class="seoa">悩みに「安置移動で検問に遭う」を選ぶと、早め移動のテーマと募集ひとことが出ます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>連敗で熱くなる日の回し方が知りたい</summary><div class="seoa">悩みに「連敗で熱くなる」を選ぶと、理由の言語化と休憩のテーマが出ます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details>  <details><summary>テーマをフレンドと共有したい</summary><div class="seoa">コピーとXシェアボタンで、テーマ文をそのまま送れます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>短時間しか回せない日の目標の立て方</summary><div class="seoa">使える時間に「30分だけ」を選ぶと、試合数ではなくテーマ意識を成功条件にした文が出ます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>テーマに合うデバイスの選び方が知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、テーマ別の一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>募集しても反応が無い・集まらない</summary><div class="seoa">募集文スコア診断で、ランク帯・人数・VC・時間など足りない要素を確認できます。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>募集文の書き方が分からない</summary><div class="seoa">テンプレで生成した文をそのままスコア診断にかけて、改善版をコピーできます。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>募集文は何点あれば集まりやすい？</summary><div class="seoa">目安として85点以上は要素がそろった状態です。点数より足りない要素を埋めるのが近道です。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>怒らない人と回す募集文にしたい</summary><div class="seoa">雰囲気と歓迎の一言が採点要素に入っています。改善版にも自動で補われます。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>VCなし・聞き専でも募集したい</summary><div class="seoa">VC条件に「聞き専OK・ピン多め」と書くと伝わりやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>募集文の文字数はどのくらいがいい？</summary><div class="seoa">目安は40〜220字です。短すぎると情報不足、長すぎると読まれにくくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>ハッシュタグは付けた方がいい？</summary><div class="seoa">#Apex募集 等のタグがあると見つけてもらいやすくなります。採点要素にも入っています。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>固定メンバー募集の文を良くしたい</summary><div class="seoa">時間（毎日◯時から等）とひとことの具体性を足すと、固定希望に伝わりやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>スコア診断の結果をシェアしたい</summary><div class="seoa">診断後にXシェアボタンで点数をシェアできます。改善版のコピーも可能です。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>VC募集に合うデバイスが知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、募集・VC向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>RPが600付近で止まって上がらない</summary><div class="seoa">停滞の原因は診断で特定して、上達ガイドのミス改善と合わせて見直すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>次のランクまであと何試合か知りたい</summary><div class="seoa">現在のRP・目標RP・1試合の平均収支を入れると、到達までの試合数と日数を逆算します。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>平均収支はどうやって出せばいい？</summary><div class="seoa">直近10試合ほどのRP増減を平均すればOKです。正確でなくても目安になります。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>収支がマイナスで溶け続けている</summary><div class="seoa">量を増やす前に、順位を守る試合を増やして溶ける量を止めるのが先です。判定でも案内します。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>シーズン内に目標へ届くペースが知りたい</summary><div class="seoa">残り日数を入れると、1日あたり・1試合あたりに必要な収支を逆算します。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>シルバー・ゴールドから抜け出せない</summary><div class="seoa">生き残る時間を伸ばして順位ポイントを安定させるのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details>  <details><summary>入力したRPは保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。サーバーには送りません。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>目標RPが分からない</summary><div class="seoa">プレデターボーダーや各ランクの到達RPはトップの表示も参考にしてください。まず次のランク分でOKです。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ランク上げに合うデバイスが知りたい</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、ランク上げ向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>週末しかプレイできないけど上達する？</summary><div class="seoa">停滞の原因は診断で特定して、上達ガイドのミス改善と合わせて見直すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>定期的にプレイできずシルバーで止まる</summary><div class="seoa">量より配分です。重点を1つに絞り、ウォームアップとふりかえりを組み込むのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>1日30分しかできない</summary><div class="seoa">短時間でも配分は作れます。テーマを1つ決めて回す形を生成します。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>復帰勢で感覚が戻らない</summary><div class="seoa">不定期・復帰勢を選ぶと、設定を固定し直す前提の配分になります。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ウォームアップは何分くらい？</summary><div class="seoa">1回の時間の15%目安で自動計算します。間隔が空く人ほど長めがおすすめです。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details>  <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>重点はどう選べばいい？</summary><div class="seoa">一番の悩みに近いものを選んでください。迷ったら「何を直すか分からない」から。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>社会人で平日は無理</summary><div class="seoa">週末だけ・週3〜4日など間隔に合わせた配分を生成します。募集チップもどうぞ。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>短時間勢に合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、短時間勢向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>深夜だけラグいのはなぜ？</summary><div class="seoa">回線混雑かサーバー負荷が候補です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>FPSが安定しない</summary><div class="seoa">熱やバックグラウンド負荷が候補です。冷却と常駐アプリ停止から切り分けましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>敵がワープして見える</summary><div class="seoa">パケットロスが候補です。有線接続とルーター再起動から試すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>pingが跳ね上がる</summary><div class="seoa">Wi-Fiなら有線化を。家族の同時利用時間帯も確認してみてください。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>終盤だけ重くなる</summary><div class="seoa">人数密度とエフェクト負荷が候補です。エフェクト系設定を下げて様子見を。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力遅延が気になる</summary><div class="seoa">無線接続の遅延が候補です。有線で1試合試して差を比べましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>切り分けメモをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ラグい日は募集で伝えた方がいい？</summary><div class="seoa">伝えた方がトラブルが減ります。募集ひとことチップに回線系の定型文を追加しました。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>遅延に効くデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、回線・遅延向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>味方についていけない</summary><div class="seoa">味方2人の少し後ろを定位置に。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>暴言・煽りが怖い</summary><div class="seoa">VCはミュートでOK。怒らない人募集のひとことを添えると合う味方と出会いやすくなります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>初心者だけのモードはある？</summary><div class="seoa">専用モードは限られます。怒らない募集で初心者歓迎の味方を探すのが近道です。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>ゴールド2〜3で停滞する</summary><div class="seoa">合わせ撃ちと早め安置で収支が変わる帯です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ダメージが500未満で最下位ばかり</summary><div class="seoa">中距離で味方と同じ敵を削る役割に徹すると自然に伸びます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>聞き専でも大丈夫？</summary><div class="seoa">ピンと定型チャットで十分伝わります。募集ひとことに「聞き専です」を添えましょう。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>復帰勢で感覚が戻らない</summary><div class="seoa">停滞の原因は診断で特定して、上達ガイドのミス改善と合わせて見直すのが近道です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>初心者向けデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、初心者・復帰勢向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>モチベが上がらない・やめたい</summary><div class="seoa">無理に上げなくてOK。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ゴールド2〜3を行ったり来たり</summary><div class="seoa">一番声が多い停滞です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ソロだとため息ばかり</summary><div class="seoa">怒らない人募集で誰かと回す日を混ぜると消耗が減ります。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>休止と復帰を繰り返す</summary><div class="seoa">復帰初日はカジュアルと訓練場だけ。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>勉強しても対面で勝てない</summary><div class="seoa">知識は1つだけ実戦へ。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>フレンドと予定が合わない</summary><div class="seoa">時間帯の合う人を募集で1人探すのが近道です。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>連敗でイライラして眠れない</summary><div class="seoa">やめ時を先に決め、最後はカジュアルで締めるのがおすすめです。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>モチベ維持に合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、モチベ維持向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>漁夫が多くてRPが溶ける</summary><div class="seoa">戦闘時間を短くするのが第一歩です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ダイヤ帯の漁夫が速すぎる</summary><div class="seoa">戦闘時間の管理が大事です。30秒で決着しない戦闘は引く合図に。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>勝った直後に漁夫が来る</summary><div class="seoa">漁る前に回復と周囲確認。漁りは1人だけ、残りは見張り役に。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>終盤の漁夫で順位が伸びない</summary><div class="seoa">終盤は戦闘より位置。漁夫が来たら次の遮蔽物へ移る判断を。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>蘇生中に漁夫が来て全滅する</summary><div class="seoa">蘇生は遮蔽物の裏で。無理な蘇生は全滅の入口です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>漁夫回避を募集で伝えたい</summary><div class="seoa">募集ひとこと例をプラン生成時に出します。怒らない募集もどうぞ。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>2時間で450RP溶けた</summary><div class="seoa">やめ時を決めるのも大事です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>漁夫回避に合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、漁夫回避向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>味方が安置まで動かない</summary><div class="seoa">早めピンで流れを作るのが第一歩です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ピンを打っても味方が来ない</summary><div class="seoa">ピン＋一言チャットの組み合わせが伝わりやすいです。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>検問されて安置に入れない</summary><div class="seoa">狭い入口を避ける回り道か、早め入りのどちらかを。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>安置の端で漁夫に挟まれる</summary><div class="seoa">少し内側の遮蔽物を先に取るのが安全です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ゴールドで停滞している</summary><div class="seoa">安置ムーブの早さが収支を分けます。プラン生成で場面を絞りましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>安置ムーブを募集で伝えたい</summary><div class="seoa">募集ひとこと例をプラン生成時に出します。怒らない募集もどうぞ。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>終盤の安置で位置が分からない</summary><div class="seoa">次の安置の中心寄りで遮蔽物を確保。移動は短く。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>安置ムーブに合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、安置ムーブ向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>攻める味方についていけない</summary><div class="seoa">味方の少し後ろが定位置です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>誰を撃てばいいか分からない</summary><div class="seoa">味方が撃っている敵＝正解。敵ピンと弾の向きを先に見ましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ダメージが500未満で終わる</summary><div class="seoa">中距離で味方と同じ敵を削る役割に徹すると自然に伸びます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ゴールド2〜3を行ったり来たり</summary><div class="seoa">合わせ撃ちが収支を分ける帯です。プラン生成で場面を絞りましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>プラチナで味方の速度に追いつけない</summary><div class="seoa">ついていく速度と合わせ撃ちが鍵。定位置の決め方を生成します。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>合わせ撃ちを募集で伝えたい</summary><div class="seoa">募集ひとこと例をプラン生成時に出します。怒らない募集もどうぞ。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>格上マッチで何もできない</summary><div class="seoa">「味方と同じ敵に1マガジン」を目標に。小さな成功が残ります。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>合わせ撃ちに合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、合わせ撃ち向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>味方が激戦区に突っ込んで即全滅する</summary><div class="seoa">安全降りピンを早めに。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>降りた瞬間に武器が無くて倒される</summary><div class="seoa">武器スポットの多い建物の端に降り、素手の間は味方の後ろにいましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>被せ降下で初動ファイトに負ける</summary><div class="seoa">敵が近い日は隣のエリアへ移動して漁り直す判断を。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>漁りが遅くて置いていかれる</summary><div class="seoa">武器1つ＋回復1つで移動開始。味方との距離が大事です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>ゴールドで停滞している</summary><div class="seoa">初動死を減らすだけで収支が変わる帯です。プラン生成で場面を絞りましょう。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>初動降下を募集で伝えたい</summary><div class="seoa">募集ひとこと例をプラン生成時に出します。怒らない募集もどうぞ。 <a href="?v=recruit" onclick="open_('recruit');return false;">こちら</a></div></details> <details><summary>プランをシェアしたい</summary><div class="seoa">生成後にXシェアボタンでシェアできます。コピーも可能です。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>入力は保存される？</summary><div class="seoa">端末内（ブラウザ）にだけ保存され、次回開いた時に復元されます。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>昇格まであと少しで初動が怖い</summary><div class="seoa">あと少しの日こそ安全降り＋順位優先がおすすめです。 <a href="?v=learn" onclick="open_('learn');return false;">こちら</a></div></details> <details><summary>初動降下に合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、初動降下向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>診断は何種類？料金や登録は必要？</summary><div class="seoa"><a href="?v=diag" onclick="open_('diag');return false;">診断</a>は立ち回り・強さ・停滞タイプ・募集相性・初動降下など全186種。すべて完全無料・登録不要で楽しめます。</div></details>
+<details><summary>初動降下に合うデバイスは？</summary><div class="seoa">ショップのカテゴリ別選び方ガイドに、初動降下向けの一言を追記しました。 <a href="?v=shop" onclick="open_('shop');return false;">こちら</a></div></details> <details><summary>診断は何種類？料金や登録は必要？</summary><div class="seoa"><a href="?v=diag" onclick="open_('diag');return false;">診断</a>は立ち回り・強さ・停滞タイプ・募集相性・初動降下など全186種。すべて完全無料・登録不要で楽しめます。</div></details>
 </section>
 <div class="ad" id="adHome"></div>
-    <nav aria-label="サイト内リンク" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px"><button class="hubcat" onclick="open_('learn')">📚 上達ガイド</button><button class="hubcat" onclick="open_('diag')">🧪 診断186種</button><button class="hubcat" onclick="open_('shop')">🛒 ショップ</button><button class="hubcat" onclick="open_('recruit')">📋 募集テンプレ</button><button class="hubcat" onclick="open_('recruit')">📊 募集文スコア診断</button><button class="hubcat" onclick="open_('siteupd')">🔔 サイト更新情報</button></nav>
+    <nav aria-label="サイト内リンク" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px"><button class="hubcat" onclick="open_('diag')">🧪 診断186種</button><button class="hubcat" onclick="open_('shop')">🛒 ショップ</button><button class="hubcat" onclick="open_('recruit')">📋 募集テンプレ</button><button class="hubcat" onclick="open_('recruit')">📊 募集文スコア診断</button><button class="hubcat" onclick="open_('siteupd')">🔔 サイト更新情報</button></nav>
     <footer data-i18n-html="footer">データ：<a href="https://apexlegendsstatus.com" target="_blank" rel="noopener">Data from apexlegendsstatus.com</a>（非公式Apex API）。Apex Legends は Electronic Arts / Respawn の商標です。本サイトは非公式のファン制作ツールです。</footer>
   </div>
 
@@ -2790,27 +2772,6 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
     </div>
     <div class="ad adSlot"></div>
   </div>
-  <div class="view" id="v-learn"><button class="back" onclick="home()">← ホーム</button>
-    <div class="caption"><h2>📚 上達ガイド</h2><span class="d">コンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定</span></div>
-    <div class="rctabs">
-      <button class="rctab on" id="lntab_combo" onclick="learnTab('combo')">🔗 コンボ集</button>
-      <button class="rctab" id="lntab_miss" onclick="learnTab('miss')">❌ ミス改善</button>
-      <button class="rctab" id="lntab_road" onclick="learnTab('road')">🗺️ ロードマップ</button>
-      <button class="rctab" id="lntab_watch" onclick="learnTab('watch')">👀 観戦のコツ</button>
-      <button class="rctab" id="lntab_bind" onclick="learnTab('bind')">⌨️ キー配置</button>
-      <button class="rctab" id="lntab_pro" onclick="learnTab('pro')">⚙️ プロ設定</button>
-    </div>
-    <div id="lnPane_combo"><div id="comboBox"></div></div>
-    <div id="lnPane_miss" style="display:none"><div id="missBox"></div></div>
-    <div id="lnPane_road" style="display:none"><div id="roadBox"></div></div>
-    <div id="lnPane_watch" style="display:none"><div id="watchBox"></div></div>
-    <div id="lnPane_bind" style="display:none"><div id="bindBox"></div></div>
-    <div id="lnPane_pro" style="display:none">
-      <div class="note" style="margin-bottom:10px">プロ・有名ストリーマーの感度/DPI/装備/キー配置が見られる外部サイト。参考にどうぞ。</div>
-      <a class="updrow" href="https://prosettings.net/games/apex-legends/" target="_blank" rel="noopener noreferrer"><div class="ur-ic">⚙️</div><div class="ur-tx"><div class="ur-t">ProSettings.net（Apexプロ設定DB）</div><div class="ur-s">プロ・ストリーマーの感度/DPI/装備を網羅</div></div><div class="ur-go">↗</div></a><a class="updrow" href="https://apexlegendsstatus.com/" target="_blank" rel="noopener noreferrer"><div class="ur-ic">⚙️</div><div class="ur-tx"><div class="ur-t">Apex Legends Status</div><div class="ur-s">各種データと設定の参考に</div></div><div class="ur-go">↗</div></a><a class="updrow" href="https://www.ea.com/games/apex-legends/apex-legends/news" target="_blank" rel="noopener noreferrer"><div class="ur-ic">⚙️</div><div class="ur-tx"><div class="ur-t">EA公式ニュース</div><div class="ur-s">公式の最新情報・調整</div></div><div class="ur-go">↗</div></a>
-    </div>
-    <div class="ad adSlot"></div>
-  </div>
   <div class="view" id="v-settings"><button class="back" onclick="home()">← ホーム</button>
     <div class="caption"><h2>⚙️ 設定・データ管理</h2><span class="d">バックアップ・使用量・初期化・アプリ情報</span></div>
     <div id="setBox"></div>
@@ -3091,7 +3052,7 @@ function grandOpen(){
  }catch(e){}
 }
 function home(){try{if(localStorage.getItem('apexSkin')==='simple'&&document.getElementById('simpleApp')){document.documentElement.setAttribute('data-skin','simple');var _sa=document.getElementById('simpleApp');if(_sa)_sa.style.display='block';try{swapThemeColor();}catch(e){}try{updateSkinBtn();}catch(e){}try{sBoot();}catch(e){}window.scrollTo(0,0);return;}}catch(e){}document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$('home').style.display='block';try{fillAdsIn($('home'));}catch(e){}try{homeHealthCheck();}catch(e){}window.scrollTo(0,0);try{botnavUpdate();}catch(e){}try{renderHomeNotice();}catch(e){}try{renderPopular();}catch(e){}try{document.title='Apexプレデターボーダー 今シーズン｜マップ・サーバー状態・戦績・診断 - 激やばツール';}catch(e){}try{seoApply('');}catch(e){}try{pushUrl('');}catch(e){}try{var _h=$('home');if(_h){_h.classList.remove('vltopen');void _h.offsetWidth;_h.classList.add('vltopen');setTimeout(function(){_h.classList.remove('vltopen');},1500);}}catch(e){}try{setTimeout(pwHomeIntroMaybe,500);}catch(e){}try{if(window.svMaybe)svMaybe();}catch(e){}}
-function open_(sec){$('home').style.display='none';document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$('v-'+sec).classList.add('on');window.scrollTo(0,0);try{fillAdsIn($('v-'+sec));}catch(e){}
+function open_(sec){if(!$('v-'+sec))sec='diag';$('home').style.display='none';document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$('v-'+sec).classList.add('on');window.scrollTo(0,0);try{fillAdsIn($('v-'+sec));}catch(e){}
   /* ★どの画面を開いた時も、その日まだ出していなければスペシャルオファーを表示 */
   try{if(window.__soTryShow)setTimeout(window.__soTryShow,500);}catch(e){}
   if(sec==='map'&&!loaded.map){loaded.map=1;loadMap();}
@@ -3108,7 +3069,6 @@ function open_(sec){$('home').style.display='none';document.querySelectorAll('.v
   if(sec==='diag'){document.body.removeAttribute('data-diag-open');var _bb=document.getElementById('diagBack');if(_bb)_bb.style.display='none';var _da=document.getElementById('diagArea');if(_da)_da.innerHTML='';renderHub();}
   if(sec==='repcard'){var qt=$('qtoday');if(qt)qt.innerHTML='💬 今日の名言：'+todayQuote();}
   if(sec==='tools'){toolsTab('season');}
-  if(sec==='learn'){learnTab('combo');}
   if(sec==='settings')renderSettings();
   if(sec==='links')renderLinks();
   if(sec==='frank'){frOpen();}
@@ -3829,24 +3789,14 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'プランメーカー系を廃止して上達ガイドを整理',x:'上達ガイドの生成ツール系タブ（今日の1テーマ／RPプランナー／練習配分／ラグ切り分け／ついていく／モチベ回復／漁夫回避／安置ムーブ／合わせ撃ち／初動降下）を全て廃止しました。上達ガイドはコンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定に絞っています。診断186種・募集文スコア診断・プレイヤー名刺メーカーなど核機能はそのまま使えます。'},
+  {d:'2026-12-12',tag:'kai',f:'',t:'上達ガイドを廃止',x:'上達ガイド（コンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定）と「上手くなるには」系の解説・FAQを全て廃止しました。診断186種・プレイヤーウォッチ・戦績検索・SHOP・募集など核機能はそのまま使えます'},
   {d:'2026-12-12',tag:'new',f:'recruit',t:'募集文スコア診断＆改善メーカーと107項目の改修',x:'募集テンプレに「募集文スコア診断」を追加。自分の募集文を貼ると12要素で100点満点に採点し、足りない要素を補った改善版まで生成（コピー・Xシェア付き）。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに募集・VC向けの一言を追記など107項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'チェック系タブを削除して上達ガイドを整理',x:'FPS改善・試合前チェック・試合後ふりかえり・1週間プラン・役割分担・ソロランク・連敗リセットのチェック系タブを削除し、上達ガイドはコンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定に整理しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'連敗リセットチェックと105項目の改修',x:'上達ガイドに「連敗リセット」タブ（止める基準・離席・原因の言語化・やめ時など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加（連敗リセット中・まったり回したいなど）、ショップ選び方ガイドに集中・疲れにくさの一言を追記など105項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'ソロランク立ち回りチェックと105項目の改修',x:'上達ガイドに「ソロランク」タブ（降下・味方との距離・ピン・安置移動・連敗基準など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加（ソロ多め・野良歓迎・順位重視など）、ショップ選び方ガイドにソロ向けの一言を追記など105項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'パーティー役割分担チェックと105項目の改修',x:'上達ガイドに「役割分担」タブ（IGL・並び・役割被り・フォーカス・蘇生優先など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加（IGL希望・サポート寄り・聞き専など）、ショップ選び方ガイドに買う前チェックを追記、入力欄のaria整備など105項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'1週間ランク上げプランと105項目の改修',x:'上達ガイドに「1週間プラン」タブ（Day1現状把握〜Day7ふりかえり＋毎日・連敗基準・感度固定など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに向いてる人を追記、入力欄・選択欄のaria整備など105項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'試合後ふりかえり12項目と114項目の改修',x:'上達ガイドに「試合後ふりかえり」タブ（負けた原因・初動・安置移動・対面・フォーカス・連敗時の止め基準など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに買う前の注意点、入力欄・選択欄のaria整備など114項目を更新しました'},
-  {d:'2026-12-12',tag:'kai',f:'learn',t:'試合前チェック12項目と105項目の改修',x:'上達ガイドに「試合前チェック」タブ（目標・降下候補・ウォームアップ・連敗時の止め基準など12項目、進捗バー・保存・未チェックコピー付き）を追加。FAQ10問、全体検索・診断検索の同義語30語、募集ひとこと定型チップ10種、ショップのカテゴリ別選び方ガイド、入力欄のaria整備など105項目を更新しました'},
- {d:'2026-12-11',tag:'kai',f:'diag',t:'フレンド比較と今日のおすすめ診断を追加（22項目）',x:'シェアされた診断結果の画面で、自分の結果とフレンドの結果を比べて相性まで表示。マイページ履歴から比較リンク送信・履歴検索・今週の診断数、ホームに日替わり「今日のおすすめ診断」3件、診断ハブにお気に入り絞り込みと「停滞」「相性」等の言葉検索、募集文の文字数カウンタ、ショップの件数表示と検索クリア、FPS未チェック項目コピー、サーバー画面からFPSチェックへの導線など22項目を更新しました'},
- {d:'2026-12-11',tag:'kai',f:'learn',t:'FPS・ラグ改善と検索・導線をまとめて強化（22項目）',x:'ホームからFPS/ラグ改善へ直行、全体検索に「ラグ」「停滞」「怒らない」等の言葉でも引っかかる同義語と全機能を追加、FPSチェックに進捗バー、結果リンクコピーの失敗時フォールバック、キーボード操作対応、PWA（Service Worker）の登録先修正など22項目をまとめて更新しました'},
- {d:'2026-12-11',tag:'kai',f:'learn',t:'FPS改善チェックにラグ・ラバーバンドの切り分けを追加',x:'上達ガイド「FPS改善」の最後に、有線比較・同居人の通信・ルーター再起動・サーバーpingの4項目を追加。巻き戻る／拾えない系のラグが回線側か切り分けられます'},
+  {d:'2026-12-11',tag:'kai',f:'diag',t:'フレンド比較と今日のおすすめ診断を追加（22項目）',x:'シェアされた診断結果の画面で、自分の結果とフレンドの結果を比べて相性まで表示。マイページ履歴から比較リンク送信・履歴検索・今週の診断数、ホームに日替わり「今日のおすすめ診断」3件、診断ハブにお気に入り絞り込みと「停滞」「相性」等の言葉検索、募集文の文字数カウンタ、ショップの件数表示と検索クリア、FPS未チェック項目コピー、サーバー画面からFPSチェックへの導線など22項目を更新しました'},
  {d:'2026-12-11',tag:'kai',f:'diag',t:'強さ診断（激辛）の結果から停滞原因の診断へ進めるように',x:'結果画面の下に「伸び悩み診断」「ランク沼り度」への近道を追加。適正ランクが分かったあと、そのまま止まっている原因の特定に進めます'},
  {d:'2026-12-11',tag:'kai',f:'diag',t:'結果カード画像に一言ラベルが入るようになりました',x:'人気診断3種の「画像つきでシェア」で作られる結果カードに、結果画面の一言ラベル（例：「止まったら死ぬと思ってる人」）も表示。メリット・デメリットもカードに入り、カード下部のURLもapexサイトへ直接つながる表記に直しました'},
  {d:'2026-12-11',tag:'new',f:'shop',t:'ショップの並びと予算フィルタを改善',x:'標準表示がモニターばかりになっていた並びを、コントローラー・アクセサリ・エナドリなどカテゴリ分散に変更。予算チップ（〜¥3,000／〜¥10,000／〜¥30,000）で手が届く価格帯だけにも絞れます'},
  {d:'2026-12-11',tag:'new',f:'diag',t:'人気診断3種の結果に「一言ラベル」を追加',x:'「使うべきキャラ」「絶対に使うな」「強さ診断（激辛）」の結果に、あなたを一言で表すラベル（例：「止まったら死ぬと思ってる人」）を表示。シェア文とフレンドの結果画面にも入ります。強さ診断にも「結果リンクをコピー」を追加しました'},
  {d:'2026-12-11',tag:'new',f:'diag',t:'ホームに「ランクが上がらない人へ」レスキュー枠を追加',x:'ホームから停滞原因を特定する3診断（伸び悩み／ランク沼り度／強さ診断・激辛）へ直接行けるようになりました。人気の「使うべきキャラ」「絶対に使うな」診断の結果には、X以外にも貼れる「結果リンクをコピー」ボタンを追加しています'},
- {d:'2026-12-11',tag:'new',f:'learn',t:'上達ガイドに「FPS改善」チェックリストを追加',x:'「スペックの割にFPSが出ない」時の切り分けを12項目で用意。モニターHz設定・垂直同期・電源プラン・温度・録画負荷など、上から順に潰せるチェック式（進み具合は保存されます）'},
  {d:'2026-12-11',tag:'new',f:'recruit',t:'募集テンプレに「雰囲気」選択を追加',x:'「怒らない人・エンジョイ歓迎」「初心者歓迎」「無言OK・気楽に」「ガチ・指示歓迎」を選ぶだけで募集文に入ります'},
  {d:'2026-12-11',tag:'new',f:'diag',t:'「ランクが上がらない人へ」レスキュー枠＋シーズン31環境メモ',x:'診断一覧の上部に、停滞原因を特定する3診断（伸び悩み／ランク沼り度／強さ診断・激辛）への近道を追加。アップデート情報にはシーズン31「Cipher」の環境メモ（クリプト刷新・12/9武器調整・ダイヤ以上のBAN対策）を掲載し、古いシーズン表記も修正'},
  {d:'2026-06-17',tag:'new',f:'all',t:'新機能「仕事探し」を開放しました',x:'課金代・デバイス代を自分で稼ぐための「仕事探し」を公開。まずは無料で始められる転職・キャリア系を中心に掲載しています（PR・アフィリエイトを含みます。報酬・条件は各リンク先をご確認ください）。'},
@@ -3900,7 +3850,7 @@ var SITEUPD=[
  {d:'2026-06-11',tag:'kai',f:'diag',t:'診断の結果画面も高級メゾン風に',x:'診断結果のゲージ・判定・分析バーをGOLD VAULT世界観に統一。あわせてショップのヘッダーも金額装に（商品カードはプレデター枠のまま）。視差を減らす設定の時は演出を控える対応も追加'},
  {d:'2026-06-11',tag:'kai',f:'',t:'残りの画面も高級メゾン風に統一',x:'募集テンプレ・設定・対決バトル・デバイス選びをGOLD VAULT世界観に統一。タブ・入力・ボタンを金へ。対戦のHP色や商品のプレデター枠など、意味のある色は温存。これで全画面（ショップ除く）のメゾン化が完了'},
  {d:'2026-06-11',tag:'kai',f:'',t:'ツール・生成系の各画面を高級メゾン風に',x:'便利ツール・ジェネレーター・通信簿・名刺メーカー・マイページの入力欄/タブ/結果カードをGOLD VAULT世界観に統一。額装フレーム＋THE VAULT演出を適用'},
- {d:'2026-06-11',tag:'kai',f:'',t:'情報系の各画面を高級メゾン風に',x:'アップデート情報・サイト更新情報・他有益サイト・上達ガイドの各カードをGOLD VAULT世界観に統一。額装フレーム＋THE VAULT演出（シャイン・タップ発光・出現ドローイン）を適用'},
+ {d:'2026-06-11',tag:'kai',f:'',t:'情報系の各画面を高級メゾン風に',x:'アップデート情報・サイト更新情報・他有益サイトの各カードをGOLD VAULT世界観に統一。額装フレーム＋THE VAULT演出（シャイン・タップ発光・出現ドローイン）を適用'},
  {d:'2026-06-11',tag:'kai',f:'',t:'ホームを高級メゾン風に刷新',x:'機能タイルを金の額装に統一し、人気ランキング・検索・お知らせ・下部ナビも金へ。タイルにTHE VAULT演出（シャイン・タップ発光・開いた時のドローイン）を適用'},
  {d:'2026-06-11',tag:'new',f:'',t:'全パネルに高級演出「THE VAULT」を追加',x:'診断・プレデター・戦績検索・マップ・サーバー・仕事探しの各パネルに、光が横切るシャイン＋タップで金色に発光＋画面を開いた瞬間の額縁ドローインを実装。スマホが熱くなりにくい軽量設計'},
  {d:'2026-06-11',tag:'kai',f:'srv',t:'サーバー状態画面を高級メゾン風に',x:'稼働状況をホームと同じGOLD VAULT世界観に統一。判定ボックス・状態タイルを額装フレームに刷新。緑/赤などの状態色は見やすさのため温存'},
@@ -3920,7 +3870,6 @@ var SITEUPD=[
  {d:'2026-06-11',tag:'new',f:'links',t:'他有益サイトまとめを追加',x:'Apexの便利サイト50選（戦績・設定・マップ・攻略・eスポーツ・公式YouTube・配信・ニュース）。タグで絞り込み可。外部リンクは5秒の案内をはさんで遷移'},
  {d:'2026-06-11',tag:'kai',f:'diag',t:'診断一覧を見やすく刷新',x:'各診断に「どんな診断か」の説明文を表示。チップ型の一覧で探しやすく、診断を始めると一覧が隠れて結果が画面トップに出るよう改善（戻るボタンつき）'},
  {d:'2026-06-11',tag:'new',f:'',t:'設定・データ管理を追加',x:'バックアップ（エクスポート/インポート）、データ使用量の表示、履歴の一括削除、全データ初期化、バージョン表示、不具合報告の導線、「データは端末内のみ」の安心表示を新設'},
- {d:'2026-06-11',tag:'new',f:'learn',t:'上達ガイドを追加',x:'アビリティコンボ集・よくあるミス改善・上達ロードマップ・観戦のコツ・キー配置・プロ設定リンクをまとめて新設'},
  {d:'2026-06-11',tag:'new',f:'tools',t:'便利ツールを追加',x:'シーズン終了までの残り日数＆バトルパス1日ノルマ計算、他FPSからの感度変換ツール（eDPI/振り向き対応）'},
  {d:'2026-06-11',tag:'new',f:'recruit',t:'募集機能を大幅強化',x:'コール集（定型文コピー）・フレコ管理・固定パ戦績まとめ・「今プレイ中」ステータス生成をタブで追加'},
  {d:'2026-06-11',tag:'add',f:'shop',t:'商品を30点追加（全85点に）',x:'エナドリ・カップ麺の「その他」タブ新設、マウスパッド・デスク・コントローラー・PS5周辺機器なども追加'},
@@ -5483,10 +5432,10 @@ function globalSearch(v){
  var res=document.getElementById('globalRes');if(!res)return;
  var q=(v||'').trim().toLowerCase();if(!q){res.innerHTML='';res.classList.remove('on');return;}
  var hits=[];
- var feats=[['map','🗺️','マップ','現在/次のマップ','安置 ローテ'],['pred','👑','プレデター','到達RPボーダー','プレデター rp ボーダー'],['srv','📡','サーバー状態','障害・稼働','鯖落ち 落ちてる 障害 ラグ ping サーバー'],['find','🔍','スタッツ検索','戦績＆戦闘力採点','戦績 kd 検索'],['frank','👥','プレイヤーウォッチ','推し・フレンドのランク','フレンド 推し オンライン'],['diag','🧪','診断・あそび','186種の診断','連敗リセット ソロランク 役割分担 1週間プラン 停滞 上がらない 沼 キャラ 相性 比べる フレンド 今日のおすすめ お気に入り 連敗 原因 適正ランク 負け癖 立ち回り 安置 漁夫 反省 週間プラン 練習 習慣 目標設定 役割 味方 チーム 相性 パーティー ソロ 野良 孤独 ひとり 一人 連敗 メンタル ティルト 焦り 取り返したい テーマ 目標 行動目標 今日やること 意識 募集相性 雰囲気 相性診断 フレンド募集 固定メンバー RP 収支 昇格 溶ける ペース 復帰勢 ラグ FPS ついていけない 暴言 初心者 モチベ やめたい ため息 漁夫 横槍 安置 検問 フォーカス 激戦区'],['learn','📚','上達ガイド','コンボ集・ミス改善・ロードマップ','fps ラグ 巻き戻る 設定 感度 上達 試合前 連敗 初動 ウォームアップ 降下 目標 役割 VC マイク 射撃訓練場 止める基準 ふりかえり 反省 振り返り 負けた理由 次の試合 週間 1週間 プラン 練習メニュー 毎日 習慣 役割分担 IGL オーダー フォーカス 味方依存 ソロランク ソロ 野良 立ち回り 順位 連敗リセット 連敗 ティルト メンタル やめ時 目標設定 行動目標 募集文 書き方 反応が無い 集まらない 改善 RP 収支 あと何試合 ペース 逆算 目標RP 週末だけ 不定期 復帰勢 ウォームアップ 時間配分 FPS改善 ping 遅延 カクつく ワープ 置いていかれる 暴言が怖い 初心者 復帰勢 やめたい ため息 停滞 疲れた 続けるか迷う 横槍 漁夫対策 引く判断 遮蔽物 安置 検問 ピン無視 早め安置 ローテーション フォーカス 同じ敵 ダメージ出ない 攻める味方 援護射撃 激戦区 安全降り 被せ降下 初動死 降下候補'],['recruit','📋','募集テンプレ','募集文作成・スコア診断','募集 連敗リセット中 ソロ多め IGL希望 固定メンバー 怒らない エンジョイ フレンド 文字数 テンプレ 定型 ひとこと IGL サポート 初心者 無言 深夜 朝活 週末 ランク帯 同帯 固定メンバー 社会人 学生 復帰勢 毎日21時 IGL希望 サポート アタッカー 聞き専 ピン多め ソロ多め 野良歓迎 無言OK 順位重視 連敗リセット中 まったり 休憩挟む 怒らない 短時間 テーマ決めてます 行動目標1つ 今日の目標 意識して回します 練習テーマ 募集文スコア スコア診断 添削 集まらない 反応ない 昇格 収支 あと何試合 溶ける 週末だけ 復帰勢 短時間 ラグ FPS ping 遅延 ついていけない 置いていかれる 暴言 モチベ やめたい 漁夫 初動降下'],['shop','🛒','ショップ','ゲーミングデバイス','デバイス 買う 予算 選び方 ガイド 向いてる人 チェックポイント ソロ向け 集中 疲れにくい テーマ 目標 募集 VC マイク ランク 収支 コントローラー モニター ヘッドセット'],['gear','🧰','デバイス選び','予算別＆ガイド','マウス キーボード ヘッドセット'],['tools','🛠️','便利ツール','シーズン残り・感度変換','感度変換 シーズン'],['gen','🎲','ジェネレーター','言い訳・やめます・あるある','言い訳 あるある'],['repcard','📋','Apex通信簿','総合レポート画像','通信簿 レポート'],['card','🏷️','名刺メーカー','戦績カード画像','名刺 カード'],['battle','⚔️','対決バトル','戦闘力で自動対決','対決 バトル'],['update','🆕','アップデート情報','公式パッチノート集','パッチ 環境 シーズン'],['links','🔗','他有益サイト','Apex便利サイト50選','サイト リンク'],['survey','📊','アンケート結果','みんなの環境・デバイス傾向','アンケート 環境'],['job','💸','仕事探し','課金代は自分で稼ぐ','仕事 バイト'],['mypage','📊','マイページ','履歴＆記録','履歴 記録'],['settings','⚙️','設定・データ管理','バックアップ・初期化','設定 バックアップ'],['siteupd','🔔','更新情報','新機能・修正','更新 新機能']];
+ var feats=[['map','🗺️','マップ','現在/次のマップ','安置 ローテ'],['pred','👑','プレデター','到達RPボーダー','プレデター rp ボーダー'],['srv','📡','サーバー状態','障害・稼働','鯖落ち 落ちてる 障害 ラグ ping サーバー'],['find','🔍','スタッツ検索','戦績＆戦闘力採点','戦績 kd 検索'],['frank','👥','プレイヤーウォッチ','推し・フレンドのランク','フレンド 推し オンライン'],['diag','🧪','診断・あそび','186種の診断','連敗リセット ソロランク 役割分担 1週間プラン 停滞 上がらない 沼 キャラ 相性 比べる フレンド 今日のおすすめ お気に入り 連敗 原因 適正ランク 負け癖 立ち回り 安置 漁夫 反省 週間プラン 練習 習慣 目標設定 役割 味方 チーム 相性 パーティー ソロ 野良 孤独 ひとり 一人 連敗 メンタル ティルト 焦り 取り返したい テーマ 目標 行動目標 今日やること 意識 募集相性 雰囲気 相性診断 フレンド募集 固定メンバー RP 収支 昇格 溶ける ペース 復帰勢 ラグ FPS ついていけない 暴言 初心者 モチベ やめたい ため息 漁夫 横槍 安置 検問 フォーカス 激戦区'],['recruit','📋','募集テンプレ','募集文作成・スコア診断','募集 連敗リセット中 ソロ多め IGL希望 固定メンバー 怒らない エンジョイ フレンド 文字数 テンプレ 定型 ひとこと IGL サポート 初心者 無言 深夜 朝活 週末 ランク帯 同帯 固定メンバー 社会人 学生 復帰勢 毎日21時 IGL希望 サポート アタッカー 聞き専 ピン多め ソロ多め 野良歓迎 無言OK 順位重視 連敗リセット中 まったり 休憩挟む 怒らない 短時間 テーマ決めてます 行動目標1つ 今日の目標 意識して回します 練習テーマ 募集文スコア スコア診断 添削 集まらない 反応ない 昇格 収支 あと何試合 溶ける 週末だけ 復帰勢 短時間 ラグ FPS ping 遅延 ついていけない 置いていかれる 暴言 モチベ やめたい 漁夫 初動降下'],['shop','🛒','ショップ','ゲーミングデバイス','デバイス 買う 予算 選び方 ガイド 向いてる人 チェックポイント ソロ向け 集中 疲れにくい テーマ 目標 募集 VC マイク ランク 収支 コントローラー モニター ヘッドセット'],['gear','🧰','デバイス選び','予算別＆ガイド','マウス キーボード ヘッドセット'],['tools','🛠️','便利ツール','シーズン残り・感度変換','感度変換 シーズン'],['gen','🎲','ジェネレーター','言い訳・やめます・あるある','言い訳 あるある'],['repcard','📋','Apex通信簿','総合レポート画像','通信簿 レポート'],['card','🏷️','名刺メーカー','戦績カード画像','名刺 カード'],['battle','⚔️','対決バトル','戦闘力で自動対決','対決 バトル'],['update','🆕','アップデート情報','公式パッチノート集','パッチ 環境 シーズン'],['links','🔗','他有益サイト','Apex便利サイト50選','サイト リンク'],['survey','📊','アンケート結果','みんなの環境・デバイス傾向','アンケート 環境'],['job','💸','仕事探し','課金代は自分で稼ぐ','仕事 バイト'],['mypage','📊','マイページ','履歴＆記録','履歴 記録'],['settings','⚙️','設定・データ管理','バックアップ・初期化','設定 バックアップ'],['siteupd','🔔','更新情報','新機能・修正','更新 新機能']];
  feats.forEach(function(ff){if(ff[2].toLowerCase().indexOf(q)>=0||ff[3].toLowerCase().indexOf(q)>=0||(ff[4]||'').indexOf(q)>=0)hits.push('<div class="gres" onclick="globalGo(\''+ff[0]+'\')"><span>'+ff[1]+'</span><div><b>'+ff[2]+'</b><small>'+ff[3]+'</small></div></div>');});
  try{for(var c in DIAGREG){var d=DIAGREG[c];if(String(d.n).toLowerCase().indexOf(q)>=0||String(d.cat).indexOf(q)>=0){hits.push('<div class="gres" onclick="globalGoDiag(\''+c+'\')"><span>'+d.e+'</span><div><b>'+esc(d.n)+'</b><small>診断 ・ '+d.cat+'</small></div></div>');}}}catch(e){}
- res.innerHTML=hits.length?hits.slice(0,12).join(''):'<div class="gres none">該当なし。人気の入口はこちら（停滞診断・サーバー状態・診断186種）</div><div class="gres" onclick="globalGo(\'learn\')"><span>🖥️</span><div><b>上達ガイド</b><small>コンボ集・ミス改善</small></div></div><div class="gres" onclick="globalGo(\'diag\')"><span>🛟</span><div><b>ランク停滞の原因診断</b><small>診断186種</small></div></div><div class="gres" onclick="globalGo(\'srv\')"><span>📡</span><div><b>サーバー状態</b><small>障害・稼働</small></div></div>';
+ res.innerHTML=hits.length?hits.slice(0,12).join(''):'<div class="gres none">該当なし。人気の入口はこちら（停滞診断・サーバー状態・診断186種）</div><div class="gres" onclick="globalGo(\'diag\')"><span>🛟</span><div><b>ランク停滞の原因診断</b><small>診断186種</small></div></div><div class="gres" onclick="globalGo(\'srv\')"><span>📡</span><div><b>サーバー状態</b><small>障害・稼働</small></div></div>';
  res.classList.add('on');
 }
 function globalGo(sec){var r=document.getElementById('globalRes');if(r){r.innerHTML='';r.classList.remove('on');}var q=document.getElementById('globalq');if(q)q.value='';open_(sec);}
@@ -6443,14 +6392,7 @@ var TUT_DATA={
   {em:'🔁',t:'感度変換タブ',ps:[{type:'st',n:'1',h:'<b>「🎯感度変換」</b>で、<b>変換元のゲーム</b>（VALORANT/CS2/OW2）を選ぶ。'},{type:'st',n:'2',h:'<b>DPI</b>と<b>ゲーム内感度</b>を入力。'}]},
   {em:'✅',t:'Apex感度が出る',ps:[{type:'co',h:'入力すると<b>Apex用の感度</b>へ自動換算。他ゲーの手の感覚をそのまま移行できる。'}]}
  ]},
- learn:{pages:[
-  {em:'📚',t:'これは何？',ps:[{type:'co',h:'上達のための情報を<b>6カテゴリ</b>に整理。コンボ・ミス改善・ロードマップ・観戦・キー配置・プロ設定。'}]},
-  {em:'🔗',t:'コンボ集',ps:[{type:'st',n:'1',h:'<b>🔗コンボ集</b>で、レジェンドのスキル連携や強ムーブを確認。'}]},
-  {em:'❌',t:'ミス改善 / ロードマップ',ps:[{type:'st',n:'1',h:'<b>❌ミス改善</b>＝よくあるミスと直し方。'},{type:'st',n:'2',h:'<b>🗺️ロードマップ</b>＝何から練習すべきかの順番。'}]},
-  {em:'👀',t:'観戦のコツ',ps:[{type:'st',n:'1',h:'<b>👀観戦のコツ</b>で、上手い人の動きから学ぶ見方を解説。'}]},
-  {em:'⌨️',t:'キー配置',ps:[{type:'st',n:'1',h:'<b>⌨️キー配置</b>で、おすすめのバインド設定を確認。'}]},
-  {em:'⚙️',t:'プロ設定',ps:[{type:'st',n:'1',h:'<b>⚙️プロ設定</b>は、プロ・配信者の感度/装備が見られる<b>外部サイト</b>へのリンク集。'}]}
- ]},
+ 
  links:{pages:[
   {em:'🔗',t:'これは何？',ps:[{type:'co',h:'Apexに役立つ<b>外部サイト50選</b>をまとめたリンク集。'}]},
   {em:'👆',t:'探す',ps:[{type:'st',n:'1',h:'リストから目的のサイトをタップ→<b>外部サイト</b>が開く。'}]},
@@ -6502,83 +6444,6 @@ function statusGen(){
 }
 function statusPost(){var v=$('stOut')?$('stOut').value:'';if(!v){statusGen();v=$('stOut').value;}openX('https://twitter.com/intent/tweet?text='+encodeURIComponent(v));}
 function statusCopy(){var v=$('stOut')?$('stOut').value:'';if(v){try{navigator.clipboard.writeText(v).then(function(){toast2('コピーした！');});}catch(e){}}}
-
-/* ===== 上達コンテンツ（v-learn） ===== */
-function learnTab(t){
- ['combo','pro','miss','road','watch','bind'].forEach(function(k){var p=$('lnPane_'+k);if(p)p.style.display=(k===t)?'block':'none';var b=document.getElementById('lntab_'+k);if(b)b.classList.toggle('on',k===t);});
- if(t==='combo')renderCombo();if(t==='miss')renderMiss();if(t==='road')renderRoad();if(t==='watch')renderWatch();if(t==='bind')renderBind();
-}
-
-
-
-
-
-
-
-
-/* アビリティ組み合わせコンボ集 */
-var COMBOS=[
- {t:'アッシュ＋誰か（凸構成）',d:'アッシュのアルティでスナップ→裏取り。フラッガーが先行、後続2人が射線で詰める。退路を断ってから一気に。',tag:'凸'},
- {t:'ブラッドハウンド＋ベンチ（索敵→詰め）',d:'BHのスキャンで位置確定→アルティで機動力UP→ヴァンテージ/スナイパーで先に削る。情報優位を作ってから交戦。',tag:'索敵'},
- {t:'ジブラルタル＋ライフライン（鉄壁の蘇生）',d:'ジブのドームで安全地帯→ライフラインのドローン蘇生。被弾を抑えつつ人数有利を即回復。終盤の籠もりに最強。',tag:'守り'},
- {t:'コースティック＋ワットソン（エリア封鎖）',d:'狭所をコースティックのガス＋ワットソンのフェンスで封鎖。建物防衛で無類の強さ。最終安置の籠もりに。',tag:'守り'},
- {t:'ホライゾン＋誰か（高所制圧）',d:'リフトで一気に高所→アルティで敵をまとめて吸引→チームで集中砲火。高所有利を瞬時に作る。',tag:'攻め'},
- {t:'シア＋アッシュ（情報＋追撃）',d:'シアのハートビートで居場所把握→アッシュのスナップで奇襲。逃げる敵をアッシュのアルティで追撃。',tag:'索敵'},
- {t:'オクタン＋パスファインダー（超機動）',d:'ジャンプパッド＋ジップで広範囲を高速移動。漁夫・撤退・ローテが段違いに速くなる。機動戦向け。',tag:'機動'},
- {t:'カタリスト＋ワットソン（要塞化）',d:'カタリストのドアで入口封鎖＋ワットソンで索敵＆防衛。終盤の建物キープが鉄壁に。',tag:'守り'}
-];
-function renderCombo(){var box=$('comboBox');if(!box)return;box.innerHTML=COMBOS.map(function(c){return '<div class="lncard"><div class="lncardh"><span class="lntag">'+esc(c.tag)+'</span><b>'+esc(c.t)+'</b></div><div class="lncardd">'+esc(c.d)+'</div></div>';}).join('');}
-/* プロ設定まとめリンク */
-var PROLINKS=[
- {n:'ProSettings.net（Apexプロ設定DB）',u:'https://prosettings.net/games/apex-legends/',d:'プロ・ストリーマーの感度/DPI/装備を網羅。'},
- {n:'ApexLegendsStatus（プロ設定）',u:'https://apexlegendsstatus.com/',d:'各種データと設定の参考に。'},
- {n:'EA公式：設定ガイド',u:'https://www.ea.com/games/apex-legends/apex-legends/news',d:'公式の最新情報・調整。'}
-];
-/* よくあるミス＆改善 */
-var MISTAKES=[
- {m:'体力満タンじゃないのに凸る',f:'交戦前は必ず回復。満タン＝交戦許可証だと思おう。'},
- {m:'味方と離れて単独行動',f:'常に射線が通る30m圏内をキープ。1v3を作らない。'},
- {m:'漁夫を考えず長く戦う',f:'交戦は30秒で畳む意識。長引くほど漁夫リスク増。'},
- {m:'安置収縮ギリギリまで漁る',f:'収縮アナウンスで即移動。回復は歩きながら。'},
- {m:'高所・有利ポジを取らない',f:'交戦前に「上を取れるか」を確認する癖を。'},
- {m:'ピンを使わない',f:'敵・物資・移動先は全部ピン。VC無くても連携できる。'},
- {m:'デスの原因を振り返らない',f:'1日1回「なぜ死んだか」を言語化。同じ負けを減らす。'},
- {m:'感度をコロコロ変える',f:'1つに固定して体に覚えさせる。変えるなら1週間は我慢。'},
- {m:'リロードのタイミングが雑',f:'遮蔽に隠れた瞬間にリロード。撃ち合い中の弾切れを防ぐ。'},
- {m:'回復・グレを抱え込む',f:'終盤に使えないなら宝の持ち腐れ。中盤から積極的に使う。'}
-];
-function renderMiss(){var box=$('missBox');if(!box)return;box.innerHTML=MISTAKES.map(function(m,i){return '<div class="lncard"><div class="lncardh"><span class="lnno">'+(i+1)+'</span><b>❌ '+esc(m.m)+'</b></div><div class="lncardd">✅ '+esc(m.f)+'</div></div>';}).join('');}
-/* 上達ロードマップ */
-var ROADMAP=[
- {lv:'🌱 初心者（〜ブロンズ）',items:['操作とレジェンドの能力を覚える','まず生き残る（順位ポイント重視）','ピンの使い方を覚える','1〜2キャラに絞って練習']},
- {lv:'🔰 初級（シルバー〜ゴールド）',items:['射撃訓練場で1日5分エイム練習','安置と高所を意識した立ち回り','味方と一緒に動く（孤立しない）','デスの振り返りを始める']},
- {lv:'⚔️ 中級（プラチナ）',items:['交戦の入り/引きの判断を磨く','漁夫のタイミングを覚える','武器2種を安定して扱う','ローテ（安置の回し方）を理解']},
- {lv:'💎 上級（ダイヤ）',items:['IGL的な状況判断（チーム全体を見る）','キャラコン・ムーブの習得','パーティでの役割分担を固める','メタ・パッチを追って最適化']},
- {lv:'🏆 最上位（マスター〜）',items:['競技シーンの動きを研究','勝てる位置取りの徹底','メンタル管理と試合数の最適化','固定パで連携を極める']}
-];
-function renderRoad(){var box=$('roadBox');if(!box)return;box.innerHTML=ROADMAP.map(function(r){return '<div class="lncard"><div class="roadlv">'+esc(r.lv)+'</div><ul class="roadul">'+r.items.map(function(it){return '<li>'+esc(it)+'</li>';}).join('')+'</ul></div>';}).join('');}
-/* 観戦から学ぶガイド */
-var WATCHPTS=[
- 'デス後の観戦は最高の教材。即抜けせず、上手い味方のムーブを見る。',
- 'エイムより「ポジショニング」を見る。なぜそこに立つのか。',
- '交戦の入り方：どの距離で、どのタイミングで撃ち始めるか。',
- '引き際：不利を悟って下がる判断のスピード。',
- '漁夫の入り方：いつ、どの角度から入るか。',
- 'リロード・回復のタイミング（遮蔽との連動）。',
- '物資管理：何を拾い、何を捨てるか。',
- 'ピン・コール：どんな情報を、どのタイミングで共有するか。'
-];
-function renderWatch(){var box=$('watchBox');if(!box)return;box.innerHTML='<div class="note" style="margin-bottom:10px">死んでからが勉強時間。観戦中にこの8点を意識すると、見るだけで上手くなる。</div>'+WATCHPTS.map(function(w,i){return '<div class="lncard"><div class="lncardh"><span class="lnno">'+(i+1)+'</span><b>'+esc(w)+'</b></div></div>';}).join('');}
-/* キーバインド/ボタン配置の参考 */
-var BINDS=[
- {n:'ジャンプ：マウスホイール（スクロール）',d:'多くのプロが採用。壁ジャンプ・タップストレイフがしやすくなる。'},
- {n:'しゃがみ：マウスサイドボタン or Ctrl長押し→トグル併用',d:'戦闘中のしゃがみ撃ちを安定させる。トグルとホールドは好みで。'},
- {n:'インタラクト（拾う）とリロードを別キーに',d:'同じキーだと暴発の元。リロードはR、拾いはEなど分ける。'},
- {n:'アルティ：QとEに振り分け（戦術/アルティ）',d:'押し間違い防止。戦術をQ、アルティをZ/Xなど離す人も。'},
- {n:'ヒールアイテムを個別キー割り当て',d:'メニューを開かず即回復。注射器・バッテリーを別キーに。'},
- {n:'パッド勢：バンパージャンパー＋背面ボタン推奨',d:'右スティックから親指を離さずジャンプ。背面ボタンがあると尚良い。'}
-];
-function renderBind(){var box=$('bindBox');if(!box)return;box.innerHTML='<div class="note" style="margin-bottom:10px">プロ・上位勢に多い設定の参考。最終的には自分の手に合うものを。</div>'+BINDS.map(function(b){return '<div class="lncard"><div class="lncardh"><b>'+esc(b.n)+'</b></div><div class="lncardd">'+esc(b.d)+'</div></div>';}).join('')+'<div class="note" style="margin-top:10px">具体的なプロの設定値は「プロ設定」タブのリンク先で確認できる。</div>';}
 
 /* ===== 設定・データ管理（v-settings） ===== */
 var APP_VERSION='2.6.0';
@@ -6816,7 +6681,6 @@ var SEO_TITLES={
  diag:'Apex 診断・あそび 186種｜エペ診断 激やばツール',
  shop:'Apex プロ使用デバイス・おすすめギア紹介｜激やばツール',
  gear:'Apex デバイス選び 予算別おすすめ｜激やばツール',
- learn:'Apex 上達ガイド・設定・立ち回り｜激やばツール',
  daiko:'Apex 代行・同行 業者リスト｜激やばツール（自己責任・推奨しません）'
 };
 var SEO_DEFAULT_TITLE='Apexプレデターボーダー今シーズン｜サーバー状態・マップ・戦績・診断186種 - 激やばツール';
@@ -6829,7 +6693,6 @@ var SEO_DESC={
  diag:'立ち回り・強さ・キャンパー度・煽り耐性など、全186種のApex診断・あそびを無料で。結果はそのままXでシェアできます。',
  shop:'Apexのプロ使用デバイス・おすすめゲーミングギアを価格つきで紹介。',
  gear:'Apex向けのデバイスを予算別におすすめ。初心者の最初の一台から本格構成まで。',
- learn:'Apexの上達ガイド・おすすめ設定・立ち回りのコツをまとめて解説。',
  daiko:'Apexの代行・同行サービスの業者リスト。イイネ/バッド評価つき。※規約違反でBANの恐れがあり推奨しません。利用は自己責任で。'
 };
 var BASE_URL='https://mexastarted.github.io/apex/';
@@ -6854,7 +6717,7 @@ window.addEventListener('popstate',function(e){try{_fromPop=true;var v=(e&&e.sta
 function pushUrl(sec){if(_fromPop)return;try{var u=sec?(location.pathname+'?v='+sec):location.pathname.split('?')[0];history.pushState({v:sec||'home'},'',u);}catch(e){}}
 /* ===== 人気の機能ランキング（実データ起点＋ローカル加算） ===== */
 /* 解析の実測view数を初期値に。使われてる順。 */
-var POP_BASE={diag:61,pred:33,find:28,map:23,srv:17,battle:6,shop:13,gear:4,recruit:3,repcard:2,gen:1,learn:1,tools:1,mypage:5};
+var POP_BASE={diag:61,pred:33,find:28,map:23,srv:17,battle:6,shop:13,gear:4,recruit:3,repcard:2,gen:1,tools:1,mypage:5};
 var POP_META={
  diag:{ic:'🧪',nm:'診断・あそび',ds:'みんなが一番遊んでる',g:'#c062ff'},
  pred:{ic:'👑',nm:'プレデターボーダー',ds:'今シーズンの到達RP',g:'#ff4d3d'},
@@ -7404,7 +7267,7 @@ function catIcon(c){c=String(c||"").toLowerCase();var M=[["マウスパッド","
 function shopImgErr(im){var d=im.parentNode;if(d){d.className='pthumb ph';d.textContent=im.getAttribute('data-emoji')||'🛒';}}
 
 /* SHOPカテゴリ選び方ガイド 2026-12-12 */
-var SHOPGUIDE={'コントローラー':'背面ボタン・スティックの硬さで選ぶ。まずは予算内で握り心地重視。注意：対応機種（PC/PS/Xbox）と有線・無線の接続方式を購入前に確認。向いてる人：背面ボタンでジャンプ・しゃがみを分けたい人。チェック：接続方式と対応機種。ソロでも背面ボタンで操作を分けやすい。連敗中でも操作ミスが減る。今日のテーマが対面なら背面ボタンが効く。募集で役割を宣言する日も操作が安定する。収支を守る日は誤操作を減らすのが効く。短時間勢ほど1試合の質が大事。入力遅延の少ない有線接続も確認を。初心者はまず握りやすさ優先で。疲れにくさはモチベ維持にも効く。素早い方向転換は漁夫回避にも。安置ムーブの切り返しにも。合わせ撃ちの追いエイムにも。初動の振り向きにも','モニター':'Hzと応答速度、サイズは24〜27型が定番。FPSチェックのHz設定も忘れずに。注意：ケーブルと端子（HDMI/DP）の対応Hzを確認。向いてる人：FPSを活かして索敵・対面を速くしたい人。チェック：サイズと設置場所。ソロの索敵・対面の速さに効く。見やすさは集中の持続にも効く。索敵テーマの日はHz設定も確認。味方のピンも見落としにくくなる。検問回避の判断も速くなる。週末だけ勢の慣らしも短く済む。復帰勢は慣れた形が安心。モチベが戻るまで買い替えは様子見でも。漁夫回避はまず判断から。安置ムーブも判断の積み重ね。合わせ撃ちも判断の積み重ね。初動降下も判断の積み重ね','マウス':'重さと持ち方（つまみ/かぶせ）で選ぶ。DPIは感度変換ツールで合わせを。注意：センサー性能より形が合うかを優先。向いてる人：手首エイム・腕エイムで持ち方を固めたい人。チェック：重さとセンサー位置。ソロの1vs1でエイムが安定する。手の疲れが少ない重さかも見る。対面テーマの日は感度を固定して回す。固定メンバーと回す日も同じ設定で。感度を固定すると収支も安定しやすい。間隔が空いても感覚が戻りやすい。遅延が気になる日は有線で切り分けを。ついていく不安は視認性でも減らせる。見やすさはため息も減らす。漁夫の接近にも気づきやすい。安置の端の見張りにも。合わせ撃ちの敵位置把握にも。降下中の敵位置把握にも','ヘッドセット':'足音の聞き取りやすさとマイク品質。VC募集する人はマイク重視。注意：接続端子とマイクの有無を確認。向いてる人：VC募集で声かけを増やしたい人。チェック：接続端子とマイク性能。野良VCでも声が伝わりやすい。長時間でも耳が痛くなりにくいか確認。連携テーマの日はマイク品質が効く。VC募集では声の聞き取りやすさが大事。連携ミスによる溶けを減らせる。短い時間でも連携の質を上げられる。音の遅延は有線イヤホンで切り分けを。味方の足音が聞こえると置いていかれにくい。聞き取りやすさは疲労感にも。漁夫の足音を聞き取るのにも。検問の気配察知にも。味方の初弾を聞き取るのにも。初動の足音把握にも','イヤホン':'軽さと装着感。長時間は疲れにくさで選ぶ。注意：遅延が気になる人は有線か低遅延モデルを。向いてる人：長時間でも耳が疲れにくい環境にしたい人。チェック：遅延とバッテリー。長時間ソロでも耳が疲れにくい。連敗の日ほど疲れにくさが効く。足音テーマなら定位の良さも見る。聞き専でも情報共有に貢献できる。足音で先に引く判断が順位を守る。復帰勢の判断ミスも減らせる。音だけ遅れる症状の切り分けにも。暴言が怖い人はミュートしやすさも確認を。気楽に回せる環境づくりにも。引く判断の声かけもしやすい。安置ピンの共有にも。狙う順番の声かけにも。降下候補の声かけにも','マウスパッド':'滑りと止めのバランス。サイズは振り向き幅に合わせて。注意：デスクの奥行きに収まるサイズか確認。向いてる人：ローセンシで大きく振る人。チェック：滑りと止まりのバランス。ソロの振り向きが安定する。滑りが一定だと焦っても崩れにくい。振り向きテーマの日に安定感が出る。募集でアタッカー寄りを名乗る日にも。キルを1つ増やす収支改善に。限られた試合数で結果を出しやすい。撃ち合いで止まる症状は負荷切り分けから。合わせ撃ちの安定にも効く。停滞期の小さな改善の積み重ねに。漁夫回避の反復練習にも。安置ローテの反復にも。合わせ撃ちの反復にも。初動降下の反復にも','キーボード':'ラピッドトリガー有無と打鍵感。キー配置タブも参考に。注意：日本語配列か英語配列かを確認。向いてる人：キャラコン・キー配置を詰めたい人。チェック：スイッチの重さと配列。キャラコンで逃げ切れる場面が増える。指の疲れが少ない重さかも見る。キャラコンテーマならキー配置も合わせて。IGL・サポートの役割宣言と相性がいい。ウルトの出し遅れを減らせる。ウォームアップの反復にも向く。入力遅延の切り分けは有線接続で。初心者の反復練習にも向く。短時間でも続けやすい感触を。戦闘を短く切り上げる感覚にも。早め移動の判断にも。フォーカスの判断にも。被せ回避の判断にも','デスク':'奥行きと高さ調整。モニターアームと合わせると姿勢が安定。注意：搬入経路と天板の耐荷重を確認。向いてる人：モニターアームで姿勢を安定させたい人。チェック：天板の厚さと耐荷重。姿勢が安定すると長時間ソロでも崩れにくい。集中の土台になる。長時間テーマの日は姿勢から整える。固定メンバーで長く回す日ほど効く。疲労による収支悪化を防げる。週末に長く回す日ほど効く。熱によるFPS低下の対策にも。長時間でも味方についていく集中を守れる。熱対策はモチベ維持にも。終盤の集中を守るのにも。終盤安置の位置取りにも。終盤の射線管理にも。初動の射線管理にも','周辺機器':'ケーブル・充電・収納など地味に効く小物から。注意：規格（USB-C等）が手持ち機器と合うか確認。向いてる人：ケーブル周りの地味なストレスを減らしたい人。チェック：長さと端子の形。地味なストレスが減ると集中が続く。連敗中のイライラ要因を1つ消す。テーマに集中できる環境づくりに。VCのノイズ要因を減らすのも連携の一部。集中が切れる試合を減らせる。短時間の集中力を守れる。深夜ラグの日は無理せず切り分けメモを。まったり募集の日にも。疲れた日の回し方にも合わせやすい。順位守りの日にも。安置早めムーブの日にも。合わせ撃ち練習の日にも。初動降下練習の日にも','その他':'まずは予算チップで絞って、カテゴリ分散の並びから気になる物を。注意：価格と在庫はリンク先で最新を確認。向いてる人：まず予算内で環境を整えたい人。チェック：対応機種と保証。まず予算内で環境を整えるのが先。疲れにくい環境はメンタルにも効く。募集文スコアの不足を見てから買う'};
+var SHOPGUIDE={'コントローラー':'背面ボタン・スティックの硬さで選ぶ。まずは予算内で握り心地重視。注意：対応機種（PC/PS/Xbox）と有線・無線の接続方式を購入前に確認。向いてる人：背面ボタンでジャンプ・しゃがみを分けたい人。チェック：接続方式と対応機種。ソロでも背面ボタンで操作を分けやすい。連敗中でも操作ミスが減る。今日のテーマが対面なら背面ボタンが効く。募集で役割を宣言する日も操作が安定する。収支を守る日は誤操作を減らすのが効く。短時間勢ほど1試合の質が大事。入力遅延の少ない有線接続も確認を。初心者はまず握りやすさ優先で。疲れにくさはモチベ維持にも効く。素早い方向転換は漁夫回避にも。安置ムーブの切り返しにも。合わせ撃ちの追いエイムにも。初動の振り向きにも','モニター':'Hzと応答速度、サイズは24〜27型が定番。FPSチェックのHz設定も忘れずに。注意：ケーブルと端子（HDMI/DP）の対応Hzを確認。向いてる人：FPSを活かして索敵・対面を速くしたい人。チェック：サイズと設置場所。ソロの索敵・対面の速さに効く。見やすさは集中の持続にも効く。索敵テーマの日はHz設定も確認。味方のピンも見落としにくくなる。検問回避の判断も速くなる。週末だけ勢の慣らしも短く済む。復帰勢は慣れた形が安心。モチベが戻るまで買い替えは様子見でも。漁夫回避はまず判断から。安置ムーブも判断の積み重ね。合わせ撃ちも判断の積み重ね。初動降下も判断の積み重ね','マウス':'重さと持ち方（つまみ/かぶせ）で選ぶ。DPIは感度変換ツールで合わせを。注意：センサー性能より形が合うかを優先。向いてる人：手首エイム・腕エイムで持ち方を固めたい人。チェック：重さとセンサー位置。ソロの1vs1でエイムが安定する。手の疲れが少ない重さかも見る。対面テーマの日は感度を固定して回す。固定メンバーと回す日も同じ設定で。感度を固定すると収支も安定しやすい。間隔が空いても感覚が戻りやすい。遅延が気になる日は有線で切り分けを。ついていく不安は視認性でも減らせる。見やすさはため息も減らす。漁夫の接近にも気づきやすい。安置の端の見張りにも。合わせ撃ちの敵位置把握にも。降下中の敵位置把握にも','ヘッドセット':'足音の聞き取りやすさとマイク品質。VC募集する人はマイク重視。注意：接続端子とマイクの有無を確認。向いてる人：VC募集で声かけを増やしたい人。チェック：接続端子とマイク性能。野良VCでも声が伝わりやすい。長時間でも耳が痛くなりにくいか確認。連携テーマの日はマイク品質が効く。VC募集では声の聞き取りやすさが大事。連携ミスによる溶けを減らせる。短い時間でも連携の質を上げられる。音の遅延は有線イヤホンで切り分けを。味方の足音が聞こえると置いていかれにくい。聞き取りやすさは疲労感にも。漁夫の足音を聞き取るのにも。検問の気配察知にも。味方の初弾を聞き取るのにも。初動の足音把握にも','イヤホン':'軽さと装着感。長時間は疲れにくさで選ぶ。注意：遅延が気になる人は有線か低遅延モデルを。向いてる人：長時間でも耳が疲れにくい環境にしたい人。チェック：遅延とバッテリー。長時間ソロでも耳が疲れにくい。連敗の日ほど疲れにくさが効く。足音テーマなら定位の良さも見る。聞き専でも情報共有に貢献できる。足音で先に引く判断が順位を守る。復帰勢の判断ミスも減らせる。音だけ遅れる症状の切り分けにも。暴言が怖い人はミュートしやすさも確認を。気楽に回せる環境づくりにも。引く判断の声かけもしやすい。安置ピンの共有にも。狙う順番の声かけにも。降下候補の声かけにも','マウスパッド':'滑りと止めのバランス。サイズは振り向き幅に合わせて。注意：デスクの奥行きに収まるサイズか確認。向いてる人：ローセンシで大きく振る人。チェック：滑りと止まりのバランス。ソロの振り向きが安定する。滑りが一定だと焦っても崩れにくい。振り向きテーマの日に安定感が出る。募集でアタッカー寄りを名乗る日にも。キルを1つ増やす収支改善に。限られた試合数で結果を出しやすい。撃ち合いで止まる症状は負荷切り分けから。合わせ撃ちの安定にも効く。停滞期の小さな改善の積み重ねに。漁夫回避の反復練習にも。安置ローテの反復にも。合わせ撃ちの反復にも。初動降下の反復にも','キーボード':'ラピッドトリガー有無と打鍵感。注意：日本語配列か英語配列かを確認。向いてる人：キャラコン・キー配置を詰めたい人。チェック：スイッチの重さと配列。キャラコンで逃げ切れる場面が増える。指の疲れが少ない重さかも見る。キャラコンテーマならキー配置も合わせて。IGL・サポートの役割宣言と相性がいい。ウルトの出し遅れを減らせる。ウォームアップの反復にも向く。入力遅延の切り分けは有線接続で。初心者の反復練習にも向く。短時間でも続けやすい感触を。戦闘を短く切り上げる感覚にも。早め移動の判断にも。フォーカスの判断にも。被せ回避の判断にも','デスク':'奥行きと高さ調整。モニターアームと合わせると姿勢が安定。注意：搬入経路と天板の耐荷重を確認。向いてる人：モニターアームで姿勢を安定させたい人。チェック：天板の厚さと耐荷重。姿勢が安定すると長時間ソロでも崩れにくい。集中の土台になる。長時間テーマの日は姿勢から整える。固定メンバーで長く回す日ほど効く。疲労による収支悪化を防げる。週末に長く回す日ほど効く。熱によるFPS低下の対策にも。長時間でも味方についていく集中を守れる。熱対策はモチベ維持にも。終盤の集中を守るのにも。終盤安置の位置取りにも。終盤の射線管理にも。初動の射線管理にも','周辺機器':'ケーブル・充電・収納など地味に効く小物から。注意：規格（USB-C等）が手持ち機器と合うか確認。向いてる人：ケーブル周りの地味なストレスを減らしたい人。チェック：長さと端子の形。地味なストレスが減ると集中が続く。連敗中のイライラ要因を1つ消す。テーマに集中できる環境づくりに。VCのノイズ要因を減らすのも連携の一部。集中が切れる試合を減らせる。短時間の集中力を守れる。深夜ラグの日は無理せず切り分けメモを。まったり募集の日にも。疲れた日の回し方にも合わせやすい。順位守りの日にも。安置早めムーブの日にも。合わせ撃ち練習の日にも。初動降下練習の日にも','その他':'まずは予算チップで絞って、カテゴリ分散の並びから気になる物を。注意：価格と在庫はリンク先で最新を確認。向いてる人：まず予算内で環境を整えたい人。チェック：対応機種と保証。まず予算内で環境を整えるのが先。疲れにくい環境はメンタルにも効く。募集文スコアの不足を見てから買う'};
 function shopGuideHtml(){try{var g=SHOPGUIDE[shopCat];if(!g)return '';return '<div style="grid-column:1/-1;padding:12px;border:1px solid rgba(212,175,106,.4);border-radius:12px;font-size:12.5px;line-height:1.7"><b>🧭 '+esc(shopCat)+'の選び方</b><br>'+esc(g)+'</div>';}catch(e){return '';}}
 function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;var SRC=SHOPDATA||PRODUCTS;
  var cats=[];SRC.forEach(function(p){var c=(p.cat||"").trim();if(c&&cats.indexOf(c)<0)cats.push(c);});
@@ -7516,7 +7379,6 @@ try{var _sl=localStorage.getItem("apexLang");if(_sl)LANG=_sl;}catch(e){}applySta
       <a href="?v=diag" onclick="open_('diag');return false;">Apex診断・あそび 186種</a>
       <a href="?v=gear" onclick="open_('gear');return false;">デバイス選び（予算別）</a>
       <a href="?v=shop" onclick="open_('shop');return false;">使用デバイス紹介</a>
-      <a href="?v=learn" onclick="open_('learn');return false;">上達ガイド・設定</a>
       <a href="?v=recruit" onclick="open_('recruit');return false;">募集テンプレ生成</a>
       <a href="?v=update" onclick="open_('update');return false;">アップデート情報</a>
       <a href="?v=mypage" onclick="open_('mypage');return false;">マイページ</a>
@@ -7710,7 +7572,6 @@ home:function(){var pv=predVal(),sp=srvPill();var upd='';try{if(typeof SITEUPD!=
  +nav('briefcase','仕事探し','課金代は自分で稼ぐ',"sgo('job')")
  +nav('bag','ショップ','プロ使用ギア',feat('shop'))
  +nav('grid','デバイス選び','予算別おすすめ',feat('gear'))
- +nav('book','上達ガイド','設定・立ち回り',"sgo('learn')")
  +nav('sliders','便利ツール','シーズン日数ほか',"sgo('tools')")
  +nav('users','仲間募集','募集テンプレ・LFG',feat('recruit'))
  +nav('idcard','名刺・通信簿','戦績カード生成',feat('repcard'))
@@ -7750,13 +7611,6 @@ job:function(){var ads='';try{ads=JOBADS.map(function(html){return '<div class="
   +'<div class="pcard" style="border-bottom-width:8px"><div class="co">PR・アフィリエイトを含みます</div><div class="pt" style="margin-bottom:6px">課金代は、自分で稼ぐ。</div><div style="font-size:12.5px;color:var(--ssub);line-height:1.7">最新デバイスもApexの課金も。自分で稼いだ金なら誰にも文句は言わせない。まずは無料で始められる転職・キャリアから。</div></div>'
   +band('無料で始める｜転職・キャリアアップ')+(ads||'<div class="note">準備中です。</div>')
   +'<div class="note">登録・相談はすべて無料。気になったらタップして詳細を見るだけでもOK。報酬・条件は各リンク先をご確認ください。</div>';},
-learn:function(){return bar('上達ガイド',1)
- +nav('sliders','感度・設定','DPI / 感度の決め方',feat('learn'))
- +nav('map','立ち回りの基本','安置・ポジション取り',feat('learn'))
- +nav('eye','索敵・音','足音と情報の取り方',feat('learn'))
- +nav('user','ムーブ・移動','被弾を減らす動き',feat('learn'))
- +nav('book','レジェンド別','キャラごとのコツ',feat('learn'))
- +'<div class="note">各ガイドの本文は<b>標準表示</b>で開きます（タップで遷移）。</div>';},
 tools:function(){return bar('便利ツール',1)
  +nav('clock','シーズン残り日数','終了までの日数',feat('tools'))
  +nav('sliders','感度・DPI変換','機種間で感度を揃える',feat('tools'))
