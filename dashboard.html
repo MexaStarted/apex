@@ -8,7 +8,7 @@
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -255,6 +255,16 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){try{localStorage.removeItem(k);}catch(e2){}return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var CFG=lsGet('dash2cfg',{theme:'dark',fs:1,density:0,cols:2,neon:1,cbl:0,motion:1,nick:'',price:200,round:0,startTab:'sum',autoMin:0,widgets:{},pins:['todayVisits'],goals:{},notes:[],kmode:0,mavg:0,mask:0,onehand:0,kpicolor:''});
+function sanitizeCfg(c){var def={theme:'dark',fs:1,density:0,cols:2,neon:1,cbl:0,motion:1,nick:'',price:200,round:0,startTab:'sum',autoMin:0,widgets:{},pins:['todayVisits'],goals:{},notes:[],kmode:0,mavg:0,mask:0,onehand:0,kpicolor:''};var o={};if(!c||typeof c!=='object'||Array.isArray(c))c={};Object.keys(def).forEach(function(k){o[k]=(k in c)?c[k]:def[k];});
+ o.price=Number(o.price)||0;o.round=Math.max(0,Math.min(3,Math.round(Number(o.round)||0)));
+ o.kpicolor=(typeof o.kpicolor==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(o.kpicolor))?o.kpicolor:'';
+ if(!Array.isArray(o.notes))o.notes=[];if(!Array.isArray(o.pins))o.pins=def.pins;
+ if(!o.goals||typeof o.goals!=='object'||Array.isArray(o.goals))o.goals={};else{Object.keys(o.goals).forEach(function(k){o.goals[k]=Number(o.goals[k])||0;});}
+ if(!o.widgets||typeof o.widgets!=='object'||Array.isArray(o.widgets))o.widgets={};
+ ['fs','density','cols','neon','cbl','motion','autoMin','kmode','mavg','mask','onehand'].forEach(function(k){o[k]=Number(o[k])||0;});
+ if(typeof o.nick!=='string')o.nick='';if(typeof o.theme!=='string')o.theme='dark';if(typeof o.startTab!=='string')o.startTab='sum';
+ return o;}
+CFG=sanitizeCfg(CFG);
 function saveCfg(){lsSet('dash2cfg',CFG);}
 function fmtN(n,noK){n=Number(n)||0;var r=CFG.round?Number(n.toFixed(CFG.round)):Math.round(n);
  if(CFG.kmode&&!noK){if(Math.abs(r)>=1e6)return (r/1e6).toFixed(1)+'M';if(Math.abs(r)>=1e4)return (r/1e3).toFixed(1)+'K';}
@@ -594,7 +604,7 @@ function renderLists(){
  h+=listSec('商品クリック','🛒',d.products,'prods',{foot:'推定報酬 ≈ ¥'+fmtN((d.kpi&&0||0)+( (d.products||[]).reduce(function(a,x){return a+x.c;},0)*CFG.price ))+'（単価¥'+CFG.price+'設定・概算）'});
  // テコ入れ候補（クリック0は載らないので少ないもの）
  var low=(d.products||[]).slice(-3).reverse();
- if(low.length)h+='<div class="sec"><h2 onclick="secToggle(this)">🧯 テコ入れ候補 <span class="arr">▼</span></h2><div class="body"><div class="bars">'+low.map(function(x){return '<div class="bar"><div class="bl">'+esc(String(x.k).slice(0,18))+'</div><div class="bt"><i style="width:8%;background:var(--down)"></i></div><div class="bv">'+x.c+'</div></div>';}).join('')+'</div><div class="note">クリックが少ない商品。掲載位置や紹介文の見直し候補（クリック0は集計に出ないためサイト側で確認）。</div></div></div>';
+ if(low.length)h+='<div class="sec"><h2 onclick="secToggle(this)">🧯 テコ入れ候補 <span class="arr">▼</span></h2><div class="body"><div class="bars">'+low.map(function(x){return '<div class="bar"><div class="bl">'+esc(String(x.k).slice(0,18))+'</div><div class="bt"><i style="width:8%;background:var(--down)"></i></div><div class="bv">'+fmtN(x.c)+'</div></div>';}).join('')+'</div><div class="note">クリックが少ない商品。掲載位置や紹介文の見直し候補（クリック0は集計に出ないためサイト側で確認）。</div></div></div>';
  // ===== 新パネル/新要素も自動で出る汎用セクション（features：将来ノーメンテ） =====
  var feats=d.features||[];
  function fgrp(pre){return feats.filter(function(x){return String(x.k).indexOf(pre+':')===0;}).map(function(x){return {k:String(x.k).slice(pre.length+1)||'(無題)',c:x.c};});}
@@ -758,11 +768,11 @@ function csvRows(key){
 }
 function csvDL(key){
  var rows=csvRows(key);var meta='# generated,'+new Date().toISOString()+'\n# source,dashboard-v2\n';
- var csv=meta+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+ var csv=meta+rows.map(function(r){return r.map(function(c){var v=(typeof c==='number')?String(c):String(c==null?'':c);if(typeof c!=='number'&&/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}).join(',');}).join('\n');
  dl(new Blob(["\uFEFF"+csv],{type:'text/csv'}),'apex-'+key+'.csv');
 }
 function jsonDL(){dl(new Blob([JSON.stringify({meta:{at:new Date().toISOString(),fetchMs:FETCH_MS},data:D,cfg:CFG,snaps:snaps()},null,1)],{type:'application/json'}),'apex-dash-backup.json');}
-function importJSON(){var inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j.cfg){CFG=j.cfg;saveCfg();}if(j.snaps)lsSet('dash2snaps',j.snaps);if(j.data){D=j.data;D._dv=deriv(D);renderAll();}toast('読込OK');applyCfg();}catch(e){toast('読込失敗');}};r.readAsText(f);};inp.click();}
+function importJSON(){var inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=function(){var f=inp.files[0];if(!f)return;if(f.size>1048576){toast('ファイルが大きすぎます（1MBまで）');return;}if(!confirm('バックアップを読み込み、現在の設定・データを上書きします。よろしいですか？'))return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!=='object')throw new Error('bad');if(j.cfg){CFG=sanitizeCfg(j.cfg);saveCfg();}if(Array.isArray(j.snaps))lsSet('dash2snaps',j.snaps.slice(0,200));if(j.data&&typeof j.data==='object'){D=j.data;D._dv=deriv(D);renderAll();}toast('読込OK');applyCfg();}catch(e){toast('読込失敗');}};r.readAsText(f);};inp.click();}
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);}
 /* ===== Claude相談用：整形テキストの書き出し ===== */
 function claudeReport(){
@@ -889,7 +899,7 @@ function setLoading(){['p-sum','p-chart','p-list','p-ins'].forEach(function(id){
 function loadFail(msg,detail){
  var cache=lsGet('dash2cache',null);
  var extra=detail?'<div class="hint" style="margin-top:6px;word-break:break-all">応答の先頭: '+esc(String(detail).slice(0,140))+'</div>':'';
- $g('p-sum').innerHTML='<div class="alertbar bad">⚠️ '+msg+'<div class="btnrow"><button class="chip" onclick="loadData(true)">🔄 再試行</button><button class="chip" onclick="window.open(KNOWN_URL+\'?action=dashboard\',\'_blank\')">🔗 GASを直接開いて確認</button></div>'+extra+'<div class="hint" style="margin-top:8px">「GASを直接開く」で <b>{"ok":true,...}</b> のような文字が出れば接続OK（このページの問題）。Googleのログイン画面や「承認が必要」が出る場合は、GASのデプロイ設定「アクセスできるユーザー」を<b>全員</b>にして<b>新しいデプロイ</b>を作り直し、新しいURLに差し替えてください。</div></div>';
+ $g('p-sum').innerHTML='<div class="alertbar bad">⚠️ '+esc(msg)+'<div class="btnrow"><button class="chip" onclick="loadData(true)">🔄 再試行</button><button class="chip" onclick="window.open(KNOWN_URL+\'?action=dashboard\',\'_blank\',\'noopener\')">🔗 GASを直接開いて確認</button></div>'+extra+'<div class="hint" style="margin-top:8px">「GASを直接開く」で <b>{"ok":true,...}</b> のような文字が出れば接続OK（このページの問題）。Googleのログイン画面や「承認が必要」が出る場合は、GASのデプロイ設定「アクセスできるユーザー」を<b>全員</b>にして<b>新しいデプロイ</b>を作り直し、新しいURLに差し替えてください。</div></div>';
  ['p-chart','p-list','p-ins'].forEach(function(id){$g(id).innerHTML='';});
  if(cache){D=cache.d;D._dv=deriv(D);try{renderAlerts();renderCharts();renderLists();renderInsights();renderSettings();}catch(e){}$g('cacheage').textContent='⚠️ '+Math.round((Date.now()-cache.t)/6e4)+'分前のキャッシュを下に表示中';}
 }
@@ -1158,7 +1168,7 @@ function renderFunnel(){
 /* ===== 英雄パネル ===== */
 function heroFeatVal(key){
   var feat=(typeof D!=='undefined'&&D&&D.features)?D.features:[];
-  for(var i=0;i<feat.length;i++){if(feat[i].k===key)return feat[i].c;}
+  for(var i=0;i<feat.length;i++){if(feat[i].k===key)return Number(feat[i].c)||0;}
   return 0;
 }
 function renderHero(){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://platform.twitter.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="google-site-verification" content="TLLXqn_keVoDKLSakrUyYTUuGmSkghTq-ylSOPZRuFo" />
 <title>Apexプレデターボーダー今シーズン｜サーバー状態・マップ・戦績・診断186種 - 激やばツール</title>
 <meta name="description" content="Apex Legendsの現在のプレデターボーダー（到達RP）をリアルタイム表示。サーバー障害の確認・マップローテ・戦績検索・186種の診断・ランク停滞の原因特定・募集文スコア診断・プレイヤー名刺メーカーまで、Apexの「今」と「困った」がわかるツールを全部無料で。">
@@ -2291,29 +2291,6 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 body.g31compact .pcard .pnote{display:none}body.g31compact .g31{padding:10px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 :focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
-
-/* ===== 成長32 ショップ/ウォッチ連携深掘り ===== */
-.g32{border:1px solid rgba(255,92,106,.4);border-radius:16px;padding:14px;margin:12px 0;background:linear-gradient(160deg,rgba(255,92,106,.07),rgba(212,175,106,.05));text-align:left}
-.g32 h3{margin:0 0 8px;font-size:16px}.g32 h4{margin:14px 0 6px;font-size:13.5px}
-.g32.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.g32.chip{border:1px solid var(--line,#444);background:rgba(255,255,255,.06);color:inherit;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer;min-height:36px}
-.g32.chip.on{background:#ff5c6a;color:#fff;font-weight:800;border-color:#ff5c6a}
-.g32 select,.g32 input[type=number],.g32 input[type=text],.g32 textarea{background:var(--panel2,#12172a);color:inherit;border:1px solid var(--line,#444);border-radius:10px;padding:8px;font-size:13px;max-width:100%}
-.g32.mini{font-size:12px;opacity:.88;line-height:1.7}.g32.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.g32.card{border:1px solid var(--line,#444);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.18)}
-.g32.card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
-.g32.price{color:#ffc94d;font-weight:800;font-size:15px}
-.g32.pr{display:inline-block;background:#ffc94d;color:#1a1304;font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;vertical-align:middle}
-.g32.car{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
-.g32.car.card{min-width:150px;max-width:170px;scroll-snap-align:start}
-.g32 table{width:100%;border-collapse:collapse;font-size:12px}.g32 td,.g32 th{border-bottom:1px solid rgba(255,255,255,.12);padding:6px 4px;text-align:left;vertical-align:top}
-.g32 details{margin:6px 0;font-size:12.5px;line-height:1.7}.g32 summary{cursor:pointer;font-weight:700;padding:6px 0}
-.g32.skl{height:74px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.14),rgba(255,255,255,.06));background-size:200% 100%;animation:g32sk 1.2s infinite}
-@keyframes g32sk{to{background-position:-200% 0}}
-.g32.swipe{touch-action:pan-y}
-body.g32contrast.g32,body.g32contrast.g31{background:#0b0f1e;color:#fff;border-color:#ffc94d}
-.pcard img{aspect-ratio:4/3;object-fit:contain;background:#fff}
-.adSlot{position:relative}.adSlot::before{content:"PR / 広告";display:block;font-size:10px;opacity:.65;text-align:left;margin-bottom:2px}
 </style>
 <script type="application/ld+json">
 {
@@ -3137,6 +3114,9 @@ function iabBanner(){
 function esc(s){return String(s).replace(/[<>&"']/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});}
 function safeHttpsUrl(u){try{var x=new URL(String(u||''),location.href);return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
 function safeNum(v){var n=Number(v);return isFinite(n)?n:0;}
+function lsObj(k){try{var v=JSON.parse(localStorage.getItem(k)||'{}');return (v&&typeof v==='object'&&!Array.isArray(v))?v:{};}catch(e){return {};}}
+function lsArr(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function normProducts(items){if(!Array.isArray(items))return [];return items.slice(0,300).filter(function(p){return p&&typeof p==='object';}).map(function(p){var o={};['name','cat','url','img','price','who','note'].forEach(function(f){o[f]=(typeof p[f]==='string')?p[f]:'';});if(p.nw)o.nw=1;return o;});}
 function jesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/[\r\n\t]/g,' ');}
 /* ===== i18n ===== */
 var LANG="ja";
@@ -3443,7 +3423,7 @@ function findSilentRefresh(){
 }
 /* ===== 戦績の蓄積DB（alsと同様、検索するほどレジェンド別データが貯まる） ===== */
 var FIND_RAW=null;
-function findDBget(){try{return JSON.parse(localStorage.getItem('apexFindDB')||'{}');}catch(e){return {};}}
+function findDBget(){return lsObj('apexFindDB');}
 function findDBsave(o){try{localStorage.setItem('apexFindDB',JSON.stringify(o));}catch(e){}}
 function findLegSrc(d){
   var src={};var all=(d.legends&&d.legends.all)||{};
@@ -3695,7 +3675,7 @@ function btDone3(A,B){$('btstat').textContent='● 決着';
 
 /* ===== デバイス選び（予算/初心者ガイド） ===== */
 function gearData(){return SHOPDATA||PRODUCTS;}
-function gearEnsure(cb){if(SHOPDATA){cb();return;}gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?d.items.concat(PRODUCTS):PRODUCTS;cb();}).catch(function(){SHOPDATA=PRODUCTS;cb();});}
+function gearEnsure(cb){if(SHOPDATA){cb();return;}gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?normProducts(d.items).concat(PRODUCTS):PRODUCTS;cb();}).catch(function(){SHOPDATA=PRODUCTS;cb();});}
 function priceNum(p){var s=String(p&&p.price||'').replace(/[^0-9]/g,'');return s?parseInt(s,10):999999;}
 function gearPick(keys,cap,cheap,ex){var SRC=gearData();var m=SRC.filter(function(p){if(!p.url||p.url==='#')return false;var txt=(String(p.cat||'')+' '+String(p.name||'')).toLowerCase();if(ex&&ex.some(function(e){return txt.indexOf(e.toLowerCase())>=0;}))return false;return keys.some(function(k){return txt.indexOf(k.toLowerCase())>=0;});});if(!m.length)return null;var under=m.filter(function(p){return priceNum(p)<=cap;});var pool=under.length?under:m;pool.sort(function(a,b){return priceNum(a)-priceNum(b);});return cheap?pool[0]:pool[pool.length-1];}
 function gearCard(p){if(!p)return '<a class="gfind" href="#" onclick="home();open_(\'shop\');return false;">🛒 ショップで探す</a>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var _pn=shopPriceNum(p.price);var band=(_pn>0&&_pn<999999)?('<div class="pband">'+(_pn<=3000?'〜3千円帯':_pn<=10000?'〜1万円帯':_pn<=30000?'〜3万円帯':'3万円超')+' ・ 1日あたり約¥'+Math.max(1,Math.round(_pn/365)).toLocaleString()+'</div>'):'';var btn='<a class="pbtn" href="'+esc(safeHttpsUrl(p.url)||'#')+'" target="_blank" rel="sponsored nofollow noopener">'+t('shop_buy')+' ↗</a>';return '<div class="pcard gcard"><span class="pcrown">♛</span>'+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+band+'<div class="prow">'+price+btn+'</div></div></div>';}
@@ -3850,7 +3830,7 @@ function restoreFromUrl(){
   var P=new URLSearchParams(location.search);
   var lg=P.get('lang');if(lg==='en'&&LANG!=='en'){LANG='en';try{localStorage.setItem('apexLang','en');}catch(e){}try{document.documentElement.setAttribute('lang','en');}catch(e){}try{applyStatic();}catch(e){}}
   var dParam=P.get('d');
-  if(dParam){var ok=(typeof XDIAGS!=='undefined'&&XDIAGS[dParam])||['sh','ng','ub','ts','rl','lk','du','tr','ga','pt','mt','sp','iq','mg','nl','bg','pg','ag','rip','kk','bs'].indexOf(dParam)>=0;
+  if(dParam){var ok=(typeof XDIAGS!=='undefined'&&Object.prototype.hasOwnProperty.call(XDIAGS,dParam))||['sh','ng','ub','ts','rl','lk','du','tr','ga','pt','mt','sp','iq','mg','nl','bg','pg','ag','rip','kk','bs'].indexOf(dParam)>=0;
    if(ok){window.__restoreDone=1;try{if(window.track&&!window.__landingTracked){window.__landingTracked=1;track('landing_d',dParam);}}catch(e){}_fromPop=true;try{open_('diag');}catch(e){}try{openDiag(dParam);}catch(e){}_fromPop=false;return;}}
   var v=P.get('v');
   if(v){window.__restoreDone=1;_fromPop=true;try{if(v==='home'){home();}else if(document.getElementById('v-'+v)){open_(v);}}catch(e){}_fromPop=false;return;}
@@ -3868,7 +3848,7 @@ function restoreFromUrl(){
    $('diagArea').innerHTML='<div class="res"><div class="sharedby">🔗 フレンドの診断結果</div><div class="ic">'+ic+'</div><div class="tn">'+ttl+'</div><div class="desc">'+desc+'</div><button class="btn primary" onclick="openDiag(\''+code+'\')">'+cta+'</button>'+cmpBlock(code,ttl.replace(/^.*「/,'').replace(/」$/,''),null)+(function(){try{return recoBlock(code);}catch(e){return '';}})()+'</div>';
    $('diagArea').scrollIntoView();return;
   }
-  if(!BANDF[code])return;
+  if(!Object.prototype.hasOwnProperty.call(BANDF,code))return;
   var band=BANDF[code](pct);
   var num=code==='iq'?(70+Math.round(pct*0.9)):pct;
   var suf=code==='iq'?'IQ':code==='kk'?'/100':'/100';
@@ -3937,7 +3917,6 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
- {d:'2026-12-13',tag:'new',f:'shop',t:'困りごとから選ぶ環境提案と戦績スナップショット',x:'ショップに困りごと（エイム・音・ラグ・視認性など8種）×予算×ポイント還元で候補3点を出す提案、ランク帯×プレイスタイル別提案、価格履歴、感度計算（eDPI・DPI変換）、型番・故障ポイント、感想メモを追加。プレイヤーウォッチには戦績スナップショット（KD・平均ダメージ・優勝回数・得意キャラ等）、プレデターボーダー差、スプリット成績保存と前回比較、シーズン総括コピー、推し活カレンダー、スワイプ操作を追加しました'},
   {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ／ウォッチ深掘り200項目',x:'ショップに機種・接続方式・予算スライダー、詳細モーダル（互換性・弱点・上位/下位提案）、今週の注目、カテゴリ別迷ったらこれ、目的別セット、価格帯マップ、最近見た・値下げウォッチ、端末内ダッシュボードを追加。ウォッチに週間MVP・急落チェック、KD/ダメージ等の登録者内ランキング、昇格ペース・降格ライン、今誘える人、ライバル対決・お祝いシェア、並び替え・削除取り消し・自動更新間隔などを追加しました'},
   {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ比較表・予算別セットとウォッチ絞り込みを追加',x:'ショップに⚖比較（2〜3商品の横並び比較表・シェア）、1万／3万／5万円の予算別セット自動提案、同義語検索（パッド・鯖など）、目的別チップ、お気に入りだけ表示、カテゴリ件数、価格帯と1日あたり表示、クリック人気順を追加。プレイヤーウォッチにはオンラインだけ表示、名前・タグ検索、週間RP増減ランキング、目標RP到達率、一括登録、書き出し／取り込み、自分とのRP差、メモ欄を追加しました'},
   {d:'2026-12-12',tag:'new',f:'',t:'アプデ＆リーク速報を追加',x:'ホーム目玉に「アプデ＆リーク速報」を新設。公式アプデ／リーク・噂をタブ切替、信頼度と出典リンク付きで表示し、次回大型アプデまでのカウントダウンも付けました。リークは未公式・変更の可能性ありと明記しています'},
@@ -4050,7 +4029,7 @@ var SITEUPD=[
  {d:'2026-06-09',tag:'new',f:'diag',t:'診断3つ＋罰ゲーム抽選',x:'味方ガチャ/本日の野良運/民度診断/罰ゲーム抽選を追加'}
 ];
 var UPDTAG={new:['新機能','#19e3ff'],add:['追加','#22e3a0'],fix:['修正','#ffc23d'],kai:['改修','#ff3df2']};
-function featSeen(){try{return JSON.parse(localStorage.getItem('apexFeatSeen')||'{}');}catch(e){return {};}}
+function featSeen(){return lsObj('apexFeatSeen');}
 function featMark(sec){try{var m=featSeen();m[sec]=new Date().toISOString().slice(0,10);localStorage.setItem('apexFeatSeen',JSON.stringify(m));}catch(e){}refreshDots();}
 function featLatest(){var m={};SITEUPD.forEach(function(u){if(u.f&&(!m[u.f]||u.d>m[u.f]))m[u.f]=u.d;});return m;}
 function refreshDots(){
@@ -4124,7 +4103,7 @@ function copyResUrl(){if(!DIAG_R)return;var u=location.href.split('#')[0].split(
  function fb(){try{var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var done=document.execCommand('copy');ta.remove();if(done){ok();return;}}catch(e){}prompt('このURLをコピー',u);}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fb);}else fb();}
 function diagBackToList(){try{document.body.removeAttribute('data-diag-open');var a=$('diagArea');if(a)a.innerHTML='';var bb=$('diagBack');if(bb)bb.style.display='none';DIAG_R='';renderHub();window.scrollTo(0,0);}catch(e){}}
-function diagHistGet(){try{return JSON.parse(localStorage.getItem('apexDiagHist')||'[]');}catch(e){return [];}}
+function diagHistGet(){return lsArr('apexDiagHist').filter(function(r){return r&&typeof r==='object';});}
 function diagHistSave(rec){try{var a=diagHistGet();a.unshift(rec);if(a.length>30)a=a.slice(0,30);localStorage.setItem('apexDiagHist',JSON.stringify(a));}catch(e){}}
 
 /* ===== 新診断: 煽り加害度(ag) / 課金溶かし度(kk) / エペ走馬灯(rip) / 物資ルート(bs) ===== */
@@ -4258,16 +4237,16 @@ function mpSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function mpFirstDay(){var f=mpGet('apexFirstVisit');if(!f){f=Date.now();mpSet('apexFirstVisit',f);}return f;}
 function mpDays(){return Math.max(1,Math.floor((Date.now()-mpFirstDay())/864e5)+1);}
 /* 機能利用カウント */
-function mpCount(key){try{var c=mpGet('apexFeatCount')||{};c[key]=(c[key]||0)+1;mpSet('apexFeatCount',c);}catch(e){}}
+function mpCount(key){try{var c=lsObj('apexFeatCount');c[key]=(Number(c[key])||0)+1;mpSet('apexFeatCount',c);}catch(e){}}
 /* 商品: 見た/クリックした履歴 */
-function mpProdView(name,cat){if(!name)return;var a=mpGet('apexProdView')||[];a=a.filter(function(x){return x.n!==name;});a.unshift({n:name,c:cat||'',t:Date.now()});if(a.length>40)a=a.slice(0,40);mpSet('apexProdView',a);}
-function mpProdClick(name,cat){if(!name)return;var a=mpGet('apexProdClick')||[];a=a.filter(function(x){return x.n!==name;});a.unshift({n:name,c:cat||'',t:Date.now()});if(a.length>40)a=a.slice(0,40);mpSet('apexProdClick',a);}
+function mpProdView(name,cat){if(!name)return;var a=lsArr('apexProdView').filter(function(x){return x&&typeof x==='object';});a=a.filter(function(x){return x.n!==name;});a.unshift({n:name,c:cat||'',t:Date.now()});if(a.length>40)a=a.slice(0,40);mpSet('apexProdView',a);}
+function mpProdClick(name,cat){if(!name)return;var a=lsArr('apexProdClick').filter(function(x){return x&&typeof x==='object';});a=a.filter(function(x){return x.n!==name;});a.unshift({n:name,c:cat||'',t:Date.now()});if(a.length>40)a=a.slice(0,40);mpSet('apexProdClick',a);}
 /* シェア累計 */
-function mpShareInc(){try{var n=(mpGet('apexShareCount')||0)+1;mpSet('apexShareCount',n);}catch(e){}}
+function mpShareInc(){try{var n=safeNum(mpGet('apexShareCount'))+1;mpSet('apexShareCount',n);}catch(e){}}
 /* バトル戦績 */
-function mpBattle(win){try{var b=mpGet('apexBattleRec')||{w:0,l:0};if(win)b.w++;else b.l++;mpSet('apexBattleRec',b);}catch(e){}}
+function mpBattle(win){try{var b=lsObj('apexBattleRec');b.w=safeNum(b.w);b.l=safeNum(b.l);if(win)b.w++;else b.l++;mpSet('apexBattleRec',b);}catch(e){}}
 /* 名刺作成履歴 */
-function mpCardSave(name,score){var a=mpGet('apexCardHist')||[];a.unshift({n:name,s:score,t:Date.now()});if(a.length>20)a=a.slice(0,20);mpSet('apexCardHist',a);}
+function mpCardSave(name,score){var a=lsArr('apexCardHist').filter(function(x){return x&&typeof x==='object';});a.unshift({n:name,s:score,t:Date.now()});if(a.length>20)a=a.slice(0,20);mpSet('apexCardHist',a);}
 
 var MPQ='';function mpQSet(v){MPQ=v;renderMyPage();var q=document.getElementById('mpq');if(q&&document.activeElement!==q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length);}catch(e){}}}function myCmpCopy(i){var r=diagHistGet()[i];if(!r||r.pct==null)return;var u=location.href.split('#')[0].split('?')[0]+'?r='+r.c+r.pct;try{if(window.track)track('compare','copy:'+r.c);}catch(e){}function ok(){alert('比較リンクをコピーした！フレンドが開くと、あなたの結果と自分の結果を比べられます');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('このURLをコピー',u);});}else prompt('このURLをコピー',u);}
 var MPTAB='diag';
@@ -4278,10 +4257,11 @@ function mpEmptyRow(msg){return '<div class="lfgempty">'+msg+'</div>';}
 function renderMyPage(){
  var box=$('myHist');if(!box)return;
  mpFirstDay();
- var diag=diagHistGet(),pv=mpGet('apexProdView')||[],pc=mpGet('apexProdClick')||[],fh=fhGet(),lfg=lfgGet(),
-     bat=mpGet('apexBattleRec')||{w:0,l:0},cards=mpGet('apexCardHist')||[],shc=mpGet('apexShareCount')||0,fc=mpGet('apexFeatCount')||{};
+ var diag=diagHistGet(),pv=lsArr('apexProdView').filter(function(r){return r&&typeof r==='object';}),pc=lsArr('apexProdClick').filter(function(r){return r&&typeof r==='object';}),fh=fhGet(),lfg=lfgGet(),
+     bat=lsObj('apexBattleRec'),cards=lsArr('apexCardHist').filter(function(r){return r&&typeof r==='object';}),shc=safeNum(mpGet('apexShareCount')),fc=lsObj('apexFeatCount');
+ bat.w=safeNum(bat.w);bat.l=safeNum(bat.l);
  // サマリーカード（記録系）
- var featTotal=0;for(var k in fc)featTotal+=fc[k];
+ var featTotal=0;for(var k in fc){fc[k]=safeNum(fc[k]);featTotal+=fc[k];}
  var summary='<div class="mpsum">'
   +'<div class="mpc"><div class="mpv">'+mpDays()+'</div><div class="mpl">激やば歴(日)</div></div>'
   +'<div class="mpc"><div class="mpv">'+diag.length+'</div><div class="mpl">診断履歴</div></div>'
@@ -4319,18 +4299,13 @@ function renderMyPage(){
  }
  box.innerHTML=summary+tabbar+'<div class="mpbody">'+body+'</div>';
 }
-function mpDelItem(key,i){try{var a=mpGet(key)||[];a.splice(i,1);mpSet(key,a);}catch(e){}renderMyPage();}
+function mpDelItem(key,i){try{var a=lsArr(key);a.splice(i,1);mpSet(key,a);}catch(e){}renderMyPage();}
 function mpFindGo(i){var r=fhGet()[i];if(!r)return;open_('find');$('pname').value=r.n;$('pplat').value=r.p;findPlayer();}
-function myShare(i){var r=diagHistGet()[i];if(!r)return;DIAG_R=(r.pct!=null&&BANDF[r.c])?(r.c+r.pct):'';share(r.sh||('診断結果「'+r.n+'」'),false);}
+function myShare(i){var r=diagHistGet()[i];if(!r)return;DIAG_R=(r.pct!=null&&Object.prototype.hasOwnProperty.call(BANDF,r.c))?(r.c+Math.max(0,Math.min(100,Math.round(safeNum(r.pct))))):'';share(r.sh||('診断結果「'+r.n+'」'),false);}
 function myReopen(i){var r=diagHistGet()[i];if(!r)return;
- if(r.pct!=null&&BANDF[r.c]){var band=BANDF[r.c](r.pct);open_('diag');DIAG_R=r.c+r.pct;
-  $('diagArea').innerHTML='<div class="res"><div class="sharedby">📊 履歴から再表示</div><div class="gauge" style="--p:'+r.pct+'%"><div class="in"><div class="n mono">'+esc(String(r.num))+'</div><div class="o">'+esc(r.suf||'')+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(r.c,r.pct,band)+'<button class="btn x" onclick="myShare('+i+')">𝕏 シェア</button><button class="btn primary" onclick="openDiag(\''+r.c+'\')">もう一度診断</button>'+recoBlock(r.c)+'</div>';
-  $('diagArea').scrollIntoView();
- }else{open_('diag');openDiag(r.c);}
-}
-function myReopen(i){var r=diagHistGet()[i];if(!r)return;
- if(r.pct!=null&&BANDF[r.c]){var band=BANDF[r.c](r.pct);open_('diag');DIAG_R=r.c+r.pct;
-  $('diagArea').innerHTML='<div class="res"><div class="sharedby">📊 履歴から再表示</div><div class="gauge" style="--p:'+r.pct+'%"><div class="in"><div class="n mono">'+esc(String(r.num))+'</div><div class="o">'+esc(r.suf||'')+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(r.c,r.pct,band)+'<button class="btn x" onclick="myShare('+i+')">𝕏 シェア</button><button class="btn primary" onclick="openDiag(\''+r.c+'\')">もう一度診断</button>'+recoBlock(r.c)+'</div>';
+ var pct=Math.max(0,Math.min(100,Math.round(safeNum(r.pct))));
+ if(r.pct!=null&&Object.prototype.hasOwnProperty.call(BANDF,r.c)){var band=BANDF[r.c](pct);open_('diag');DIAG_R=r.c+pct;
+  $('diagArea').innerHTML='<div class="res"><div class="sharedby">📊 履歴から再表示</div><div class="gauge" style="--p:'+pct+'%"><div class="in"><div class="n mono">'+esc(String(r.num))+'</div><div class="o">'+esc(r.suf||'')+'</div></div></div><div class="tn">'+band.n+'</div><div class="desc">'+band.d+'</div>'+richBlockG(r.c,pct,band)+'<button class="btn x" onclick="myShare('+i+')">𝕏 シェア</button><button class="btn primary" onclick="openDiag(\''+r.c+'\')">もう一度診断</button>'+recoBlock(r.c)+'</div>';
   $('diagArea').scrollIntoView();
  }else{open_('diag');openDiag(r.c);}
 }
@@ -4356,7 +4331,7 @@ function cardMake(){
   x.fillStyle='#ffc23d';x.font='700 30px sans-serif';x.fillText('戦闘力',320,320);
   x.fillStyle='#19e3ff';x.font='900 84px sans-serif';x.fillText(String(p.score),440,330);
   x.fillStyle='#7e8db0';x.font='500 26px sans-serif';
-  x.fillText('RP '+(p.rp||0).toLocaleString()+(p.kd?'   K/D '+p.kd.toFixed(2):''),320,392);
+  x.fillText('RP '+safeNum(p.rp).toLocaleString()+(p.kd?'   K/D '+p.kd.toFixed(2):''),320,392);
   x.fillStyle='#eaf2ff';x.font='700 28px sans-serif';x.fillText('▶ mexastarted.github.io',60,498);
   x.fillStyle='#7e8db0';x.font='500 21px sans-serif';x.textAlign='right';x.fillText('#APEX激やばツール',940,498);
   var durl=c.toDataURL('image/png');
@@ -4375,7 +4350,7 @@ function cardShare(){
 }
 
 /* ===== スタッツ検索 履歴 ===== */
-function fhGet(){try{return JSON.parse(localStorage.getItem('apexFindHist')||'[]');}catch(e){return [];}}
+function fhGet(){return lsArr('apexFindHist').filter(function(r){return r&&typeof r==='object';});}
 function fhSave(name,plat){try{var a=fhGet().filter(function(x){return !(x.n===name&&x.p===plat);});a.unshift({n:name,p:plat});if(a.length>8)a=a.slice(0,8);localStorage.setItem('apexFindHist',JSON.stringify(a));}catch(e){}}
 function fhDel(i){try{var a=fhGet();a.splice(i,1);localStorage.setItem('apexFindHist',JSON.stringify(a));}catch(e){}renderFindHist();}
 function fhGo(i){var r=fhGet()[i];if(!r)return;$('pname').value=r.n;$('pplat').value=r.p;findPlayer();}
@@ -5427,7 +5402,7 @@ for(var k9 in XDIAGS9)XDIAGS[k9]=XDIAGS9[k9];
  BANDF[code]=function(p){for(var i=0;i<def.B.length;i++){if(p>=def.B[i][0])return {n:def.B[i][1],d:def.B[i][2]};}var L=def.B[def.B.length-1];return {n:L[1],d:L[2]};};
  RICHCAT[code]=def.cat;
 })(c,XDIAGS[c]);}})();
-function xdStart(code){var def=XDIAGS[code];if(!def)return;
+function xdStart(code){var def=Object.prototype.hasOwnProperty.call(XDIAGS,code)?XDIAGS[code]:null;if(!def)return;
  var bank=def.Q.map(function(x){return {q:x[0],a:x[1]};});
  scqRun(bank,function(a,b){var p=scqPct(a,b);var band=BANDF[code](p);
   var sh=def.sh.replace('{B}',band.n).replace('{P}',p);
@@ -5479,17 +5454,17 @@ var XDCAT={rp:'性格',cl:'性格',sj:'性格',km:'ネタ',ks:'戦闘',yk:'対�
 (function(){try{for(var c in XDIAGS){if(!DIAGREG[c]){var d=XDIAGS[c];DIAGREG[c]={n:d.n,e:d.e,g:d.g,cat:XDCAT[c]||'その他',ds:d.ds||''};}}}catch(e){}})();
 
 var DIAGDONE_KEY='apexDiagDone';
-function diagDone(){try{return JSON.parse(localStorage.getItem(DIAGDONE_KEY)||'{}');}catch(e){return {};}}
+function diagDone(){return lsObj(DIAGDONE_KEY);}
 function diagMarkDone(code){try{var m=diagDone();m[code]=Date.now();localStorage.setItem(DIAGDONE_KEY,JSON.stringify(m));}catch(e){}}
 var DIAGFAV_KEY='apexDiagFav';
-function diagFav(){try{return JSON.parse(localStorage.getItem(DIAGFAV_KEY)||'[]');}catch(e){return [];}}
+function diagFav(){return lsArr(DIAGFAV_KEY).filter(function(x){return typeof x==='string';});}
 function diagToggleFav(code,ev){if(ev){ev.stopPropagation();}try{var a=diagFav();var i=a.indexOf(code);if(i>=0)a.splice(i,1);else a.unshift(code);localStorage.setItem(DIAGFAV_KEY,JSON.stringify(a));}catch(e){}renderHub();}
 
 var HUBSTATE={q:'',cat:'ranking'};
 /* 診断の使用回数（実データ起点＋ローカル加算） */
 var DIAG_BASE={ng:27,ub:18,ts:11,sh:7,nl:1,pt:1,sp:1,bg:1,tr:1,rl:1,izo:2};
-function diagHitInc(c){try{var h=JSON.parse(localStorage.getItem('diagHits')||'{}');h[c]=(h[c]||0)+1;localStorage.setItem('diagHits',JSON.stringify(h));}catch(e){}}
-function diagHitCount(c){var local={};try{local=JSON.parse(localStorage.getItem('diagHits')||'{}');}catch(e){}return (DIAG_BASE[c]||0)+(local[c]||0)*2;}
+function diagHitInc(c){try{var h=lsObj('diagHits');h[c]=(Number(h[c])||0)+1;localStorage.setItem('diagHits',JSON.stringify(h));}catch(e){}}
+function diagHitCount(c){var local=lsObj('diagHits');return (Number(DIAG_BASE[c])||0)+(Number(local[c])||0)*2;}
 function hubSetCat(c){HUBSTATE.cat=c;renderHub();}
 function hubSearch(v){
   HUBSTATE.q=v;
@@ -5627,16 +5602,16 @@ function repTitle(score){score=Number(score)||0;
  return {t:'🌱 ブロンズ級',c:'#ff7a3d'};}
 function reportCard(){
  var out=$('repcardOut');if(!out)return;
- var diag=(function(){try{return JSON.parse(localStorage.getItem('apexDiagHist')||'[]');}catch(e){return [];}})();
- var done=(function(){try{return JSON.parse(localStorage.getItem('apexDiagDone')||'{}');}catch(e){return {};}})();
- var bat=(function(){try{return JSON.parse(localStorage.getItem('apexBattleRec')||'{}');}catch(e){return {};}})();
- var shc=(function(){try{return JSON.parse(localStorage.getItem('apexShareCount')||'0');}catch(e){return 0;}})();
- var fc=(function(){try{return JSON.parse(localStorage.getItem('apexFeatCount')||'{}');}catch(e){return {};}})();
- var fv=(function(){try{return JSON.parse(localStorage.getItem('apexFirstVisit')||'0');}catch(e){return 0;}})()||Date.now();
+ var diag=lsArr('apexDiagHist');
+ var done=lsObj('apexDiagDone');
+ var bat=lsObj('apexBattleRec');
+ var shc=safeNum(mpGet('apexShareCount'));
+ var fc=lsObj('apexFeatCount');
+ var fv=safeNum(mpGet('apexFirstVisit'))||Date.now();
  var days=Math.max(1,Math.floor((Date.now()-fv)/864e5)+1);
  var doneN=Object.keys(done).length;
  var totalDiag=(typeof DIAGREG!=='undefined')?Object.keys(DIAGREG).length:80;
- var feats=0;for(var k in fc)feats+=fc[k];
+ var feats=0;for(var k in fc)feats+=safeNum(fc[k]);
  // 総合スコア（活動量から算出）
  var score=Math.min(100,Math.round(doneN*1.2+diag.length*0.8+shc*2+feats*0.3+days*0.5+(bat.w||0)*1.5));
  var title=repTitle(score);
@@ -5778,7 +5753,7 @@ function renderCalls(){
 function copyCall(t){try{navigator.clipboard.writeText(t).then(function(){toast2('コピーした：'+t);});}catch(e){prompt('コピー',t);}}
 function toast2(m){var d=document.createElement('div');d.className='minitoast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},400);},1400);}
 /* --- フレンドコード（IGN）管理 --- */
-function codesGet(){try{return JSON.parse(localStorage.getItem('apexFriendCodes')||'[]');}catch(e){return [];}}
+function codesGet(){return lsArr('apexFriendCodes');}
 function codesSave(a){try{localStorage.setItem('apexFriendCodes',JSON.stringify(a));}catch(e){}}
 function codeAdd(){
  var ign=($('codeIgn').value||'').trim(),plat=$('codePlat').value,memo=($('codeMemo').value||'').trim();
@@ -5795,7 +5770,7 @@ function renderCodes(){
  }).join(''):'<div class="lfgempty">フレンドのIGNを登録しておくと、ワンタップで戦績検索できる。</div>';
 }
 /* --- 固定パメンバー戦績まとめ --- */
-function teamGet(){try{return JSON.parse(localStorage.getItem('apexTeamMembers')||'[]');}catch(e){return [];}}
+function teamGet(){return lsArr('apexTeamMembers');}
 function teamSaveArr(a){try{localStorage.setItem('apexTeamMembers',JSON.stringify(a));}catch(e){}}
 function teamAdd(){
  var ign=($('teamIgn').value||'').trim(),plat=$('teamPlat').value;
@@ -5841,7 +5816,7 @@ function frListsGet(){
    for(var i=1;i<=5;i++){if(!o.lists['sub'+i])o.lists['sub'+i]={name:'サブリスト'+i,players:[]};}
    if(!o.lists[o.active])o.active='main';return o;}
  }catch(e){}
- var old=[];try{old=JSON.parse(localStorage.getItem('apexFriends')||'[]');}catch(e){} /* 旧データ移行 */
+ var old=lsArr('apexFriends'); /* 旧データ移行 */
  var def=frListsDefault_(old);frListsSave(def);return def;
 }
 function frListsSave(o){try{localStorage.setItem('apexWatchLists',JSON.stringify(o));}catch(e){}}
@@ -6131,6 +6106,7 @@ function frSharePayload(){
 }
 function frShareUrl(){return location.href.split('#')[0].split('?')[0]+'#w='+frSharePayload();}
 function frShareDecode(code){
+ if(String(code||'').length>4000)return null;
  try{var raw=frB64uDec(code);if(raw.charAt(0)!=='1')return null;
   var rest=raw.slice(1),ti=rest.indexOf('\t');if(ti<0)return null;
   var name=rest.slice(0,ti).slice(0,20),body=rest.slice(ti+1),players=[];
@@ -6209,7 +6185,7 @@ function frRender(){
  if(FR_TAB==='rank'){
   var ranked=a.map(function(m,i){return {m:m,i:i};}).filter(function(o){return o.m.data&&o.m.data.ok;}).sort(function(x,y){return (y.m.data.rp||0)-(x.m.data.rp||0);});
   var miss=a.filter(function(m){return !(m.data&&m.data.ok);});
-  var rows=ranked.map(function(o,i){var p=o.m.data;var md=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'';return '<div class="frrow'+(p.online?' onrow':'')+'" onclick="frShow('+o.i+')"><span class="frrk">'+md+'</span><span class="fre">'+p.emoji+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+frDiffHtml(o.m.dRp)+'</small></div><div class="frrp mono">'+(p.rp||0).toLocaleString()+'<span>RP</span></div></div>';});
+  var rows=ranked.map(function(o,i){var p=o.m.data;var md=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'';return '<div class="frrow'+(p.online?' onrow':'')+'" onclick="frShow('+o.i+')"><span class="frrk">'+md+'</span><span class="fre">'+esc(p.emoji||'')+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+frDiffHtml(o.m.dRp)+'</small></div><div class="frrp mono">'+safeNum(p.rp).toLocaleString()+'<span>RP</span></div></div>';});
   var prR=FR_GEAR_RDY?frPrSlot(['モニター','マウス'],40000):'';
   if(prR&&rows.length>=2)rows.splice(Math.floor(rows.length/2),0,prR);else if(prR&&rows.length)rows.push(prR);
   box.innerHTML=frTagTabsHtml(a)+frToolsHtml()+frWeeklyHtml(a)+'<div class="frrkttl">🏆 プレイヤーRPランキング</div>'+(ranked.length?rows.join(''):'<div class="note">取得できたデータがまだないよ。「↻ 全員更新」を押してね。</div>')+(miss.length?'<div class="note">取得できず: '+miss.map(function(m){return esc(m.ign);}).join(', ')+'</div>':'')+frGraphHtml(a)+frCtaHtml();
@@ -6223,7 +6199,7 @@ var nx=frNextRank(p.rp),wg=frWeekGain(m);
 var stateTxt=p.state==='match'?'オンライン中 ・ ランクマッチ':p.state==='lobby'?'オンライン中 ・ ロビー':(m.lastOnline?('最終オンライン '+frAgo(m.lastOnline)):'オフライン');
 var wkHtml=wg?('<div class="wk'+(wg.gain<0?' dn':wg.gain===0?' flat':'')+'">'+(wg.gain>0?'▲ +':wg.gain<0?'▼ −':'±')+Math.abs(wg.gain).toLocaleString()+' / '+(wg.week?'週':'前回比')+'</div>'):'<div class="wk flat">履歴記録中</div>';
 var tagHtml=(m.tag&&FR_TAGLBL[m.tag]?'<span class="ptag">'+FR_TAGLBL[m.tag]+'</span>':'')+(m.self?'<span class="ptag self">自分</span>':'')+(m.pin?'<span class="ptag">📌</span>':'');var _self=a.filter(function(x){return x.self&&x.data&&x.data.ok;})[0];var selfDiff=(_self&&!m.self)?(' ・ 自分と'+((p.rp-_self.data.rp)>=0?'+':'−')+Math.abs(p.rp-_self.data.rp).toLocaleString()+'RP'):'';var memoHtml=m.memo?('<div class="meta">📝 '+esc(m.memo)+'</div>'):'';
-return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+((m.pin||m.tag==='oshi')?' hero':'')+'" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">'+p.emoji+'</div><span class="pdot'+(p.online?'':' off')+'"></span></div><div class="mid"><div class="nm">'+esc(p.name)+tagHtml+'</div><div class="meta">'+stateTxt+' ・ '+esc(m.plat||'')+selfDiff+(m.stale?' ・ ⚠前回値('+frAgo(m.t)+')':'')+'</div>'+memoHtml+'<div class="pbar"><i style="width:'+nx.pct+'%"></i></div><div class="next">'+esc(nx.label)+' あと'+nx.left.toLocaleString()+' RP</div></div><div class="right"><div class="rankl">'+esc(p.rankName||'-')+'</div><div class="rpv mono">'+(p.rp||0).toLocaleString()+'</div>'+wkHtml+'</div></div>';
+return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+((m.pin||m.tag==='oshi')?' hero':'')+'" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">'+esc(p.emoji||'')+'</div><span class="pdot'+(p.online?'':' off')+'"></span></div><div class="mid"><div class="nm">'+esc(p.name)+tagHtml+'</div><div class="meta">'+stateTxt+' ・ '+esc(m.plat||'')+selfDiff+(m.stale?' ・ ⚠前回値('+frAgo(m.t)+')':'')+'</div>'+memoHtml+'<div class="pbar"><i style="width:'+nx.pct+'%"></i></div><div class="next">'+esc(nx.label)+' あと'+nx.left.toLocaleString()+' RP</div></div><div class="right"><div class="rankl">'+esc(p.rankName||'-')+'</div><div class="rpv mono">'+safeNum(p.rp).toLocaleString()+'</div>'+wkHtml+'</div></div>';
 });
 if(!cards.length)cards=['<div class="frempty">このタブはまだ空っぽ。カードをタップして詳細から「推し／フレンド／ライバル」を付けられるよ。</div>'];  var prC=FR_GEAR_RDY?frPrSlot(['マウス','ゲーミング'],20000):'';
   if(prC&&cards.length>=2)cards.splice(Math.floor(cards.length/2),0,prC);else if(prC&&cards.length)cards.push(prC);
@@ -6307,7 +6283,7 @@ function frRenderDetail(m){
    +'<div class="frnl"><span class="ic">🚪</span>パーティ：<b>'+(p.partyFull?'満員':'空きあり')+'</b> ／ '+(p.canJoin?'参加可（誘える）':'参加不可')+'</div>';
  }else{now='<div class="frnl"><span class="ic">🌙</span><b>現在オフライン</b></div>';}
  det.innerHTML='<div class="fronbig '+(p.online?'on':'off')+'"><span class="dot"></span>'+(p.online?'いま オンライン':'いま オフライン')+(p.online?'<small>'+(p.state==='match'?'ランク中':'ロビー')+'</small>':'')+'</div>'
-  +'<div class="frhero"><div class="em">'+p.emoji+'</div><div class="rk">'+esc(p.rankName||'-')+'</div><div class="rp">'+(p.rp||0).toLocaleString()+' RP</div></div>'
+  +'<div class="frhero"><div class="em">'+esc(p.emoji||'')+'</div><div class="rk">'+esc(p.rankName||'-')+'</div><div class="rp">'+safeNum(p.rp).toLocaleString()+' RP</div></div>'
   +'<div class="frsec"><div class="st">いま何してる</div><div class="frnow">'+now+'</div></div>'
   +'<div class="frsec"><div class="st">戦績スタッツ</div><div class="frkv2">'+frkv('レベル',(p.lvl||0))+frkv('KD',(p.kd||'—'))+frkv('平均ダメージ',(p.avg||'—'))+frkv('勝率',(p.wr||'—'))+frkv('総キル',(p.kills!=null?Number(p.kills).toLocaleString():'—'))+frkv('戦闘力',(p.score||0))+'</div></div>'
   +'<div class="frsec"><div class="st">リアルタイム生データ</div><div class="frraw">'+frrr('オンライン',p.online?'はい':'いいえ')+frrr('ゲーム中',p.inGame?'はい':'いいえ')+frrr('状態',p.state==='match'?'マッチ中':p.state==='lobby'?'ロビー':'オフライン')+frrr('ロビー状態',p.lobbyState||'—')+frrr('パーティ満員',p.partyFull?'はい':'いいえ')+frrr('参加可否',p.canJoin?'参加可':'不可')+frrr('使用レジェンド',p.legend||'—')+frrr('API判定ランク',p.apiRank||'—')+'</div></div>'
@@ -6355,12 +6331,12 @@ function pwHomeIntroMaybe(){
 function frAlsRegister(){
  var a=frGet(),m=a[FR_CUR]||{};var nm=(m.ign||'').replace(/^取得中…$/,'');
  try{if(nm&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(nm);}catch(e){}
- try{window.open('https://apexlegendsstatus.com/stats','_blank');}catch(e){}
+ try{window.open('https://apexlegendsstatus.com/stats','_blank','noopener');}catch(e){}
  toast2(nm?('「'+nm+'」をコピーしたよ。als.comの検索に貼って一度開いて。数分後にアプリで名前検索OK'):'als.comで名前を一度検索してね。数分後にアプリで出るよ');
  try{if(window.track)window.track('frank','als_register');}catch(e){}
 }
 /* === 検索履歴（最大50件・ワンタップ再検索） === */
-function frHistGet(){try{return JSON.parse(localStorage.getItem('apexFrHist')||'[]');}catch(e){return [];}}
+function frHistGet(){return lsArr('apexFrHist').filter(function(r){return r&&typeof r==='object';});}
 function frHistSave(a){try{localStorage.setItem('apexFrHist',JSON.stringify(a));}catch(e){}}
 function frHistAdd(o){
  if(!o||!o.q)return;
@@ -6725,7 +6701,7 @@ function setBytes(){var t=0;APEX_KEYS.forEach(function(k){var v=localStorage.get
 function fmtBytes(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';}
 function lastUpdated(){
  var dated=['apexDiagHist','apexProdView','apexProdClick','apexLfg','apexCardHist'];var latest=0;
- dated.forEach(function(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');a.forEach(function(it){if(it&&it.t&&it.t>latest)latest=it.t;});}catch(e){}});
+ dated.forEach(function(k){try{var a=lsArr(k);a.forEach(function(it){if(it&&it.t&&it.t>latest)latest=it.t;});}catch(e){}});
  return latest;
 }
 
@@ -6801,8 +6777,8 @@ function clearAllHistory(){
 function resetAll(){
  if(!confirm('本当に全データを初期化しますか？この操作は元に戻せません。'))return;
  if(!confirm('最終確認：診断履歴・お気に入り・フレコ・設定など、すべて消えます。続行しますか？'))return;
- APEX_KEYS.forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
- try{localStorage.removeItem('apexSplash');}catch(e){}
+ try{var _del=[];for(var _i=0;_i<localStorage.length;_i++){var _k=localStorage.key(_i);if(_k&&(_k.indexOf('apex')===0||_k.indexOf('dk_')===0||['diagHits','popHits','mzMute','grandOpenDay','iabHideV1'].indexOf(_k)>=0))_del.push(_k);}_del.forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}catch(e){}
+ try{var _sdel=[];for(var _j=0;_j<sessionStorage.length;_j++){var _sk=sessionStorage.key(_j);if(_sk&&_sk.indexOf('apex')===0)_sdel.push(_sk);}_sdel.forEach(function(k){try{sessionStorage.removeItem(k);}catch(e){}});}catch(e){}
  toast2('初期化しました。再読み込みします…');
  setTimeout(function(){location.reload();},1200);
 }
@@ -7002,14 +6978,14 @@ var POP_META={
 };
 function popInc(feat){
  if(!POP_META[feat])return;
- var c={};try{c=JSON.parse(localStorage.getItem('popHits')||'{}');}catch(e){}
- c[feat]=(c[feat]||0)+1;
+ var c=lsObj('popHits');
+ c[feat]=(Number(c[feat])||0)+1;
  try{localStorage.setItem('popHits',JSON.stringify(c));}catch(e){}
 }
 function popScore(){
- var local={};try{local=JSON.parse(localStorage.getItem('popHits')||'{}');}catch(e){}
+ var local=lsObj('popHits');
  var out=[];
- for(var k in POP_META){out.push([k,(POP_BASE[k]||0)+(local[k]||0)*3]);} // 自分の利用は重め
+ for(var k in POP_META){out.push([k,(POP_BASE[k]||0)+(Number(local[k])||0)*3]);} // 自分の利用は重め
  out.sort(function(a,b){return b[1]-a[1];});
  return out.slice(0,5);
 }
@@ -7315,20 +7291,6 @@ var JOB2=[
  {ic:'💻',n:'クラウドソーシング大手',c:'データ入力・ライティング。在宅完結。',tags:['無料登録','在宅完結','初心者案件あり'],rw:'案件単価制',apex:'本気れば新デバイスも',rank:'おすすめ',url:''},
  {ic:'✍️',n:'webライター案件',c:'文字打てれば稼げる。ゲーム記事も。',tags:['在宅完結','スキル系'],rw:'文字単価0.5円〜（目安）',apex:'',url:''}
 ];
-function jobCard(j){
- var rb=j.rank?'<div class="jb-rb">'+esc(j.rank)+'</div>':'';
- var tags=(j.tags||[]).map(function(t){var f=/無料|タダ/.test(t)?' free':'';return '<span class="jb-jtag'+f+'">'+esc(t)+'</span>';}).join('');
- var apex=j.apex?'<div class="jb-japex">🎮 '+esc(j.apex)+'</div>':'';
- var btn;
- if(j.url){btn='<a class="jb-jbtn" href="'+j.url+'" target="_blank" rel="sponsored nofollow noopener" onclick="jobClick(\''+jesc(j.n)+'\')">無料で登録する →</a>';}
- else{btn='<div class="jb-jbtn" style="opacity:.6">準備中（順次掲載）</div>';}
- return '<div class="jb-job"><div class="jrim"></div>'+rb
-  +'<div class="jb-jt"><div class="jb-jlogo">'+j.ic+'</div><div><div class="jb-jn">'+esc(j.n)+'</div><div class="jb-jc">'+esc(j.c)+'</div></div></div>'
-  +'<div class="jb-jtags">'+tags+'</div>'
-  +'<div class="jb-jrw">目安報酬：<b>'+esc(j.rw)+'</b></div>'+apex
-  +btn+'<div class="jb-jpr">PR・アフィリエイト</div></div>';
-}
-function jobClick(name){try{if(window.track)window.track('job',name);}catch(e){}}
 var JOBADS=[
  '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B0IPO2+5P1E+5YZ75" target="_blank" rel="sponsored nofollow noopener"><img width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=260615817666&wid=001&eno=01&mid=s00000026573001003000&mc=1"></a>',
  '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+C3TBLE+5PWS+BXB8X" target="_blank" rel="sponsored nofollow noopener"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817732&wid=001&eno=01&mid=s00000026686002003000&mc=1"></a>',
@@ -7377,7 +7339,7 @@ function recoBlock(code){
   html+='<div class="recoprod">'
    +'<div class="recoprod-h">🎯 この診断のあなたに</div>'
    +'<div class="recoprod-card" onclick="recoGo('+idx+',\''+code+'\')">'
-   +'<div class="recoprod-img"><img loading="lazy" src="'+p.img+'" alt="" onerror="this.style.display=\'none\'"></div>'
+   +'<div class="recoprod-img"><img loading="lazy" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="" onerror="this.style.display=\'none\'"></div>'
    +'<div class="recoprod-body">'
    +'<div class="recoprod-name">'+esc(p.name)+'</div>'
    +'<div class="recoprod-pitch">'+esc(pitch)+'</div>'
@@ -7420,7 +7382,7 @@ function rcCountUpd(t){var e=$('rcCount');if(e)e.textContent='文字数 '+t.leng
 function recruitGen(){var t=lfgBuild(false);$('rcOut').value=t;rcCountUpd(t);$('rcResult').style.display='block';lfgSave(t);renderLfgHist();}
 function lfgNow(){var t=lfgBuild(true);$('rcOut').value=t;rcCountUpd(t);$('rcResult').style.display='block';lfgSave(t);renderLfgHist();lfgOpenX(t);}
 function lfgOpenX(t){var url=location.href.split('#')[0];openX('https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(url)+'&hashtags='+encodeURIComponent('APEX募集,エーペックス募集'));}
-function lfgGet(){try{var v=localStorage.getItem('apexLfg');return v?JSON.parse(v):[];}catch(e){return [];}}
+function lfgGet(){return lsArr('apexLfg').map(function(t){return String(t);});}
 function lfgSave(t){try{var a=lfgGet();if(a[0]===t)return;a.unshift(t);if(a.length>10)a=a.slice(0,10);localStorage.setItem('apexLfg',JSON.stringify(a));}catch(e){}}
 function lfgDel(i){try{var a=lfgGet();a.splice(i,1);localStorage.setItem('apexLfg',JSON.stringify(a));}catch(e){}renderLfgHist();}
 function lfgLoad(i){var t=lfgGet()[i];if(t==null)return;$('rcOut').value=t;$('rcResult').style.display='block';}
@@ -7526,14 +7488,14 @@ var PRODUCTS=[
 var shopCat="all",SHOPCATS=["all"],SHOPDATA=null;
 var SHOPQ="",SHOPSORT="default",SHOPBUDGET=0;
 function shopBudgetSet(v){SHOPBUDGET=v;try{if(window.track)window.track('shop','budget:'+v);}catch(e){}renderShop();}
-function shopFav(){try{return JSON.parse(localStorage.getItem('apexShopFav')||'[]');}catch(e){return [];}}
+function shopFav(){return lsArr('apexShopFav').filter(function(x){return typeof x==='string';});}
 function shopToggleFav(name,ev){if(ev){ev.stopPropagation();ev.preventDefault();}try{var a=shopFav();var i=a.indexOf(name);if(i>=0)a.splice(i,1);else a.unshift(name);localStorage.setItem('apexShopFav',JSON.stringify(a));}catch(e){}renderShop();return false;}
 function shopClearQ(){SHOPQ='';renderShop();var q=document.getElementById('shopq');if(q)q.focus();}
 function shopSearchInput(v){SHOPQ=v;renderShop();var q=document.getElementById('shopq');if(q&&document.activeElement!==q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length);}catch(e){}}}
 function shopSortSet(v){SHOPSORT=v;renderShop();}
 function shopPriceNum(p){var m=String(p||'').replace(/[, ]/g,'').match(/(\d+)/);return m?Number(m[1]):999999;}
 function shopFilter(i){shopCat=SHOPCATS[i]||"all";renderShop();}
-function loadShop(){var box=$('shopGrid');if(box&&!SHOPDATA)box.innerHTML='<div class="loading">'+t('shop_loading')+'</div>';gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?d.items.concat(PRODUCTS):PRODUCTS;renderShop();}).catch(function(){if(!SHOPDATA)SHOPDATA=PRODUCTS;renderShop();});}
+function loadShop(){var box=$('shopGrid');if(box&&!SHOPDATA)box.innerHTML='<div class="loading">'+t('shop_loading')+'</div>';gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?normProducts(d.items).concat(PRODUCTS):PRODUCTS;renderShop();}).catch(function(){if(!SHOPDATA)SHOPDATA=PRODUCTS;renderShop();});}
 function catIcon(c){c=String(c||"").toLowerCase();var M=[["マウスパッド","🟫"],["mousepad","🟫"],["マウス","🖱️"],["mouse","🖱️"],["キーボード","⌨️"],["keyboard","⌨️"],["コントローラ","🎮"],["controller","🎮"],["ゲームパッド","🎮"],["gamepad","🎮"],["パッド","🎮"],["モニター","🖥️"],["ディスプレイ","🖥️"],["monitor","🖥️"],["display","🖥️"],["ヘッドセット","🎧"],["ヘッドホン","🎧"],["ヘッドフォン","🎧"],["イヤホン","🎧"],["イヤフォン","🎧"],["headset","🎧"],["headphone","🎧"],["earphone","🎧"],["チェア","🪑"],["椅子","🪑"],["chair","🪑"],["デスク","🗄️"],["desk","🗄️"],["机","🗄️"],["グローブ","🧤"],["手袋","🧤"],["glove","🧤"],["ルーター","📶"],["回線","📶"],["router","📶"],["lan","📶"],["メモリ","🧠"],["ssd","💾"],["グラボ","🎛️"],["gpu","🎛️"]];for(var i=0;i<M.length;i++){if(c.indexOf(M[i][0])>=0)return M[i][1];}if(c.indexOf("本体")>=0)return "🕹️";if(c.indexOf("周辺")>=0||c.indexOf("ケーブル")>=0)return "🔌";if(c.indexOf("アクセサリ")>=0||c.indexOf("フリーク")>=0)return "🎯";return "🛒";}
 function shopImgErr(im){var d=im.parentNode;if(d){d.className='pthumb ph';d.textContent=im.getAttribute('data-emoji')||'🛒';}}
 
@@ -7571,7 +7533,7 @@ function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;va
  box.innerHTML=((shopCat==='all'&&!sq&&SHOPSORT==='default'&&!SHOP_PURPOSE)?shopSetsHtml(SRC)+shopDiagStrip():'')+shopGuideHtml()+'<div style="grid-column:1/-1;font-size:12px;opacity:.8">'+list.length+'件表示中'+(SHOPBUDGET>0?'（〜¥'+SHOPBUDGET.toLocaleString()+'）':'')+(sq?'（「'+esc(SHOPQ)+'」で検索中）':'')+'</div>'+list.map(function(p){var isFav=shopFav().indexOf(p.name)>=0;var favBtn='<button class="pfav'+(isFav?' on':'')+'" aria-label="お気に入り" onclick="return shopToggleFav(\''+jesc(p.name||'')+'\',event)">'+(isFav?'♥':'♡')+'</button>';var _cmp=shopCmpGet().indexOf(p.name)>=0;var cmpBtn='<button class="pcmp'+(_cmp?' on':'')+'" aria-label="比較に追加" title="比較に追加" onclick="return shopCmpToggle(\''+jesc(p.name||'')+'\',event)">⚖</button>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var who=p.who?('<span class="pwho">'+esc(p.who)+'</span>'):'';if(/楽天1位|人気|定番/.test(String(p.note||'')+String(p.name||'')))who+='<span class="pbadge">人気</span>';if(p.nw)who+='<span class="pbadge">新着</span>';var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var dead=!safeHttpsUrl(p.url);var btn=dead?('<span class="pbtn off">'+t('shop_soon')+'</span>'):('<a class="pbtn" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener" onclick="shopTrackClick(\''+jesc(p.name||'')+'\',\''+jesc(p.cat||'')+'\')">'+t('shop_buy')+' ↗</a>');return '<div class="pcard"><span class="pcrown">♛</span>'+favBtn+cmpBtn+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+who+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}).join('');
  try{(list||[]).slice(0,12).forEach(function(p){mpProdView(p.name,p.cat);});}catch(e){}
  if(shopCat==='all'&&!sq&&SHOPSORT==='default'){
-  var recent=(function(){try{return JSON.parse(localStorage.getItem('apexProdView')||'[]');}catch(e){return [];}})().slice(0,8);
+  var recent=lsArr('apexProdView').filter(function(r){return r&&typeof r==='object'&&typeof r.n==='string';}).slice(0,8);
   var favNames=shopFav();var chips='';
   if(favNames.length){chips+='<div class="shopstrip"><div class="sstl">♥ お気に入り</div><div class="schips">'+favNames.slice(0,12).map(function(nm){return '<span class="sgchip" onclick="shopSearchInput(\''+jesc(nm)+'\')">'+esc(nm.length>14?nm.slice(0,14)+'…':nm)+'</span>';}).join('')+'</div></div>';}
   if(recent.length){chips+='<div class="shopstrip"><div class="sstl">👀 最近見た商品</div><div class="schips">'+recent.map(function(r){return '<span class="sgchip" onclick="shopSearchInput(\''+jesc(r.n)+'\')">'+esc(String(r.n).length>14?String(r.n).slice(0,14)+'…':r.n)+'</span>';}).join('')+'</div></div>';}
@@ -7590,9 +7552,9 @@ function shopMatchQ(p,sq){if(!sq)return true;var hay=(String(p.name||'')+' '+Str
 function shopPurposeSet(v){SHOP_PURPOSE=(SHOP_PURPOSE===v?'':v);try{if(window.track)track('shop','purpose:'+v);}catch(e){}renderShop();}
 function shopFavOnlyToggle(){SHOP_FAVONLY=!SHOP_FAVONLY;renderShop();}
 function shopPurposeMatch(p){if(!SHOP_PURPOSE)return true;var n=shopPriceNum(p.price);var hay=(String(p.name||'')+' '+String(p.note||'')+' '+String(p.who||''));if(SHOP_PURPOSE==='beginner')return n<=10000||/初心者|入門|簡単|定番/.test(hay);if(SHOP_PURPOSE==='cospa')return n<=15000||/コスパ|楽天1位|人気|定番/.test(hay);if(SHOP_PURPOSE==='pro')return n>=20000||/240Hz|280Hz|プロ|本格|上位/.test(hay);return true;}
-function shopClickCounts(){try{return JSON.parse(localStorage.getItem('apexShopClicks')||'{}');}catch(e){return {};}}
+function shopClickCounts(){return lsObj('apexShopClicks');}
 function shopTrackClick(name,cat){try{var c=shopClickCounts();c[name]=(c[name]||0)+1;localStorage.setItem('apexShopClicks',JSON.stringify(c));if(window.track)track('shop_click',cat||'other');}catch(e){}}
-function shopCmpGet(){try{return JSON.parse(localStorage.getItem('apexShopCompare')||'[]');}catch(e){return [];}}
+function shopCmpGet(){return lsArr('apexShopCompare').filter(function(x){return typeof x==='string';});}
 function shopCmpSet(a){try{localStorage.setItem('apexShopCompare',JSON.stringify(a.slice(0,3)));}catch(e){}shopCmpTray();}
 function shopCmpToggle(name,ev){if(ev){ev.stopPropagation();ev.preventDefault();}var a=shopCmpGet();var i=a.indexOf(name);if(i>=0)a.splice(i,1);else{if(a.length>=3){toast2('比較は3商品まで。先に1つ外してね');return false;}a.push(name);}shopCmpSet(a);try{if(window.track)track('shop','compare_add');}catch(e){}renderShop();return false;}
 function shopCmpClear(){shopCmpSet([]);renderShop();}
@@ -7915,7 +7877,7 @@ frank:function(){var a=[];try{a=frGet();}catch(e){a=[];}
  var rows=a.map(function(m,i){var p=m.data;
   if(!p||!p.ok)return '<div class="prow"><span class="dot" style="background:#c4cbd4"></span><div><div class="pn">'+esc(m.ign)+'</div><div class="ps">取得待ち（「全員更新」を押してね）</div></div></div>';
   var df='';if(m.dRp>0)df='<div style="font-size:10.5px;font-weight:700;color:#2aa45a">+'+m.dRp+'</div>';else if(m.dRp<0)df='<div style="font-size:10.5px;font-weight:700;color:#e0913a">'+m.dRp+'</div>';
-  return '<button class="prow" style="width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;cursor:pointer" onclick="sWatchShow('+i+')">'+dotc(p.online?1:0)+'<div><div class="pn">'+esc(p.name)+'</div><div class="ps">'+esc(p.rankName||'-')+' ・ '+(p.online?'オンライン':'オフライン')+'</div></div><div class="right"><div class="rp">'+(p.rp||0).toLocaleString()+'</div>'+df+'</div></button>';
+  return '<button class="prow" style="width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;cursor:pointer" onclick="sWatchShow('+i+')">'+dotc(p.online?1:0)+'<div><div class="pn">'+esc(p.name)+'</div><div class="ps">'+esc(p.rankName||'-')+' ・ '+(p.online?'オンライン':'オフライン')+'</div></div><div class="right"><div class="rp">'+safeNum(p.rp).toLocaleString()+'</div>'+df+'</div></button>';
  }).join('');
  return head+rows+'<div class="note">タップで詳細。RP・オンライン状況は混雑対策で最大30秒ほど遅れることがあります。</div>';},
 diag:function(){var keys=[];try{keys=Object.keys(DIAGREG);}catch(e){}
@@ -7941,7 +7903,7 @@ tools:function(){return bar('便利ツール',1)
  +'<div class="note">各ツールは<b>標準表示</b>で開きます。</div>';},
 siteupd:function(){var rows='';try{if(typeof SITEUPD!=='undefined'){var tagc={'new':'teal','upd':'blue','fix':'orange'};SITEUPD.slice(0,14).forEach(function(u){rows+='<div class="krow"><span class="k" style="display:flex;align-items:center;gap:10px;flex:1"><span class="pill '+(tagc[u.tag]||'gray')+'">'+(u.tag==='new'?'新機能':u.tag==='upd'?'改善':u.tag==='fix'?'修正':'更新')+'</span><span style="flex:1">'+esc(u.t)+'</span></span><span class="v dark" style="font-weight:400;font-size:12px;color:var(--ssub)">'+esc((u.d||'').slice(5))+'</span></div>';});}}catch(e){}
  return bar('サイト更新情報',1)+rows+'<div class="note">詳細は<b>標準表示</b>の「サイト更新情報」で確認できます。</div>';},
-links:function(){function L(icon,t,d,url,ext){return '<button class="nav" onclick="window.open(\''+url+'\',\'_blank\')"><span class="ni">'+ic(icon)+'</span><div class="nb"><div class="nt">'+t+'</div><div class="nd">'+d+'</div></div><span class="chev">'+ic('ext')+'</span></button>';}
+links:function(){function L(icon,t,d,url,ext){return '<button class="nav" onclick="window.open(\''+url+'\',\'_blank\',\'noopener\')"><span class="ni">'+ic(icon)+'</span><div class="nb"><div class="nt">'+t+'</div><div class="nd">'+d+'</div></div><span class="chev">'+ic('ext')+'</span></button>';}
  return bar('リンク集',1)
  +L('ext','公式X（お知らせ）','@MexaStated','https://x.com/MexaStated')
  +L('chart','als（戦績の元データ）','apexlegendsstatus.com','https://apexlegendsstatus.com')
@@ -8012,7 +7974,7 @@ window.sLoad_srv=function(){var box=document.getElementById('sSrvBox');if(!box)r
    +(s.svcCount!=null?krow('監視中サービス',s.svcCount+' 件',true):'')
    +(s.nDown?krow('停止中',s.nDown+' 件',true):'')+(s.nSlow?krow('遅延あり',s.nSlow+' 件',true):'')
    +(s.downNames&&s.downNames.length?'<div class="note">影響: '+esc(s.downNames.slice(0,6).join(', '))+'</div>':'')
-   +'<div class="pad"><button class="btn" onclick="window.open(\'https://discord.gg/zsm52M7\',\'_blank\')">Discordで障害情報を見る</button></div>'
+   +'<div class="pad"><button class="btn" onclick="window.open(\'https://discord.gg/zsm52M7\',\'_blank\',\'noopener\')">Discordで障害情報を見る</button></div>'
    +'<div class="note">繋がらない時は、回線側（あなた）の問題の可能性が高いです。</div>';}
  try{if(typeof loadSrv==='function')loadSrv();}catch(e){}paint();setTimeout(paint,2600);};
 window.sLoad_pred=function(){var box=document.getElementById('sPredBox');if(!box)return;
@@ -8038,11 +8000,11 @@ var MINI={N:1,R:2,SR:10,SSR:150,UR:300,LR:10000};          /* ダブり→ミニ
 var FIRST={N:0,R:5,SR:10,SSR:20,UR:40,LR:80};         /* 初取得ボーナス（レア度ごと1回） */
 var COLMS=[[0.1,10,'col10'],[0.25,20,'col25'],[0.5,40,'col50'],[0.75,70,'col75'],[1,150,'col100']];
 function today(){return new Date().toISOString().slice(0,10);}
-function wGet(){try{var w=JSON.parse(localStorage.getItem(WK)||'{}');}catch(e){w={};}
+function wGet(){var w=lsObj(WK);
  if(typeof w.coin!=='number')w.coin=0; if(typeof w.mini!=='number')w.mini=0;
  w.flags=w.flags||{}; w.daily=w.daily||{}; w.count=w.count||{}; w.streak=w.streak||{}; return w;}
 function wSave(w){try{localStorage.setItem(WK,JSON.stringify(w));}catch(e){}}
-function dGet(){try{var d=JSON.parse(localStorage.getItem(DK)||'{}');}catch(e){d={};} d.owned=d.owned||{}; d.first=d.first||{}; return d;}
+function dGet(){var d=lsObj(DK); if(!d.owned||typeof d.owned!=='object')d.owned={}; if(!d.first||typeof d.first!=='object')d.first={}; return d;}
 function dSave(d){try{localStorage.setItem(DK,JSON.stringify(d));}catch(e){}}
 
 function grantCoin(amount,opts){
@@ -10052,7 +10014,7 @@ var DK_WRITE_URL='https://script.google.com/macros/s/AKfycbxrOoz5vsVXQIF6sj0DR1w
 var DK_READ_URL =DK_WRITE_URL+'?action=list';
 /* 端末ごとの投票者ID（1端末1票の目安）＋自分の投票記録 */
 var VOTER=(function(){try{var k=localStorage.getItem('dk_voter');if(!k){k='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('dk_voter',k);}return k;}catch(e){return 'v'+Math.random();}})();
-var votedMap=(function(){try{return JSON.parse(localStorage.getItem('dk_voted')||'{}');}catch(e){return {};}})();
+var votedMap=lsObj('dk_voted');
 function saveVoted(){try{localStorage.setItem('dk_voted',JSON.stringify(votedMap));}catch(e){}}
 var jseq=0;
 function jsonp(url,cb){
@@ -10068,7 +10030,7 @@ function loadList(){
   $('list').innerHTML='<div style="text-align:center;color:var(--mut);font-family:Chakra Petch;padding:40px 0">読み込み中…</div>';
   jsonp(DK_READ_URL,function(err,d){
     if(err||!d||!d.ok){try{if(window.track)track('dk','list_error');}catch(e){}$('list').innerHTML='<div style="text-align:center;color:var(--mut);padding:34px 16px;border:1px dashed var(--line);border-radius:14px"><div style="font-size:30px">📡</div><p style="margin:10px 0 14px">一覧を読み込めませんでした。</p><button onclick="dkReload()" style="border:1px solid var(--cyan);color:var(--cyan);border-radius:10px;padding:10px 18px;font-weight:700;background:rgba(25,227,255,.05)">再読み込み</button></div>';return;}
-    DATA=d.vendors||[];render();try{if(window.track)track('dk','list_loaded:'+DATA.length);}catch(e){}
+    DATA=Array.isArray(d.vendors)?d.vendors.slice(0,200).filter(function(v){return v&&typeof v==='object';}):[];render();try{if(window.track)track('dk','list_loaded:'+DATA.length);}catch(e){}
   });
 }
 
@@ -10185,7 +10147,7 @@ window.dkOpenReg=function(){regType='daiko';try{if(window.track)track('dk','reg_
     +'<div class="payblock">'
     +'<div class="row"><span class="pic">🔑</span><div class="pt"><div class="a">Gumroadで掲載コードを購入</div><div class="b">購入ごとに固有コードが発行されます。1コード＝1登録（使い回し不可）。</div></div><a class="amt buy" href="'+GUMROAD_URL+'" target="_blank" rel="noopener" data-dk="gumroad">¥500 ↗</a></div>'
     +'<div class="code"><label style="font-family:Chakra Petch;font-size:10.5px;letter-spacing:.1em;color:var(--mut);display:block;margin-bottom:8px">購入後のライセンスキーを貼り付け</label>'
-    +'<input id="rKey" class="mono" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%">'
+    +'<input id="rKey" class="mono" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%">'
     +'<div class="msg" id="codeMsg"></div></div>'
     +'</div>'
     +'<button class="submit" id="regSubmit" onclick="dkSubmitReg()">コードを照合して登録</button>'
@@ -10220,7 +10182,7 @@ window.dkOpenEdit=function(){try{if(window.track)track('dk','edit_open');}catch(
     '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/edit</div><button class="x" onclick="dkCloseModal()">✕</button></div>'
     +'<div class="mbody">'
     +'<p class="lead">登録時に使った<b style="color:var(--cyan2)">ライセンスキー</b>を貼り付けると、登録内容を読み込んで編集できます。<br><span style="color:var(--mut)">※ 評価（イイネ/バッド）はそのまま引き継がれます。追加の購入は不要です。</span></p>'
-    +'<div class="field"><label>ライセンスキー<span class="req">必須</span></label><input id="eKey" class="mono" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%"></div>'
+    +'<div class="field"><label>ライセンスキー<span class="req">必須</span></label><input id="eKey" class="mono" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%"></div>'
     +'<button class="submit" id="eLoad" onclick="dkEditLoad()">登録内容を読み込む</button>'
     +'<div class="msg" id="eMsg" style="margin-top:10px"></div>'
     +'<div class="miniwarn">購入時のキーが分からない場合は、Gumroadの購入メール／ライブラリで確認できます。</div>'
@@ -10889,14 +10851,14 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
 (function(){
  function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
  function T(t,v){try{if(window.track)window.track(t,(v==null?'':String(v)));}catch(e){}}
- (function(){var o=window.mpProdClick;if(typeof o==='function'){window.mpProdClick=function(name,cat){try{if(name){var m=JSON.parse(localStorage.getItem('apexProdCnt')||'{}');m[name]=(m[name]||0)+1;localStorage.setItem('apexProdCnt',JSON.stringify(m));}}catch(e){}return o.apply(this,arguments);};}})();
- function prodCnt(){try{return JSON.parse(localStorage.getItem('apexProdCnt')||'{}');}catch(e){return {};}}
+ (function(){var o=window.mpProdClick;if(typeof o==='function'){window.mpProdClick=function(name,cat){try{if(name){var m=lsObj('apexProdCnt');m[name]=(Number(m[name])||0)+1;localStorage.setItem('apexProdCnt',JSON.stringify(m));}}catch(e){}return o.apply(this,arguments);};}})();
+ function prodCnt(){return lsObj('apexProdCnt');}
  var TABS=[['shop','\uD83D\uDED2','ショップ'],['diag','\uD83E\uDDEA','診断'],['feat','\uD83D\uDDFA\uFE0F','機能']];
  var curTab='shop';
  function getShop(){
    var arr=(typeof gearData==='function')?(gearData()||[]):[];var cnt=prodCnt();
-   var items=arr.filter(function(p){return p&&p.url&&p.url!=='#';}).map(function(p,i){
-     return {kind:'shop',key:(p.name||''),emoji:(typeof catIcon==='function'?catIcon(p.cat):'\uD83D\uDED2'),name:(p.name||p.cat||'商品'),count:(cnt[p.name]||0),order:i,url:p.url,cat:(p.cat||'')};
+   var items=arr.filter(function(p){return p&&p.url&&p.url!=='#'&&(typeof safeHttpsUrl!=='function'||safeHttpsUrl(p.url));}).map(function(p,i){
+     return {kind:'shop',key:(p.name||''),emoji:(typeof catIcon==='function'?catIcon(p.cat):'\uD83D\uDED2'),name:(p.name||p.cat||'商品'),count:(Number(cnt[p.name])||0),order:i,url:p.url,cat:(p.cat||'')};
    });
    items.sort(function(a,b){if(b.count!==a.count)return b.count-a.count;return a.order-b.order;});
    return items;
@@ -10907,8 +10869,8 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
  }
  function getFeat(){
    if(typeof POP_META==='undefined')return [];
-   var local={};try{local=JSON.parse(localStorage.getItem('popHits')||'{}');}catch(e){}
-   return Object.keys(POP_META).map(function(k){var m=POP_META[k];return {kind:'feat',key:k,emoji:(m.ic||'\u25AB\uFE0F'),name:(m.nm||k),count:((typeof POP_BASE!=='undefined'&&POP_BASE[k])||0)+(local[k]||0)*3};}).sort(function(a,b){return b.count-a.count;});
+   var local=lsObj('popHits');
+   return Object.keys(POP_META).map(function(k){var m=POP_META[k];return {kind:'feat',key:k,emoji:(m.ic||'\u25AB\uFE0F'),name:(m.nm||k),count:((typeof POP_BASE!=='undefined'&&POP_BASE[k])||0)+(Number(local[k])||0)*3};}).sort(function(a,b){return b.count-a.count;});
  }
  function getRank(tab){return tab==='shop'?getShop():tab==='diag'?getDiag():getFeat();}
  function rowHTML(x,i,max){
@@ -10916,7 +10878,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
    var w=Math.max(8,Math.round((x.count/(max||1))*100));
    var cnt=x.count>0?'<span class="rkcnt">\uD83D\uDD25'+x.count+'</span>':'';
    var inner='<span class="rknum'+g+'">'+(i+1)+'</span><span class="rkemo">'+x.emoji+'</span><div class="rkmain"><div class="rkname">'+esc2(x.name)+'</div><div class="rkbar"><i style="width:'+w+'%"></i></div></div>'+cnt;
-   if(x.kind==='shop'){return '<a class="rk rklink" href="'+esc2(x.url)+'" target="_blank" rel="sponsored nofollow noopener" data-kind="shop" data-name="'+esc2(x.key)+'" data-cat="'+esc2(x.cat)+'">'+inner+'</a>';}
+   if(x.kind==='shop'){return '<a class="rk rklink" href="'+esc2((typeof safeHttpsUrl==='function'?safeHttpsUrl(x.url):null)||'#')+'" target="_blank" rel="sponsored nofollow noopener" data-kind="shop" data-name="'+esc2(x.key)+'" data-cat="'+esc2(x.cat)+'">'+inner+'</a>';}
    return '<div class="rk" data-kind="'+x.kind+'" data-key="'+esc2(x.key)+'">'+inner+'</div>';
  }
  function listHTML(tab,limit){
@@ -11029,7 +10991,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
      best=Math.max(best,streak);
      localStorage.setItem('apexDailyLast',today);localStorage.setItem('apexDailyStreak',String(streak));localStorage.setItem('apexDailyBest',String(best));
      var days=dlDays();if(days.indexOf(today)<0){days.push(today);if(days.length>40)days=days.slice(-40);dlSet('apexDailyDays',days);}
-     var fired={};try{fired=JSON.parse(localStorage.getItem('apexDailyMile')||'{}');}catch(e){}
+     var fired=lsObj('apexDailyMile');
      MILES.forEach(function(mm){if(streak>=mm[0]&&!fired[mm[0]]){fired[mm[0]]=1;try{if(window.grantCoin){var g=grantCoin(mm[1],{daily:'dstreak'+mm[0]+'_'+today,perDay:1})||0;if(g&&window.coinToast)coinToast('🪙 '+mm[0]+'日連続！ +'+g);}}catch(e){}if(!mile)mile={day:mm[0],coin:mm[1]};}});
      localStorage.setItem('apexDailyMile',JSON.stringify(fired));
      T('daily','complete');T('daily','streak:'+streak);
@@ -11108,10 +11070,10 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
    var mv=d.risers[0],mp=mv.m.data;
    var h=(sum||'')+'<div class="frrkttl">🔥 RP急上昇ランキング</div>';
    h+='<div class="frmvp" onclick="frShow('+mv.i+')"><span class="frmvptag">🔥 本日の急上昇 MVP</span><div class="frmvprow"><span class="frmvpem">'+mp.emoji+'</span><div class="frmvpb"><b>'+esc(mp.name)+'</b><small>'+esc(mp.rankName||'-')+' '+frDot(mp.state)+'</small></div><div class="frmvpg"><div class="d">▲ +'+mv.d.toLocaleString()+'</div><div class="rp">'+(mp.rp||0).toLocaleString()+' RP</div></div></div></div>';
-   var rows=d.risers.slice(1).map(function(o,idx){var p=o.m.data;return '<div class="frrow'+(p.online?' onrow':'')+'" onclick="frShow('+o.i+')"><span class="frrk">'+(idx+2)+'</span><span class="fre">'+p.emoji+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+'</small></div><div class="frrised"><span class="up">▲ +'+o.d.toLocaleString()+'</span><span class="now">'+(p.rp||0).toLocaleString()+' RP</span></div></div>';});
+   var rows=d.risers.slice(1).map(function(o,idx){var p=o.m.data;return '<div class="frrow'+(p.online?' onrow':'')+'" onclick="frShow('+o.i+')"><span class="frrk">'+(idx+2)+'</span><span class="fre">'+esc(p.emoji||'')+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+'</small></div><div class="frrised"><span class="up">▲ +'+o.d.toLocaleString()+'</span><span class="now">'+safeNum(p.rp).toLocaleString()+' RP</span></div></div>';});
    if(d.others.length){
      rows.push('<div class="frriseothh">変化なし・下降</div>');
-     d.others.forEach(function(o){var p=o.m.data;rows.push('<div class="frrow" onclick="frShow('+o.i+')"><span class="frrk">·</span><span class="fre">'+p.emoji+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+'</small></div><div class="frrised">'+(o.d<0?'<span class="dn">▼ −'+Math.abs(o.d).toLocaleString()+'</span>':'<span class="flat">±0</span>')+'<span class="now">'+(p.rp||0).toLocaleString()+' RP</span></div></div>');});
+     d.others.forEach(function(o){var p=o.m.data;rows.push('<div class="frrow" onclick="frShow('+o.i+')"><span class="frrk">·</span><span class="fre">'+esc(p.emoji||'')+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+'</small></div><div class="frrised">'+(o.d<0?'<span class="dn">▼ −'+Math.abs(o.d).toLocaleString()+'</span>':'<span class="flat">±0</span>')+'<span class="now">'+safeNum(p.rp).toLocaleString()+' RP</span></div></div>');});
    }
    var anon=false;try{anon=!!localStorage.getItem('apexRiseShareAnon');}catch(e){}
    h+=rows.join('');
@@ -11142,7 +11104,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
        x.font='58px sans-serif';x.fillText(p.emoji,128,yy+4);
        x.font='800 38px sans-serif';x.fillStyle='#eaf2ff';var nm=anon?('プレイヤー'+(i+1)):((p.name||'').length>12?(p.name||'').slice(0,11)+'…':(p.name||''));x.fillText(nm,206,yy);
        x.textAlign='right';x.font='900 44px sans-serif';x.fillStyle='#22e3a0';x.fillText('▲ +'+o.d.toLocaleString(),832,yy);
-       x.font='600 22px sans-serif';x.fillStyle='#7e8db0';x.fillText((p.rp||0).toLocaleString()+' RP',942,yy);
+       x.font='600 22px sans-serif';x.fillStyle='#7e8db0';x.fillText(safeNum(p.rp).toLocaleString()+' RP',942,yy);
        yy+=94;
      });
      x.textAlign='left';x.fillStyle='#eaf2ff';x.font='700 28px sans-serif';x.fillText('▶ mexastarted.github.io',58,506);
@@ -11260,7 +11222,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
     var online=players.filter(function(p){return p.online;});
     if(!online.length){box.style.display='none';box.innerHTML='';return;}
     box.style.display='';
-    var rows=online.slice(0,12).map(function(p,i){return '<div class="hon-row'+(i===0?' first':'')+'" onclick="homeGoWatch()"><span class="hon-dot"></span><span class="hon-e">'+E(p.emoji||'👤')+'</span><div class="hon-b"><b>'+E(p.name)+'</b><small>'+E(p.rank||'-')+'</small></div><span class="hon-rp">'+((p.rp||0).toLocaleString())+' RP</span></div>';}).join('');
+    var rows=online.slice(0,12).map(function(p,i){return '<div class="hon-row'+(i===0?' first':'')+'" onclick="homeGoWatch()"><span class="hon-dot"></span><span class="hon-e">'+E(p.emoji||'👤')+'</span><div class="hon-b"><b>'+E(p.name)+'</b><small>'+E(p.rank||'-')+'</small></div><span class="hon-rp">'+(safeNum(p.rp).toLocaleString())+' RP</span></div>';}).join('');
     box.innerHTML='<div class="hon"><div class="hon-hd"><span class="hon-live"></span><b>ウォッチ中の '+online.length+'人がオンライン</b><span class="hon-more" onclick="homeGoWatch()">一覧 →</span></div>'+rows+'</div>';
   }
   function homeOnlineRender(){
@@ -11453,7 +11415,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   };
   function fallbackCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toastR('コピーしました');}catch(e){}}
   window.rprtCopyText=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(_lastText).then(function(){toastR('通報テキストをコピーしました');},function(){fallbackCopy(_lastText);});}else{fallbackCopy(_lastText);}}catch(e){fallbackCopy(_lastText);}};
-  window.rprtOpenX=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(_lastText);}catch(e){}}var u='https://twitter.com/intent/tweet?text='+encodeURIComponent(_lastText);try{if(window.track)track('report','open_x');}catch(e){}window.open(u,'_blank');}catch(e){}};
+  window.rprtOpenX=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(_lastText);}catch(e){}}var u='https://twitter.com/intent/tweet?text='+encodeURIComponent(_lastText);try{if(window.track)track('report','open_x');}catch(e){}window.open(u,'_blank','noopener');}catch(e){}};
   function toastR(m){try{var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1a1d24;border:1px solid #2a2f3a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:100020;max-width:80%;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}catch(e){}}
 })();
 </script><div class="rprtu-ov" id="rprtuOv"><canvas id="rprtuFx"></canvas><div class="rprtu-flash" id="rprtuFlash"></div><div class="rprtu-stage" id="rprtuStage"></div></div><script>
@@ -11575,7 +11537,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
       if(!o||!o.offers||!o.offers.length)return null;return o;}catch(e){return null;}
   }
   function writeCache(offers){
-    try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),offers:offers}));}catch(e){}
+    try{var _s=JSON.stringify({ts:Date.now(),offers:(offers||[]).slice(0,50)});if(_s.length<=200000)localStorage.setItem(CACHE_KEY,_s);}catch(e){}
   }
   function cacheFresh(c){return c&&(Date.now()-c.ts)<CACHE_TTL;}
 
@@ -12031,7 +11993,7 @@ function twNow(){ var d=new Date(); return (d.getMonth()+1)+'/'+d.getDate(); }
 function twOpen(text){
   try{if(window.track)track('tweetgen','open');}catch(e){}
   var url='https://twitter.com/intent/tweet?text='+encodeURIComponent(text);
-  if(typeof openX==='function')openX(url); else window.open(url,'_blank');
+  if(typeof openX==='function')openX(url); else window.open(url,'_blank','noopener');
 }
 /* 生成した文をプレビューモーダルに出す（コピー/別文言/投稿） */
 function twShow(text, regenFn, kind){
@@ -12614,7 +12576,7 @@ try{
 /* ---- 2) 診断ごとのSEO ---- */
 function diagSeo(code){
  try{
-  var d=(typeof DIAGREG!=='undefined'&&DIAGREG[code])||PREMIUM[code];if(!d)return;
+  var d=((typeof DIAGREG!=='undefined'&&Object.prototype.hasOwnProperty.call(DIAGREG,code))?DIAGREG[code]:null)||(Object.prototype.hasOwnProperty.call(PREMIUM,code)?PREMIUM[code]:null);if(!d||!d.n)return;
   var ttl='Apex '+d.n+'｜無料'+(PREMIUM[code]?'プレミアム診断 全10問':'診断')+' - 激やばツール';
   var desc='Apex Legendsの'+d.n+'。'+(d.ds||'')+'。全問無料・登録不要、結果は画像カードでXやThreadsにシェアできます。全186種のApex診断のひとつです。';
   var url='https://mexastarted.github.io/apex/?d='+encodeURIComponent(code);
@@ -12721,7 +12683,7 @@ try{
 /* ---- 5) オファー出し分け＋頻度制御 ---- */
 try{
  var CAP_KEY='apexOfferCap';
- function capGet(){try{return JSON.parse(localStorage.getItem(CAP_KEY)||'{}');}catch(e){return{};}}
+ function capGet(){return lsObj(CAP_KEY);}
  function capSet(o){try{localStorage.setItem(CAP_KEY,JSON.stringify(o));}catch(e){}}
  function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
  function offerAllowed(){
@@ -12812,8 +12774,8 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
-   ['🧭','困りごとから選ぶ環境提案 ― 弱点・帯・スタイルで候補3点','shop'],
-   ['📊','戦績スナップショット＆シーズン総括 ― KD・優勝回数も記録','frank'],
+   ['🎮','ショップ機種・接続フィルター ― パッド／キーマウ別に絞れる','shop'],
+   ['👁','ウォッチ深掘り ― 週間MVP・同帯オンライン・ライバル対決','frank'],
    ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
@@ -13099,8 +13061,8 @@ var NEWS_DATA=[
    var b=badge(n.type);
    return '<article class="news-card"><div class="news-meta"><span>'+esc(n.date)+'</span><span class="news-badge '+b[0]+'">'+b[1]+'</span><span class="news-rel">信頼度：'+esc(n.reliability)+'</span></div>'
     +'<div class="news-title">'+esc(n.title)+'</div><div class="news-sum">'+esc(n.summary)+'</div>'
-    +'<div class="news-tags">'+(n.tags||[]).map(function(t){return '<span class="news-tag">#'+esc(t)+'</span>';}).join('')+'</div>'
-    +'<a class="news-src" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener">'+esc(n.sourceLabel||'出典・元記事を見る')+' →</a> <a class="news-src" href="news/'+esc(n.id)+'.html">この速報の個別ページ →</a></article>';
+    +'<div class="news-tags">'+(Array.isArray(n.tags)?n.tags:[]).map(function(t){return '<span class="news-tag">#'+esc(t)+'</span>';}).join('')+'</div>'
+    +'<a class="news-src" href="'+esc(safeHttpsUrl(n.sourceUrl)||'#')+'" target="_blank" rel="noopener">'+esc(n.sourceLabel||'出典・元記事を見る')+' →</a> <a class="news-src" href="news/'+esc(n.id)+'.html">この速報の個別ページ →</a></article>';
   }).join('');
   h+='<div class="news-note">※ リーク・噂は公式発表ではありません。内容は変更・中止される場合があります。最新情報は出典先と公式発表をご確認ください。</div>';
   box.innerHTML=h;
@@ -13118,7 +13080,7 @@ var NEWS_DATA=[
      if(!d||!d.ok||!Array.isArray(d.items)||!d.items.length)return;
      var seen={};NEWS_DATA.forEach(function(n){seen[n.id]=1;seen[n.sourceUrl]=1;});
      var added=0;
-     d.items.forEach(function(n){if(n&&n.id&&n.sourceUrl&&!seen[n.id]&&!seen[n.sourceUrl]){NEWS_DATA.push(n);added++;}});
+     d.items.slice(0,20).forEach(function(n){if(n&&n.id&&n.sourceUrl&&safeHttpsUrl(n.sourceUrl)&&!seen[n.id]&&!seen[n.sourceUrl]){n.tags=Array.isArray(n.tags)?n.tags.filter(function(t){return typeof t==='string';}).slice(0,10):[];NEWS_DATA.push(n);added++;}});
      if(added){NEWS_DATA.sort(function(a,b){return b.date<a.date?-1:1;});NEWS_DATA=NEWS_DATA.slice(0,20);render();}
    }).catch(function(){});
  }catch(e){}
@@ -13127,10 +13089,10 @@ var NEWS_DATA=[
 <script>
 /* ===== 成長31: ショップ100/ウォッチ80/共通20 ===== */
 (function(){
-var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));if(v==null)return d;if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==='object')return (v&&typeof v==='object'&&!Array.isArray(v))?v:d;return typeof v===typeof d?v:d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 var st=LS.get('apex31state',{plat:'',conn:'',max:60000,sale:false,recentOnly:false,watchOnly:false,density:'normal',refreshMin:0});
 var stats=LS.get('apex31stats',{});
-function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex31stats',stats);try{if(window.track)track('g31',k);}catch(e){}}
+function bump(k){stats[k]=(Number(stats[k])||0)+1;LS.set('apex31stats',stats);try{if(window.track)track('g31',k);}catch(e){}}
 function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function src(){return (typeof SHOPDATA!=='undefined'&&SHOPDATA)||(typeof PRODUCTS!=='undefined'?PRODUCTS:[]);}
 function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):999999;}
@@ -13312,7 +13274,7 @@ function renderWatch31(){
  +a.map(function(m,i){var p=m.data||{};var last=m.lastOnline?new Date(m.lastOnline).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
    var absent=m.lastOnline&&(Date.now()-m.lastOnline>7*864e5);
    return '<tr><td>'+E((m.g31icon||'')+nm(m))+(m.pin?' 📌':'')+(m.self?'（自分）':'')+(m.g31stamp?'<br><span class="mini">'+E(m.g31stamp)+'</span>':'')+(m.g31birth?'<br><span class="mini">🎂 '+E(m.g31birth)+'</span>':'')+'</td>'
-   +'<td>'+(p.ok?(p.online?'🟢 オンライン':'🌙 オフライン')+'<br>'+E(p.rankName||'')+' '+(p.rp||0).toLocaleString()+'RP':'取得待ち')+'<br><span class="mini">最終ON: '+last+(absent?'（久しぶり）':'')+'</span></td>'
+   +'<td>'+(p.ok?(p.online?'🟢 オンライン':'🌙 オフライン')+'<br>'+E(p.rankName||'')+' '+safeNum(p.rp).toLocaleString()+'RP':'取得待ち')+'<br><span class="mini">最終ON: '+last+(absent?'（久しぶり）':'')+'</span></td>'
    +'<td><button class="chip" onclick="frShow('+i+')">詳細</button> <button class="chip" onclick="g31wMove('+i+',-1)" aria-label="上へ">↑</button><button class="chip" onclick="g31wMove('+i+',1)" aria-label="下へ">↓</button>'
    +' <button class="chip" onclick="g31wTag('+i+')">タグ:'+E(m.tag||'なし')+'</button> <button class="chip" onclick="g31wIcon('+i+')">アイコン</button>'
    +' <button class="chip" onclick="g31wStamp('+i+')">応援</button> <button class="chip" onclick="g31wBirth('+i+')">記念日</button>'
@@ -13333,279 +13295,5 @@ window.g31HomeShare=function(){bump('home_share');shareTxt('APEX激やばツー�
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 setTimeout(init,1200);
 })();
-</script>
-<script>
-/* ===== 成長32: ショップ連携/ウォッチ戦績・総括 ===== */
-(function(){
-var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-var stats=LS.get('apex32stats',{});
-function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex32stats',stats);try{if(window.track)track('g32',k);}catch(e){}}
-function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function Q(n){return "'"+String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";}
-function src(){return (typeof SHOPDATA!=='undefined'&&SHOPDATA)||(typeof PRODUCTS!=='undefined'?PRODUCTS:[]);}
-function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):(parseInt(String(p.price||'').replace(/[^0-9]/g,''),10)||999999);}
-function hay(p){return (String(p.name||'')+' '+String(p.cat||'')+' '+String(p.note||'')+' '+String(p.who||'')).toLowerCase();}
-function pick(keys,cap,n){var m=src().filter(function(p){return p.url&&p.url!=='#'&&keys.some(function(k){return hay(p).indexOf(k)>=0;});});
-m.sort(function(a,b){return price(a)-price(b);});var under=m.filter(function(p){return price(p)<=cap;});
-var pool=under.length>=n?under:m;var out=[];var step=Math.max(1,Math.floor(pool.length/Math.max(1,n)));
-for(var i=0;i<pool.length&&out.length<n;i+=step)out.push(pool[i]);return out;}
-function card(p,tag){return '<div class="card">'+(p.img?'<img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy" decoding="async">':'')
-+'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
-+'<div class="row"><button class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>'
-+(p.url?'<a class="chip" style="text-decoration:none" href="'+E(p.url)+'" target="_blank" rel="sponsored nofollow noopener" onclick="g32Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'<button class="chip" onclick="g32CopyName('+Q(p.name)+')">商品名コピー</button></div>'+(function(){var cheap=src().filter(function(x){return x.cat===p.cat&&x.name!==p.name&&price(x)<price(p);}).sort(function(a,b){return price(a)-price(b);})[0];return cheap?'<div class="mini">型落ち・安い候補: '+E(cheap.name)+' '+E(cheap.price)+'</div>':'';})()+'</div>';}
-function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||'コピーした！');}
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
-function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener');}
-window.g32CopyName=function(n){copyTxt(n,'商品名をコピーした！');bump('copy_name');};
-window.g32Buy=function(n){bump('buy');var c=LS.get('apexShopClicks',{});c[n]=(c[n]||0)+1;LS.set('apexShopClicks',c);};
-
-/* --- ショップ: 弱点/帯/スタイル別提案 --- */
-var WEAK={aim:['エイムが当たらない',['マウス','コントローラー','パッド','マウスパッド']],
-sound:['足音・銃声が聞き取れない',['ヘッドセット','イヤホン']],
-lag:['ラグ・遅延が気になる',['lan','ケーブル','ルーター','有線']],
-view:['敵が見えにくい・画面がカクつく',['モニター','240hz','144hz']],
-hand:['手・指が疲れる',['コントローラー','パッド','リスト','グリップ']],
-vc:['VCの声が聞き取りにくいと言われる',['マイク','ヘッドセット']],
-stream:['配信・録画を始めたい',['キャプチャ','マイク','照明','カメラ']],
-posture:['姿勢・腰がつらい',['チェア','デスク','モニターアーム']]};
-var BAND={rookie:['ブロンズ〜シルバー',10000],gold:['ゴールド〜プラチナ',20000],dia:['ダイヤ',35000],master:['マスター以上',60000]};
-var STYLE={pad:['パッド勢',['コントローラー','パッド','スティック']],mnk:['キーマウ勢',['マウス','キーボード','マウスパッド']],
-solo:['ソロランク',['ヘッドセット','モニター']],party:['固定パーティ',['マイク','ヘッドセット']],
-streamer:['配信者',['キャプチャ','マイク','照明']],mobile:['省スペース',['イヤホン','コントローラー','小型']]};
-var sel=LS.get('apex32sel',{weak:'aim',band:'gold',style:'pad',cap:20000,pts:5});
-function saveSel(){LS.set('apex32sel',sel);}
-window.g32Sel=function(k,v){sel[k]=v;saveSel();bump('sel_'+k);renderShop32();};
-window.g32Cap=function(v){sel.cap=Number(v)||20000;saveSel();bump('cap');renderShop32();};
-window.g32Pts=function(v){sel.pts=Number(v)||0;saveSel();bump('pts');renderShop32();};
-function chips(obj,k){return Object.keys(obj).map(function(v){return '<button class="chip'+(sel[k]===v?' on':'')+'" aria-pressed="'+(sel[k]===v)+'" onclick="g32Sel(\''+k+'\',\''+v+'\')">'+E(obj[v][0])+'</button>';}).join('');}
-window.g32RecCopy=function(){var w=WEAK[sel.weak],items=pick(w[1],sel.cap,3);
-copyTxt('向け候補（PR）\n'+items.map(function(p){return '・'+p.name+' '+p.price;}).join('\n')+'\n'+location.href.split('?')[0],'候補をコピーした！');bump('rec_copy');};
-window.g32RecShare=function(){var w=WEAK[sel.weak],items=pick(w[1],sel.cap,3);
-shareTxt('「'+w[0]+'」の環境見直し候補を出した（PR）\n'+items.map(function(p){return '・'+p.name;}).join('\n')+'\n'+location.href.split('?')[0]);bump('rec_share');};
-/* 感度計算（実用ツール） */
-window.g32Sens=function(){var dpi=Number((document.getElementById('g32dpi')||{}).value)||800;
-var s=Number((document.getElementById('g32sens')||{}).value)||1;var out=document.getElementById('g32sensOut');
-if(out)out.textContent='eDPI = '+(dpi*s)+' ／ 振り向き目安 約'+(360/(dpi*s*0.022*2.54)).toFixed(1)+'cm（概算）';bump('sens');};
-window.g32SensConv=function(){var dpi=Number((document.getElementById('g32dpi')||{}).value)||800;
-var s=Number((document.getElementById('g32sens')||{}).value)||1;var nd=Number((document.getElementById('g32ndpi')||{}).value)||1600;
-var out=document.getElementById('g32sensOut');if(out)out.textContent='DPI '+dpi+'→'+nd+' なら感度 '+(dpi*s/nd).toFixed(3)+' で同じ振り向き';bump('sens_conv');};
-/* メモ類（運営環境・口コミ・推しデバイス） */
-window.g32Memo=function(k){var el=document.getElementById('g32memo_'+k);if(!el)return;LS.set('apex32memo_'+k,el.value);bump('memo_'+k);
-if(typeof toast2==='function')toast2('端末内に保存した！');};
-window.g32VoiceAdd=function(){var el=document.getElementById('g32voice');if(!el||!el.value.trim())return;
-var a=LS.get('apex32voices',[]);a.unshift({t:el.value.trim().slice(0,140),d:new Date().toISOString().slice(0,10)});LS.set('apex32voices',a.slice(0,20));bump('voice_add');renderShop32();};
-window.g32VoiceDel=function(i){var a=LS.get('apex32voices',[]);a.splice(i,1);LS.set('apex32voices',a);bump('voice_del');renderShop32();};
-/* 価格履歴記録 */
-function recordPrices(){try{var h=LS.get('apex32pricehist',{});var today=new Date().toISOString().slice(0,10);var changed=false;
-src().slice(0,200).forEach(function(p){var pr=price(p);if(pr>=999999)return;var a=h[p.name]||[];
-if(!a.length||a[a.length-1].d!==today){a.push({d:today,p:pr});h[p.name]=a.slice(-30);changed=true;}});
-if(changed)LS.set('apex32pricehist',h);}catch(e){}}
-function histTxt(name){var a=(LS.get('apex32pricehist',{})[name]||[]);if(a.length<2)return '記録開始（次回訪問から推移表示）';
-var ps=a.map(function(x){return x.p;});var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);
-return a.length+'回記録 ／ 最安 ¥'+mn.toLocaleString()+' ／ 最高 ¥'+mx.toLocaleString()+' ／ 最新 ¥'+ps[ps.length-1].toLocaleString();}
-window.g32FavFirst=function(){var on=LS.get('apex32favfirst',false);LS.set('apex32favfirst',!on);bump('favfirst');renderShop32();};
-window.g32AB=function(){var v=LS.get('apex32ab','A');LS.set('apex32ab',v==='A'?'B':'A');bump('ab');renderShop32();};
-
-var CATNOTE={'モニター':['型番の末尾（Hz・パネル違い）を確認','HDMI/DPのバージョン違いで上限Hzが変わる','ドット抜け・バックライト漏れ'],
-'コントローラー':['対応機種（PS/Xbox/Switch/PC）を型番で確認','非公式品はアップデートで使えなくなる場合あり','スティックドリフト・背面ボタン破損'],
-'ヘッドセット':['接続端子（USB/3.5mm/Bluetooth）を確認','マイク付きか・ミュート方式','イヤーパッドの劣化・断線'],
-'マウス':['無線ドングルの有無・充電方式','クリック感の個体差','ソールの摩耗'],
-'キーボード':['配列（JIS/US）とサイズを確認','打鍵音・スイッチ交換可否','キーのチャタリング'],
-'イヤホン':['マイク有無と遅延（ゲームモード）','Bluetoothの対応コーデック','ケーブル断線・耳へのフィット']};
-function renderShop32(){
-var view=document.getElementById('v-shop');if(!view)return;
-var el=document.getElementById('shop32');
-if(!el){el=document.createElement('section');el.id='shop32';el.className='g32';
-var g31=document.getElementById('shop31');var grid=document.getElementById('shopGrid');
-if(g31&&g31.nextSibling)view.insertBefore(el,g31.nextSibling);else view.insertBefore(el,grid);}
-var S=src();if(!S.length){el.innerHTML='<h3>🧭 あなた向け提案</h3><div class="skl" aria-label="読み込み中"></div><div class="mini">商品を読み込み中…</div>';return;}
-recordPrices();
-var w=WEAK[sel.weak],rec=pick(w[1],sel.cap,3);
-var bandRec=pick(STYLE[sel.style][1],BAND[sel.band][1],3);
-var clicks=LS.get('apexShopClicks',{});
-var weekTop=Object.keys(clicks).sort(function(a,b){return clicks[b]-clicks[a];}).slice(0,3)
-.map(function(n){return S.filter(function(p){return p.name===n;})[0];}).filter(Boolean);
-var favs=(typeof shopFav==='function')?shopFav():[];
-var favItems=favs.map(function(n){return S.filter(function(p){return p.name===n;})[0];}).filter(Boolean);
-if(LS.get('apex32favfirst',false))favItems.sort(function(a,b){return (clicks[b.name]||0)-(clicks[a.name]||0);});
-var split=new Date('2026-12-16T03:00:00+09:00');var days=Math.max(0,Math.ceil((split-Date.now())/864e5));
-var ab=LS.get('apex32ab','A');
-var voices=LS.get('apex32voices',[]);
-var cats=Object.keys(CATNOTE);
-el.innerHTML='<h3>🧭 '+(ab==='A'?'困りごとから選ぶ':'弱点から逆算する')+' あなた向け提案 <span class="pr">PR</span></h3>'
-+'<div class="mini">診断・戦績の「弱いところ」から環境候補を3点だけ。価格・在庫はリンク先で確認を（表示は目安）。</div>'
-+'<h4>① 困りごと</h4><div class="row" role="group" aria-label="困りごと">'+chips(WEAK,'weak')+'</div>'
-+'<h4>② 予算上限</h4><div class="row">'+[5000,10000,20000,35000,60000].map(function(v){return '<button class="chip'+(sel.cap===v?' on':'')+'" onclick="g32Cap('+v+')">'+(v/10000)+'万円まで</button>';}).join('')
-+'<label class="mini">ポイント還元 <select aria-label="ポイント還元率" onchange="g32Pts(this.value)">'+[0,1,5,10].map(function(v){return '<option value="'+v+'"'+(sel.pts===v?' selected':'')+'>'+v+'%</option>';}).join('')+'</select></label></div>'
-+'<div class="grid">'+rec.map(function(p){var eff=Math.round(price(p)*(1-sel.pts/100));
-return card(p,'実質目安 ¥'+eff.toLocaleString());}).join('')+'</div>'
-+'<div class="mini">'+rec.map(function(p){return E(p.name)+'：価格履歴 '+E(histTxt(p.name));}).join('<br>')+'</div>'
-+'<div class="mini">候補3点の合計目安 ¥'+rec.reduce(function(t,p){return t+price(p);},0).toLocaleString()+' ／ 予算上限まで残り ¥'+Math.max(0,sel.cap-rec.reduce(function(t,p){return t+price(p);},0)).toLocaleString()+'</div>'+'<div class="mini">🎟 クーポン・キャンペーンはリンク先（楽天市場等）の開催条件で変わります。購入前にクーポン欄とポイント倍率の確認を。</div>'+'<div class="row"><button class="chip" onclick="g32RecCopy()">📋 候補をコピー</button><button class="chip" onclick="g32RecShare()">𝕏 シェア</button>'
-+'<button class="chip" onclick="open_(\'diag\')">🧪 診断から探す</button><button class="chip" onclick="open_(\'recruit\')">📣 募集文スコア→VC環境</button>'
-+'<button class="chip" onclick="open_(\'card\')">🪪 名刺メーカー</button><button class="chip" onclick="open_(\'map\')">🗺 マップ</button><button class="chip" onclick="open_(\'srv\')">🖥 サーバー状態</button></div>'
-+'<h4>③ ランク帯 × プレイスタイル</h4><div class="row" role="group" aria-label="ランク帯">'+chips(BAND,'band')+'</div>'
-+'<div class="row" role="group" aria-label="プレイスタイル">'+chips(STYLE,'style')+'</div>'
-+'<div class="grid">'+bandRec.map(function(p){return card(p,BAND[sel.band][0]+'向け目安');}).join('')+'</div>'
-+'<h4>📅 スプリット切替・年末の環境見直し</h4><div class="mini">次回スプリット切替（リーク情報・未公式）まで約'+days+'日。切替前後はモニター／パッド／ヘッドセットの見直し需要が集中します。'
-+'楽天お買い物マラソン等の開催時期はリンク先で確認を。年末商戦は12月中旬〜下旬、ボーナス時期は6月・12月が目安です。</div>'
-+'<div class="row"><button class="chip" onclick="g32Sel(\'weak\',\'view\')">🖥 画面まわり</button><button class="chip" onclick="g32Sel(\'weak\',\'aim\')">🎯 入力デバイス</button><button class="chip" onclick="g32Sel(\'weak\',\'sound\')">🎧 音まわり</button></div>'
-+(weekTop.length?'<h4>🔥 あなたのクリック上位（端末内集計・週次特集の元）</h4><div class="car">'+weekTop.map(function(p){return card(p,'クリック '+(clicks[p.name]||0)+'回');}).join('')+'</div>':'')
-+(favItems.length?'<h4>♥ お気に入り <button class="chip" onclick="g32FavFirst()">'+(LS.get('apex32favfirst',false)?'人気順 ON':'人気順にする')+'</button></h4><div class="car">'+favItems.slice(0,10).map(function(p){return card(p,'お気に入り');}).join('')+'</div><div class="mini">お気に入り合計目安 ¥'+favItems.reduce(function(t,p){return t+price(p);},0).toLocaleString()+'</div>':'')
-+'<h4>🎚 感度計算（eDPI・DPI変換）</h4><div class="row"><label class="mini">DPI <input id="g32dpi" type="number" value="800" min="100" step="50" style="width:80px"></label>'
-+'<label class="mini">感度 <input id="g32sens" type="number" value="1.0" min="0.1" step="0.05" style="width:80px"></label>'
-+'<button class="chip" onclick="g32Sens()">eDPI計算</button><label class="mini">変換先DPI <input id="g32ndpi" type="number" value="1600" min="100" step="50" style="width:80px"></label>'
-+'<button class="chip" onclick="g32SensConv()">変換</button></div><div class="mini" id="g32sensOut" aria-live="polite"></div>'
-+'<h4>⚠ 型番・故障ポイント（買う前に）</h4>'+cats.map(function(c){var n=CATNOTE[c];
-return '<details><summary>'+E(c)+'</summary>型番注意：'+E(n[0])+'<br>互換性：'+E(n[1])+'<br>故障しやすい所：'+E(n[2])
-+'<br><a href="https://www.google.com/search?q='+encodeURIComponent(c+' 公式 サポート 保証')+'" target="_blank" rel="noopener noreferrer">メーカー公式情報を探す ↗</a></details>';}).join('')
-+'<h4>🛠 運営・あなたの使用環境メモ（端末内のみ）</h4><div class="row"><input id="g32memo_env" type="text" placeholder="例: PS5 / 240Hz / パッド" value="'+E(LS.get('apex32memo_env',''))+'" style="flex:1;min-width:180px">'
-+'<button class="chip" onclick="g32Memo(\'env\')">保存</button></div>'
-+'<div class="row"><input id="g32memo_oshi" type="text" placeholder="推しと同じデバイス（分かる範囲でメモ）" value="'+E(LS.get('apex32memo_oshi',''))+'" style="flex:1;min-width:180px">'
-+'<button class="chip" onclick="g32Memo(\'oshi\')">保存</button></div>'
-+'<h4>💬 使った感想メモ（端末内のみ・公開されません）</h4><div class="row"><input id="g32voice" type="text" maxlength="140" placeholder="商品名と感想を一言" style="flex:1;min-width:180px">'
-+'<button class="chip" onclick="g32VoiceAdd()">追加</button></div>'
-+(voices.length?'<table>'+voices.map(function(v,i){return '<tr><td>'+E(v.d)+'</td><td>'+E(v.t)+'</td><td><button class="chip" onclick="g32VoiceDel('+i+')">削除</button></td></tr>';}).join('')+'</table>':'<div class="mini">まだ感想メモはありません。</div>')
-+'<div class="row"><button class="chip" onclick="g32AB()">見出し文言 A/B 切替（現在 '+ab+'）</button>'
-+'<span class="mini">診断→ショップ遷移（端末内）: '+(stats.funnel_diag_shop||0)+'回 ／ モーダル閉じ計測: '+(stats.modal_close||0)+'回</span></div>';
-}
-
-/* --- ウォッチ --- */
-function frA(){try{return typeof frGet==='function'?frGet():[];}catch(e){return [];}}
-function okA(a){return a.filter(function(m){return m.data&&m.data.ok;});}
-function nm(m){return (m.data&&m.data.name)||m.ign||'';}
-function hist(m){return Array.isArray(m.hist)?m.hist:[];}
-window.g32wAddFrom=function(){var el=document.getElementById('g32wname');var pl=document.getElementById('g32wplat');
-if(!el||!el.value.trim())return;var ign=document.getElementById('frIgn'),fp=document.getElementById('frPlat');
-if(ign)ign.value=el.value.trim();if(fp&&pl)fp.value=pl.value;bump('w_add_search');
-if(typeof frAdd==='function')frAdd();};
-window.g32wAddPaste=function(){var el=document.getElementById('g32wpaste');if(!el)return;
-var names=el.value.split(/[\n,、\s]+/).map(function(x){return x.trim();}).filter(Boolean).slice(0,10);
-var ign=document.getElementById('frIgn');bump('w_add_paste');
-names.forEach(function(n,i){setTimeout(function(){if(ign)ign.value=n;if(typeof frAdd==='function')frAdd();},i*400);});
-if(typeof toast2==='function')toast2(names.length+'人を順に登録するよ');};
-window.g32wRetry=function(){bump('w_retry');if(typeof frRefresh==='function')frRefresh();};
-window.g32wPrevSeason=function(){var el=document.getElementById('g32prev');LS.set('apex32prevseason',Number(el&&el.value)||0);bump('w_prevseason');renderWatch32();};
-window.g32wBorder=function(){var el=document.getElementById('g32border');LS.set('apex32border',Number(el&&el.value)||0);bump('w_border');renderWatch32();};
-window.g32wSnap=function(){var a=frA();var snaps=LS.get('apex32snaps',[]);
-snaps.unshift({d:new Date().toISOString().slice(0,10),rows:okA(a).map(function(m){return {n:nm(m),rp:m.data.rp,rank:m.data.rankName||''};})});
-LS.set('apex32snaps',snaps.slice(0,12));bump('w_snap');renderWatch32();};
-window.g32wStat=function(i){var a=frA(),m=a[i];if(!m)return;
-var g=function(id){var e=document.getElementById(id);return e?e.value:'';};
-var rec={d:new Date().toISOString().slice(0,10),kd:Number(g('g32kd'))||null,dmg:Number(g('g32dmg'))||null,
-kills:Number(g('g32kills'))||null,level:Number(g('g32level'))||null,champ:Number(g('g32champ'))||null,
-top5:Number(g('g32top5'))||null,legend:g('g32legend'),weapon:g('g32weapon'),badge:g('g32badge'),hours:Number(g('g32hours'))||null};
-m.g32stats=(m.g32stats||[]);m.g32stats.push(rec);m.g32stats=m.g32stats.slice(-30);
-if(typeof frSave==='function')frSave(a);bump('w_stat');renderWatch32();};
-window.g32wStream=function(i){var a=frA();if(!a[i])return;a[i].g32stream=!a[i].g32stream;
-if(typeof frSave==='function')frSave(a);bump('w_stream');renderWatch32();};
-window.g32wCalAdd=function(){var el=document.getElementById('g32cal');if(!el||!el.value.trim())return;
-var a=LS.get('apex32cal',[]);a.unshift({t:el.value.trim().slice(0,80),d:new Date().toISOString().slice(0,10)});
-LS.set('apex32cal',a.slice(0,20));bump('w_cal');renderWatch32();};
-window.g32wCalDel=function(i){var a=LS.get('apex32cal',[]);a.splice(i,1);LS.set('apex32cal',a);renderWatch32();};
-window.g32wSummary=function(){var a=frA(),ok=okA(a);
-var lines=ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);}).map(function(m,i){
-var h=hist(m);var best=h.length?Math.max.apply(null,h.map(function(x){return x.rp||0;})):m.data.rp;
-return (i+1)+'. '+nm(m)+' '+E(m.data.rankName||'')+' '+(m.data.rp||0)+'RP（記録内最高 '+best+'RP）';});
-copyTxt('\n'+lines.join('\n')+'\n'+location.href.split('?')[0],'総括をコピーした！');bump('w_summary');};
-window.g32wShareList=function(){var a=frA();shareTxt('プレイヤーウォッチ登録 '+a.length+'人\n'+a.slice(0,10).map(function(m){return '・'+nm(m);}).join('\n')+'\n'+location.href.split('?')[0]+'?v=frank');bump('w_share_list');};
-window.g32Contrast=function(){document.body.classList.toggle('g32contrast');LS.set('apex32contrast',document.body.classList.contains('g32contrast'));bump('contrast');};
-window.g32Hint=function(){var on=LS.get('apex32hint',true);LS.set('apex32hint',!on);bump('hint');renderWatch32();};
-function streak(m){var days={};hist(m).forEach(function(h){if(h.d)days[String(h.d).slice(0,10)]=1;if(h.t)days[new Date(h.t).toISOString().slice(0,10)]=1;});
-return Object.keys(days).length;}
-function renderWatch32(){
-var host=document.getElementById('frWatch');if(!host)return;
-var el=document.getElementById('watch32');
-if(!el){el=document.createElement('section');el.id='watch32';el.className='g32';
-var w31=document.getElementById('watch31');var box=document.getElementById('frBox');
-if(w31&&w31.nextSibling)host.insertBefore(el,w31.nextSibling);else host.insertBefore(el,box);}
-var a=frA(),ok=okA(a),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
-var border=LS.get('apex32border',0);
-var snaps=LS.get('apex32snaps',[]);var cal=LS.get('apex32cal',[]);
-var tags={};ok.forEach(function(m){var t=m.tag||'未分類';tags[t]=(tags[t]||0)+(m.data.rp||0);});
-var rival=self?ok.filter(function(m){return m!==self;}).sort(function(x,y){return Math.abs((x.data.rp||0)-self.data.rp)-Math.abs((y.data.rp||0)-self.data.rp);})[0]:null;
-var rows=ok.map(function(m){var i=a.indexOf(m);var h=hist(m);
-var best=h.length?Math.max.apply(null,h.map(function(x){return x.rp||0;})):m.data.rp;
-var ranks=[];h.forEach(function(x){if(x.rank&&ranks[ranks.length-1]!==x.rank)ranks.push(x.rank);});
-var st=(m.g32stats||[]);var last=st[st.length-1]||{};var prev=st[st.length-2]||{};
-var kdTxt=last.kd!=null?('KD '+last.kd+(prev.kd!=null?'（前回比 '+(last.kd-prev.kd>=0?'+':'')+(last.kd-prev.kd).toFixed(2)+'）':'')):'KD未記録';
-return '<tr class="swipe" data-i="'+i+'"><td><b>'+E(nm(m))+'</b>'+(m.g32stream?' <span class="pr">配信メモON</span>':'')
-+'<br><span class="mini">'+E(m.data.rankName||'')+' '+(m.data.rp||0)+'RP ／ 状態: '+E(m.data.state||(m.data.online?'オンライン':'オフライン'))
-+'<br>記録内最高 '+best+'RP ／ 活動記録 '+streak(m)+'日分 ／ '+kdTxt
-+(last.dmg!=null?'<br>平均ダメージ '+last.dmg+(last.kills!=null?' ／ 総キル '+last.kills:'')+(last.level!=null?' ／ Lv'+last.level:''):'')
-+(last.champ!=null?'<br>チャンピオン '+last.champ+'回'+(last.top5!=null?' ／ トップ5 '+last.top5+'回':''):'')
-+(last.legend?'<br>得意キャラ: '+E(last.legend):'')+(last.weapon?'<br>武器メモ: '+E(last.weapon):'')
-+(last.badge?'<br>バッジ: '+E(last.badge):'')+(last.hours!=null?'<br>プレイ時間目安: '+last.hours+'h（自己申告）':'')
-+(ranks.length?'<br>ランク変遷: '+E(ranks.slice(-5).join(' → ')):'')
-+(last.kd!=null&&last.dmg!=null?'<br>戦闘力目安: '+Math.round(last.kd*last.dmg)+'（KD×平均ダメージ）':'')+'<br>登録者内RP順位: '+(ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);}).indexOf(m)+1)+'位 / '+ok.length+'人'+(border?'<br>プレデターボーダーまで '+(border-(m.data.rp||0)>0?(border-(m.data.rp||0))+'RP':'到達圏内'):'')
-+'</span></td><td><button class="chip" onclick="g32wStream('+i+')">配信メモ</button></td></tr>';}).join('');
-el.innerHTML='<h3>📊 戦績スナップショット＆総括</h3>'
-+'<div class="mini">登録 '+a.length+'人（表示上限の目安は端末性能次第・多すぎると更新が遅くなります）／ 取得OK '+ok.length+'人'
-+' ／ '+(navigator.onLine?'オンライン':'オフライン（キャッシュ表示中）')+' ／ 最終描画 '+new Date().toLocaleTimeString('ja-JP')+'</div>'
-+(LS.get('apex32hint',true)?'<div class="mini">公開戦績のみ表示します。非公開・取得不可の人は名前だけ残り、時間を置いて再試行すると取れる場合があります。左スワイプ=アーカイブ候補、右スワイプ=ピン候補（下の表）。</div>':'')
-+'<div class="row"><button class="chip" onclick="g32Hint()">案内 '+(LS.get('apex32hint',true)?'を隠す':'を表示')+'</button>'
-+'<button class="chip" onclick="g32wRetry()">↻ 取得失敗を再試行</button><button class="chip" onclick="g32Contrast()">◐ コントラスト切替</button>'
-+'<button class="chip" onclick="g32wSnap()">📸 スプリット成績を保存</button><button class="chip" onclick="g32wSummary()">🏁 シーズン総括コピー</button>'
-+'<button class="chip" onclick="g32wShareList()">🔗 リスト共有文</button></div>'
-+(rival&&self?'<div class="mini">🎯 最も近いライバル: <b>'+E(nm(rival))+'</b>（差 '+Math.abs((rival.data.rp||0)-self.data.rp)+'RP）。差が縮んだらここで分かります。</div>':'')
-+(Object.keys(tags).length?'<div class="mini">👥 グループ対抗（タグ別RP合計）: '+Object.keys(tags).map(function(t){return E(t)+' '+tags[t].toLocaleString()+'RP';}).join(' ／ ')+'</div>':'')
-+'<h4>＋ 戦績検索・募集文・名刺から登録</h4><div class="row"><input id="g32wname" type="text" placeholder="名前 / UID" style="flex:1;min-width:140px">'
-+'<select id="g32wplat" aria-label="プラットフォーム"><option>PC</option><option>PS</option><option>Xbox</option><option>Switch</option></select>'
-+'<button class="chip" onclick="g32wAddFrom()">ワンタップ登録</button></div>'
-+'<div class="row"><textarea id="g32wpaste" rows="2" placeholder="募集文・名刺テキストを貼ると名前候補を順に登録（最大10人）" style="flex:1;min-width:200px"></textarea>'
-+'<button class="chip" onclick="g32wAddPaste()">貼り付けから登録</button></div>'
-+'<h4>👑 プレデターボーダー差</h4><div class="row"><input id="g32border" type="number" placeholder="現在のボーダーRP" value="'+(border||'')+'" style="width:160px">'
-+'<button class="chip" onclick="g32wBorder()">保存して差を表示</button><button class="chip" onclick="open_(\'pred\')">ボーダー画面へ</button></div>'+'<div class="row"><input id="g32prev" type="number" placeholder="前シーズン最高RP（自分）" value="'+(LS.get('apex32prevseason',0)||'')+'" style="width:190px">'+'<button class="chip" onclick="g32wPrevSeason()">前シーズンと比較</button>'+(self&&LS.get('apex32prevseason',0)?'<span class="mini">現在 '+(self.data.rp||0)+'RP ／ 前シーズン最高 '+LS.get('apex32prevseason',0)+'RP ／ 差 '+((self.data.rp||0)-LS.get('apex32prevseason',0)>=0?'+':'')+((self.data.rp||0)-LS.get('apex32prevseason',0))+'RP</span>':'')+'</div>'
-+(a.length?'<h4>戦績メモを記録（対象を選んで保存）</h4><div class="row"><select id="g32who" aria-label="対象プレイヤー">'
-+a.map(function(m,i){return '<option value="'+i+'">'+E(nm(m))+'</option>';}).join('')+'</select>'
-+'<input id="g32kd" type="number" step="0.01" placeholder="KD" style="width:70px"><input id="g32dmg" type="number" placeholder="平均ダメ" style="width:90px">'
-+'<input id="g32kills" type="number" placeholder="総キル" style="width:90px"><input id="g32level" type="number" placeholder="レベル" style="width:80px">'
-+'<input id="g32champ" type="number" placeholder="優勝回数" style="width:90px"><input id="g32top5" type="number" placeholder="トップ5" style="width:80px">'
-+'<input id="g32hours" type="number" placeholder="プレイh" style="width:80px"></div>'
-+'<div class="row"><input id="g32legend" type="text" placeholder="得意キャラ" style="width:120px"><input id="g32weapon" type="text" placeholder="武器メモ" style="width:120px">'
-+'<input id="g32badge" type="text" placeholder="バッジ・実績" style="width:140px">'
-+'<button class="chip" onclick="g32wStat(Number(document.getElementById(\'g32who\').value))">記録する</button></div>'
-+'<div class="mini">モード別成績（ランク／カジュアル）は取得範囲外のため、上のメモに分けて記録できます。自分との比較は総括コピーと表の数値で確認を。</div>'
-+'<table>'+rows+'</table>'
-:'<div class="mini">まだ登録がありません。まず自分を登録すると、ライバル差・総括・推移が使えます。</div><div class="row"><button class="chip" onclick="document.getElementById(\'frIgn\').focus()">自分を登録する</button></div>')
-+(snaps.length?'<h4>📸 保存済みスナップショット</h4><table>'+snaps.slice(0,6).map(function(sn){return '<tr><td>'+E(sn.d)+'</td><td>'+sn.rows.map(function(r){return E(r.n)+' '+(r.rp||0)+'RP';}).join(' ／ ')+'</td></tr>';}).join('')+'</table>'
-+(snaps.length>=2?'<div class="mini">前回保存との比較: '+snaps[0].rows.map(function(r){var o=snaps[1].rows.filter(function(x){return x.n===r.n;})[0];
-return o?E(r.n)+' '+((r.rp-o.rp)>=0?'+':'')+(r.rp-o.rp)+'RP':'';}).filter(Boolean).join(' ／ ')+'</div>':''):'')
-+'<h4>🗓 推し活カレンダー／配信開始メモ（端末内）</h4><div class="row"><input id="g32cal" type="text" placeholder="例: 金曜21時 配信予定" style="flex:1;min-width:180px">'
-+'<button class="chip" onclick="g32wCalAdd()">追加</button></div>'
-+(cal.length?'<table>'+cal.map(function(c,i){return '<tr><td>'+E(c.d)+'</td><td>'+E(c.t)+'</td><td><button class="chip" onclick="g32wCalDel('+i+')">削除</button></td></tr>';}).join('')+'</table>':'')
-+'<div class="row"><button class="chip" onclick="open_(\'card\')">🪪 推し名刺メーカー</button><button class="chip" onclick="open_(\'diag\')">🧪 相性診断へ</button>'
-+'<button class="chip" onclick="open_(\'shop\')">🛒 ショップ</button></div>';
-/* swipe */
-el.querySelectorAll('.swipe').forEach(function(tr){var x0=null;
-tr.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-tr.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
-var i=Number(tr.getAttribute('data-i'));var arr=frA();if(!arr[i])return;
-if(dx<-60){arr[i].archived=true;if(typeof frSave==='function')frSave(arr);bump('w_swipe_archive');if(typeof frRender==='function')frRender();}
-else if(dx>60){arr[i].pinned=true;if(typeof frSave==='function')frSave(arr);bump('w_swipe_pin');if(typeof frRender==='function')frRender();}},{passive:true});});
-}
-
-/* hooks */
-function wrap(name,after){var orig=window[name];if(typeof orig!=='function'||orig.__g32)return;
-var f=function(){var r=orig.apply(this,arguments);try{after.apply(this,arguments);}catch(e){}return r;};f.__g32=true;window[name]=f;}
-function init(){
-if(LS.get('apex32contrast',false))document.body.classList.add('g32contrast');
-wrap('renderShop',renderShop32);wrap('frRender',renderWatch32);
-wrap('open_',function(v){if(v==='shop')bump('funnel_diag_shop');});
-if(typeof window.g31Close==='function')wrap('g31Close',function(){bump('modal_close');});
-try{var home=document.getElementById('home');
-if(home&&!document.getElementById('home32')){var d=document.createElement('section');d.id='home32';d.className='g32';
-var a=frA(),ok=okA(a);
-d.innerHTML='<h3>🧭 困りごとから選ぶ環境提案＆戦績総括</h3><div class="mini">ショップは弱点・ランク帯・スタイルから候補3点。ウォッチは戦績スナップショットとシーズン総括が使えます（PR含む）。登録 '+a.length+'人／取得OK '+ok.length+'人。</div>'
-+'<div class="row"><button class="chip" onclick="open_(\'shop\')">🛒 提案を見る</button><button class="chip" onclick="open_(\'frank\')">📊 総括を見る</button></div>';
-home.appendChild(d);}}catch(e){}
-try{var q=new URLSearchParams(location.search);
-if(q.get('v')==='shop')setTimeout(renderShop32,700);
-if(q.get('v')==='frank')setTimeout(renderWatch32,700);}catch(e){}
-}
-document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String(e.key||'').toLowerCase();if(k==='s'){e.preventDefault();open_('shop');bump('key_shop');}else if(k==='w'){e.preventDefault();open_('frank');bump('key_watch');}});
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-setTimeout(init,1400);
-})();
-</script>
-</body>
+</script></body>
 </html>
