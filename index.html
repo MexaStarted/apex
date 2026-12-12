@@ -12983,6 +12983,19 @@ var NEWS_DATA=[
  window.newsGo=function(){try{home();}catch(e){}setTimeout(function(){var el=document.getElementById('newsSec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
  setInterval(function(){var el=document.getElementById('newsCd');if(el)el.textContent=cdText();},60000);
+ /* 公式速報の自走取得：GASプロキシ（Steam公式ニュース、1時間キャッシュ）から最新公式項目をマージ。
+    取得失敗時は埋め込みNEWS_DATAのまま表示する（劣化しても壊れない）。 */
+ try{
+  fetch('https://script.google.com/macros/s/AKfycbwvKIGxEulZN0r-AzswNDeytfBpo4EN-2yAc6muOveqOfJYXfsgGG6YIV4gbwkGSFkLjQ/exec')
+   .then(function(r){return r.json();})
+   .then(function(d){
+     if(!d||!d.ok||!Array.isArray(d.items)||!d.items.length)return;
+     var seen={};NEWS_DATA.forEach(function(n){seen[n.id]=1;seen[n.sourceUrl]=1;});
+     var added=0;
+     d.items.forEach(function(n){if(n&&n.id&&n.sourceUrl&&!seen[n.id]&&!seen[n.sourceUrl]){NEWS_DATA.push(n);added++;}});
+     if(added){NEWS_DATA.sort(function(a,b){return b.date<a.date?-1:1;});NEWS_DATA=NEWS_DATA.slice(0,20);render();}
+   }).catch(function(){});
+ }catch(e){}
 })();
 </script>
 </body>
