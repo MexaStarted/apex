@@ -12828,7 +12828,8 @@ var NEWS_DATA=[
   "tags": [
    "Season 31",
    "Split 2"
-  ]
+  ],
+  "sourceLabel": "出典：Sportskeeda（リーク情報）で見る"
  },
  {
   "id": "rumor-phantasm",
@@ -12842,7 +12843,8 @@ var NEWS_DATA=[
    "新レジェンド",
    "Phantasm",
    "未確認"
-  ]
+  ],
+  "sourceLabel": "出典：Pley.gg（リーク情報）で見る"
  },
  {
   "id": "official-20261210",
@@ -12856,7 +12858,8 @@ var NEWS_DATA=[
    "公式",
    "Crypto",
    "Winter Express"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "official-20261209-balance",
@@ -12871,7 +12874,8 @@ var NEWS_DATA=[
    "Crypto",
    "CAR SMG",
    "Nemesis"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1851095567593082",
@@ -12880,11 +12884,12 @@ var NEWS_DATA=[
   "reliability": "公式確定",
   "title": "Winter Express Event",
   "summary": "【公式発表】Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 at…",
-  "sourceUrl": "https://store.steampowered.com/news/app/1172470/view/1851095567593082",
+  "sourceUrl": "https://www.ea.com/ja/games/apex-legends/apex-legends/news/winter-express-event",
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "EA公式（日本語）で見る"
  },
  {
   "id": "steam-1850460852987287",
@@ -12897,7 +12902,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1850460852982409",
@@ -12910,7 +12916,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1849827110430249",
@@ -12923,7 +12930,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1849827110426441",
@@ -12936,7 +12944,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1849458702695438",
@@ -12949,7 +12958,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1849192144184669",
@@ -12962,7 +12972,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1849192144184215",
@@ -12975,7 +12986,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1848664643360717",
@@ -12988,7 +13000,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1848664643347036",
@@ -13001,7 +13014,8 @@ var NEWS_DATA=[
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
  },
  {
   "id": "steam-1848664643342057",
@@ -13010,11 +13024,12 @@ var NEWS_DATA=[
   "reliability": "公式確定",
   "title": "| Godzilla Event",
   "summary": "【公式発表】Godzilla has attacked the Outlands and made Storm Point its stomping ground. You can’t defeat it, you can only survive. Gather your squad and fight your rivals in the destruction left in Godzilla’s wake, or dodge its …",
-  "sourceUrl": "https://store.steampowered.com/news/app/1172470/view/1848664643342057",
+  "sourceUrl": "https://www.ea.com/ja/games/apex-legends/apex-legends/news/godzilla-event",
   "tags": [
    "公式",
    "Steam"
-  ]
+  ],
+  "sourceLabel": "EA公式（日本語）で見る"
  }
 ];
 (function(){
@@ -13042,7 +13057,7 @@ var NEWS_DATA=[
    return '<article class="news-card"><div class="news-meta"><span>'+esc(n.date)+'</span><span class="news-badge '+b[0]+'">'+b[1]+'</span><span class="news-rel">信頼度：'+esc(n.reliability)+'</span></div>'
     +'<div class="news-title">'+esc(n.title)+'</div><div class="news-sum">'+esc(n.summary)+'</div>'
     +'<div class="news-tags">'+(n.tags||[]).map(function(t){return '<span class="news-tag">#'+esc(t)+'</span>';}).join('')+'</div>'
-    +'<a class="news-src" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener">出典・元記事を見る →</a></article>';
+    +'<a class="news-src" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener">'+esc(n.sourceLabel||'出典・元記事を見る')+' →</a> <a class="news-src" href="news/'+esc(n.id)+'.html">この速報の個別ページ →</a></article>';
   }).join('');
   h+='<div class="news-note">※ リーク・噂は公式発表ではありません。内容は変更・中止される場合があります。最新情報は出典先と公式発表をご確認ください。</div>';
   box.innerHTML=h;

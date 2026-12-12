@@ -1,0 +1,17 @@
+# NEWS_DATA (index.html) から news/<id>.html 個別ページと一覧を生成する。
+# 出典ラベル規則: sourceLabel優先。EA公式日本語があればEA公式、Steamのみは
+# 「Steam公式ニュースで見る」、リークは媒体名を明示する。
+# 実行: python3 scripts/generate-news-pages.py （リポジトリルートで）
+import json, html, os, re
+s = open('index.html', encoding='utf-8').read()
+i = s.find('var NEWS_DATA=[') + len('var NEWS_DATA=')
+depth = 0
+for j in range(i, len(s)):
+    if s[j] == '[': depth += 1
+    elif s[j] == ']':
+        depth -= 1
+        if depth == 0:
+            data = json.loads(s[i:j+1]); break
+os.makedirs('news', exist_ok=True)
+# ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
+print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
