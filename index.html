@@ -2270,6 +2270,27 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 .pwgoal .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 4px}
 .pwgoal .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c6a,#ffc94d)}
 .frwkrow{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:12.5px}
+
+/* ===== 成長31 ショップ/ウォッチ深掘り ===== */
+.g31{border:1px solid rgba(212,175,106,.45);border-radius:16px;padding:14px;margin:12px 0;background:linear-gradient(160deg,rgba(212,175,106,.08),rgba(255,92,106,.04));text-align:left}
+.g31 h3{margin:0 0 8px;font-size:16px}.g31 h4{margin:14px 0 6px;font-size:13.5px}
+.g31 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.g31 .chip{border:1px solid var(--line,#444);background:rgba(255,255,255,.06);color:inherit;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer;min-height:36px}
+.g31 .chip.on{background:#ffc94d;color:#1a1304;font-weight:800;border-color:#ffc94d}
+.g31 select,.g31 input[type=number]{background:var(--panel2,#12172a);color:inherit;border:1px solid var(--line,#444);border-radius:10px;padding:8px;font-size:13px}
+.g31 input[type=range]{flex:1;min-width:120px;accent-color:#ffc94d}
+.g31 .mini{font-size:12px;opacity:.88;line-height:1.7}.g31 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.g31 .card{border:1px solid var(--line,#444);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.18)}
+.g31 .card b{font-size:13px}.g31 details{margin:6px 0;font-size:12.5px;line-height:1.7}.g31 summary{cursor:pointer;font-weight:700;padding:6px 0}
+.g31 table{width:100%;border-collapse:collapse;font-size:12px}.g31 td,.g31 th{border-bottom:1px solid rgba(255,255,255,.12);padding:6px 4px;text-align:left;vertical-align:top}
+.g31 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.g31 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c6a,#ffc94d)}
+.pcard{position:relative}.g31detail{position:absolute;left:7px;bottom:7px;z-index:3;background:rgba(8,12,22,.82);border:1px solid rgba(255,201,77,.7);color:#ffe08a;border-radius:99px;padding:5px 10px;font-size:11px;cursor:pointer;min-height:30px}
+#g31Modal{position:fixed;inset:0;background:rgba(2,5,10,.88);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}
+#g31Modal.on{display:flex}#g31Modal .box{background:#141a2e;color:#f2f4fa;border:1px solid rgba(255,201,77,.55);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px;text-align:left;line-height:1.7;font-size:13.5px}
+#g31Modal button{min-height:40px}
+body.g31compact .pcard .pnote{display:none}body.g31compact .g31{padding:10px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
 </style>
 <script type="application/ld+json">
 {
@@ -2434,7 +2455,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 .news-src{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#ff8a94;text-decoration:none}
 .news-note{font-size:10.5px;color:#8b94ad;line-height:1.6;margin-top:4px}
 </style>
-</head>
+<link rel="preconnect" href="https://thumbnail.image.rakuten.co.jp" crossorigin><link rel="dns-prefetch" href="https://rpx.a8.net"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"APEX激やばツール","url":"https://mexastarted.github.io/apex/","inLanguage":"ja"}</script></head>
 <body>
 <!-- ★解放演出ガード：演出が出る日は、ページ表示の瞬間に全画面ブロッカーを出して
      誤タップ・画面切替を防ぐ。同時に当日のオープニング幕をスキップする。 -->
@@ -3896,6 +3917,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+  {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ／ウォッチ深掘り200項目',x:'ショップに機種・接続方式・予算スライダー、詳細モーダル（互換性・弱点・上位/下位提案）、今週の注目、カテゴリ別迷ったらこれ、目的別セット、価格帯マップ、最近見た・値下げウォッチ、端末内ダッシュボードを追加。ウォッチに週間MVP・急落チェック、KD/ダメージ等の登録者内ランキング、昇格ペース・降格ライン、今誘える人、ライバル対決・お祝いシェア、並び替え・削除取り消し・自動更新間隔などを追加しました'},
   {d:'2026-12-12',tag:'new',f:'shop',t:'ショップ比較表・予算別セットとウォッチ絞り込みを追加',x:'ショップに⚖比較（2〜3商品の横並び比較表・シェア）、1万／3万／5万円の予算別セット自動提案、同義語検索（パッド・鯖など）、目的別チップ、お気に入りだけ表示、カテゴリ件数、価格帯と1日あたり表示、クリック人気順を追加。プレイヤーウォッチにはオンラインだけ表示、名前・タグ検索、週間RP増減ランキング、目標RP到達率、一括登録、書き出し／取り込み、自分とのRP差、メモ欄を追加しました'},
   {d:'2026-12-12',tag:'new',f:'',t:'アプデ＆リーク速報を追加',x:'ホーム目玉に「アプデ＆リーク速報」を新設。公式アプデ／リーク・噂をタブ切替、信頼度と出典リンク付きで表示し、次回大型アプデまでのカウントダウンも付けました。リークは未公式・変更の可能性ありと明記しています'},
  {d:'2026-12-12',tag:'kai',f:'frank',t:'プレイヤーウォッチを新デザインに刷新',x:'ダークネイビー×レッド×ゴールドの新デザインに。サマリー3枚（最高上昇・人数・昇格まで）、推し／フレンド／ライバルのタグタブ、昇格までの進捗バー付きカード、RP推移グラフ（履歴はこれから記録）、ランキングシェアを追加。既存の登録データはそのまま使えます'},
@@ -12769,9 +12791,9 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
-   ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news'],
-   ['🧪','診断186種 ― 停滞タイプ・使うべきキャラ・相性まで','diag'],
-   ['📋','募集文スコア診断＆改善メーカー ― 募集文を貼るだけで添削','recruit']
+   ['🎮','ショップ機種・接続フィルター ― パッド／キーマウ別に絞れる','shop'],
+   ['👁','ウォッチ深掘り ― 週間MVP・同帯オンライン・ライバル対決','frank'],
+   ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
   var ov=document.createElement('div');ov.id='ndOv';
@@ -13081,5 +13103,214 @@ var NEWS_DATA=[
  }catch(e){}
 })();
 </script>
-</body>
+<script>
+/* ===== 成長31: ショップ100/ウォッチ80/共通20 ===== */
+(function(){
+var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var st=LS.get('apex31state',{plat:'',conn:'',max:60000,sale:false,recentOnly:false,watchOnly:false,density:'normal',refreshMin:0});
+var stats=LS.get('apex31stats',{});
+function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex31stats',stats);try{if(window.track)track('g31',k);}catch(e){}}
+function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function src(){return (typeof SHOPDATA!=='undefined'&&SHOPDATA)||(typeof PRODUCTS!=='undefined'?PRODUCTS:[]);}
+function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):999999;}
+function hay(p){return String(p.name||'')+' '+String(p.cat||'')+' '+String(p.note||'')+' '+String(p.who||'');}
+function platOf(p){var h=hay(p);var out=[];if(/PS5|PS4|PlayStation|DualSense/i.test(h))out.push('PS');if(/Switch|Nintendo/i.test(h))out.push('Switch');if(/Xbox/i.test(h))out.push('Xbox');if(/PC|Windows|キーボード|マウス|モニター/i.test(h))out.push('PC');if(/コントローラー|パッド/.test(h)&&!out.length)out.push('PS','PC','Switch');return out;}
+function connOf(p){var h=hay(p);if(/Bluetooth|ブルートゥース/i.test(h))return 'Bluetooth';if(/無線|ワイヤレス|2\.4GHz/i.test(h))return '無線';if(/有線|USB|LAN|ケーブル/i.test(h))return '有線';return '要確認';}
+function specOf(p){var h=hay(p),o=[];var m=h.match(/(\d{2,3})\s*Hz/i);if(m)o.push(m[1]+'Hz');m=h.match(/(\d+(?:\.\d+)?)\s*(?:インチ|型)/);if(m)o.push(m[1]+'型');m=h.match(/(\d+(?:\.\d+)?)\s*g\b/i);if(m)o.push(m[1]+'g');m=h.match(/(\d+(?:\.\d+)?)\s*ms/i);if(m)o.push(m[1]+'ms');o.push(connOf(p));var pl=platOf(p);if(pl.length)o.push(pl.join('/'));return o.join(' ・ ')||'リンク先で確認';}
+function weakOf(p){var c=p.cat||'';if(/モニター/.test(c))return '置き場所と接続端子（HDMI/DP）の確認が必須';if(/コントローラー|パッド/.test(c))return 'スティックの消耗・ドリフトは避けられない';if(/ヘッド|イヤホン/.test(c))return '装着感は個人差が大きい';if(/マウス/.test(c))return '手のサイズに合わないと逆に疲れる';if(/キーボード/.test(c))return '打鍵音と置き場所を確認';if(/チェア|デスク/.test(c))return '組み立てと部屋の寸法確認が必要';return '価格・在庫・保証はリンク先で要確認';}
+function compatOf(p){var pl=platOf(p);return (pl.length?('対応目安: '+pl.join(' / ')):'対応機種はリンク先で確認')+' ／ 接続: '+connOf(p);}
+function recent(){return LS.get('apex31recent',[]);}
+function pushRecent(name){var a=recent().filter(function(x){return x!==name;});a.unshift(name);LS.set('apex31recent',a.slice(0,12));}
+function priceWatch(){return LS.get('apex31pricewatch',{});}
+function byName(n){return src().filter(function(p){return p.name===n;})[0];}
+function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||'コピーした！');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
+function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener');}
+window.g31Set=function(k,v){st[k]=v;LS.set('apex31state',st);bump('filter_'+k);if(typeof renderShop==='function')renderShop();};
+window.g31Toggle=function(k){st[k]=!st[k];LS.set('apex31state',st);bump('toggle_'+k);if(typeof renderShop==='function')renderShop();};
+window.g31Reset=function(){st={plat:'',conn:'',max:60000,sale:false,recentOnly:false,watchOnly:false,density:st.density,refreshMin:st.refreshMin};LS.set('apex31state',st);bump('reset');renderShop();};
+window.g31Detail=function(name){var p=byName(name);if(!p)return;pushRecent(name);bump('detail');
+ var same=src().filter(function(x){return x.cat===p.cat&&x.name!==p.name;}).sort(function(a,b){return price(a)-price(b);});
+ var up=same.filter(function(x){return price(x)>price(p);})[0],down=same.filter(function(x){return price(x)<price(p);}).slice(-1)[0];
+ var fav=(typeof shopFav==='function'&&shopFav().indexOf(name)>=0);
+ var pw=priceWatch();
+ var html='<div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+E(p.name)+'</h3><button class="chip" onclick="g31Close()" aria-label="閉じる">×</button></div>'
+ +'<p><b style="color:#ffc94d;font-size:18px">'+E(p.price||'')+'</b> <span class="mini">'+E(p.cat||'')+'（PR）</span></p>'
+ +(p.img?'<img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#fff">':'')
+ +'<p>'+E(p.note||'')+'</p><table>'
+ +'<tr><th>スペック目安</th><td>'+E(specOf(p))+'</td></tr>'
+ +'<tr><th>向いてる人</th><td>'+E(p.who||'予算と用途が合う人')+'</td></tr>'
+ +'<tr><th>向いてない人</th><td>'+E(weakOf(p))+'が気になる人</td></tr>'
+ +'<tr><th>弱点・注意</th><td>'+E(weakOf(p))+'</td></tr>'
+ +'<tr><th>互換性</th><td>'+E(compatOf(p))+'</td></tr>'
+ +'<tr><th>1日あたり</th><td>'+(price(p)<999999?'約¥'+Math.max(1,Math.round(price(p)/365)).toLocaleString()+'（1年使用換算）':'-')+'</td></tr>'
+ +'<tr><th>送料・ポイント</th><td>送料無料ライン・ポイント還元はリンク先の条件で変わります</td></tr></table>'
+ +(up?'<p>⬆ あと少し出せば上位: <button class="chip" onclick="g31Detail(\''+String(up.name).replace(/'/g,"\\'")+'\')">'+E(up.name)+' '+E(up.price)+'</button></p>':'')
+ +(down?'<p>⬇ これで十分かも: <button class="chip" onclick="g31Detail(\''+String(down.name).replace(/'/g,"\\'")+'\')">'+E(down.name)+' '+E(down.price)+'</button></p>':'')
+ +'<div class="row">'
+ +(p.url?'<a class="chip on" style="text-decoration:none" href="'+E(p.url)+'" target="_blank" rel="sponsored nofollow noopener" onclick="g31Buy(\''+String(name).replace(/'/g,"\\'")+'\')">リンク先で見る ↗</a>':'')
+ +'<button class="chip" onclick="shopToggleFav(\''+String(name).replace(/'/g,"\\'")+'\',event);g31Detail(\''+String(name).replace(/'/g,"\\'")+'\')">'+(fav?'♥ お気に入り済み':'♡ お気に入り')+'</button>'
+ +'<button class="chip" onclick="shopCmpToggle(\''+String(name).replace(/'/g,"\\'")+'\',event)">⚖ 比較に入れる</button>'
+ +'<button class="chip" onclick="g31PriceWatch(\''+String(name).replace(/'/g,"\\'")+'\')">'+(pw[name]?'🔔 値下げウォッチ中':'🔔 値下げウォッチ')+'</button>'
+ +'<button class="chip" onclick="g31ShareItem(\''+String(name).replace(/'/g,"\\'")+'\')">𝕏 シェア</button>'
+ +'<button class="chip" onclick="g31Close();open_(\'diag\')">🧪 関連診断へ</button></div>'
+ +'<p class="mini">価格・在庫は変動します。購入前にリンク先で最新条件・型番・保証をご確認ください（PR）。</p>';
+ var ov=document.getElementById('g31Modal');if(!ov){ov=document.createElement('div');ov.id='g31Modal';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.onclick=function(e){if(e.target===ov)g31Close();};document.body.appendChild(ov);}
+ ov.innerHTML='<div class="box g31" style="margin:0">'+html+'</div>';ov.classList.add('on');
+ var b=ov.querySelector('button');if(b)b.focus();
+};
+window.g31Close=function(){var ov=document.getElementById('g31Modal');if(ov)ov.classList.remove('on');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')g31Close();});
+window.g31Buy=function(name){pushRecent(name);bump('buy_click');var p=byName(name);if(p&&typeof shopTrackClick==='function')shopTrackClick(name,p.cat||'');};
+window.g31PriceWatch=function(name){var w=priceWatch(),p=byName(name);if(w[name])delete w[name];else w[name]={price:price(p),t:Date.now()};LS.set('apex31pricewatch',w);bump('price_watch');g31Detail(name);};
+window.g31ShareItem=function(name){var p=byName(name);if(!p)return;bump('share_item');shareTxt('APEXデバイス候補：'+p.name+' '+(p.price||'')+'\n'+location.href.split('?')[0]+'?v=shop\n#APEX激やばツール');};
+window.g31FavShare=function(){var f=typeof shopFav==='function'?shopFav():[];bump('fav_share');shareTxt('私のAPEXデバイス候補\n'+(f.length?f.slice(0,5).map(function(n){return '・'+n;}).join('\n'):'まだ未登録')+'\n'+location.href.split('?')[0]+'?v=shop');};
+window.g31StatsCopy=function(){bump('stats_copy');copyTxt(JSON.stringify({stats:stats,clicks:LS.get('apexShopClicks',{})},null,2),'計測データをコピーした！');};
+window.g31StatsReset=function(){if(!confirm('端末内のショップ計測・最近見た・値下げウォッチを消しますか？'))return;stats={};LS.set('apex31stats',{});LS.set('apex31recent',[]);LS.set('apex31pricewatch',{});bump('stats_reset');renderShop();};
+window.g31SetPick=function(kind){bump('set_'+kind);var cats={starter:['コントローラー','ヘッドセット','イヤホン'],streamer:['マイク','キャプチャ','照明','ヘッドセット'],desk:['モニター','キーボード','マウス','デスク','チェア']}[kind]||[];
+ var items=[],total=0;cats.forEach(function(c){var cand=src().filter(function(p){return (p.cat||'').indexOf(c)>=0&&items.indexOf(p)<0;}).sort(function(a,b){return price(a)-price(b);})[0];if(cand&&price(cand)<999999){items.push(cand);total+=price(cand);}});
+ copyTxt(({starter:'初心者スターターセット',streamer:'配信者セット',desk:'デスク環境セット'}[kind])+' 合計約¥'+total.toLocaleString()+'\n'+items.map(function(p){return '・'+p.name+' '+p.price;}).join('\n'),'セットをコピーした！');};
+function match31(p){if(st.plat&&platOf(p).indexOf(st.plat)<0)return false;if(st.conn&&connOf(p)!==st.conn)return false;if(price(p)>st.max)return false;
+ if(st.sale&&!(/セール|OFF|割引|クーポン|ポイント/.test(hay(p))||p.url))return false;
+ if(st.recentOnly&&recent().indexOf(p.name)<0)return false;
+ if(st.watchOnly&&!priceWatch()[p.name])return false;return true;}
+function shopPanel(){
+ var view=document.getElementById('v-shop');if(!view)return null;
+ var el=document.getElementById('shop31');
+ if(!el){el=document.createElement('section');el.id='shop31';el.className='g31';var grid=document.getElementById('shopGrid');view.insertBefore(el,grid);}
+ return el;
+}
+function renderShop31(){
+ var el=shopPanel();if(!el)return;var S=src();if(!S.length)return;
+ var week=Math.floor(Date.now()/(7*864e5));var spot=S[week%S.length];
+ var cats={};S.forEach(function(p){(cats[p.cat]=cats[p.cat]||[]).push(p);});
+ var topCats=Object.keys(cats).slice(0,6);
+ var clicks=LS.get('apexShopClicks',{});var clickTop=Object.keys(clicks).sort(function(a,b){return clicks[b]-clicks[a];}).slice(0,3);
+ var pw=priceWatch();var drops=Object.keys(pw).map(function(n){var p=byName(n);return p&&price(p)<pw[n].price?{n:n,from:pw[n].price,to:price(p)}:null;}).filter(Boolean);
+ var bands=[[0,3000,'〜3千'],[3000,10000,'〜1万'],[10000,30000,'〜3万'],[30000,1e9,'3万超']];
+ var maxBand=Math.max.apply(null,bands.map(function(b){return S.filter(function(p){return price(p)>=b[0]&&price(p)<b[1];}).length;}))||1;
+ el.innerHTML='<h3>🎮 入力デバイス・予算で絞る</h3>'
+ +'<div class="mini">パッド／キーマウ論争で迷う人向けに、対応機種と接続方式でも絞れます。表示は商品名・説明からの目安です。</div>'
+ +'<div class="row" role="group" aria-label="対応機種">'+['','PC','PS','Switch','Xbox'].map(function(v){return '<button class="chip'+(st.plat===v?' on':'')+'" onclick="g31Set(\'plat\',\''+v+'\')">'+(v||'全機種')+'</button>';}).join('')+'</div>'
+ +'<div class="row" role="group" aria-label="接続方式">'+['','有線','無線','Bluetooth'].map(function(v){return '<button class="chip'+(st.conn===v?' on':'')+'" onclick="g31Set(\'conn\',\''+v+'\')">'+(v||'接続すべて')+'</button>';}).join('')
+ +'<button class="chip'+(st.sale?' on':'')+'" onclick="g31Toggle(\'sale\')">🏷 セール・リンクあり</button>'
+ +'<button class="chip'+(st.recentOnly?' on':'')+'" onclick="g31Toggle(\'recentOnly\')">🕘 最近見た</button>'
+ +'<button class="chip'+(st.watchOnly?' on':'')+'" onclick="g31Toggle(\'watchOnly\')">🔔 値下げウォッチ中</button></div>'
+ +'<div class="row"><label>予算上限 <b>¥'+Number(st.max).toLocaleString()+'</b></label><input type="range" min="3000" max="80000" step="1000" value="'+st.max+'" aria-label="予算上限スライダー" onchange="g31Set(\'max\',Number(this.value))">'
+ +'<input type="number" min="0" step="1000" value="'+st.max+'" aria-label="予算上限" onchange="g31Set(\'max\',Number(this.value)||60000)"><button class="chip" onclick="g31Reset()">条件リセット</button></div>'
+ +(drops.length?'<div class="card">🔔 値下げ検知（端末内記録比）: '+drops.map(function(d){return E(d.n)+' ¥'+d.from.toLocaleString()+'→¥'+d.to.toLocaleString();}).join(' / ')+'</div>':'')
+ +'<h4>⭐ 今週の注目（週替わり）</h4><div class="card"><b>'+E(spot.name)+'</b> '+E(spot.price||'')+'<br>'+E(spot.note||'')+'<br><button class="chip" onclick="g31Detail(\''+String(spot.name).replace(/'/g,"\\'")+'\')">詳細を見る</button></div>'
+ +'<h4>🏆 カテゴリ別「迷ったらこれ」</h4><div class="grid">'+topCats.map(function(c){var p=cats[c].slice().sort(function(a,b){return price(a)-price(b);})[0];return '<div class="card"><b>'+E(c)+'</b><br>'+E(p.name)+'<br>'+E(p.price||'')+'<br><span class="mini">理由: 同カテゴリで手が届きやすい価格帯</span><br><button class="chip" onclick="g31Detail(\''+String(p.name).replace(/'/g,"\\'")+'\')">詳細</button></div>';}).join('')+'</div>'
+ +'<h4>🧰 目的別セット（合計をコピー）</h4><div class="row"><button class="chip" onclick="g31SetPick(\'starter\')">🔰 初心者スターター</button><button class="chip" onclick="g31SetPick(\'streamer\')">🎙 配信者セット</button><button class="chip" onclick="g31SetPick(\'desk\')">🖥 デスク環境セット</button><button class="chip" onclick="g31FavShare()">♥ お気に入りをシェア</button></div>'
+ +'<h4>💴 価格帯マップ</h4>'+bands.map(function(b){var n=S.filter(function(p){return price(p)>=b[0]&&price(p)<b[1];}).length;return '<div class="row"><span style="width:52px">'+b[2]+'</span><span class="bar" style="flex:1"><i style="width:'+Math.round(n/maxBand*100)+'%"></i></span><span>'+n+'件</span></div>';}).join('')
+ +'<div class="mini">学生は〜1万円帯から、社会人は3万円帯までが目安。無理のない範囲で、まず足音（ヘッドセット）と入力（パッド/マウス）から。</div>'
+ +'<details><summary>🛡 選定基準・注意（PR）</summary>掲載はApex用途に合うカテゴリを優先し、価格帯の分散を意識しています。型番違い・並行輸入・保証条件はリンク先で確認を。消耗品（スティックカバー等）は定期交換が目安です。環境構築の優先順位は「音→入力→画面→机まわり」です。</details>'
+ +'<details><summary>❓ ショップFAQ</summary>保証・返品・互換性は販売店ごとに異なります。購入前に機種・端子・型番を確認してください。価格は変動し、セール・クーポン・ポイント条件も時期で変わります。</details>'
+ +'<h4>📊 端末内ダッシュボード（あなたの操作だけ）</h4><div class="mini">詳細表示 '+(stats.detail||0)+'回 ／ 購入リンク '+(stats.buy_click||0)+'回 ／ 比較・シェア等の操作 '+Object.keys(stats).reduce(function(a,k){return a+stats[k];},0)+'回'
+ +(clickTop.length?'<br>よく見た商品: '+clickTop.map(E).join(' / '):'')+'</div>'
+ +'<div class="row"><button class="chip" onclick="g31StatsCopy()">計測をコピー</button><button class="chip" onclick="g31StatsReset()">端末内データを消す</button>'
+ +'<button class="chip" onclick="g31Density()">表示密度: '+(st.density==='compact'?'コンパクト':'通常')+'</button></div>';
+ document.body.classList.toggle('g31compact',st.density==='compact');
+ // filter cards + enhance
+ var cards=document.querySelectorAll('#shopGrid .pcard');var shown=0;
+ cards.forEach(function(card){var nm=(card.querySelector('.pname')||{}).textContent||'';var p=byName(nm.trim());
+  if(p){var ok=match31(p);card.style.display=ok?'':'none';if(ok)shown++;
+   var hue=0;String(p.cat||'').split('').forEach(function(ch){hue=(hue+ch.charCodeAt(0)*37)%360;});card.style.borderTop='4px solid hsl('+hue+',70%,55%)';
+   if(!card.querySelector('.g31detail')){var b=document.createElement('button');b.className='g31detail';b.textContent='詳細・互換性';b.setAttribute('aria-label',p.name+'の詳細');b.onclick=function(ev){ev.stopPropagation();g31Detail(p.name);};card.appendChild(b);}
+   var a=card.querySelector('a.pbtn');if(a&&!a.dataset.g31){a.dataset.g31='1';a.addEventListener('click',function(){g31Buy(p.name);});}
+  }});
+ if(cards.length&&shown===0){bump('zero_result');}
+}
+/* ---- watch ---- */
+function frA(){try{return typeof frGet==='function'?frGet():[];}catch(e){return [];}}
+function okA(a){return a.filter(function(m){return m.data&&m.data.ok;});}
+function nm(m){return (m.data&&m.data.name)||m.ign||'';}
+function gain(m){try{var g=typeof frWeekGain==='function'?frWeekGain(m):null;return g?g.gain:null;}catch(e){return null;}}
+var undoDel=null,lastOnline={};
+window.g31wMove=function(i,d){var a=frA(),j=i+d;if(!a[i]||!a[j])return;var t=a[i];a[i]=a[j];a[j]=t;frSave(a);bump('w_move');frRender();};
+window.g31wRemove=function(i){var a=frA();if(!a[i])return;if(!confirm(nm(a[i])+'をリストから外しますか？（直後なら取り消せます）'))return;undoDel={m:a[i],i:i};a.splice(i,1);frSave(a);bump('w_remove');frRender();};
+window.g31wUndo=function(){if(!undoDel)return;var a=frA();a.splice(Math.min(undoDel.i,a.length),0,undoDel.m);undoDel=null;frSave(a);bump('w_undo');frRender();};
+window.g31wTag=function(i){var a=frA();if(!a[i])return;var order=['','oshi','friend','rival'];a[i].tag=order[(order.indexOf(a[i].tag||'')+1)%order.length];frSave(a);bump('w_tag');frRender();};
+window.g31wIcon=function(i){var a=frA();if(!a[i])return;var icons=['⭐','🔥','👑','🎯','💎','🌸'];var cur=icons.indexOf(a[i].g31icon||'');a[i].g31icon=icons[(cur+1)%icons.length];frSave(a);bump('w_icon');frRender();};
+window.g31wStamp=function(i){var a=frA();if(!a[i])return;var v=prompt('応援スタンプ／コメント（端末内メモ・60文字）',a[i].g31stamp||'');if(v==null)return;a[i].g31stamp=String(v).slice(0,60);frSave(a);bump('w_stamp');frRender();};
+window.g31wBirth=function(i){var a=frA();if(!a[i])return;var v=prompt('記念日メモ（例: 12/25 誕生日）',a[i].g31birth||'');if(v==null)return;a[i].g31birth=String(v).slice(0,40);frSave(a);bump('w_birth');frRender();};
+window.g31wShareRank=function(){var a=okA(frA()).slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);});bump('w_share_rank');shareTxt('プレイヤーウォッチ RPランキング\n'+a.slice(0,5).map(function(m,i){return (i+1)+'. '+nm(m)+' '+(m.data.rp||0).toLocaleString()+'RP';}).join('\n')+'\n'+location.href.split('?')[0]+'?v=frank');};
+window.g31wRival=function(){var a=frA(),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0],riv=a.filter(function(m){return m.tag==='rival'&&m.data&&m.data.ok;})[0];if(!self||!riv){if(typeof toast2==='function')toast2('自分とライバルを設定してね');return;}bump('w_rival');shareTxt('ライバル対決\n'+nm(self)+' '+(self.data.rp||0).toLocaleString()+'RP vs '+nm(riv)+' '+(riv.data.rp||0).toLocaleString()+'RP\n差は'+Math.abs((self.data.rp||0)-(riv.data.rp||0)).toLocaleString()+'RP\n'+location.href.split('?')[0]+'?v=frank');};
+window.g31wCongrats=function(){var a=okA(frA()).slice().sort(function(x,y){return (gain(y)||-1e9)-(gain(x)||-1e9);})[0];if(!a)return;bump('w_congrats');shareTxt('🎉 '+nm(a)+' 週間'+((gain(a)||0)>=0?'+':'')+(gain(a)||0).toLocaleString()+'RP！\n現在 '+(a.data.rankName||'')+' '+(a.data.rp||0).toLocaleString()+'RP\n#APEX激やばツール');};
+window.g31wRecruit=function(){var a=okA(frA()),self=a.filter(function(m){return m.self;})[0];var cands=a.filter(function(m){return m.data.online&&(!self||Math.abs((m.data.rp||0)-(self.data.rp||0))<=1500);});bump('w_recruit');copyTxt('今オンラインで同帯の候補: '+(cands.map(nm).join('、')||'なし')+'\nよかったら一緒にランク回しませんか？怒らない人・聞き専OKです。','募集文をコピーした！');};
+window.g31wDeleteAll=function(){if(!confirm('このリストの登録を全て消しますか？'))return;frSave([]);bump('w_delete_all');frRender();};
+window.g31wRefreshSet=function(v){st.refreshMin=Number(v)||0;LS.set('apex31state',st);bump('w_refresh_set');setupAutoRefresh();if(typeof toast2==='function')toast2(st.refreshMin?st.refreshMin+'分ごとに自動更新（画面を開いている間）':'自動更新オフ');};
+var autoTimer=null;
+function setupAutoRefresh(){if(autoTimer)clearInterval(autoTimer);if(st.refreshMin>0){autoTimer=setInterval(function(){var v=document.getElementById('v-frank');if(v&&v.classList.contains('on')&&typeof frRefresh==='function')frRefresh();},st.refreshMin*60000);}}
+window.g31Density=function(){st.density=st.density==='compact'?'normal':'compact';LS.set('apex31state',st);bump('density');if(typeof renderShop==='function')renderShop();};
+function rankRows(a,key,label,fmt){var rows=a.filter(function(m){return m.data&&m.data[key]!=null&&m.data[key]!=='';}).sort(function(x,y){return Number(y.data[key]||0)-Number(x.data[key]||0);}).slice(0,3);
+ if(!rows.length)return '';return '<div class="card"><b>'+label+'</b><br>'+rows.map(function(m,i){return (i+1)+'. '+E(nm(m))+' '+(fmt?fmt(m.data[key]):E(m.data[key]));}).join('<br>')+'</div>';}
+function renderWatch31(){
+ var host=document.getElementById('frWatch');if(!host)return;
+ var el=document.getElementById('watch31');
+ if(!el){el=document.createElement('section');el.id='watch31';el.className='g31';var box=document.getElementById('frBox');host.insertBefore(el,box);}
+ var a=frA(),ok=okA(a),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ var online=ok.filter(function(m){return m.data.online;});
+ // online change notice (in-page)
+ online.forEach(function(m){if(lastOnline[nm(m)]===false&&typeof toast2==='function')toast2('🟢 '+nm(m)+' がオンラインになったよ');});
+ ok.forEach(function(m){lastOnline[nm(m)]=!!m.data.online;});
+ var gains=ok.map(function(m){return {m:m,g:gain(m)};}).filter(function(o){return o.g!=null;}).sort(function(x,y){return y.g-x.g;});
+ var dup={};a.forEach(function(m){var k=String(m.ign||'').toLowerCase();dup[k]=(dup[k]||0)+1;});
+ var dupNames=Object.keys(dup).filter(function(k){return dup[k]>1;});
+ var archived=a.filter(function(m){return m.archived;}).length;
+ var pace='',demo='';
+ if(self){var g=gain(self);if(g!=null&&g>0){var goal=Number(localStorage.getItem('apexWatchGoalRp')||0);if(goal>self.data.rp)pace='目標まで今の週間ペースで約'+Math.ceil((goal-self.data.rp)/(g/7))+'日';}
+  var tiers=[0,1000,3000,5400,8600,12800,18200];var floor=0;tiers.forEach(function(t){if(self.data.rp>=t)floor=t;});demo='現在帯の下限まであと'+(self.data.rp-floor).toLocaleString()+'RP'+(self.data.rp-floor<300?'（降格ライン接近）':'');
+  pace=pace||'週間ペース記録中（履歴が貯まると予測表示）';}
+ var hours={},days={};ok.forEach(function(m){(m.hist||[]).forEach(function(h){var d=new Date(h.t);hours[d.getHours()]=(hours[d.getHours()]||0)+1;days[d.getDay()]=(days[d.getDay()]||0)+1;});});
+ var topHour=Object.keys(hours).sort(function(x,y){return hours[y]-hours[x];})[0];
+ var dayNames=['日','月','火','水','木','金','土'];var topDay=Object.keys(days).sort(function(x,y){return days[y]-days[x];})[0];
+ var best=ok.map(function(m){var h=(m.hist||[]).map(function(x){return x.rp;});return {m:m,b:h.length?Math.max.apply(null,h):(m.data.rp||0)};}).sort(function(x,y){return y.b-x.b;})[0];
+ var timeline=ok.slice(0,3).map(function(m){var h=(m.hist||[]).slice(-4);return E(nm(m))+': '+(h.length?h.map(function(x){return x.rp.toLocaleString();}).join(' → '):'記録開始待ち');}).join('<br>');
+ el.innerHTML='<h3>👁 ウォッチ深掘り</h3>'
+ +'<div class="mini">登録 '+a.length+'/20人 ／ オンライン '+online.length+'人 ／ 取得OK '+ok.length+'人 ／ アーカイブ '+archived+'人'
+ +(dupNames.length?' ／ ⚠重複候補: '+dupNames.map(E).join(', '):'')+'</div>'
+ +(online.length?'<div class="card">🟢 今誘える人: '+online.map(function(m){return E((m.g31icon||'')+nm(m))+'（'+E(m.data.rankName||'')+'）';}).join('、')+'</div>':'<div class="card">今オンラインの登録者はいません。更新ボタンで再確認できます。</div>')
+ +(gains.length?'<div class="grid"><div class="card"><b>🔥 週間MVP</b><br>'+E(nm(gains[0].m))+' '+(gains[0].g>=0?'+':'')+gains[0].g.toLocaleString()+'RP</div>'
+ +'<div class="card"><b>⚠ 急落チェック</b><br>'+E(nm(gains[gains.length-1].m))+' '+gains[gains.length-1].g.toLocaleString()+'RP</div>'
+ +(best?'<div class="card"><b>👑 記録上の自己ベスト</b><br>'+E(nm(best.m))+' '+best.b.toLocaleString()+'RP</div>':'')+'</div>':'')
+ +(self?'<div class="card"><b>🎯 自分のペース</b><br>'+E(pace)+'<br>'+E(demo)+'<br>マスター（18,200RP）まであと'+Math.max(0,18200-self.data.rp).toLocaleString()+'RP</div>':'<div class="mini">自分を設定すると、昇格ペース・降格ライン・ライバル差が出ます。</div>')
+ +'<h4>🏅 登録者内ランキング</h4><div class="grid">'
+ +rankRows(ok,'kd','KD')+rankRows(ok,'avg','平均ダメージ')+rankRows(ok,'score','戦闘力')+rankRows(ok,'kills','総キル',function(v){return Number(v).toLocaleString();})+rankRows(ok,'lvl','レベル')
+ +'</div>'
+ +'<div class="mini">RP推移（直近）<br>'+timeline
+ +(topHour!=null?'<br>記録が多い時間帯: '+topHour+'時台':'')+(topDay!=null?' ／ 曜日: '+dayNames[topDay]+'曜':'')
+ +'<br>※公開戦績のみ表示。データは端末内保存で、過度な追跡を避けるため更新は手動中心です。通報・ブロックは公式機能をご利用ください。</div>'
+ +'<div class="row"><button class="chip" onclick="g31wShareRank()">𝕏 ランキングをシェア</button><button class="chip" onclick="g31wRival()">⚔ ライバル対決カード</button>'
+ +'<button class="chip" onclick="g31wCongrats()">🎉 週間MVPお祝い</button><button class="chip" onclick="g31wRecruit()">📋 同帯オンライン募集文</button>'
+ +(undoDel?'<button class="chip on" onclick="g31wUndo()">↩ 削除を取り消す</button>':'')+'</div>'
+ +'<div class="row"><label>自動更新 <select aria-label="自動更新間隔" onchange="g31wRefreshSet(this.value)">'
+ +[0,5,15,30].map(function(v){return '<option value="'+v+'"'+(st.refreshMin===v?' selected':'')+'>'+(v?v+'分ごと':'オフ（発熱配慮）')+'</option>';}).join('')+'</select></label>'
+ +'<button class="chip" onclick="open_(\'diag\')">🧪 相性・診断へ</button><button class="chip" onclick="open_(\'shop\')">🛒 環境を整える</button>'
+ +'<button class="chip" onclick="g31wDeleteAll()">🗑 このリストを全削除</button></div>'
+ +(a.length?'<h4>🛠 登録者ごとの操作</h4><table><tr><th>名前</th><th>状態</th><th>操作</th></tr>'
+ +a.map(function(m,i){var p=m.data||{};var last=m.lastOnline?new Date(m.lastOnline).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+   var absent=m.lastOnline&&(Date.now()-m.lastOnline>7*864e5);
+   return '<tr><td>'+E((m.g31icon||'')+nm(m))+(m.pin?' 📌':'')+(m.self?'（自分）':'')+(m.g31stamp?'<br><span class="mini">'+E(m.g31stamp)+'</span>':'')+(m.g31birth?'<br><span class="mini">🎂 '+E(m.g31birth)+'</span>':'')+'</td>'
+   +'<td>'+(p.ok?(p.online?'🟢 オンライン':'🌙 オフライン')+'<br>'+E(p.rankName||'')+' '+(p.rp||0).toLocaleString()+'RP':'取得待ち')+'<br><span class="mini">最終ON: '+last+(absent?'（久しぶり）':'')+'</span></td>'
+   +'<td><button class="chip" onclick="frShow('+i+')">詳細</button> <button class="chip" onclick="g31wMove('+i+',-1)" aria-label="上へ">↑</button><button class="chip" onclick="g31wMove('+i+',1)" aria-label="下へ">↓</button>'
+   +' <button class="chip" onclick="g31wTag('+i+')">タグ:'+E(m.tag||'なし')+'</button> <button class="chip" onclick="g31wIcon('+i+')">アイコン</button>'
+   +' <button class="chip" onclick="g31wStamp('+i+')">応援</button> <button class="chip" onclick="g31wBirth('+i+')">記念日</button>'
+   +(p.online?' <button class="chip" onclick="frInviteCopy(\''+String(nm(m)).replace(/'/g,"\\'")+'\')">誘い文</button>':'')
+   +' <button class="chip" onclick="g31wRemove('+i+')">外す</button></td></tr>';}).join('')+'</table>':'');
+}
+/* hooks */
+function wrap(name,after){var orig=window[name];if(typeof orig!=='function'||orig.__g31)return;var f=function(){var r=orig.apply(this,arguments);try{after();}catch(e){}return r;};f.__g31=true;window[name]=f;}
+function init(){wrap('renderShop',renderShop31);wrap('frRender',renderWatch31);setupAutoRefresh();
+ try{var q=new URLSearchParams(location.search);if(q.get('v')==='shop')setTimeout(renderShop31,600);if(q.get('v')==='frank')setTimeout(renderWatch31,600);}catch(e){}
+ // home summary
+ try{var home=document.getElementById('home');if(home&&!document.getElementById('home31')){var d=document.createElement('section');d.id='home31';d.className='g31';
+  var a=frA(),ok=okA(a),on=ok.filter(function(m){return m.data.online;}).length;
+  d.innerHTML='<h3>⭐ 今週の注目＆ウォッチ</h3><div class="mini">ウォッチ登録 '+a.length+'人 ／ オンライン '+on+'人。ショップは機種・接続・予算で絞れるようになりました（PR）。</div><div class="row"><button class="chip" onclick="open_(\'shop\')">🛒 ショップを見る</button><button class="chip" onclick="open_(\'frank\')">👁 ウォッチを見る</button><button class="chip" onclick="g31HomeShare()">𝕏 サイトをシェア</button></div>';
+  home.appendChild(d);}}catch(e){}
+}
+window.g31HomeShare=function(){bump('home_share');shareTxt('APEX激やばツール｜診断186種・プレイヤーウォッチ・速報・ショップ\n'+location.href.split('?')[0]);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(init,1200);
+})();
+</script></body>
 </html>
