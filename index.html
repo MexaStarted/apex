@@ -2194,6 +2194,57 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 .tw-entry:active{opacity:.82}
 .tw-entry .em{font-size:18px}
 .tile:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ===== プレイヤーウォッチ モックデザイン 2026-12-12 ===== */
+#v-frank{--pw-bg:#0b0e17;--pw-red:#ff4655;--pw-gold:#ffc94d;--pw-grn:#2ee68c;--pw-sub:#9aa3bc}
+#v-frank.pwhead{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;margin:10px 0 12px;background:linear-gradient(180deg,#0b0e17,#12172a);border:1px solid rgba(255,255,255,.1);color:#f2f4fa}
+#v-frank.pwhead:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 85% -40px,rgba(255,70,85,.35),transparent 65%),radial-gradient(360px 200px at -60px 30%,rgba(255,190,60,.16),transparent 60%);pointer-events:none}
+#v-frank.pwhead>*{position:relative}
+#v-frank.pwtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#v-frank.pwkick{font-size:10px;letter-spacing:.28em;color:#ff8a94;font-weight:800}
+#v-frank.pwttl{font-size:26px;line-height:1.15;margin-top:4px;font-weight:900}
+#v-frank.pwttl span{color:var(--pw-red)}
+#v-frank.pwsub{font-size:12px;color:#aeb6cc;margin-top:5px}
+#v-frank.pwlive{background:rgba(46,230,140,.14);border:1px solid rgba(46,230,140,.45);color:#5df0a5;font-size:11px;font-weight:800;padding:7px 10px;border-radius:999px;white-space:nowrap}
+#v-frank.pwlive.off{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#9aa3bc}
+#v-frank.pwsum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+#v-frank.pws{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:11px 10px;min-width:0}
+#v-frank.pws b{font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-frank.pws small{font-size:10px;color:var(--pw-sub);letter-spacing:.04em;display:block;margin-top:2px}
+#v-frank.pws.up{color:#5df0a5}#v-frank.pws.gold{color:var(--pw-gold)}
+#v-frank.pwtags{display:flex;gap:7px;margin:2px 0 12px}
+#v-frank.pwtag{flex:1;text-align:center;font-size:12px;font-weight:800;padding:9px 0;border-radius:999px;background:rgba(255,255,255,.06);color:#aeb6cc;border:1px solid rgba(255,255,255,.08);cursor:pointer;font-family:inherit}
+#v-frank.pwtag.on{background:var(--pw-red);color:#fff;border-color:var(--pw-red);box-shadow:0 6px 18px rgba(255,70,85,.35)}
+#v-frank.fc{background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:13px}
+#v-frank.fc::after{display:none}
+#v-frank.fc.hero{border-color:rgba(255,201,77,.55);background:linear-gradient(135deg,rgba(255,201,77,.16),rgba(255,70,85,.10))}
+#v-frank.fc.em{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(145deg,#2a3352,#171d33);border:1px solid rgba(255,255,255,.14)}
+#v-frank.fc.avwrap{position:relative;flex:none}
+#v-frank.fc.pdot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--pw-grn);border:3px solid #12172a}
+#v-frank.fc.pdot.off{background:#5a637e}
+#v-frank.fc.nm{color:#f2f4fa;font-size:16px;font-weight:900;display:flex;gap:7px;align-items:center}
+#v-frank.fc.ptag{font-size:9px;letter-spacing:.12em;color:var(--pw-gold);border:1px solid rgba(255,201,77,.5);padding:2px 6px;border-radius:999px;flex:none}
+#v-frank.fc.ptag.self{color:#5df0a5;border-color:rgba(46,230,140,.5)}
+#v-frank.fc.meta{font-size:11px;color:var(--pw-sub);margin:3px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-frank.fc.pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+#v-frank.fc.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pw-red),var(--pw-gold))}
+#v-frank.fc.next{font-size:10px;color:#c6cde0;margin-top:4px}
+#v-frank.fc.rankl{font-size:11px;font-weight:900;color:var(--pw-gold);letter-spacing:.04em}
+#v-frank.fc.rpv{font-size:19px}
+#v-frank.fc.wk{font-size:11px;font-weight:800;color:#5df0a5;margin-top:2px;white-space:nowrap}
+#v-frank.fc.wk.dn{color:#ff8a94}#v-frank.fc.wk.flat{color:var(--pw-sub)}
+#v-frank.pwgraph{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:14px;margin-top:13px;color:#f2f4fa}
+#v-frank.pwgraph h3{font-size:13px;letter-spacing:.08em;margin:0}
+#v-frank.pwgraph p{font-size:11px;color:var(--pw-sub);margin:3px 0 8px}
+#v-frank.pwlegend{display:flex;gap:14px;font-size:10px;color:#aeb6cc;margin-top:6px;flex-wrap:wrap}
+#v-frank.pwcta{display:flex;gap:8px;margin-top:14px}
+#v-frank.pwbtn{flex:1;text-align:center;font-weight:900;font-size:13px;padding:13px 0;border-radius:14px;background:var(--pw-red);color:#fff;box-shadow:0 8px 22px rgba(255,70,85,.35);border:none;cursor:pointer;font-family:inherit}
+#v-frank.pwbtn.ghost{background:rgba(255,255,255,.07);color:#e8ecf6;box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+#v-frank.pwonhero{display:none}
+#v-frank.frtab.on{background:var(--pw-red);color:#fff}
+#v-frank.pwtagctl{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px}
+#v-frank.pwtagctl button{font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#aeb6cc;border:1px solid rgba(255,255,255,.12);cursor:pointer;font-family:inherit}
+#v-frank.pwtagctl button.on{background:var(--pw-red);color:#fff;border-color:var(--pw-red)}
 </style>
 <script type="application/ld+json">
 {
@@ -2475,7 +2526,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 
   <!-- ===== FRIEND RANK ===== -->
   <div class="view" id="v-frank"><button class="back" onclick="home()">← ホーム</button>
-    <div class="caption"><h2>👥 プレイヤーウォッチ</h2><span class="d">気になるプレイヤーを登録→“今オンラインか”＆現在ランクを一目で</span></div>
+    <div class="pwhead"><div class="pwtop"><div><div class="pwkick">PLAYER WATCH</div><div class="pwttl">プレイヤー<span>ウォッチ</span></div><div class="pwsub">推し・フレンド・ライバルの今を一目で</div></div><div class="pwlive off" id="frLivePill">● 確認中</div></div><div class="pwsum" id="frSummary"></div></div>
     <div id="frHome"></div>
     <div id="frWatch" style="display:none">
     <div class="frlisthead"><button class="frminib" type="button" onclick="frBackHome()">← リスト一覧</button><span id="frListName" class="frln"></span></div>
@@ -3362,7 +3413,7 @@ function frWatchFromFind(){
  if(a.length>=20){toast2('「'+ln+'」は20人まで。別リストに切り替えてね');return;}
  if(uid&&a.some(function(x){return x.uid&&x.uid===uid;})){toast2('「'+ln+'」にもう追加済みだよ');return;}
  if(!uid&&a.some(function(x){return !x.uid&&String(x.ign).toLowerCase()===name.toLowerCase()&&x.plat===plat;})){toast2('「'+ln+'」にもう追加済みだよ');return;}
- a.push({ign:name,plat:plat,uid:uid,data:(stat&&stat.ok?stat:{ok:false}),t:Date.now()});
+ var _e={ign:name,plat:plat,uid:uid,data:(stat&&stat.ok?stat:{ok:false}),t:Date.now(),tag:(typeof FR_TAG!=='undefined'&&FR_TAG!=='all'?FR_TAG:'')};if(typeof frHistPush==='function')frHistPush(_e);a.push(_e);
  frSave(a);try{pwTrack('add_from_find');}catch(e){}
  toast2('「'+ln+'」にウォッチ追加した！👁');
 }
@@ -3789,6 +3840,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+ {d:'2026-12-12',tag:'kai',f:'frank',t:'プレイヤーウォッチを新デザインに刷新',x:'ダークネイビー×レッド×ゴールドの新デザインに。サマリー3枚（最高上昇・人数・昇格まで）、推し／フレンド／ライバルのタグタブ、昇格までの進捗バー付きカード、RP推移グラフ（履歴はこれから記録）、ランキングシェアを追加。既存の登録データはそのまま使えます'},
   {d:'2026-12-12',tag:'kai',f:'',t:'上達ガイドを廃止',x:'上達ガイド（コンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定）と「上手くなるには」系の解説・FAQを全て廃止しました。診断186種・プレイヤーウォッチ・戦績検索・SHOP・募集など核機能はそのまま使えます'},
   {d:'2026-12-12',tag:'new',f:'recruit',t:'募集文スコア診断＆改善メーカーと107項目の改修',x:'募集テンプレに「募集文スコア診断」を追加。自分の募集文を貼ると12要素で100点満点に採点し、足りない要素を補った改善版まで生成（コピー・Xシェア付き）。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに募集・VC向けの一言を追記など107項目を更新しました'},
   {d:'2026-12-11',tag:'kai',f:'diag',t:'フレンド比較と今日のおすすめ診断を追加（22項目）',x:'シェアされた診断結果の画面で、自分の結果とフレンドの結果を比べて相性まで表示。マイページ履歴から比較リンク送信・履歴検索・今週の診断数、ホームに日替わり「今日のおすすめ診断」3件、診断ハブにお気に入り絞り込みと「停滞」「相性」等の言葉検索、募集文の文字数カウンタ、ショップの件数表示と検索クリア、FPS未チェック項目コピー、サーバー画面からFPSチェックへの導線など22項目を更新しました'},
@@ -5698,6 +5750,111 @@ function frGet(){var o=frListsGet();var id=frActiveId();return (o.lists[id]&&o.l
 function frSave(a){var o=frListsGet();var id=frActiveId();if(!o.lists[id])o.lists[id]={name:'リスト',players:[]};o.lists[id].players=a;frListsSave(o);}
 function frListSetActive(id){var o=frListsGet();if(o.lists[id]){o.active=id;frListsSave(o);}}
 function frListRename(id,name){var o=frListsGet();if(o.lists[id]){name=String(name||'').trim().slice(0,20);if(name){o.lists[id].name=name;frListsSave(o);}}}
+
+/* ===== ウォッチ モック実装（タグ/履歴/サマリー/グラフ）2026-12-12 ===== */
+var FR_TAG='all';
+var FR_TAGLBL={oshi:'推し',friend:'フレンド',rival:'ライバル'};
+function frHistPush(m){
+if(!m||!m.data||!m.data.ok||typeof m.data.rp!=='number')return;
+if(!Array.isArray(m.hist))m.hist=[];
+var now=Date.now(),last=m.hist[m.hist.length-1];
+if(!last||last.rp!==m.data.rp||now-last.t>3600000)m.hist.push({t:now,rp:m.data.rp});
+if(m.hist.length>80)m.hist=m.hist.slice(-80);
+if(m.data.online)m.lastOnline=now;
+}
+function frSeedHist(a){var ch=false;a.forEach(function(m){if(m.data&&m.data.ok&&typeof m.data.rp==='number'&&(!Array.isArray(m.hist)||!m.hist.length)){m.hist=[{t:m.t||Date.now(),rp:m.data.rp}];ch=true;}if(m.data&&m.data.ok&&m.data.online&&!m.lastOnline){m.lastOnline=m.t||Date.now();ch=true;}});if(ch)frSave(a);}
+function frWeekGain(m){
+var h=Array.isArray(m.hist)?m.hist:[];
+if(h.length>=2){var now=Date.now(),cut=now-7*86400000,base=null;
+for(var i=0;i<h.length;i++){if(h[i].t<=cut)base=h[i];}
+if(!base)base=h[0];
+var last=h[h.length-1];
+if(last.t-base.t>=3600000)return {gain:last.rp-base.rp,week:(last.t-base.t>=6*86400000)};
+}
+if(typeof m.dRp==='number'&&m.dRp)return {gain:m.dRp,week:false};
+return null;
+}
+function frNextRank(rp){
+var tiers=[[0,1000,'ブロンズ'],[1000,3000,'シルバー'],[3000,5400,'ゴールド'],[5400,8600,'プラチナ'],[8600,12800,'ダイヤ'],[12800,18200,'マスター']];
+rp=Number(rp)||0;
+for(var i=0;i<tiers.length;i++){var t=tiers[i];
+if(rp<t[1]){var span=t[1]-t[0],div=span/4,cur=t[0]+Math.floor((rp-t[0])/div)*div,nxt=Math.min(t[1],cur+div);
+var divNum=4-Math.floor((rp-t[0])/div);
+var label=(nxt>=t[1])?(t[2]+'まで'):((tiers[i][2]==='ブロンズ'?'ブロンズ':['ルーキー','ブロンズ','シルバー','ゴールド','プラチナ','ダイヤ'][i])+' '+(divNum-1)+'まで');
+if(i===0)label='ブロンズまで';
+return {next:nxt,cur:cur,label:label,left:Math.max(0,Math.round(nxt-rp)),pct:Math.max(0,Math.min(100,Math.round((rp-cur)/(nxt-cur)*100)))};}}
+return {next:rp,cur:rp,label:'マスター到達',left:0,pct:100};
+}
+function frSetTagFilter(t){FR_TAG=t;try{pwTrack('tag_'+t);}catch(e){}frRender();}
+function frSetPlayerTag(i,tag){var a=frGet();if(!a[i])return;a[i].tag=(a[i].tag===tag?'':tag);frSave(a);frRender();frRenderDetail(a[i]);}
+function frTogglePin(i){var a=frGet();if(!a[i])return;a[i].pin=!a[i].pin;frSave(a);frRender();frRenderDetail(a[i]);}
+function frToggleSelf(i){var a=frGet();if(!a[i])return;var v=!a[i].self;a.forEach(function(m){m.self=false;});a[i].self=v;frSave(a);frRender();frRenderDetail(a[i]);}
+function frFocusAdd(){var el=$('frIgn');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{el.focus();}catch(e){}},350);}}
+function frShareRanking(){
+var a=frGet().filter(function(m){return m.data&&m.data.ok;}).sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);}).slice(0,3);
+if(!a.length){toast2('先にプレイヤーを追加してね');return;}
+var med=['🥇','🥈','🥉'];
+var lines=a.map(function(m,i){return med[i]+' '+(m.data.name||m.ign)+' '+(m.data.rp||0).toLocaleString()+'RP（'+(m.data.rankName||'-')+'）';}).join('\n');
+var url=location.href.split('#')[0].split('?')[0]+'?v=frank';
+var txt=''+frListName(frActiveId())+' ランキング\n'+lines+'\n推し・フレンドの今のランクが分かる👀\n'+url+'\n#APEX激やばツール';
+try{if(window.pwTrack)pwTrack('rank_share');}catch(e){}
+if(navigator.share){navigator.share({text:txt}).catch(function(){});return;}
+window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),'_blank','noopener');
+}
+function frSummaryHtml(a){
+var ok=a.filter(function(m){return m.data&&m.data.ok;});
+var best=null,bestGain=null;
+ok.forEach(function(m){var g=frWeekGain(m);if(g&&(!bestGain||g.gain>bestGain.gain)){best=m;bestGain=g;}});
+var self=ok.filter(function(m){return m.self;})[0];
+var focus=self||ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);})[0];
+var nx=focus?frNextRank(focus.data.rp):null;
+var gainHtml=bestGain?('<b class="'+(bestGain.gain>=0?'up':'')+'">'+(bestGain.gain>=0?'+':'−')+Math.abs(bestGain.gain).toLocaleString()+'</b><small>'+(bestGain.week?'今週の最高上昇 RP':'前回比の最高上昇 RP')+'</small>'):'<b>—</b><small>上昇データ記録中</small>';
+return '<div class="pws">'+gainHtml+'</div>'
++'<div class="pws"><b>'+a.length+'人</b><small>ウォッチ中</small></div>'
++'<div class="pws">'+(nx?('<b class="gold">あと'+nx.left.toLocaleString()+'</b><small>'+esc((self?'自分・':'')+nx.label)+' RP</small>'):'<b>—</b><small>昇格まで RP</small>')+'</div>';
+}
+function frTagTabsHtml(a){
+var counts={oshi:0,friend:0,rival:0};
+a.forEach(function(m){if(counts[m.tag]!=null)counts[m.tag]++;});
+var defs=[['oshi','推し'],['friend','フレンド'],['rival','ライバル'],['all','全員']];
+return '<div class="pwtags">'+defs.map(function(d){var c=d[0]==='all'?a.length:counts[d[0]];return '<button type="button" class="pwtag'+(FR_TAG===d[0]?' on':'')+'" onclick="frSetTagFilter(\''+d[0]+'\')">'+d[1]+(c?' '+c:'')+'</button>';}).join('')+'</div>';
+}
+function frGraphHtml(a){
+var ok=a.filter(function(m){return m.data&&m.data.ok;});
+if(!ok.length)return '';
+var self=ok.filter(function(m){return m.self;})[0];
+var mvp=null,mvpGain=null;
+ok.forEach(function(m){var g=frWeekGain(m);if(g&&(!mvpGain||g.gain>mvpGain.gain)){mvp=m;mvpGain=g;}});
+if(!mvp)mvp=ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);})[0];
+var cut=Date.now()-7*86400000;
+function pts(m){return (Array.isArray(m.hist)?m.hist:[]).filter(function(h){return h.t>=cut;});}
+var p1=pts(mvp),p2=self&&self!==mvp?pts(self):[];
+var head='<div class="pwgraph"><h3>RP推移（7日間）</h3>';
+if(p1.length<2&&p2.length<2){
+return head+'<p>履歴を記録中です。「↻ 全員更新」を時間をおいて押すと、ここに推移グラフが出ます。</p>'
++'<div class="pwlegend"><span>週間MVP候補：'+esc(mvp.data.name||mvp.ign)+'</span>'+(self?'<span>自分：'+esc(self.data.name||self.ign)+'</span>':'<span>詳細で「自分」に設定すると比較できます</span>')+'</div></div>';
+}
+var all=p1.concat(p2),vals=all.map(function(h){return h.rp;});
+var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),rng=(mx-mn)||1;
+var t0=cut,t1=Date.now();
+function line(p,color,dash){
+if(p.length<2)return '';
+var d=p.map(function(h,i){var x=4+((h.t-t0)/(t1-t0))*312;var y=78-((h.rp-mn)/rng)*64;return (i?'L':'M')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round"'+(dash?' stroke-dasharray="5 5" stroke-width="2"':'')+'/>';
+}
+var area='';
+if(p1.length>=2){var ad=p1.map(function(h,i){var x=4+((h.t-t0)/(t1-t0))*312;var y=78-((h.rp-mn)/rng)*64;return (i?'L':'M')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');area='<path d="'+ad+' L316,92 L4,92 Z" fill="rgba(255,70,85,.18)"/>';}
+return head+'<p>'+esc(mvp.data.name||mvp.ign)+(mvpGain?' は '+(mvpGain.week?'今週':'前回比')+' '+(mvpGain.gain>=0?'+':'−')+Math.abs(mvpGain.gain).toLocaleString()+' RP':'')+'</p>'
++'<svg viewBox="0 0 320 92" width="100%" height="92" role="img" aria-label="RP推移グラフ">'+area+line(p2,'#7d87a5',true)+line(p1,'#ff5c6a',false)+'</svg>'
++'<div class="pwlegend"><span>— '+esc(mvp.data.name||mvp.ign)+'</span>'+(p2.length?'<span>- - 自分（'+esc(self.data.name||self.ign)+'）</span>':'')+'<span style="margin-left:auto;color:#ffc94d;font-weight:800">週間MVP</span></div></div>';
+}
+function frCtaHtml(){return '<div class="pwcta"><button type="button" class="pwbtn" onclick="frFocusAdd()">＋ プレイヤーを追加</button><button type="button" class="pwbtn ghost" onclick="frShareRanking()">ランキングをシェア</button></div>';}
+function frUpdateHead(a){
+var pill=$('frLivePill'),sum=$('frSummary');if(!pill&&!sum)return;
+var on=a.filter(function(m){return m.data&&m.data.ok&&m.data.online;}).length;
+if(pill){pill.textContent='● '+(on?on+'人オンライン':'オンラインなし');pill.className='pwlive'+(on?'':' off');}
+if(sum)sum.innerHTML=frSummaryHtml(a);
+}
 function frPlatApi(p){return p==='PC'?'PC':p==='PS'?'PS4':p==='Xbox'?'X1':p==='Switch'?'SWITCH':'PC';}
 function rpRank(rp){rp=Number(rp)||0;
  if(rp>=18200)return {name:'マスター',emoji:'👺'};
@@ -5772,7 +5929,7 @@ function frAdd(qOverride,platOverride){
  frFetchEntry({ign:parsed.ign,uid:parsed.uid,plat:usePlat}).then(function(p){
   if(btn){btn.disabled=false;btn.textContent='＋追加';}
   if(p&&p.ok){
-   var entry={ign:(p.name||parsed.ign||'プレイヤー'),plat:(p.apiPlat?frApiToUi(p.apiPlat):usePlat),uid:(p.uid||parsed.uid||''),data:p,t:Date.now()};
+   var entry={ign:(p.name||parsed.ign||'プレイヤー'),plat:(p.apiPlat?frApiToUi(p.apiPlat):usePlat),uid:(p.uid||parsed.uid||''),data:p,t:Date.now(),tag:(FR_TAG!=='all'?FR_TAG:'')};frHistPush(entry);
    var arr=frGet();arr.push(entry);frSave(arr);if($('frIgn'))$('frIgn').value='';frRender();pwTrack('add');toast2('追加した！');
   }else{
    frRegOpen({q:raw,ign:parsed.ign,uid:parsed.uid,plat:usePlat});   // 失敗時はカード化せず登録モーダル
@@ -5782,7 +5939,7 @@ function frAdd(qOverride,platOverride){
 function frDel(i){var a=frGet();a.splice(i,1);frSave(a);frRender();pwTrack('del');}
 /* ===== 全員更新：バッチ（1リクエストで全員）→ 取れなかった分だけ個別フォールバック ===== */
 function frApplyOne(a,i,p){var old=a[i].data,oldRp=(old&&old.ok&&typeof old.rp==='number')?old.rp:null;
- if(oldRp!=null&&typeof p.rp==='number')a[i].dRp=p.rp-oldRp;a[i].data=p;a[i].t=Date.now();a[i].stale=false;if(p.apiPlat)a[i].plat=frApiToUi(p.apiPlat);if(a[i].uid&&p.name)a[i].ign=p.name;}
+ if(oldRp!=null&&typeof p.rp==='number')a[i].dRp=p.rp-oldRp;a[i].data=p;a[i].t=Date.now();a[i].stale=false;frHistPush(a[i]);if(p.apiPlat)a[i].plat=frApiToUi(p.apiPlat);if(a[i].uid&&p.name)a[i].ign=p.name;}
 function frApplyFail(a,i){var old=a[i].data;if(old&&old.ok){a[i].stale=true;a[i].staleT=Date.now();}else{a[i].data={ok:false};a[i].t=Date.now();}}
 /* バッチ取得：Worker type=batch。各 data は als生JSON文字列 → frStatsFrom で整形 */
 function frBatchFetch(payload){
@@ -5946,7 +6103,7 @@ function frDiffHtml(d){d=Number(d)||0;if(!d)return '';var up=d>0;return '<span c
 function frSess(m){if(!(m.data&&m.data.ok)||typeof m.data.rp!=='number')return 0;var k=frKey(m);if(FR_SESS[k]==null)FR_SESS[k]=m.data.rp;return m.data.rp-FR_SESS[k];}
 function frSessBar(a){var tot=0,up=0,dn=0;a.forEach(function(m){var s=frSess(m);if(s>0){up++;tot+=s;}else if(s<0){dn++;tot+=s;}});if(!up&&!dn)return '';var col=tot>=0?'--ok':'--down';return '<div class="frsessbar" style="margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);font-size:12.5px;font-weight:700">🔼 このセッション <span class="mono" style="color:var('+col+')">'+(tot>=0?'+':'−')+Math.abs(tot).toLocaleString()+' RP</span><span style="color:var(--sub);font-weight:600;font-size:11px;margin-left:8px">'+(up?'▲'+up+'人 ':'')+(dn?'▼'+dn+'人':'')+'</span></div>';}
 function frRender(){
- var box=$('frBox');if(!box)return;var a=frGet();
+ var box=$('frBox');if(!box)return;var a=frGet();frSeedHist(a);frUpdateHead(a);
  if(!a.length){box.innerHTML='<div class="frempty">推し・フレンド・プロ・配信者…気になるプレイヤーのIDを入力して「＋追加」。<b>今オンラインか</b>と現在ランクが一目でわかる。カードをタップでリアルタイム詳細、タブでRPランキング。</div><div class="frselfcta"><button class="btn primary frselfbtn" type="button" onclick="frNav(\'find\')">🔍 まず自分を検索して登録</button><div class="frselfnote">検索に自分が出ない時は als未登録が原因。検索画面の案内で30秒で直せます。</div></div><div class="frnav" style="margin-top:10px"><button class="frnavchip" type="button" onclick="frNav(\'find\')">🔎 まず自分の戦績</button><button class="frnavchip" type="button" onclick="frNav(\'shop\')">🛒 環境を整える</button><button class="frnavchip" type="button" onclick="frNav(\'diag\')">🧪 診断であそぶ</button></div>';return;}
  if(FR_TAB==='rank'){
   var ranked=a.map(function(m,i){return {m:m,i:i};}).filter(function(o){return o.m.data&&o.m.data.ok;}).sort(function(x,y){return (y.m.data.rp||0)-(x.m.data.rp||0);});
@@ -5954,17 +6111,22 @@ function frRender(){
   var rows=ranked.map(function(o,i){var p=o.m.data;var md=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'';return '<div class="frrow'+(p.online?' onrow':'')+'" onclick="frShow('+o.i+')"><span class="frrk">'+md+'</span><span class="fre">'+p.emoji+'</span><div class="frbody"><b>'+esc(p.name)+'</b><small>'+esc(p.rankName||'-')+' '+frDot(p.state)+frDiffHtml(o.m.dRp)+'</small></div><div class="frrp mono">'+(p.rp||0).toLocaleString()+'<span>RP</span></div></div>';});
   var prR=FR_GEAR_RDY?frPrSlot(['モニター','マウス'],40000):'';
   if(prR&&rows.length>=2)rows.splice(Math.floor(rows.length/2),0,prR);else if(prR&&rows.length)rows.push(prR);
-  box.innerHTML='<div class="frrkttl">🏆 プレイヤーRPランキング</div>'+(ranked.length?rows.join(''):'<div class="note">取得できたデータがまだないよ。「↻ 全員更新」を押してね。</div>')+(miss.length?'<div class="note">取得できず: '+miss.map(function(m){return esc(m.ign);}).join(', ')+'</div>':'');
+  box.innerHTML=frTagTabsHtml(a)+'<div class="frrkttl">🏆 プレイヤーRPランキング</div>'+(ranked.length?rows.join(''):'<div class="note">取得できたデータがまだないよ。「↻ 全員更新」を押してね。</div>')+(miss.length?'<div class="note">取得できず: '+miss.map(function(m){return esc(m.ign);}).join(', ')+'</div>':'')+frGraphHtml(a)+frCtaHtml();
  }else{
-  var sorted=frSortIdx(a);
-  var cards=sorted.map(function(o){var i=o.i,m=o.m,p=m.data;
-   if(!p)return '<div class="fc load"><div class="em">⏳</div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="rk">取得中…</div></div></div>';
-   if(!p.ok)return '<div class="fc off2" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="em">❓</div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="rk">取得できず（タップで対処法）</div></div></div>';
-   return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+'" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="em">'+p.emoji+'</div><div class="mid"><div class="nm">'+esc(p.name)+'</div><div class="rk">'+esc(p.rankName||'-')+' '+frDot(p.state)+(m.stale?' <span style="color:var(--warn);font-size:10px;font-weight:700">⚠前回値('+frAgo(m.t)+')</span>':'')+'</div></div><div class="right"><div class="rpv mono">'+(p.rp||0).toLocaleString()+'</div><div class="rpl">RP'+frDiffHtml(m.dRp)+'</div></div><div class="arr">›</div></div>';
-  });
-  var prC=FR_GEAR_RDY?frPrSlot(['マウス','ゲーミング'],20000):'';
+ var sorted=frSortIdx(a).filter(function(o){return FR_TAG==='all'||o.m.tag===FR_TAG;});
+sorted.sort(function(x,y){return ((y.m.pin||y.m.tag==='oshi')?1:0)-((x.m.pin||x.m.tag==='oshi')?1:0);});
+var cards=sorted.map(function(o){var i=o.i,m=o.m,p=m.data;
+if(!p)return '<div class="fc load"><div class="avwrap"><div class="em">⏳</div></div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="meta">取得中…</div></div></div>';
+if(!p.ok)return '<div class="fc off2" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">❓</div><span class="pdot off"></span></div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="meta">取得できず（タップで対処法）</div></div></div>';
+var nx=frNextRank(p.rp),wg=frWeekGain(m);
+var stateTxt=p.state==='match'?'オンライン中 ・ ランクマッチ':p.state==='lobby'?'オンライン中 ・ ロビー':(m.lastOnline?('最終オンライン '+frAgo(m.lastOnline)):'オフライン');
+var wkHtml=wg?('<div class="wk'+(wg.gain<0?' dn':wg.gain===0?' flat':'')+'">'+(wg.gain>0?'▲ +':wg.gain<0?'▼ −':'±')+Math.abs(wg.gain).toLocaleString()+' / '+(wg.week?'週':'前回比')+'</div>'):'<div class="wk flat">履歴記録中</div>';
+var tagHtml=(m.tag&&FR_TAGLBL[m.tag]?'<span class="ptag">'+FR_TAGLBL[m.tag]+'</span>':'')+(m.self?'<span class="ptag self">自分</span>':'')+(m.pin?'<span class="ptag">📌</span>':'');
+return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+((m.pin||m.tag==='oshi')?' hero':'')+'" onclick="frShow('+i+')"><button class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">'+p.emoji+'</div><span class="pdot'+(p.online?'':' off')+'"></span></div><div class="mid"><div class="nm">'+esc(p.name)+tagHtml+'</div><div class="meta">'+stateTxt+' ・ '+esc(m.plat||'')+(m.stale?' ・ ⚠前回値('+frAgo(m.t)+')':'')+'</div><div class="pbar"><i style="width:'+nx.pct+'%"></i></div><div class="next">'+esc(nx.label)+' あと'+nx.left.toLocaleString()+' RP</div></div><div class="right"><div class="rankl">'+esc(p.rankName||'-')+'</div><div class="rpv mono">'+(p.rp||0).toLocaleString()+'</div>'+wkHtml+'</div></div>';
+});
+if(!cards.length)cards=['<div class="frempty">このタブはまだ空っぽ。カードをタップして詳細から「推し／フレンド／ライバル」を付けられるよ。</div>'];  var prC=FR_GEAR_RDY?frPrSlot(['マウス','ゲーミング'],20000):'';
   if(prC&&cards.length>=2)cards.splice(Math.floor(cards.length/2),0,prC);else if(prC&&cards.length)cards.push(prC);
-  box.innerHTML=frSortBar()+frSessBar(a)+'<div class="frgrid">'+cards.join('')+'</div>';
+  box.innerHTML=frTagTabsHtml(a)+frSortBar()+frSessBar(a)+'<div class="frgrid">'+cards.join('')+'</div>'+frGraphHtml(a)+frCtaHtml();
  }
 }
 function frShow(i){
@@ -6049,12 +6211,17 @@ function frRenderDetail(m){
   +'<div class="frsec"><div class="st">戦績スタッツ</div><div class="frkv2">'+frkv('レベル',(p.lvl||0))+frkv('KD',(p.kd||'—'))+frkv('平均ダメージ',(p.avg||'—'))+frkv('勝率',(p.wr||'—'))+frkv('総キル',(p.kills!=null?Number(p.kills).toLocaleString():'—'))+frkv('戦闘力',(p.score||0))+'</div></div>'
   +'<div class="frsec"><div class="st">リアルタイム生データ</div><div class="frraw">'+frrr('オンライン',p.online?'はい':'いいえ')+frrr('ゲーム中',p.inGame?'はい':'いいえ')+frrr('状態',p.state==='match'?'マッチ中':p.state==='lobby'?'ロビー':'オフライン')+frrr('ロビー状態',p.lobbyState||'—')+frrr('パーティ満員',p.partyFull?'はい':'いいえ')+frrr('参加可否',p.canJoin?'参加可':'不可')+frrr('使用レジェンド',p.legend||'—')+frrr('API判定ランク',p.apiRank||'—')+'</div></div>'
   +'<div class="frmnote">※プレイ中のマップ/モードはAPIが直接返さないため、現在のランクローテから推定表示しています。オンライン状態・使用レジェンド・パーティ状況は実データです。</div>'
-  +frDetailGear(p)
-  +frDetailNav(p)
+   +'<div class="frsec"><div class="st">ウォッチ設定</div><div class="pwtagctl">'
++['oshi','friend','rival'].map(function(t){return '<button type="button" class="'+(m.tag===t?'on':'')+'" onclick="frSetPlayerTag(FR_CUR,\''+t+'\')">'+FR_TAGLBL[t]+'</button>';}).join('')
++'<button type="button" class="'+(m.pin?'on':'')+'" onclick="frTogglePin(FR_CUR)">📌 ピン留め</button>'
++'<button type="button" class="'+(m.self?'on':'')+'" onclick="frToggleSelf(FR_CUR)">自分として設定</button>'
++'</div></div>'
++frDetailGear(p)
++frDetailNav(p)
   +'<div style="padding:0 15px 16px"><button class="btn primary" type="button" style="width:100%" onclick="frReload(FR_CUR)">↻ 最新に更新</button></div>';
  det.classList.add('on');
 }
-function frReload(i){var a=frGet();var m=a[i];if(!m)return;var det=$('frDetailBody');if(det){det.innerHTML='<div class="loading" style="padding:24px;text-align:center">更新中…</div>';det.classList.add('on');}frFetchEntry(m).then(function(p){var arr=frGet();arr[i].data=p.ok?p:{ok:false};arr[i].t=Date.now();if(p.ok){if(p.apiPlat)arr[i].plat=frApiToUi(p.apiPlat);if(m.uid&&p.name)arr[i].ign=p.name;}frSave(arr);frRender();frRenderDetail(arr[i]);});}
+function frReload(i){var a=frGet();var m=a[i];if(!m)return;var det=$('frDetailBody');if(det){det.innerHTML='<div class="loading" style="padding:24px;text-align:center">更新中…</div>';det.classList.add('on');}frFetchEntry(m).then(function(p){var arr=frGet();arr[i].data=p.ok?p:{ok:false};arr[i].t=Date.now();if(p.ok)frHistPush(arr[i]);if(p.ok){if(p.apiPlat)arr[i].plat=frApiToUi(p.apiPlat);if(m.uid&&p.name)arr[i].ign=p.name;}frSave(arr);frRender();frRenderDetail(arr[i]);});}
 
 /* === プレイヤーウォッチ 初回イントロ（①演出→②説明→③/④広告→⑤操作チュートリアル→⑥操作可） === */
 var PW_T=[];function pwClr(){PW_T.forEach(clearTimeout);PW_T=[];}
