@@ -2379,6 +2379,36 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 }
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script>try{if(localStorage.getItem('apexSkin')==='simple')document.documentElement.setAttribute('data-skin','simple');}catch(e){}</script>
+
+<style id="news-style">
+/* ===== アプデ＆リーク速報 2026-12-12 ===== */
+.news-sec{margin:14px 0 16px;background:linear-gradient(180deg,#0b0e17,#12172a 60%,#0b0e17);border:1px solid rgba(255,70,85,.4);border-radius:20px;padding:16px 14px 14px;color:#f2f4fa;position:relative;overflow:hidden}
+.news-sec:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 170px at 88% -50px,rgba(255,70,85,.32),transparent 65%),radial-gradient(340px 190px at -60px 40%,rgba(255,190,60,.14),transparent 60%);pointer-events:none}
+.news-sec>*{position:relative}
+.news-kick{font-size:10px;letter-spacing:.28em;color:#ff8a94;font-weight:800}
+.news-h{font-size:23px;font-weight:900;line-height:1.2;margin-top:3px}
+.news-h span{color:#ff4655}
+.news-sub{font-size:11.5px;color:#aeb6cc;margin-top:4px;line-height:1.6}
+.news-cd{display:flex;align-items:center;gap:10px;background:rgba(255,201,77,.1);border:1px solid rgba(255,201,77,.45);border-radius:14px;padding:10px 12px;margin:12px 0}
+.news-cd b{font-size:17px;color:#ffc94d;white-space:nowrap}
+.news-cd small{font-size:10.5px;color:#c6cde0;line-height:1.5}
+.news-tabs{display:flex;gap:7px;margin:2px 0 11px}
+.news-tab{flex:1;text-align:center;font-size:12px;font-weight:800;padding:9px 0;border-radius:999px;background:rgba(255,255,255,.06);color:#aeb6cc;border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.news-tab.on{background:#ff4655;color:#fff;border-color:#ff4655;box-shadow:0 6px 18px rgba(255,70,85,.35)}
+.news-card{background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 13px;margin-bottom:9px}
+.news-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10.5px;color:#9aa3bc}
+.news-badge{font-weight:900;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+.news-badge.official{background:rgba(46,230,140,.16);color:#5df0a5;border:1px solid rgba(46,230,140,.5)}
+.news-badge.leak{background:rgba(255,201,77,.16);color:#ffc94d;border:1px solid rgba(255,201,77,.55)}
+.news-badge.rumor{background:rgba(160,170,195,.16);color:#c6cde0;border:1px solid rgba(160,170,195,.5)}
+.news-rel{font-weight:800;color:#e8ecf6}
+.news-title{font-size:15px;font-weight:900;line-height:1.45;margin:7px 0 4px}
+.news-sum{font-size:12.5px;color:#c6cde0;line-height:1.75}
+.news-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.news-tag{font-size:10px;color:#aeb6cc;border:1px solid rgba(255,255,255,.16);padding:2px 8px;border-radius:999px}
+.news-src{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#ff8a94;text-decoration:none}
+.news-note{font-size:10.5px;color:#8b94ad;line-height:1.6;margin-top:4px}
+</style>
 </head>
 <body>
 <!-- ★解放演出ガード：演出が出る日は、ページ表示の瞬間に全画面ブロッカーを出して
@@ -2431,6 +2461,7 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
       <div class="mh-est">激 や ば ツ ー ル ・ E S T . 2 0 2 6</div>
       <div class="mh-rule"><span class="mh-ln"></span><span class="mh-d">◆</span><span class="mh-ln r"></span></div>
     </div>
+    <section class="news-sec" id="newsSec" aria-label="アプデ＆リーク速報"></section>
     <div id="homeMap"></div><div id="homeOnline"></div><div id="predWidget"></div><div id="dailyMount"></div><div id="rankWidget"></div><div id="homeNotice"></div><div class="rprt-entry" onclick="rprtOpen()"><div class="rprt-entry-ic">🚨</div><div class="rprt-entry-tx"><div class="rprt-entry-t">害悪プレイヤーをEAに通報</div><div class="rprt-entry-d">公式アンチチート担当 @SatoshiRSPN へ正式に報告</div></div><div class="rprt-entry-go">›</div></div>
     <div class="homesearch"><input id="globalq" type="search" enterkeyhint="search" aria-label="機能・診断・商品を検索" placeholder="🔍 機能・診断・商品を検索（例：連敗、停滞、募集）" oninput="globalSearch(this.value)" autocomplete="off"><div id="globalRes" class="globalres"></div></div>
     <div id="popularRank"></div>
@@ -3840,6 +3871,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+  {d:'2026-12-12',tag:'new',f:'',t:'アプデ＆リーク速報を追加',x:'ホーム目玉に「アプデ＆リーク速報」を新設。公式アプデ／リーク・噂をタブ切替、信頼度と出典リンク付きで表示し、次回大型アプデまでのカウントダウンも付けました。リークは未公式・変更の可能性ありと明記しています'},
  {d:'2026-12-12',tag:'kai',f:'frank',t:'プレイヤーウォッチを新デザインに刷新',x:'ダークネイビー×レッド×ゴールドの新デザインに。サマリー3枚（最高上昇・人数・昇格まで）、推し／フレンド／ライバルのタグタブ、昇格までの進捗バー付きカード、RP推移グラフ（履歴はこれから記録）、ランキングシェアを追加。既存の登録データはそのまま使えます'},
   {d:'2026-12-12',tag:'kai',f:'',t:'上達ガイドを廃止',x:'上達ガイド（コンボ集・ミス改善・ロードマップ・観戦のコツ・キー配置・プロ設定）と「上手くなるには」系の解説・FAQを全て廃止しました。診断186種・プレイヤーウォッチ・戦績検索・SHOP・募集など核機能はそのまま使えます'},
   {d:'2026-12-12',tag:'new',f:'recruit',t:'募集文スコア診断＆改善メーカーと107項目の改修',x:'募集テンプレに「募集文スコア診断」を追加。自分の募集文を貼ると12要素で100点満点に採点し、足りない要素を補った改善版まで生成（コピー・Xシェア付き）。FAQ10問、全体検索・診断検索の同義語25語、募集ひとこと定型チップ10種追加、ショップ選び方ガイドに募集・VC向けの一言を追記など107項目を更新しました'},
@@ -12656,9 +12688,9 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
+   ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news'],
    ['🧪','診断186種 ― 停滞タイプ・使うべきキャラ・相性まで','diag'],
-   ['📋','募集文スコア診断＆改善メーカー ― 募集文を貼るだけで添削','recruit'],
-   ['🏷️','プレイヤー名刺メーカー ― 戦績＆ランク入りの名刺カード','card']
+   ['📋','募集文スコア診断＆改善メーカー ― 募集文を貼るだけで添削','recruit']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
   var ov=document.createElement('div');ov.id='ndOv';
@@ -12678,7 +12710,7 @@ try{
   document.getElementById('ndLater').addEventListener('click',ndClose);
   ov.querySelectorAll('[data-ndgo]').forEach(function(b){b.addEventListener('click',function(){
    var go=b.getAttribute('data-ndgo');ndClose();
-   try{open_(go);}catch(e){}
+   try{if(go==='news'&&window.newsGo)window.newsGo();else open_(go);}catch(e){}
   });});
  }
  function ndCheck(retry){
@@ -12698,6 +12730,51 @@ try{
 }catch(e){}
 })();
 
+</script>
+
+<script>
+/* ===== アプデ＆リーク速報 2026-12-12（データはNEWS_DATAを差し替えれば更新可能） ===== */
+var NEWS_NEXT={label:'Season 31 Split 2 開始予定',at:'2026-12-16T03:00:00+09:00',note:'予定・リーク情報に基づく（未公式・変更の可能性あり）'};
+var NEWS_DATA=[
+ {id:'official-20261210',date:'2026-12-10',type:'official',reliability:'公式確定',title:'最新アップデート配信（12/10）',summary:'Diamond Goliathの経験値表示不具合や、Winter Expressでリスポーン直後の無敵中に攻撃できる問題などを修正。あわせてCryptoのEMP調整も入っています。',sourceUrl:'https://theguildpost.com/apex',tags:['公式','Crypto','Winter Express']},
+ {id:'leak-s31-split2',date:'2026-12-12',type:'leak',reliability:'有力リーク',title:'Season 31 Split 2 は12/16 3:00開始予定（日本時間）',summary:'2026年12月15日 10:00 PST（日本時間12月16日3:00）開始予定と報じられています。CryptoのEMPダメージ弱体化、CAR SMGのダメージ・操作性低下、Nemesisのリコイル増加とマガジン容量低下が、有力リーカー HYPERMYSTx の情報として伝えられています。未公式のため変更の可能性があります。',sourceUrl:'https://www.sportskeeda.com/esports/apex-legends-season-31-split-2-release-date-time-across-regions-expect',tags:['Season 31','Crypto','CAR SMG','Nemesis']},
+ {id:'rumor-phantasm',date:'2026-12-12',type:'rumor',reliability:'未確認',title:'新レジェンド「Phantasm」がゲームファイルに出現とのリーク',summary:'霊体化して偵察するパッシブを持つ新レジェンド「Phantasm」がゲームファイルに出現したとのリークがあります。公式発表は無く、実装時期も未定です。',sourceUrl:'https://pley.gg/apex-legends/apex-legends-phantasm/',tags:['新レジェンド','Phantasm','未確認']}
+];
+(function(){
+ var filter='all';
+ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function badge(t){return t==='official'?['official','公式']:t==='leak'?['leak','リーク']:['rumor','噂'];}
+ function cdText(){
+  var ms=new Date(NEWS_NEXT.at).getTime()-Date.now();
+  if(ms<=0)return '開始時刻を過ぎています';
+  var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return 'あと '+(d>0?d+'日 ':'')+h+'時間 '+m+'分';
+ }
+ function render(){
+  var box=document.getElementById('newsSec');if(!box)return;
+  var tabs=[['all','すべて'],['official','公式アプデ'],['leak','リーク・噂']];
+  var items=NEWS_DATA.filter(function(n){return filter==='all'||n.type===filter||(filter==='leak'&&n.type==='rumor');});
+  var h='<div class="news-kick">UPDATE &amp; LEAKS</div>'
+   +'<div class="news-h">📰 アプデ＆<span>リーク速報</span></div>'
+   +'<div class="news-sub">公式アプデとリーク情報を出典付きでまとめ。リークは未公式・変更の可能性あり。</div>'
+   +'<div class="news-cd"><div><small>次回大型アプデ</small><br><b id="newsCd">'+esc(cdText())+'</b></div><small>'+esc(NEWS_NEXT.label)+'<br>'+esc(NEWS_NEXT.note)+'</small></div>'
+   +'<div class="news-tabs">'+tabs.map(function(t){return '<button type="button" class="news-tab'+(filter===t[0]?' on':'')+'" data-news-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>';
+  if(!items.length)h+='<div class="news-note">このカテゴリの情報はまだありません。</div>';
+  h+=items.map(function(n){
+   var b=badge(n.type);
+   return '<article class="news-card"><div class="news-meta"><span>'+esc(n.date)+'</span><span class="news-badge '+b[0]+'">'+b[1]+'</span><span class="news-rel">信頼度：'+esc(n.reliability)+'</span></div>'
+    +'<div class="news-title">'+esc(n.title)+'</div><div class="news-sum">'+esc(n.summary)+'</div>'
+    +'<div class="news-tags">'+(n.tags||[]).map(function(t){return '<span class="news-tag">#'+esc(t)+'</span>';}).join('')+'</div>'
+    +'<a class="news-src" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener">出典・元記事を見る →</a></article>';
+  }).join('');
+  h+='<div class="news-note">※ リーク・噂は公式発表ではありません。内容は変更・中止される場合があります。最新情報は出典先と公式発表をご確認ください。</div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-news-tab]').forEach(function(btn){btn.addEventListener('click',function(){filter=btn.getAttribute('data-news-tab');render();try{if(window.track)track('news','tab:'+filter);}catch(e){}});});
+ }
+ window.newsGo=function(){try{home();}catch(e){}setTimeout(function(){var el=document.getElementById('newsSec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+ setInterval(function(){var el=document.getElementById('newsCd');if(el)el.textContent=cdText();},60000);
+})();
 </script>
 </body>
 </html>
