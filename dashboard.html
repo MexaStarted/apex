@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://script.google.com">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +23,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript></noscript>
 <style>
 :root{--bg:#080b12;--panel:#111827;--panel2:#0c1220;--line:#1d2740;--cy:#19e3ff;--mg:#ff3df2;--text:#eaf2ff;--sub:#7e8db0;--ok:#22e3a0;--warn:#ffc23d;--down:#ff3d5e;--disp:'Chakra Petch',sans-serif;--jp:'Zen Kaku Gothic New',sans-serif;--fs:1;--pad:14px;--glow:1}
 html.light{--bg:#eef2f8;--panel:#ffffff;--panel2:#f4f7fc;--line:#d4dbe8;--cy:#0077b6;--mg:#c2187a;--text:#15233c;--sub:#5d6b85;--ok:#0d8f63;--warn:#a87900;--down:#cc2244}
@@ -355,7 +355,7 @@ function renderYD(){
  cards+='</div>';
  var head='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<button type="button" class="chip '+(isY?'on':'')+'" onclick="ydPick(\''+ydDef+'\')">昨日</button>'
-   +'<select onchange="ydPick(this.value)" style="flex:1;min-width:140px">'+opts+'</select></div>';
+   +'<select onchange="ydPick(this.value)" style="flex:1;min-width:140px" aria-label="対象日">'+opts+'</select></div>';
  var note='<div class="note">新規は初回IDの人数、リピートは回数。リピート人数は上のKPI（今日・直近7日、2026-12-13夜開始）で確認。日別のリピート人数は過去分を遡れない。</div>'+(full?'':'<div class="note">いまは 訪問 / 新規 / リピート のみ表示中。診断・シェア等の日別は、GASに daily 配列を足すと自動で増えます（直近14日→60日にも拡張）。</div>');
  box.innerHTML=head+cards+note;
 }
@@ -560,7 +560,7 @@ function loadPeopleCounts(){
   }
   if(PEOPLE_CACHE){draw(PEOPLE_CACHE);return;}
   var url=(typeof DIAGDAILY_URL!=='undefined'&&DIAGDAILY_URL)?DIAGDAILY_URL:'https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
-  fetch(url+'?_t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){PEOPLE_CACHE=d;draw(d);}).catch(function(){if(repEl)repEl.textContent='リピート人数 取得失敗（通信）';if(newEl)newEl.textContent='確定新規 取得失敗（通信）';});
+  fetch(url+'?_t='+Date.now(),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){return r.json();}).then(function(d){PEOPLE_CACHE=d;draw(d);}).catch(function(){if(repEl)repEl.textContent='リピート人数 取得失敗（通信）';if(newEl)newEl.textContent='確定新規 取得失敗（通信）';});
 }
 function renderSummary(){
  var d=D,dv=D._dv,k=d.kpi||{};
@@ -628,9 +628,9 @@ function listSec(title,emo,items,key,opts){
 function renderLists(){
  var d=D;
  var tb='<div class="tbar"><input placeholder="🔍 検索" value="'+esc(LISTSTATE.q)+'" oninput="LISTSTATE.q=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" autocomplete="off" maxlength="200" aria-label="リスト検索" enterkeyhint="done" autocapitalize="off" spellcheck="false">'
- +'<select onchange="LISTSTATE.n=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()"><option value="5"'+(LISTSTATE.n===5?' selected':'')+'>TOP5</option><option value="10"'+(LISTSTATE.n===10?' selected':'')+'>TOP10</option><option value="999"'+(LISTSTATE.n===999?' selected':'')+'>全部</option></select>'
- +'<select onchange="LISTSTATE.sort=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()"><option value="c"'+(LISTSTATE.sort==='c'?' selected':'')+'>多い順</option><option value="k"'+(LISTSTATE.sort==='k'?' selected':'')+'>名前順</option></select>'
- +'<select onchange="LISTSTATE.min=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()"><option value="0"'+(LISTSTATE.min===0?' selected':'')+'>すべて</option><option value="2"'+(LISTSTATE.min===2?' selected':'')+'>2件以上</option><option value="5"'+(LISTSTATE.min===5?' selected':'')+'>5件以上</option></select></div>';
+ +'<select onchange="LISTSTATE.n=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示件数"><option value="5"'+(LISTSTATE.n===5?' selected':'')+'>TOP5</option><option value="10"'+(LISTSTATE.n===10?' selected':'')+'>TOP10</option><option value="999"'+(LISTSTATE.n===999?' selected':'')+'>全部</option></select>'
+ +'<select onchange="LISTSTATE.sort=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="並び順"><option value="c"'+(LISTSTATE.sort==='c'?' selected':'')+'>多い順</option><option value="k"'+(LISTSTATE.sort==='k'?' selected':'')+'>名前順</option></select>'
+ +'<select onchange="LISTSTATE.min=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示の最小値"><option value="0"'+(LISTSTATE.min===0?' selected':'')+'>すべて</option><option value="2"'+(LISTSTATE.min===2?' selected':'')+'>2件以上</option><option value="5"'+(LISTSTATE.min===5?' selected':'')+'>5件以上</option></select></div>';
  var c=d.kpi&&d.kpi.todayProductClicks;
  var h=tb;
  h+=listSec('画面（機能）','🖥',d.views,'views',{nameMap:true,foot:'順位変動は前回スナップショット比'});
@@ -774,9 +774,9 @@ function renderSettings(){
  +'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🧮 計算設定 <span class="arr">▼</span></h2><div class="body">'
   +'<div class="field"><label>アフィリ想定単価（円/クリック）→ 推定報酬に使用</label><input type="number" value="'+CFG.price+'" onchange="CFG.price=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="単価（円）" enterkeyhint="done" autocapitalize="off" spellcheck="false"></div>'
-  +'<div class="field"><label>小数の丸め桁</label><select onchange="CFG.round=Number(this.value);saveCfg();renderAll()"><option value="0"'+(CFG.round===0?' selected':'')+'>整数</option><option value="1"'+(CFG.round===1?' selected':'')+'>小数1桁</option></select></div>'
-  +'<div class="field"><label>起動時に開くタブ</label><select onchange="CFG.startTab=this.value;saveCfg()">'+['sum','chart','list','ins','set'].map(function(t){return '<option value="'+t+'"'+(CFG.startTab===t?' selected':'')+'>'+({sum:'サマリー',chart:'グラフ',list:'ランキング',ins:'インサイト',set:'設定'})[t]+'</option>';}).join('')+'</select></div>'
-  +'<div class="field"><label>自動更新間隔</label><select onchange="CFG.autoMin=Number(this.value);saveCfg();setupAuto()"><option value="0"'+(CFG.autoMin===0?' selected':'')+'>OFF</option><option value="1"'+(CFG.autoMin===1?' selected':'')+'>1分</option><option value="5"'+(CFG.autoMin===5?' selected':'')+'>5分</option><option value="10"'+(CFG.autoMin===10?' selected':'')+'>10分</option></select></div>'
+  +'<div class="field"><label>小数の丸め桁</label><select onchange="CFG.round=Number(this.value);saveCfg();renderAll()" aria-label="小数の丸め桁"><option value="0"'+(CFG.round===0?' selected':'')+'>整数</option><option value="1"'+(CFG.round===1?' selected':'')+'>小数1桁</option></select></div>'
+  +'<div class="field"><label>起動時に開くタブ</label><select onchange="CFG.startTab=this.value;saveCfg()" aria-label="起動時に開くタブ">'+['sum','chart','list','ins','set'].map(function(t){return '<option value="'+t+'"'+(CFG.startTab===t?' selected':'')+'>'+({sum:'サマリー',chart:'グラフ',list:'ランキング',ins:'インサイト',set:'設定'})[t]+'</option>';}).join('')+'</select></div>'
+  +'<div class="field"><label>自動更新間隔</label><select onchange="CFG.autoMin=Number(this.value);saveCfg();setupAuto()" aria-label="自動更新間隔"><option value="0"'+(CFG.autoMin===0?' selected':'')+'>OFF</option><option value="1"'+(CFG.autoMin===1?' selected':'')+'>1分</option><option value="5"'+(CFG.autoMin===5?' selected':'')+'>5分</option><option value="10"'+(CFG.autoMin===10?' selected':'')+'>10分</option></select></div>'
   +swRow('変化があればブラウザ通知','notif')
  +'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🤖 Claude相談用テキスト <span class="bdg">貼って改善相談</span><span class="arr">▼</span></h2><div class="body">'
@@ -964,7 +964,7 @@ function loadData(manual){
  if(!D&&RETRY===0)setLoading();
  // まず通常のfetch（CORSが通ればこれで取れる）
  var ctrl=null;
- fetch(url+(url.indexOf('?')>=0?'&':'?')+'action=dashboard&_t='+Date.now(),{cache:'no-store'})
+ fetch(url+(url.indexOf('?')>=0?'&':'?')+'action=dashboard&_t='+Date.now(),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
   .then(function(r){return r.text();})
   .then(function(txt){
     var d=null;try{d=JSON.parse(txt);}catch(e){throw new Error('parse');}
@@ -1154,7 +1154,7 @@ function renderDiagDaily(force){
   }
   if(DIAGDAILY_CACHE&&!force){draw(DIAGDAILY_CACHE);return;}
   el.textContent='読み込み中…';
-  fetch(DIAGDAILY_URL+'?_t='+Date.now(),{cache:'no-store'})
+  fetch(DIAGDAILY_URL+'?_t='+Date.now(),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
     .then(function(r){return r.json();})
     .then(function(d){DIAGDAILY_CACHE=d;draw(d);})
     .catch(function(e){el.textContent='診断内訳の取得に失敗しました（通信エラー）。↻更新で再試行してください。';});

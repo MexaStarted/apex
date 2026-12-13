@@ -7,5 +7,6 @@ Disallow: /apex/*?v=settings*
 Disallow: /apex/*?v=daiko*
 Disallow: /apex/*?v=job*
 Disallow: /apex/*?v=mons*
+Disallow: /apex/*?q=*
 
 Sitemap: https://mexastarted.github.io/apex/sitemap.xml
