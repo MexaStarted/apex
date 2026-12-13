@@ -2797,7 +2797,7 @@ body.g32contrast.g32,body.g32contrast.g31{background:#0b0f1e;color:#fff;border-c
       <div class="tile" data-feat="pred" style="--g:#ff4d3d" onclick="tileTap('pred')"><span class="lv">LIVE</span><div class="ic">👑</div><div><div class="nm" data-i18n="tile_pred_n">プレデター</div><div class="ds" data-i18n="tile_pred_d">到達RPボーダー</div></div></div>
       <div class="tile" data-feat="srv" style="--g:#22e3a0" onclick="tileTap('srv')"><span class="lv">LIVE</span><div class="ic">📡</div><div><div class="nm" data-i18n="tile_srv_n">サーバー</div><div class="ds" data-i18n="tile_srv_d">障害・稼働状況</div></div></div>
       <div class="tile" data-feat="find" style="--g:#ff3df2" onclick="open_('find')"><div class="ic">🔍</div><div><div class="nm" data-i18n="tile_find_n">検索</div><div class="ds" data-i18n="tile_find_d">戦績＋戦闘力採点</div></div></div>
-      <div class="tile" data-feat="frank" style="--g:#5dd0ff" onclick="open_('frank')"><span class="lv">NEW</span><div class="ic">👥</div><div><div class="nm">プレイヤーウォッチ</div><div class="ds">推し・フレンドの現在ランク＆オンライン状況</div></div></div>
+      
       <div class="tile" data-feat="daiko" style="--g:#ff2e4d" onclick="open_('daiko')"><span class="lv">NEW</span><div class="ic">🚪</div><div><div class="nm">代行・同行</div><div class="ds">代行/同行業者リスト（自己責任）</div></div></div>
       <div class="tile" data-feat="mons" style="--g:#ffd23d" onclick="open_('mons')"><span class="lv">NEW</span><div class="ic">🃏</div><div><div class="nm">APEXモンスターズ</div><div class="ds">Apexあるある獣をパック開封でコレクト</div></div></div>
       <div class="tile" data-feat="diag" style="--g:#c062ff" onclick="open_('diag')"><div class="ic">🧪</div><div><div class="nm" data-i18n="tile_diag_n">診断・あそび</div><div class="ds" data-i18n="tile_diag_d">186種の診断＋あそび</div></div></div>
@@ -16747,14 +16747,11 @@ setTimeout(init44,1600);
 #simpleEntry{order:1}
 #newsSec{order:2}
 #home .xbn,#home .dnbtn,#home #maisonHead{order:3}
-#simpleEntry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+#simpleEntry{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 14px}
 @media(min-width:720px){#simpleEntry{grid-template-columns:repeat(4,1fr)}}
-#simpleEntry button{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),#0a0d14);color:var(--text);border-radius:16px;padding:20px 12px;cursor:pointer;text-align:left;font-family:inherit}
-#simpleEntry button:active{transform:scale(.98)}
-#simpleEntry .se-ic{font-size:30px;display:block}
-#simpleEntry .se-nm{font-size:19px;font-weight:800;display:block;margin-top:6px}
-#simpleEntry .se-ds{font-size:11.5px;color:var(--sub);display:block;margin-top:3px;line-height:1.4}
-#simpleEntry .se-main{border-color:var(--cy)}
+/* 入口は既存タイル(.tile / #home .tile)と同じデザイン。ここでは配置のみ */
+#simpleEntry button.tile{font-family:inherit;text-align:left;width:100%}
+#simpleEntry button.tile:active{transform:scale(.98)}
 .news-card.simple-hide{display:none}
 #newsMoreBtn{width:100%;padding:13px;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 /* 成長パネル群をホーム表から外す */
@@ -16775,10 +16772,10 @@ function entry(){
   if(!home||document.getElementById('simpleEntry'))return;
   var d=document.createElement('div');d.id='simpleEntry';
   d.innerHTML=
-   '<button type="button" class="se-main" onclick="open_(\'frank\')"><span class="se-ic">👥</span><span class="se-nm">ウォッチ</span><span class="se-ds">推し・フレンドのランクとオンライン</span></button>'
-  +'<button type="button" onclick="open_(\'find\')"><span class="se-ic">🔍</span><span class="se-nm">ランク確認</span><span class="se-ds">戦績検索・戦闘力採点</span></button>'
-  +'<button type="button" onclick="open_(\'diag\')"><span class="se-ic">🧪</span><span class="se-nm">診断</span><span class="se-ds">診断186種であそぶ</span></button>'
-  +'<button type="button" onclick="newsGo()"><span class="se-ic">📰</span><span class="se-nm">速報</span><span class="se-ds">アプデ＆リーク最新情報</span></button>';
+   '<button type="button" class="tile" data-feat="frank" style="--g:#5dd0ff" onclick="open_(\'frank\')"><div class="ic">👥</div><div><div class="nm">プレイヤーウォッチ</div><div class="ds">推し・フレンドの現在ランク＆オンライン状況</div></div></button>'
+  +'<button type="button" class="tile" data-feat="find" style="--g:#ff3df2" onclick="open_(\'find\')"><div class="ic">🔍</div><div><div class="nm">ランク確認</div><div class="ds">戦績＋戦闘力採点</div></div></button>'
+  +'<button type="button" class="tile" data-feat="diag" style="--g:#c062ff" onclick="open_(\'diag\')"><div class="ic">🧪</div><div><div class="nm">診断・あそび</div><div class="ds">186種の診断＋あそび</div></div></button>'
+  +'<button type="button" class="tile" data-feat="update" style="--g:#39c6ff" onclick="newsGo()"><div class="ic">📰</div><div><div class="nm">速報</div><div class="ds">アプデ＆リーク最新情報</div></div></button>';
   home.insertBefore(d,home.firstChild);
 }
 var newsExpanded=false;
