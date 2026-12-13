@@ -2510,6 +2510,27 @@ body.g32contrast.g32,body.g32contrast.g31{background:#0b0f1e;color:#fff;border-c
 .g42 .big{font-size:20px;font-weight:900;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.g42 *{transition:none!important;animation:none!important}}
 @media print{.g42 .chip{display:none}}
+
+/* ===== 成長43 ポイントまとめ買い/Split1報酬取り切り ===== */
+.g43{border:1px solid rgba(52,211,153,.55);border-radius:16px;padding:14px;margin:12px 0;background:linear-gradient(160deg,rgba(16,185,129,.10),rgba(251,191,36,.05));text-align:left}
+.g43 h3{margin:0 0 8px;font-size:16px}.g43 h4{margin:16px 0 6px;font-size:13.5px}
+.g43 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.g43 .chip{border:1px solid var(--line,#444);background:rgba(255,255,255,.06);color:inherit;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer;min-height:36px;text-decoration:none;display:inline-block}
+.g43 .chip.on{background:#047857;color:#fff;font-weight:800;border-color:#047857}
+.g43 .chip:focus-visible,.g43 button:focus-visible,.g43 input:focus-visible,.g43 select:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.g43 select,.g43 input[type=number],.g43 input[type=text]{background:var(--panel2,#12172a);color:inherit;border:1px solid var(--line,#444);border-radius:10px;padding:8px;font-size:13px;max-width:100%}
+.g43 .mini{font-size:12px;opacity:.88;line-height:1.7}
+.g43 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.g43 .card{border:1px solid var(--line,#444);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.18);content-visibility:auto;contain-intrinsic-size:auto 160px}
+.g43 .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.g43 .price{font-weight:800;color:#34d399}.g43 .pr{font-size:10px;border:1px solid #34d399;color:#34d399;border-radius:4px;padding:1px 4px}
+.g43 table{width:100%;border-collapse:collapse;font-size:12px}.g43 th,.g43 td{border-bottom:1px solid var(--line,#444);padding:6px 4px;text-align:left;vertical-align:top}
+.g43 tr.me td{background:rgba(52,211,153,.16);font-weight:700}
+.g43 .bar{flex:1;min-width:80px;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.g43 .bar i{display:block;height:100%;background:linear-gradient(90deg,#047857,#34d399)}
+.g43 .big{font-size:20px;font-weight:900;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.g43 *{transition:none!important;animation:none!important}}
+@media print{.g43 .chip{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -4139,6 +4160,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+ {d:'2026-12-13',tag:'new',f:'frank',t:'Split 1報酬取り切りとポイント還元まとめ買い最適化',x:'プレイヤーウォッチにSplit 1報酬取り切り（切替予定までの残り時間、バトルパスLv60逆算と進捗バー、目標RP選択、EA公式ヘルプ引用のSplit 2開始位置表と降格保護、両スプリット同ランクでバッジ発光の仕様、登録者の合算・平均RPと帯到達分布、上位10人の開始位置と目標差、オンライン中一覧、募集文）を追加。ショップにはポイント還元まとめ買い最適化（キーワード12語、候補上位5件の還元目安と中央値差比較、予算内でカテゴリ重複なしのまとめ買い候補自動編成、還元率1〜20%別の実質目安、カテゴリ別価格と予算内割合、価格帯分布、まとめ買いメモ）を追加。'},
  {d:'2026-12-13',tag:'new',f:'frank',t:'Split 1ラスト逆算と年末セール実質価格チェック',x:'プレイヤーウォッチにSplit 1ラスト逆算（切替予定までの残り時間、目標RP選択、残り試合数から1試合あたり必要RP、勝率30〜60%シナリオ別の期待値・合計・目標までの試合数、登録者の合算・平均RPと帯到達分布、上位10人の目標差、オンライン中一覧、募集文）を追加。ショップには年末セール実質価格チェック（冬の乾燥・冷え対策キーワード12語、候補上位5件の実質価格と中央値差比較、クーポン・ポイント還元・送料・送料無料ライン込みの実質価格試算、カテゴリ別価格と予算内割合、価格帯分布、セール比較メモ）を追加。'},
  {d:'2026-12-13',tag:'new',f:'frank',t:'ウィンターエクスプレス並行とSplit 1残り時間',x:'プレイヤーウォッチにSplit 1残り時間ダッシュボード（切替予定までの残り日数・時間・約何時間か、ウィンターエクスプレス開催期間の目安、目標RP選択、1時間あたりRPから必要プレイ時間、残り時間のプレイ枠6枠と想定RP、登録者の帯到達分布と上位10人の目標差、オンライン中一覧、募集文）を追加。ショップにはウィンターエクスプレス＆ホリデー環境（キーワード12語、候補上位5件の中央値差比較、カテゴリ別価格と予算内割合、価格帯分布、ホリデーギフト総額と1人あたり実質、残り時間で積めるRPの目安、ホリデー環境メモ）を追加。'},
  {d:'2026-12-13',tag:'new',f:'frank',t:'Split 1最終追い込みと年末年始 環境総点検ショップ',x:'プレイヤーウォッチにSplit 1最終追い込みダッシュボード（目標RP選択・残り日数で割った1日あたりRP・勝率と勝ち負けRPから1試合期待値と必要試合数・到達見込み日・年末年始12/28〜1/4のプレイ可能日トグルと合計試合/期待RP・自分との帯差分布・登録者の帯到達分布と上位10人の目標差・オンライン中一覧・募集文）を追加。ショップには年末年始 環境総点検（年内到着逆算と注文期限・キーワード12語・候補上位5件の中央値差比較・総予算の配分逆算4プリセットと配分内候補例・今買うかセール待ちかの節約試算・消耗品ストックの残り月数と発注目安・カテゴリ別予算内割合・環境点検メモ）を追加。'},
@@ -13006,8 +13028,8 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
-   ['🏷','年末セール実質価格チェック ― クーポン・ポイント込み','shop'],
-   ['🏁','Split 1ラスト逆算 ― 1試合あたり必要RPも','frank'],
+   ['🛒','ポイント還元まとめ買い最適化 ― 予算内で自動編成','shop'],
+   ['🎖','Split 1報酬取り切り ― バッジ条件と開始位置も','frank'],
    ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
@@ -16203,6 +16225,250 @@ document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String
  if(k==='q'){e.preventDefault();if(typeof open_==='function')open_('frank');bump('key_last');}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init42);else init42();
 setTimeout(init42,1600);
+})();
+</script>
+
+<script>
+/* ===== 成長43: ポイント還元まとめ買い最適化/Split1報酬取り切り＆バッジ条件 ===== */
+(function(){
+var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var stats=LS.get('apex43stats',{});
+function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex43stats',stats);try{if(window.track)track('g43',k);}catch(e){}}
+function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function Q(n){return "'"+String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";}
+function src(){try{if(typeof SHOPDATA!=='undefined'&&SHOPDATA&&SHOPDATA.length)return SHOPDATA;}catch(e){}return [];}
+function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):(parseInt(String(p.price||'').replace(/[^0-9]/g,''),10)||999999);}
+function hay(p){return (String(p.name||'')+' '+String(p.cat||'')+' '+String(p.note||'')+' '+String(p.who||'')).toLowerCase();}
+function yen(n){return '¥'+Math.round(n).toLocaleString();}
+function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||'コピーした！');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
+function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
+ else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener');}
+function card(p,tag){return '<div class="card">'+(p.img?'<img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy" decoding="async">':'')
+ +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
+ +'<div class="row">'+(typeof g31Detail==='function'?'<button class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
+ +(p.url&&p.url!=='#'?'<a class="chip" href="'+E(p.url)+'" target="_blank" rel="sponsored nofollow noopener" onclick="g43Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
+window.g43Buy=function(n){bump('buy');var c=LS.get('apexShopClicks',{});c[n]=(c[n]||0)+1;LS.set('apexShopClicks',c);};
+var SPLIT2=new Date('2026-12-16T03:00:00+09:00');
+function remainTxt(){var ms=SPLIT2-new Date();if(ms<=0)return '切替予定時刻を過ぎています（ゲーム内で確認）';
+ return 'あと '+Math.floor(ms/86400000)+'日 '+Math.floor(ms%86400000/3600000)+'時間 '+Math.floor(ms%3600000/60000)+'分（約'+Math.max(0,Math.round(ms/3600000))+'時間）';}
+function median(a){if(!a.length)return 0;var b=a.slice().sort(function(x,y){return x-y;});return b[Math.floor(b.length/2)];}
+
+/* ---------- ショップ: ポイント還元まとめ買い最適化 ---------- */
+var st=LS.get('apex43st',{kw:'',sort:'priceAsc',cap:30000,budget:30000,rate:10,shipFee:550,freeLine:3980});
+function saveSt(){LS.set('apex43st',st);}
+window.g43Kw=function(kw){st.kw=(st.kw===kw?'':kw);saveSt();bump('kw');renderShop43();};
+window.g43Sort=function(v){st.sort=v;saveSt();bump('sort');renderShop43();};
+window.g43Cap=function(n){st.cap=n;saveSt();bump('cap');renderShop43();};
+window.g43Rate=function(n){st.rate=n;saveSt();bump('rate');renderShop43();};
+window.g43Calc=function(){function v(id,d){var e=document.getElementById(id);return Math.max(0,Number(e&&e.value)||d);}
+ st.budget=v('g43budget',30000);st.shipFee=v('g43shipfee',550);st.freeLine=v('g43freeline',3980);
+ saveSt();bump('calc');renderShop43();};
+window.g43MemoAdd=function(){var e=document.getElementById('g43memo');var t=String(e&&e.value||'').trim();if(!t)return;
+ var m=LS.get('apex43memo',[]);m.unshift(t.slice(0,80));LS.set('apex43memo',m.slice(0,20));bump('memo_add');renderShop43();};
+window.g43MemoDel=function(i){var m=LS.get('apex43memo',[]);m.splice(i,1);LS.set('apex43memo',m);bump('memo_del');renderShop43();};
+window.g43Reset=function(){if(!confirm('成長43の端末内データ（試算・メモ・記録）を消しますか？'))return;
+ ['apex43st','apex43memo','apex43watch'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+ bump('reset');renderShop43();renderWatch43();};
+var KWS=['ワイヤレス','充電','ケーブル','ヘッドセット','イヤホン','マウス','キーボード','モニター','スタンド','ライト','静音','コントローラー'];
+function renderShop43(){
+ var view=document.getElementById('v-shop');if(!view)return;
+ var el=document.getElementById('shop43');
+ if(!el){el=document.createElement('section');el.id='shop43';
+  var g42=document.getElementById('shop42');var grid=document.getElementById('shopGrid');
+  if(g42&&g42.nextSibling)view.insertBefore(el,g42.nextSibling);else view.insertBefore(el,grid);}
+ el.className='g43';
+ var S=src();if(!S.length){el.innerHTML='<h3>🛒 ポイント還元まとめ買い最適化</h3><div class="mini">商品を読み込み中…少し待ってから開き直してください。</div>';return;}
+ var kwChips=KWS.map(function(k){var n=S.filter(function(p){return hay(p).indexOf(k.toLowerCase())>=0;}).length;
+  return '<button class="chip'+(st.kw===k?' on':'')+'" aria-pressed="'+(st.kw===k)+'" onclick="g43Kw('+Q(k)+')">'+k+' '+n+'点</button>';}).join('');
+ var list=S.filter(function(p){if(price(p)>st.cap)return false;
+  if(st.kw&&hay(p).indexOf(st.kw.toLowerCase())<0)return false;return true;});
+ var sorters={priceAsc:function(a,b){return price(a)-price(b);},priceDesc:function(a,b){return price(b)-price(a);},
+  name:function(a,b){return String(a.name).localeCompare(String(b.name),'ja');},
+  cat:function(a,b){return String(a.cat||'').localeCompare(String(b.cat||''),'ja')||price(a)-price(b);}};
+ list.sort(sorters[st.sort]||sorters.priceAsc);
+ var allMed=median(S.map(price).filter(function(n){return n<999999;}));
+ function pts(p){var x=price(p);return x>=999999?0:Math.floor(x*st.rate/100);}
+ var listCards=list.slice(0,8).map(function(p){return card(p,'還元目安 '+pts(p).toLocaleString()+'pt');}).join('');
+ var cmpRows=list.slice(0,5).map(function(p,i){var d=price(p)-allMed;
+  return '<tr><td>'+(i+1)+'</td><td>'+E(p.name)+'</td><td>'+E(p.price||'')+'</td>'
+   +'<td>'+pts(p).toLocaleString()+'pt</td><td>'+E(p.cat||'')+'</td>'
+   +'<td>'+(d<=0?'-'+yen(-d):'+'+yen(d))+'</td></tr>';}).join('');
+ /* 予算内でカテゴリ重複なしのまとめ買い候補（安い順に貪欲） */
+ var seenCat={},bundle=[],bTotal=0;
+ list.forEach(function(p){var x=price(p);if(x>=999999||bundle.length>=6)return;
+  if(seenCat[p.cat||'その他'])return;
+  if(bTotal+x<=st.budget){bundle.push(p);seenCat[p.cat||'その他']=1;bTotal+=x;}});
+ var bPts=Math.floor(bTotal*st.rate/100);
+ var bShip=(st.freeLine>0&&bTotal>=st.freeLine)?0:(bundle.length?st.shipFee:0);
+ var bundleRows=bundle.map(function(p,i){return '<tr><td>'+(i+1)+'</td><td>'+E(p.name)+'</td><td>'+E(p.cat||'')+'</td><td>'+yen(price(p))+'</td></tr>';}).join('');
+ var rateRows=[1,5,10,15,20].map(function(r){var back=Math.floor(bTotal*r/100);
+  return '<tr'+(r===st.rate?' class="me"':'')+'><td>還元'+r+'%想定</td><td>'+back.toLocaleString()+'pt</td><td>実質目安 '+yen(bTotal-back+bShip)+'</td></tr>';}).join('');
+ var cats={};S.forEach(function(p){(cats[p.cat||'その他']=cats[p.cat||'その他']||[]).push(p);});
+ var catRows=Object.keys(cats).sort().map(function(c){var a=cats[c].map(price).filter(function(n){return n<999999;});
+  var inCap=a.filter(function(n){return n<=st.cap;}).length;
+  return '<tr><td>'+E(c)+'</td><td>'+a.length+'点</td><td>最安 '+yen(Math.min.apply(null,a))+'</td>'
+   +'<td>中央値 '+yen(median(a))+'</td><td>最高 '+yen(Math.max.apply(null,a))+'</td>'
+   +'<td>予算内 '+inCap+'点（'+(a.length?Math.round(inCap/a.length*100):0)+'%）</td></tr>';}).join('');
+ var bands=[[0,3000],[3000,5000],[5000,10000],[10000,20000],[20000,30000],[30000,99999999]];
+ var bandRows=bands.map(function(b){var n=S.filter(function(p){var x=price(p);return x>=b[0]&&x<b[1];}).length;
+  var pct=S.length?Math.round(n/S.length*100):0;
+  var lb=b[1]>9000000?yen(b[0])+'〜':yen(b[0])+'〜'+yen(b[1]);
+  return '<div class="row"><span class="mini" style="min-width:170px">'+lb+' '+n+'点</span>'
+   +'<div class="bar" role="img" aria-label="'+lb+' '+n+'点"><i style="width:'+pct+'%"></i></div>'
+   +'<span class="mini">'+pct+'%</span></div>';}).join('');
+ var memos=LS.get('apex43memo',[]);
+ el.innerHTML='<h3>🛒 ポイント還元まとめ買い最適化</h3>'
+ +'<div class="mini">年末はポイント還元率が高い日を狙ってまとめ買いする枠です。予算内でカテゴリが重ならない候補を自動で組み、還元率別の実質目安を比べます。還元率・上限・付与条件はリンク先とキャンペーン規約が正です。</div>'
+ +'<h4>🔎 キーワードで探す（タップで絞り込み／もう一度で解除）</h4><div class="row">'+kwChips+'</div>'
+ +'<div class="row"><label class="mini">並び替え <select aria-label="並び替え" onchange="g43Sort(this.value)">'
+ +[['priceAsc','安い順'],['priceDesc','高い順'],['name','名前順'],['cat','カテゴリ順']].map(function(o){
+   return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'
+ +[5000,10000,30000,50000].map(function(n){return '<button class="chip'+(st.cap===n?' on':'')+'" aria-pressed="'+(st.cap===n)+'" onclick="g43Cap('+n+')">'+'〜'+yen(n)+'</button>';}).join('')
+ +'<button class="chip" onclick="g43Kw(\'\');g43Cap(99999999)">条件を外す</button></div>'
+ +'<div class="mini" aria-live="polite">条件：'+(st.kw?'「'+E(st.kw)+'」':'キーワードなし')+' ／ 〜'+yen(st.cap)+' ／ 該当 '+list.length+'点（全'+S.length+'点）</div>'
+ +(list.length?'<div class="grid">'+listCards+'</div>'
+   +'<h4>⚖ 候補上位5件の還元目安と中央値差</h4><table><tr><th>#</th><th>商品</th><th>価格</th><th>還元目安</th><th>カテゴリ</th><th>中央値との差</th></tr>'+cmpRows+'</table>'
+  :'<div class="mini">該当がありません。予算上限を上げるか、キーワードを外してください。</div>')
+ +'<h4>🧮 まとめ買い試算（予算・還元率・送料）</h4><div class="row">'
+ +'<label class="mini">予算 <input type="number" id="g43budget" value="'+st.budget+'" style="width:90px">円</label>'
+ +'<label class="mini">送料 <input type="number" id="g43shipfee" value="'+st.shipFee+'" style="width:80px">円</label>'
+ +'<label class="mini">送料無料ライン <input type="number" id="g43freeline" value="'+st.freeLine+'" style="width:90px">円</label>'
+ +'<button class="chip" onclick="g43Calc()">試算を更新</button></div>'
+ +'<div class="row"><span class="mini">還元率の想定：</span>'
+ +[1,5,10,15,20].map(function(r){return '<button class="chip'+(st.rate===r?' on':'')+'" aria-pressed="'+(st.rate===r)+'" onclick="g43Rate('+r+')">'+r+'%</button>';}).join('')+'</div>'
+ +(bundle.length?'<h4>🎁 予算内のまとめ買い候補（カテゴリ重複なし・最大6点）</h4>'
+   +'<table><tr><th>#</th><th>商品</th><th>カテゴリ</th><th>価格</th></tr>'+bundleRows+'</table>'
+   +'<div class="mini">合計 '+yen(bTotal)+' ／ 予算まで残り '+yen(Math.max(0,st.budget-bTotal))
+   +' ／ 還元目安 '+bPts.toLocaleString()+'pt（'+st.rate+'%想定） ／ 送料 '+(bShip?yen(bShip):'無料ライン到達想定')
+   +' ／ <b>実質目安 '+yen(bTotal-bPts+bShip)+'</b></div>'
+   +'<h4>📈 還元率別の実質目安</h4><table><tr><th>想定</th><th>還元</th><th>実質</th></tr>'+rateRows+'</table>'
+  :'<div class="mini">予算内で組める候補がありません。予算を上げるか条件を外してください。</div>')
+ +'<h4>📊 カテゴリ別 価格と予算内割合</h4><table><tr><th>カテゴリ</th><th>点数</th><th>最安</th><th>中央値</th><th>最高</th><th>予算内</th></tr>'+catRows+'</table>'
+ +'<h4>💴 価格帯の分布</h4>'+bandRows
+ +'<h4>📝 まとめ買いメモ（端末内・最大20件）</h4><div class="row">'
+ +'<input type="text" id="g43memo" aria-label="まとめ買いメモ" placeholder="例：還元10%の日まで待つ、送料無料ラインまであと少し" style="flex:1;min-width:180px">'
+ +'<button class="chip" onclick="g43MemoAdd()">追加</button></div>'
+ +memos.map(function(m,i){return '<div class="row"><span class="mini" style="flex:1">'+E(m)+'</span>'
+   +'<button class="chip" onclick="g43MemoDel('+i+')">削除</button></div>';}).join('')
+ +'<div class="row"><button class="chip" onclick="g43Reset()">成長43の端末内データを消す</button></div>'
+ +'<div class="mini">注意：商品リンクはPR（広告）です。ポイント還元の対象・上限・付与時期・配送日数は購入前にリンク先で確認してください。還元目安のために不要な買い足しをすると逆効果なこともあります。</div>';
+}
+
+/* ---------- ウォッチ: Split1報酬取り切り＆バッジ条件 ---------- */
+var RANKS=[['ルーキー',0],['ブロンズ',1000],['シルバー',3000],['ゴールド',5500],['プラチナ',8500],['ダイヤ',12000],['マスター',16000]];
+/* EA公式ヘルプ引用のSplit2開始位置（二次情報複数で一致） */
+var RESET=[['ブロンズIV〜I','ブロンズIV',1000,0],['シルバーIV〜I','シルバーIV',3250,250],
+ ['ゴールドIV〜I','ゴールドIV',5750,250],['プラチナIV〜I','プラチナIV',8750,250],
+ ['ダイヤIV・III','プラチナIII',9250,0],['ダイヤII・I','プラチナII',10000,0],
+ ['マスター以上','プラチナI',11000,0]];
+function rankIdx(rp){var i=0;RANKS.forEach(function(r,j){if(rp>=r[1])i=j;});return i;}
+function resetOf(rp){var i=rankIdx(rp);if(i<=1)return RESET[0];if(i>=6)return RESET[6];
+ if(i===5)return rp>=13500?RESET[5]:RESET[4];return RESET[i-1];}
+function frA(){try{return typeof frGet==='function'?frGet():[];}catch(e){return [];}}
+function nm(m){return (m.data&&m.data.name)||m.ign||'';}
+var wst=LS.get('apex43watch',{bp:40,perDay:2,goal:8500});
+window.g43Goal=function(n){wst.goal=n;LS.set('apex43watch',wst);bump('goal');renderWatch43();};
+window.g43WatchCalc=function(){function v(id,d){var e=document.getElementById(id);return Math.max(0,Number(e&&e.value)||d);}
+ wst.bp=Math.min(60,v('g43bp',40));wst.perDay=Math.max(1,v('g43perday',2));
+ LS.set('apex43watch',wst);bump('watch_calc');renderWatch43();};
+function selfInfo(){var a=frA(),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ return self?(self.data.rp||0):null;}
+window.g43ReportCopy=function(){var rp=selfInfo()||0;var r=resetOf(rp);
+ copyTxt('Split 1報酬取り切りレポート（目安）\n現在 '+rp.toLocaleString()+'RP（'+RANKS[rankIdx(rp)][0]+'帯）→ Split 2開始位置の目安 '+r[1]+' '+r[2].toLocaleString()+'RP'
+  +'\nバトルパス Lv'+wst.bp+'/60（残り'+Math.max(0,60-wst.bp)+'レベル）'
+  +'\n切替予定まで '+remainTxt()+'\n'+location.href.split('?')[0],'レポートをコピーした！');bump('report_copy');};
+window.g43ReportShare=function(){var rp=selfInfo()||0;var r=resetOf(rp);
+ shareTxt('Split 1取り切り：'+RANKS[rankIdx(rp)][0]+'帯、Split 2開始は'+r[1]+' '+r[2].toLocaleString()+'RP目安。バトルパスLv'+wst.bp+'/60。切替予定まで '+remainTxt()+'\n'+location.href.split('?')[0]);bump('report_share');};
+window.g43Recruit=function(t){copyTxt(t,'募集文をコピーした！');bump('recruit');};
+function renderWatch43(){
+ var host=document.getElementById('frWatch');if(!host)return;
+ var el=document.getElementById('watch43');
+ if(!el){el=document.createElement('section');el.id='watch43';
+  var w42=document.getElementById('watch42');var box=document.getElementById('frBox');
+  if(w42&&w42.nextSibling)host.insertBefore(el,w42.nextSibling);else host.insertBefore(el,box);}
+ el.className='g43';
+ var a=frA(),ok=a.filter(function(m){return m.data&&m.data.ok;});
+ var selfRp=selfInfo();
+ var msLeft=SPLIT2-new Date();var daysLeft=Math.max(0,msLeft/86400000);
+ var bpLeft=Math.max(0,60-wst.bp);
+ var bpPerDay=daysLeft>0?bpLeft/daysLeft:bpLeft;
+ var bpDays=wst.perDay>0?Math.ceil(bpLeft/wst.perDay):0;
+ var bpPct=Math.round(wst.bp/60*100);
+ var resetRows=RESET.map(function(r){var mine=selfRp!=null&&resetOf(selfRp)===r;
+  return '<tr'+(mine?' class="me"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2].toLocaleString()+'RP</td>'
+   +'<td>'+(r[3]?'降格保護 '+r[3]+'RP':'—')+'</td>'+(mine?'<td>自分の開始位置</td>':'<td></td>')+'</tr>';}).join('');
+ var top=ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);}).slice(0,10);
+ var topRows=top.map(function(m,i){var rp=m.data.rp||0;var r=resetOf(rp);
+  return '<tr'+(m.self?' class="me"':'')+'><td>'+(i+1)+'位</td><td>'+E(nm(m))+(m.self?'（自分）':'')+'</td>'
+   +'<td>'+rp.toLocaleString()+'RP '+RANKS[rankIdx(rp)][0]+'帯</td>'
+   +'<td>開始 '+r[1]+' '+r[2].toLocaleString()+'RP</td>'
+   +'<td>'+(rp>=wst.goal?'目標到達済み':'目標まで '+(wst.goal-rp).toLocaleString()+'RP')+'</td>'
+   +'<td>'+(m.data.online?'オンライン中':'オフライン')+'</td></tr>';}).join('');
+ var distRows=RANKS.map(function(r){var n=ok.filter(function(m){return (m.data.rp||0)>=r[1];}).length;
+  var pct=ok.length?Math.round(n/ok.length*100):0;
+  return '<div class="row"><span class="mini" style="min-width:150px">'+r[0]+'（'+r[1].toLocaleString()+'RP〜）到達 '+n+'人</span>'
+   +'<div class="bar" role="img" aria-label="'+r[0]+'到達 '+n+'人"><i style="width:'+pct+'%"></i></div>'
+   +'<span class="mini">'+pct+'%</span></div>';}).join('');
+ var online=ok.filter(function(m){return m.data.online;});
+ var sumRp=ok.reduce(function(t,m){return t+(m.data.rp||0);},0);
+ var avgRp=ok.length?Math.round(sumRp/ok.length):0;
+ var recruits=[
+  'Split 1報酬取り切り、バトルパスLv60まで一緒に回せる人募集',
+  '両スプリット同ランクでバッジ発光を狙う固定募集',
+  '切替前に目標帯へ乗せたい人同士で短時間集中',
+  'ウィンターエクスプレスとランクを交互に回せる人',
+  'VCあり・聞き専OK、順位重視でまったりランク',
+  '年末年始も固定で回せるフレンド募集'];
+ el.innerHTML='<h3>🎖 Split 1報酬取り切り＆バッジ条件</h3>'
+ +'<div class="mini">Split 2切替予定 2026-12-16 03:00 JST（ストア期限ベースの見込みで、公式パッチノートは未公開。出典により時期の見方が異なるため、公式発表とゲーム内タイマーが正です）まで</div>'
+ +'<div class="big" aria-live="polite">'+remainTxt()+'</div>'
+ +'<div class="mini">切替後はSplit 1のバトルパス報酬を取り返せません。ランク報酬は両スプリットの最高ランク基準で、両方で同じランクに到達するとバッジが発光する仕様とされています。</div>'
+ +'<h4>🎫 バトルパス取り切り逆算</h4><div class="row">'
+ +'<label class="mini">現在レベル <input type="number" id="g43bp" value="'+wst.bp+'" style="width:70px">/60</label>'
+ +'<label class="mini">1日あたり <input type="number" id="g43perday" value="'+wst.perDay+'" style="width:60px">レベル</label>'
+ +'<button class="chip" onclick="g43WatchCalc()">計算</button></div>'
+ +'<div class="row"><div class="bar" role="img" aria-label="バトルパス進捗 '+bpPct+'%"><i style="width:'+bpPct+'%"></i></div><span class="mini">'+bpPct+'%</span></div>'
+ +'<div class="mini">'+(bpLeft===0?'レベル60到達済みです。お疲れさまでした。'
+   :'残り '+bpLeft+'レベル。切替予定まで約'+daysLeft.toFixed(1)+'日なので、1日あたり約'+bpPerDay.toFixed(1)+'レベルペース。'
+    +'今のペース（1日'+wst.perDay+'レベル）だと約'+bpDays+'日分です。')+'</div>'
+ +'<h4>🎯 目標RPを選ぶ（バッジ発光の目安帯）</h4><div class="row">'
+ +RANKS.slice(1).map(function(r){return '<button class="chip'+(wst.goal===r[1]?' on':'')+'" aria-pressed="'+(wst.goal===r[1])+'" onclick="g43Goal('+r[1]+')">'+r[0]+' '+r[1].toLocaleString()+'RP</button>';}).join('')+'</div>'
+ +(selfRp!=null?'<div class="mini">自分：現在 '+selfRp.toLocaleString()+'RP（'+RANKS[rankIdx(selfRp)][0]+'帯）。目標 '+wst.goal.toLocaleString()+'RP まで残り '+Math.max(0,wst.goal-selfRp).toLocaleString()+'RP'
+   +' ／ Split 2開始位置の目安 '+resetOf(selfRp)[1]+' '+resetOf(selfRp)[2].toLocaleString()+'RP</div>'
+  :'<div class="mini">「自分」を設定すると、目標までの残りRPとSplit 2開始位置が表示されます。</div>')
+ +'<h4>📋 Split 2開始位置の目安（EA公式ヘルプ引用）</h4>'
+ +'<table><tr><th>Split 1終了時</th><th>開始位置</th><th>開始RP</th><th>降格保護</th><th></th></tr>'+resetRows+'</table>'
+ +(ok.length?'<div class="mini">登録者 '+ok.length+'人の合算 '+sumRp.toLocaleString()+'RP ／ 平均 '+avgRp.toLocaleString()+'RP（'+RANKS[rankIdx(avgRp)][0]+'帯）</div>':'')
+ +(top.length?'<h4>🏆 登録者 上位10人の開始位置と目標差</h4><table><tr><th>順位</th><th>名前</th><th>現在</th><th>開始位置</th><th>目標差</th><th>状態</th></tr>'+topRows+'</table>':'')
+ +'<h4>📊 登録者の帯到達分布（'+ok.length+'人）</h4>'+distRows
+ +'<div class="mini">オンライン中：'+online.length+'人'+(online.length?'（'+online.slice(0,10).map(function(m){return E(nm(m));}).join('、')+'）':'')+'</div>'
+ +'<h4>📣 取り切り・バッジ狙いの募集文</h4><div class="row">'
+ +recruits.map(function(t){return '<button class="chip" onclick="g43Recruit('+Q(t)+')">'+E(t)+'</button>';}).join('')+'</div>'
+ +'<div class="row"><button class="chip" onclick="g43ReportCopy()">取り切りレポートをコピー</button>'
+ +'<button class="chip" onclick="g43ReportShare()">シェア</button>'
+ +'<button class="chip" onclick="g43Reset()">成長43の端末内データを消す</button></div>'
+ +'<div class="mini">よくある質問：切替時刻・リセット内容・バッジ仕様は公式発表とゲーム内表示が正です。ここでの開始位置・必要ペースは目安で、到達を保証するものではありません。</div>';
+}
+
+function wrap43(name,fn){var orig=window[name];if(typeof orig!=='function'||orig.__g43)return;
+ var f=function(){var r=orig.apply(this,arguments);try{fn();}catch(e){}return r;};f.__g43=true;window[name]=f;}
+function init43(){
+ wrap43('renderShop',renderShop43);wrap43('frRender',renderWatch43);
+ try{var home=document.getElementById('home');
+  if(home&&!document.getElementById('home43')){var d=document.createElement('section');d.id='home43';d.className='g43';
+   d.innerHTML='<h3>🎖 Split 1報酬取り切り＆ポイントまとめ買い</h3><div class="mini">Split 2切替予定（12/16 03:00 JST・未公式）まで '+remainTxt()
+    +'。ウォッチはバトルパスLv60逆算と開始位置・バッジ条件、ショップは予算内のまとめ買い候補と還元率別の実質目安が試算できます。</div>'
+    +'<div class="row"><button class="chip" onclick="open_(\'frank\')">🎖 取り切りを見る</button><button class="chip" onclick="open_(\'shop\')">🛒 まとめ買い最適化</button></div>';
+   home.appendChild(d);}}catch(e){}
+ try{var q=new URLSearchParams(location.search);
+  if(q.get('v')==='shop')setTimeout(renderShop43,900);
+  if(q.get('v')==='frank')setTimeout(renderWatch43,900);}catch(e){}
+}
+document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String(e.key||'').toLowerCase();
+ if(k==='e'){e.preventDefault();if(typeof open_==='function')open_('frank');bump('key_torikiri');}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init43);else init43();
+setTimeout(init43,1600);
 })();
 </script>
 </body>
