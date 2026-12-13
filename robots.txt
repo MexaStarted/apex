@@ -4,5 +4,8 @@ Disallow: /apex/dashboard.html
 Disallow: /apex/ad-rect.html
 Disallow: /apex/*?v=mypage*
 Disallow: /apex/*?v=settings*
+Disallow: /apex/*?v=daiko*
+Disallow: /apex/*?v=job*
+Disallow: /apex/*?v=mons*
 
 Sitemap: https://mexastarted.github.io/apex/sitemap.xml
