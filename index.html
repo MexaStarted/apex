@@ -2405,6 +2405,27 @@ body.g32contrast.g32,body.g32contrast.g31{background:#0b0f1e;color:#fff;border-c
 .g37 .big{font-size:20px;font-weight:900;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.g37 *{transition:none!important;animation:none!important}}
 @media print{.g37 .chip{display:none}}
+
+/* ===== 成長38 ギフト・帰省ショップ/公式リセット表 ===== */
+.g38{border:1px solid rgba(255,92,106,.45);border-radius:16px;padding:14px;margin:12px 0;background:linear-gradient(160deg,rgba(255,92,106,.07),rgba(255,201,77,.06));text-align:left}
+.g38 h3{margin:0 0 8px;font-size:16px}.g38 h4{margin:16px 0 6px;font-size:13.5px}
+.g38 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.g38 .chip{border:1px solid var(--line,#444);background:rgba(255,255,255,.06);color:inherit;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer;min-height:36px;text-decoration:none;display:inline-block}
+.g38 .chip.on{background:#ff5c6a;color:#fff;font-weight:800;border-color:#ff5c6a}
+.g38 .chip:focus-visible,.g38 button:focus-visible,.g38 input:focus-visible,.g38 select:focus-visible{outline:2px solid #ffc94d;outline-offset:2px}
+.g38 select,.g38 input[type=number],.g38 input[type=text]{background:var(--panel2,#12172a);color:inherit;border:1px solid var(--line,#444);border-radius:10px;padding:8px;font-size:13px;max-width:100%}
+.g38 .mini{font-size:12px;opacity:.88;line-height:1.7}
+.g38 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.g38 .card{border:1px solid var(--line,#444);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.18);content-visibility:auto;contain-intrinsic-size:auto 160px}
+.g38 .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.g38 .price{font-weight:800;color:#ffc94d}.g38 .pr{font-size:10px;border:1px solid #ffc94d;color:#ffc94d;border-radius:4px;padding:1px 4px}
+.g38 table{width:100%;border-collapse:collapse;font-size:12px}.g38 th,.g38 td{border-bottom:1px solid var(--line,#444);padding:6px 4px;text-align:left;vertical-align:top}
+.g38 tr.me td{background:rgba(255,92,106,.14);font-weight:700}
+.g38 .bar{flex:1;min-width:80px;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.g38 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c6a,#ffc94d)}
+.g38 .big{font-size:20px;font-weight:900;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.g38 *{transition:none!important;animation:none!important}}
+@media print{.g38 .chip{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -4034,6 +4055,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+ {d:'2026-12-13',tag:'new',f:'frank',t:'公式リセット表・RP収支とギフト・帰省ショップ',x:'プレイヤーウォッチにEA公式ヘルプ引用のSplit 2リセット表（帯ごとの開始位置・降格保護250RP・自分の帯ハイライト）、登録者の開始帯分布と上位10人の開始位置、RP収支シミュレーション（入場コスト・順位RP・キルRP平均から純増と目標までの試合数）、Split 2初週7日の日割り目安、年末年始の固定スクワッド募集文を追加。ショップにはギフト・帰省キーワード検索12語、相手別絞り込み4種、予算別ギフトセット候補4予算、カテゴリ別1万円以下の割合、全商品の価格分布（四分位・平均）、クリスマス・年末年始の配送逆算、ラッピング・送料込み総額、ギフトメモを追加。'},
  {d:'2026-12-13',tag:'new',f:'frank',t:'Split 2リセット予測・バトルパス逆算と冬の環境ショップ',x:'プレイヤーウォッチにソフトリセット予測（約6ディビジョン下がる見込み・未公式明記、自分の予測・上位10人表・予測後の帯別分布）、バトルパス残り逆算（レベル60まで・1日あたり・試合換算・進捗バー）、切替までのペース試算3種、開始後1週間の募集文コピー、自分の帯に合わせた募集文を追加。ショップには冬キーワード検索12語、並び替え4種、カテゴリ中央値より安い商品（差額・割合表示）、価格帯別点数と最安代表、電気代シミュレーション（単価プリセット付き）、買い替え総コスト試算、欲しいもの優先度A/B/Cと優先度別合計を追加。'},
  {d:'2026-12-13',tag:'new',f:'frank',t:'Split 2直前カウントダウン・目標逆算と年末ショップ',x:'プレイヤーウォッチにSeason 31 Split 2切替予定（12/16 03:00 JST・未公式明記）までのカウントダウン、目標帯×1日の試合数からの逆算（残りRP・1日/1試合あたり・入場コスト総計）、登録者の帯別分布と平均RP、上位10人の次帯まで、オンライン中一覧、追い込み募集文コピー、今日のRPメモを追加。ショップには年末キーワード検索（12語）、カテゴリ別価格表（最安・中央値・最高・予算内割合）、年末予算シミュレーション（予算・ボーナス想定・分割月額・1日あたり）、欲しいものコピー/シェア/CSVを追加。速報に未確認リーク3件（Season 32 Kings Canyon／Split 2調整／バトルパス、出典GameRiv）も追加しました'},
  {d:'2026-12-13',tag:'new',f:'shop',t:'価格帯マップ・ブランド絞り込みとRP入場コスト表',x:'ショップに価格帯ヒストグラム（8帯・タップ絞り込み）、ブランド絞り込み（上位10）、検索サジェスト、0件時の近い価格帯提案、比較の価格差・最安ハイライト・合計、フォルダ横断合計と予算/ポイント/クーポン/送料ラインのシミュレーター、カテゴリ別・予算内で買える割合、よく見た商品とお気に入り合計、表示密度切替を追加。プレイヤーウォッチにはSeason 31のRP入場コスト表（通常/Challenger/Goliath・自分の帯強調・試合数換算）、降格シールド記録、スプリットリセット目安、目標ペース計算、トップ5バー、活動時間帯、自分とRPが近い人、連勝・連敗カウンター、応援文コピー、Markdown書き出しを追加しました'},
@@ -12896,8 +12918,8 @@ try{
   if(ndShown||ndSeen()||document.getElementById('ndOv'))return;
   ndShown=true;window.__newDiagPending=true;ndMark();
   var items=[
-   ['❄️','冬の環境ショップ＆電気代・総コスト試算 ― 中央値差も','shop'],
-   ['🔄','Split 2リセット予測＆バトルパス逆算 ― 開始後分布も','frank'],
+   ['🎁','ギフト・帰省ショップ＆配送逆算 ― 予算別セットも','shop'],
+   ['📋','公式リセット表＆RP収支 ― 開始位置と降格保護も','frank'],
    ['📰','アプデ＆リーク速報 ― 公式アプデとリークを出典付きで','news']
   ];
   var chips=items.map(function(it,i){return '<button data-ndgo="'+it[2]+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#241a10;border:1px solid rgba(206,170,104,.35);color:#f3ebda;border-radius:12px;padding:13px;font-size:13.5px;cursor:pointer"><span style="font-size:19px">'+it[0]+'</span><span style="flex:1;font-weight:700;line-height:1.5">'+it[1]+'</span><span style="color:#bda788">›</span></button>';}).join('');
@@ -14843,6 +14865,273 @@ document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String
  if(k==='u'){e.preventDefault();if(typeof open_==='function')open_('frank');bump('key_reset');}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init37);else init37();
 setTimeout(init37,1600);
+})();
+</script>
+
+<script>
+/* ===== 成長38: ギフト・帰省ショップ/公式リセット表・RP収支・初週日割り ===== */
+(function(){
+var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var stats=LS.get('apex38stats',{});
+function bump(k){stats[k]=(stats[k]||0)+1;LS.set('apex38stats',stats);try{if(window.track)track('g38',k);}catch(e){}}
+function E(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function Q(n){return "'"+String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";}
+function src(){try{if(typeof SHOPDATA!=='undefined'&&SHOPDATA&&SHOPDATA.length)return SHOPDATA;}catch(e){}return [];}
+function price(p){return typeof shopPriceNum==='function'?shopPriceNum(p.price):(parseInt(String(p.price||'').replace(/[^0-9]/g,''),10)||999999);}
+function hay(p){return (String(p.name||'')+' '+String(p.cat||'')+' '+String(p.note||'')+' '+String(p.who||'')).toLowerCase();}
+function yen(n){return '¥'+Math.round(n).toLocaleString();}
+function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||'コピーした！');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
+function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
+ else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener');}
+function byName(n){return src().filter(function(p){return p.name===n;})[0];}
+function card(p,tag){return '<div class="card">'+(p.img?'<img src="'+E(p.img)+'" alt="'+E(p.name)+'" loading="lazy" decoding="async">':'')
+ +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
+ +'<div class="row">'+(typeof g31Detail==='function'?'<button class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
+ +(p.url&&p.url!=='#'?'<a class="chip" href="'+E(p.url)+'" target="_blank" rel="sponsored nofollow noopener" onclick="g38Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
+window.g38Buy=function(n){bump('buy');var c=LS.get('apexShopClicks',{});c[n]=(c[n]||0)+1;LS.set('apexShopClicks',c);};
+var SPLIT2=new Date('2026-12-16T03:00:00+09:00');
+var XMAS=new Date('2026-12-25T00:00:00+09:00');
+var NEWYEAR=new Date('2027-01-01T00:00:00+09:00');
+function daysTo(d){return Math.ceil((d-new Date())/86400000);}
+function remainTxt(){var ms=SPLIT2-new Date();if(ms<=0)return 'Split 2切替時刻を過ぎています（ゲーム内で確認）';
+ return 'あと '+Math.floor(ms/86400000)+'日 '+Math.floor(ms%86400000/3600000)+'時間 '+Math.floor(ms%3600000/60000)+'分';}
+function dateTxt(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）';}
+
+/* ---------- ショップ ---------- */
+var st=LS.get('apex38st',{kw:'',sort:'priceAsc',cap:10000,who:'',gift:10000,wrap:330,ship:550,people:2});
+function saveSt(){LS.set('apex38st',st);}
+window.g38Kw=function(kw){st.kw=(st.kw===kw?'':kw);saveSt();bump('kw');renderShop38();};
+window.g38Sort=function(v){st.sort=v;saveSt();bump('sort');renderShop38();};
+window.g38Cap=function(n){st.cap=n;saveSt();bump('cap');renderShop38();};
+window.g38Who=function(w){st.who=(st.who===w?'':w);saveSt();bump('who');renderShop38();};
+window.g38GiftCalc=function(){function v(id,d){var e=document.getElementById(id);return Math.max(0,Number(e&&e.value)||d);}
+ st.gift=v('g38gift',10000);st.wrap=v('g38wrap',330);st.ship=v('g38ship',550);st.people=Math.max(1,v('g38people',2));
+ saveSt();bump('gift_calc');renderShop38();};
+window.g38SetCopy=function(budget){var set=makeSet(budget);
+ copyTxt('予算'+yen(budget)+'のギフト候補（PR・目安）\n'+set.items.map(function(p){return '・'+p.name+' '+p.price;}).join('\n')
+  +'\n合計 約'+yen(set.total)+'／残り '+yen(budget-set.total)+'\n'+location.href.split('?')[0],'セットをコピーした！');bump('set_copy');};
+window.g38MemoAdd=function(){var e=document.getElementById('g38memo');var t=String(e&&e.value||'').trim();if(!t)return;
+ var m=LS.get('apex38memo',[]);m.unshift(t.slice(0,80));LS.set('apex38memo',m.slice(0,20));bump('memo_add');renderShop38();};
+window.g38MemoDel=function(i){var m=LS.get('apex38memo',[]);m.splice(i,1);LS.set('apex38memo',m);bump('memo_del');renderShop38();};
+window.g38Reset=function(){if(!confirm('成長38の端末内データ（ギフト試算・メモ・記録）を消しますか？'))return;
+ ['apex38st','apex38memo','apex38watch'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+ bump('reset');renderShop38();renderWatch38();};
+var KWS=['ギフト','プレゼント','軽量','携帯','折りたたみ','ケース','ポーチ','ワイヤレス','コンパクト','充電','収納','セット'];
+var WHO=[['自分へのご褒美',['軽量','ワイヤレス','充電']],['フレンドへ',['ギフト','セット','ケース']],
+ ['家族へ',['収納','コンパクト','携帯']],['配信者へ',['ワイヤレス','充電','ポーチ']]];
+function makeSet(budget){var S=src().slice().sort(function(a,b){return price(a)-price(b);});
+ var items=[],total=0,usedCat={};
+ S.forEach(function(p){var pr=price(p);if(pr>budget-total)return;if(usedCat[p.cat||''])return;
+  if(items.length>=4)return;items.push(p);total+=pr;usedCat[p.cat||'']=1;});
+ return {items:items,total:total};}
+function renderShop38(){
+ var view=document.getElementById('v-shop');if(!view)return;
+ var el=document.getElementById('shop38');
+ if(!el){el=document.createElement('section');el.id='shop38';
+  var g37=document.getElementById('shop37');var grid=document.getElementById('shopGrid');
+  if(g37&&g37.nextSibling)view.insertBefore(el,g37.nextSibling);else view.insertBefore(el,grid);}
+ el.className='g38';
+ var S=src();if(!S.length){el.innerHTML='<h3>🎁 ギフト・帰省ショップ</h3><div class="mini">商品を読み込み中…少し待ってから開き直してください。</div>';return;}
+ var kwChips=KWS.map(function(k){var n=S.filter(function(p){return hay(p).indexOf(k.toLowerCase())>=0;}).length;
+  return '<button class="chip'+(st.kw===k?' on':'')+'" aria-pressed="'+(st.kw===k)+'" onclick="g38Kw('+Q(k)+')">'+k+' '+n+'点</button>';}).join('');
+ var whoObj=WHO.filter(function(w){return w[0]===st.who;})[0];
+ var list=S.filter(function(p){if(price(p)>st.cap)return false;
+  if(st.kw&&hay(p).indexOf(st.kw.toLowerCase())<0)return false;
+  if(whoObj&&!whoObj[1].some(function(k){return hay(p).indexOf(k.toLowerCase())>=0;}))return false;
+  return true;});
+ var sorters={priceAsc:function(a,b){return price(a)-price(b);},priceDesc:function(a,b){return price(b)-price(a);},
+  name:function(a,b){return String(a.name).localeCompare(String(b.name),'ja');},
+  cat:function(a,b){return String(a.cat||'').localeCompare(String(b.cat||''),'ja')||price(a)-price(b);}};
+ list.sort(sorters[st.sort]||sorters.priceAsc);
+ var listCards=list.slice(0,8).map(function(p){return card(p,price(p)<=st.cap?'予算上限内':'');}).join('');
+ /* 予算別セット */
+ var setRows=[5000,10000,20000,30000].map(function(b){var set=makeSet(b);
+  return '<tr><td>予算 '+yen(b)+'</td><td>'+(set.items.length?set.items.map(function(p){return E(p.name)+'（'+E(p.price||'')+'）';}).join('<br>'):'候補なし')+'</td>'
+   +'<td>合計 約'+yen(set.total)+'<br>残り '+yen(b-set.total)+'</td>'
+   +'<td><button class="chip" onclick="g38SetCopy('+b+')">コピー</button></td></tr>';}).join('');
+ /* カテゴリ別 1万円以下の割合 */
+ var cats={};S.forEach(function(p){(cats[p.cat||'その他']=cats[p.cat||'その他']||[]).push(p);});
+ var catRows=Object.keys(cats).sort().map(function(c){var a=cats[c];
+  var under=a.filter(function(p){return price(p)<=10000;}).length;
+  var pct=a.length?Math.round(under/a.length*100):0;
+  return '<div class="row"><span class="mini" style="min-width:120px">'+E(c)+' '+under+'/'+a.length+'点</span>'
+   +'<div class="bar" role="img" aria-label="'+E(c)+' 1万円以下 '+pct+'%"><i style="width:'+pct+'%"></i></div>'
+   +'<span class="mini">'+pct+'%</span></div>';}).join('');
+ /* 価格分布 */
+ var prices=S.map(price).filter(function(n){return n<999999;}).sort(function(a,b){return a-b;});
+ function qt(f){return prices.length?prices[Math.min(prices.length-1,Math.floor(prices.length*f))]:0;}
+ var mean=prices.length?prices.reduce(function(a,b){return a+b;},0)/prices.length:0;
+ /* ギフト総額 */
+ var giftTotal=st.gift+st.wrap+st.ship;
+ var memo=LS.get('apex38memo',[]);
+ el.innerHTML='<h3>🎁 ギフト・帰省ショップ＆配送逆算 <span class="pr">PR</span></h3>'
+ +'<div class="mini">クリスマスまであと '+daysTo(XMAS)+'日 ／ 年末年始（1/1）まであと '+daysTo(NEWYEAR)+'日。配送日数は店舗・地域で変わるため、注文前にリンク先の到着目安を必ず確認してください。</div>'
+ +'<div class="mini">到着目安の逆算（目安）：12/25に間に合わせるなら 3日前 '+dateTxt(new Date(XMAS.getTime()-3*86400000))+' ／ 5日前 '+dateTxt(new Date(XMAS.getTime()-5*86400000))+' までの注文が安心です（保証ではありません）。</div>'
+ +'<h4>🔎 ギフト・帰省キーワードで探す</h4><div class="row">'+kwChips+'</div>'
+ +'<h4>👥 相手別で絞る</h4><div class="row">'
+ +WHO.map(function(w){return '<button class="chip'+(st.who===w[0]?' on':'')+'" aria-pressed="'+(st.who===w[0])+'" onclick="g38Who('+Q(w[0])+')">'+w[0]+'</button>';}).join('')+'</div>'
+ +'<div class="row"><label class="mini">並び替え <select aria-label="並び替え" onchange="g38Sort(this.value)">'
+ +[['priceAsc','安い順'],['priceDesc','高い順'],['name','名前順'],['cat','カテゴリ順']].map(function(o){
+   return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')
+ +'</select></label>'
+ +[3000,5000,10000,20000].map(function(n){return '<button class="chip'+(st.cap===n?' on':'')+'" aria-pressed="'+(st.cap===n)+'" onclick="g38Cap('+n+')">〜'+yen(n)+'</button>';}).join('')
+ +'<span class="mini">予算上限 '+yen(st.cap)+' ／ 結果 '+list.length+'点（先頭8点）'
+ +(st.kw?' ／ キーワード：'+E(st.kw):'')+(st.who?' ／ 相手：'+E(st.who):'')+'</span>'
+ +'<button class="chip" onclick="g38Kw(\'\');g38Who(\'\');g38Cap(99999999)">条件を外す</button></div>'
+ +(list.length?'<div class="grid">'+listCards+'</div>':'<div class="mini">該当なし。キーワードや相手別を外すか、予算上限を広げてみてください。</div>')
+ +'<h4>🧺 予算別ギフトセット候補（カテゴリが被らない安い順・目安）</h4>'
+ +'<table><tr><th>予算</th><th>候補</th><th>合計</th><th></th></tr>'+setRows+'</table>'
+ +'<div class="mini">在庫・価格・クーポンはリンク先で確認してください。セットは自動候補で、相性や対応機種を保証するものではありません。</div>'
+ +'<h4>🏷️ カテゴリ別 1万円以下の割合（ギフト予算の目安）</h4>'+catRows
+ +'<h4>📊 全商品の価格分布（'+prices.length+'点）</h4>'
+ +'<div class="mini">最安 '+yen(prices[0]||0)+' ／ 第1四分位 '+yen(qt(0.25))+' ／ 中央値 '+yen(qt(0.5))
+ +' ／ 第3四分位 '+yen(qt(0.75))+' ／ 最高 '+yen(prices[prices.length-1]||0)+' ／ 平均 '+yen(mean)+'</div>'
+ +'<h4>🧮 ラッピング・送料込み総額</h4><div class="row">'
+ +'<label class="mini">商品代 <input type="number" id="g38gift" value="'+st.gift+'" style="width:100px">円</label>'
+ +'<label class="mini">ラッピング <input type="number" id="g38wrap" value="'+st.wrap+'" style="width:80px">円</label>'
+ +'<label class="mini">送料等 <input type="number" id="g38ship" value="'+st.ship+'" style="width:80px">円</label>'
+ +'<label class="mini">人数 <input type="number" id="g38people" value="'+st.people+'" style="width:60px">人</label>'
+ +'<button class="chip" onclick="g38GiftCalc()">計算</button></div>'
+ +'<div class="mini">総額 約 '+yen(giftTotal)+' ／ 1人あたり 約 '+yen(giftTotal/Math.max(1,st.people))
+ +' ／ 予算上限 '+yen(st.cap)+' との差 '+(giftTotal<=st.cap?yen(st.cap-giftTotal)+' 余り':yen(giftTotal-st.cap)+' 超過')+'</div>'
+ +'<h4>📝 ギフトメモ（端末内・最大20件）</h4><div class="row">'
+ +'<input type="text" id="g38memo" aria-label="ギフトメモ" placeholder="例：フレンドAにはケース、予算5千円" style="flex:1;min-width:180px">'
+ +'<button class="chip" onclick="g38MemoAdd()">追加</button></div>'
+ +(memo.length?memo.map(function(m,i){return '<div class="row"><span class="mini" style="flex:1">'+E(m)+'</span>'
+   +'<button class="chip" onclick="g38MemoDel('+i+')">削除</button></div>';}).join('')
+  :'<div class="mini">メモはまだありません。相手・予算・候補を書いておくと買い忘れ防止になります。</div>')
+ +'<div class="row"><button class="chip" onclick="g38Reset()">成長38の端末内データを消す</button></div>'
+ +'<div class="mini">注意：型番・対応機種・保証・返品条件・到着日は購入前にリンク先で確認してください。試算は目安です。</div>';
+}
+
+/* ---------- ウォッチ ---------- */
+var RANKS=[['ルーキー',0],['ブロンズ',1000],['シルバー',3000],['ゴールド',5500],['プラチナ',8500],['ダイヤ',12000],['マスター',16000]];
+function rankIdx(rp){var i=0;RANKS.forEach(function(r,j){if(rp>=r[1])i=j;});return i;}
+/* EA公式ヘルプ引用のリセット表（帯単位の目安。ディビジョン単位の正確な開始位置はゲーム内表示が正） */
+var RESET_TABLE=[
+ ['ブロンズ IV〜I','ブロンズ IV（1,000RP）','—'],
+ ['シルバー','シルバー IV','降格保護 250RP'],
+ ['ゴールド','ゴールド IV','降格保護 250RP'],
+ ['プラチナ','プラチナ IV','降格保護 250RP'],
+ ['ダイヤ IV・III','プラチナ III','—'],
+ ['ダイヤ II・I','プラチナ II','—'],
+ ['マスター以上','プラチナ I（11,000RP）','—']];
+function startBand(rp){var i=rankIdx(rp);
+ if(i<=1)return 'ブロンズ IV';if(i===2)return 'シルバー IV';if(i===3)return 'ゴールド IV';
+ if(i===4)return 'プラチナ IV';if(i===5)return 'プラチナ III〜II';return 'プラチナ I';}
+function hasShield(rp){var i=rankIdx(rp);return i>=2&&i<=4;}
+function frA(){try{return typeof frGet==='function'?frGet():[];}catch(e){return [];}}
+function nm(m){return (m.data&&m.data.name)||m.ign||'';}
+var wst=LS.get('apex38watch',{entry:45,place:60,kill:30,matches:10,target:8500,goalDays:7});
+window.g38WatchCalc=function(){function v(id,d){var e=document.getElementById(id);return Math.max(0,Number(e&&e.value)||d);}
+ wst.entry=v('g38entry',45);wst.place=v('g38place',60);wst.kill=v('g38kill',30);
+ wst.matches=Math.max(1,v('g38matches',10));wst.target=v('g38target',8500);
+ LS.set('apex38watch',wst);bump('watch_calc');renderWatch38();};
+window.g38ReportCopy=function(){var a=frA(),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ var rp=self?(self.data.rp||0):0;
+ copyTxt('Split 2開始位置（EA公式リセット表ベース・目安）\n現在 '+rp.toLocaleString()+'RP（'+RANKS[rankIdx(rp)][0]+'帯）→ 開始 '+startBand(rp)
+  +(hasShield(rp)?'＋降格保護250RP':'')+'\n切替予定まで '+remainTxt()+'\n'+location.href.split('?')[0],'レポートをコピーした！');bump('report_copy');};
+window.g38ReportShare=function(){var a=frA(),self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ var rp=self?(self.data.rp||0):0;
+ shareTxt('Split 2開始位置：'+RANKS[rankIdx(rp)][0]+'帯→'+startBand(rp)+'（公式リセット表ベース・目安）\n'+location.href.split('?')[0]);bump('report_share');};
+window.g38Recruit=function(t){copyTxt(t,'募集文をコピーした！');bump('recruit');};
+function renderWatch38(){
+ var host=document.getElementById('frWatch');if(!host)return;
+ var el=document.getElementById('watch38');
+ if(!el){el=document.createElement('section');el.id='watch38';
+  var w37=document.getElementById('watch37');var box=document.getElementById('frBox');
+  if(w37&&w37.nextSibling)host.insertBefore(el,w37.nextSibling);else host.insertBefore(el,box);}
+ el.className='g38';
+ var a=frA(),ok=a.filter(function(m){return m.data&&m.data.ok;});
+ var self=a.filter(function(m){return m.self&&m.data&&m.data.ok;})[0];
+ var selfRp=self?(self.data.rp||0):null;
+ var selfBand=selfRp==null?'':RANKS[rankIdx(selfRp)][0];
+ /* 公式リセット表 */
+ var tableRows=RESET_TABLE.map(function(r){
+  var me=selfBand&&r[0].indexOf(selfBand)===0;
+  return '<tr'+(me?' class="me"':'')+'><td>'+r[0]+(me?'（自分）':'')+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('');
+ /* 登録者の開始帯分布 */
+ var startBands=['ブロンズ IV','シルバー IV','ゴールド IV','プラチナ IV','プラチナ III〜II','プラチナ I'];
+ var distRows=startBands.map(function(b){var n=ok.filter(function(m){return startBand(m.data.rp||0)===b;}).length;
+  var pct=ok.length?Math.round(n/ok.length*100):0;
+  return '<div class="row"><span class="mini" style="min-width:110px">'+b+' '+n+'人</span>'
+   +'<div class="bar" role="img" aria-label="開始帯 '+b+' '+n+'人"><i style="width:'+pct+'%"></i></div>'
+   +'<span class="mini">'+pct+'%</span></div>';}).join('');
+ /* 上位10人の開始帯 */
+ var top=ok.slice().sort(function(x,y){return (y.data.rp||0)-(x.data.rp||0);}).slice(0,10);
+ var topRows=top.map(function(m,i){var rp=m.data.rp||0;
+  return '<tr'+(m.self?' class="me"':'')+'><td>'+(i+1)+'位</td><td>'+E(nm(m))+(m.self?'（自分）':'')+'</td>'
+   +'<td>'+rp.toLocaleString()+'RP '+RANKS[rankIdx(rp)][0]+'帯</td><td>'+startBand(rp)+(hasShield(rp)?'＋保護250':'')+'</td>'
+   +'<td>'+(m.data.online?'オンライン中':'オフライン')+'</td></tr>';}).join('');
+ /* RP収支シミュレーション（入力値ベース） */
+ var perMatch=wst.place+wst.kill-wst.entry;
+ var totalGain=perMatch*wst.matches;
+ var need=selfRp==null?null:Math.max(0,wst.target-selfRp);
+ var needMatches=(need!=null&&perMatch>0)?Math.ceil(need/perMatch):null;
+ /* 初週7日 日割り（目標までの累計目安） */
+ var dayRows='';
+ if(selfRp!=null&&need!=null){dayRows=[1,2,3,4,5,6,7].map(function(d){
+   var dt=new Date(SPLIT2.getTime()+(d-1)*86400000);
+   var cum=selfRp+Math.round(need*d/7);
+   return '<tr><td>'+dateTxt(dt)+'</td><td>'+d+'日目</td><td>累計 約'+cum.toLocaleString()+'RP（'+RANKS[rankIdx(cum)][0]+'帯）</td>'
+    +'<td>1日あたり 約'+Math.ceil(need/7).toLocaleString()+'RP</td></tr>';}).join('');}
+ var recruits=[
+  '年末年始、固定スクワッドでSplit 2回せる人募集！',
+  'Split 2初週、リセット直後の格差を一緒に乗り切りたい人',
+  '聞き専OK・怒らない人で年末年始ランク募集',
+  '両スプリット同ランクでバッジ光らせたい人募集',
+  'クリスマス〜年末、短時間でも回せるフレンド募集',
+  '開始帯が近い人同士でまったりランクしませんか'];
+ el.innerHTML='<h3>📋 公式リセット表＆RP収支シミュレーション</h3>'
+ +'<div class="mini">切替予定 2026-12-16 03:00 JST（リーク/ストア期限ベース、公式確定ではありません）まで</div>'
+ +'<div class="big" aria-live="polite">'+remainTxt()+'</div>'
+ +'<h4>📋 Split 2リセット表（EA公式ヘルプ引用）</h4>'
+ +'<table><tr><th>Split 1終了時</th><th>Split 2開始位置</th><th>備考</th></tr>'+tableRows+'</table>'
+ +'<div class="mini">出典：EA公式ヘルプのランク説明を引用した二次情報に基づきます。ディビジョン単位の正確な開始RP・切替時刻はゲーム内表示が正です。シーズン報酬は2スプリットで到達した最高ランクが基準で、両スプリットで同じランクに到達するとバッジが光る仕様とされています。</div>'
+ +(selfRp!=null?'<div class="mini">自分：現在 '+selfRp.toLocaleString()+'RP（'+selfBand+'帯）→ 開始位置 '+startBand(selfRp)
+   +(hasShield(selfRp)?'＋降格保護250RP':'')+'。目標 '+wst.target.toLocaleString()+'RP まで残り '+(need!=null?need.toLocaleString():'—')+'RP</div>'
+  :'<div class="mini">「自分」を設定すると、自分の開始位置・目標までの残り・初週の日割りが表示されます。</div>')
+ +(top.length?'<h4>🏆 登録者 上位10人の開始位置</h4><table><tr><th>順位</th><th>名前</th><th>現在</th><th>開始位置</th><th>状態</th></tr>'+topRows+'</table>':'')
+ +'<h4>📊 登録者の開始帯分布（'+ok.length+'人）</h4>'+distRows
+ +'<h4>🧮 RP収支シミュレーション（自分の平均値を入力）</h4><div class="row">'
+ +'<label class="mini">入場コスト <input type="number" id="g38entry" value="'+wst.entry+'" style="width:70px">RP</label>'
+ +'<label class="mini">順位RP平均 <input type="number" id="g38place" value="'+wst.place+'" style="width:70px">RP</label>'
+ +'<label class="mini">キル等RP平均 <input type="number" id="g38kill" value="'+wst.kill+'" style="width:70px">RP</label>'
+ +'<label class="mini">試合数 <input type="number" id="g38matches" value="'+wst.matches+'" style="width:60px">試合</label>'
+ +'<label class="mini">目標RP <input type="number" id="g38target" value="'+wst.target+'" style="width:90px">RP</label>'
+ +'<button class="chip" onclick="g38WatchCalc()">計算</button></div>'
+ +'<div class="mini">1試合あたり純増 約 '+(perMatch>=0?'+':'')+perMatch+'RP ／ '+wst.matches+'試合で 約 '+(totalGain>=0?'+':'')+totalGain.toLocaleString()+'RP'
+ +(needMatches!=null?' ／ 目標まで約 '+needMatches+'試合':'')
+ +(perMatch<=0?' ／ この平均だとRPは増えません。順位RPかキルRPの平均を見直してください':'')
+ +'。入場コスト・獲得RPは帯や試合内容で変わるため、ゲーム内の実績平均を入れてください。</div>'
+ +(dayRows?'<h4>📅 Split 2初週7日 目標までの日割り目安</h4><table><tr><th>日付</th><th></th><th>累計目安</th><th>ペース</th></tr>'+dayRows+'</table>':'')
+ +'<h4>📣 年末年始・固定スクワッド募集文</h4><div class="row">'
+ +recruits.map(function(t){return '<button class="chip" onclick="g38Recruit('+Q(t)+')">'+E(t)+'</button>';}).join('')+'</div>'
+ +'<div class="row"><button class="chip" onclick="g38ReportCopy()">開始位置レポートをコピー</button>'
+ +'<button class="chip" onclick="g38ReportShare()">シェア</button>'
+ +'<button class="chip" onclick="g38Reset()">成長38の端末内データを消す</button></div>'
+ +'<div class="mini">よくある質問：リセット幅・降格保護・バッジ仕様・切替時刻は公式発表とゲーム内表示が正です。ここでの開始位置は帯単位の目安で、開始RPを保証するものではありません。</div>';
+}
+
+function wrap38(name,fn){var orig=window[name];if(typeof orig!=='function'||orig.__g38)return;
+ var f=function(){var r=orig.apply(this,arguments);try{fn();}catch(e){}return r;};f.__g38=true;window[name]=f;}
+function init38(){
+ wrap38('renderShop',renderShop38);wrap38('frRender',renderWatch38);
+ try{var home=document.getElementById('home');
+  if(home&&!document.getElementById('home38')){var d=document.createElement('section');d.id='home38';d.className='g38';
+   d.innerHTML='<h3>📋 公式リセット表＆ギフト・帰省ショップ</h3><div class="mini">Split 2切替予定（12/16 03:00 JST）まで '+remainTxt()
+    +'。ウォッチはEA公式リセット表とRP収支、ショップはギフト・帰省キーワードと配送逆算が使えます。</div>'
+    +'<div class="row"><button class="chip" onclick="open_(\'frank\')">📋 公式リセット表を見る</button><button class="chip" onclick="open_(\'shop\')">🎁 ギフト・帰省ショップ</button></div>';
+   home.appendChild(d);}}catch(e){}
+ try{var q=new URLSearchParams(location.search);
+  if(q.get('v')==='shop')setTimeout(renderShop38,900);
+  if(q.get('v')==='frank')setTimeout(renderWatch38,900);}catch(e){}
+}
+document.addEventListener('keydown',function(e){if(!e.altKey)return;var k=String(e.key||'').toLowerCase();
+ if(k==='v'){e.preventDefault();if(typeof open_==='function')open_('frank');bump('key_reset_table');}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init38);else init38();
+setTimeout(init38,1600);
 })();
 </script>
 </body>
