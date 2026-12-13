@@ -16782,16 +16782,19 @@ var newsExpanded=false;
 function limitNews(){
   var box=document.getElementById('newsSec');if(!box)return;
   var cards=box.querySelectorAll('.news-card');
-  cards.forEach(function(c,i){c.classList.toggle('simple-hide',!newsExpanded&&i>=3);});
+  cards.forEach(function(c,i){c.classList.toggle('simple-hide',!newsExpanded&&i>=1);});
   var btn=document.getElementById('newsMoreBtn');
-  if(cards.length>3&&!btn){
+  if(cards.length>1&&!btn){
     btn=document.createElement('button');btn.id='newsMoreBtn';btn.type='button';
-    btn.textContent='速報をすべて見る（全'+cards.length+'件）';
-    btn.onclick=function(){newsExpanded=!newsExpanded;limitNews();
-      btn.textContent=newsExpanded?'速報を最新3件だけに戻す':'速報をすべて見る（全'+cards.length+'件）';};
+    btn.onclick=function(){newsExpanded=!newsExpanded;limitNews();};
     box.appendChild(btn);
   }
-  if(btn&&box.lastChild!==btn)box.appendChild(btn);
+  if(btn){
+    var label=newsExpanded?'閉じる':'もっと見る（全'+cards.length+'件）';
+    if(btn.textContent!==label)btn.textContent=label;
+    btn.setAttribute('aria-expanded',newsExpanded?'true':'false');
+    if(box.lastChild!==btn)box.appendChild(btn);
+  }
 }
 function foldWatch(){
   var host=document.getElementById('frWatch');if(!host)return;
