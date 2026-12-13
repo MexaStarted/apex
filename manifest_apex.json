@@ -55,7 +55,8 @@
           "src": "/apex/icon-192.png",
           "sizes": "192x192"
         }
-      ]
+      ],
+      "description": "フレンド・ライバルのランクとRP差を確認"
     },
     {
       "name": "ランク確認",
@@ -65,7 +66,8 @@
           "src": "/apex/icon-192.png",
           "sizes": "192x192"
         }
-      ]
+      ],
+      "description": "戦績検索と戦闘力採点"
     },
     {
       "name": "診断186種",
@@ -75,7 +77,8 @@
           "src": "/apex/icon-192.png",
           "sizes": "192x192"
         }
-      ]
+      ],
+      "description": "Apex診断・あそび全186種"
     },
     {
       "name": "アプデ＆リーク速報",
@@ -85,7 +88,8 @@
           "src": "/apex/icon-192.png",
           "sizes": "192x192"
         }
-      ]
+      ],
+      "description": "公式アップデートとリーク速報"
     }
   ],
   "screenshots": [
@@ -100,5 +104,6 @@
   "display_override": [
     "standalone",
     "minimal-ui"
-  ]
+  ],
+  "prefer_related_applications": false
 }
