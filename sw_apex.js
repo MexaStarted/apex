@@ -1,9 +1,11 @@
 /* APEX激やばツール Service Worker: network-first（常に最新を優先、オフライン時のみキャッシュ） */
-var C='apex-v9';
+var C='apex-v10';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&(k.indexOf('apex-')===0||k.indexOf('dash2-')===0);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(function(){if(self.registration.navigationPreload)return self.registration.navigationPreload.enable();}));});
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;
+ if(e.request.headers.get('range'))return;
+ if(e.request.cache==='only-if-cached'&&e.request.mode!=='same-origin')return;
  var u;
  try{u=new URL(e.request.url);}catch(err){return;}
  if(u.origin!==location.origin)return;
@@ -13,5 +15,5 @@ self.addEventListener('fetch',function(e){
  e.respondWith((e.preloadResponse?e.preloadResponse.then(function(pr){return pr||fetch(e.request);}):fetch(e.request)).then(function(r){
    if(r&&r.ok&&r.type==='basic'&&r.status===200){var cl=r.clone();caches.open(C).then(function(c){return c.put(e.request,cl);}).catch(function(){});}
    return r;
- }).catch(function(){return caches.match(e.request).then(function(m){return m||(e.request.mode==='navigate'?caches.match('./'):Response.error());});}));
+ }).catch(function(){return caches.match(e.request).then(function(m){return m||(e.request.mode==='navigate'?caches.match(e.request,{ignoreSearch:true}).then(function(m2){return m2||caches.match('./');}):Response.error());});}));
 });

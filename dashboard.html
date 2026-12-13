@@ -5,13 +5,13 @@
 <meta name="theme-color" content="#080b12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="application-name" content="APEX激やばツール 解析ダッシュ">
+<meta name="application-name" content="APEX激やばツール 解析ダッシュ"><meta name="apple-mobile-web-app-title" content="解析ダッシュ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="description" content="APEX激やばツールの解析ダッシュボード（運営用・非公開ページ）。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; child-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#080b12;--panel:#111827;--panel2:#0c1220;--line:#1d2740;--cy:#19e3ff;--mg:#ff3df2;--text:#eaf2ff;--sub:#7e8db0;--ok:#22e3a0;--warn:#ffc23d;--down:#ff3d5e;--disp:'Chakra Petch',sans-serif;--jp:'Zen Kaku Gothic New',sans-serif;--fs:1;--pad:14px;--glow:1}
 html.light{--bg:#eef2f8;--panel:#ffffff;--panel2:#f4f7fc;--line:#d4dbe8;--cy:#0077b6;--mg:#c2187a;--text:#15233c;--sub:#5d6b85;--ok:#0d8f63;--warn:#a87900;--down:#cc2244}
@@ -198,7 +198,7 @@ html:not(.light) .neon2 .sec{box-shadow:0 0 22px rgba(25,227,255,.08)}
 
 </style></head>
 <body>
-<div class="hdr" id="hdr">
+<div class="hdr" id="hdr" role="banner">
   <div>
     <h1>📊 <span>解析ダッシュ <b>v2</b></span><span id="nick" class="hsub"></span></h1>
     <div class="hsub"><span id="lastupd">未取得</span> ・ <span id="fetchms"></span> ・ JST表示 <span id="tzwarn"></span> ・ <span id="cacheage"></span></div>
@@ -1008,7 +1008,7 @@ function setupAuto(){
  var m=CFG.autoMin||0;var b=$g('autoBtn');
  if(!m){b.classList.remove('on');b.textContent='⏱ 自動更新';return;}
  b.classList.add('on');AUTO_LEFT=m*60;
- AUTO=setInterval(function(){AUTO_LEFT--;b.textContent='⏱ '+Math.floor(AUTO_LEFT/60)+':'+('0'+AUTO_LEFT%60).slice(-2);if(AUTO_LEFT<=0){AUTO_LEFT=m*60;loadData(false);}},1000);
+ AUTO=setInterval(function(){if(document.hidden)return;AUTO_LEFT--;b.textContent='⏱ '+Math.floor(AUTO_LEFT/60)+':'+('0'+AUTO_LEFT%60).slice(-2);if(AUTO_LEFT<=0){AUTO_LEFT=m*60;loadData(false);}},1000);
 }
 function toggleAuto(){CFG.autoMin=CFG.autoMin?0:5;saveCfg();setupAuto();if(CFG.autoMin&&CFG.notif&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission();}catch(e){}}}
 /* 設定適用 */
@@ -1042,7 +1042,7 @@ function applyCfg(){
  },{passive:true});
 })();
 /* 経過秒 */
-setInterval(function(){if(FETCH_AT)$g('lastupd').textContent='更新 '+Math.round((Date.now()-FETCH_AT)/1000)+'秒前';},5000);
+setInterval(function(){if(document.hidden)return;if(FETCH_AT)$g('lastupd').textContent='更新 '+Math.round((Date.now()-FETCH_AT)/1000)+'秒前';},5000);
 /* タイムゾーン注意 */
 (function(){try{var off=-new Date().getTimezoneOffset()/60;if(off!==9)$g('tzwarn').textContent='(端末はUTC'+(off>=0?'+':'')+off+'、表示はJST)';}catch(e){}})();
 /* PWA */
