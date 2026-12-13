@@ -2,38 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mexastarted.github.io/apex/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>APEX激やばツール</image:title></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=pred</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=srv</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=map</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=find</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=diag</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=shop</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -300,4 +300,28 @@
   <url><loc>https://mexastarted.github.io/apex/?d=vodana</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mexastarted.github.io/apex/?d=devinv</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mexastarted.github.io/apex/?d=coachab</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://mexastarted.github.io/apex/news/leak-s31-split2-start.html</loc><lastmod>2026-12-12</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/rumor-phantasm.html</loc><lastmod>2026-12-12</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261210.html</loc><lastmod>2026-12-10</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261209-balance.html</loc><lastmod>2026-12-10</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1851095567593082.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852987287.html</loc><lastmod>2026-11-27</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852982409.html</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110430249.html</loc><lastmod>2026-11-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110426441.html</loc><lastmod>2026-11-19</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849458702695438.html</loc><lastmod>2026-11-18</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184669.html</loc><lastmod>2026-11-13</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184215.html</loc><lastmod>2026-11-13</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643360717.html</loc><lastmod>2026-11-11</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643347036.html</loc><lastmod>2026-11-07</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643342057.html</loc><lastmod>2026-11-06</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/</loc></url></urlset>
+<url><loc>https://mexastarted.github.io/apex/news/leak-s31-split2-start.html</loc><lastmod>2026-12-12</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/rumor-phantasm.html</loc><lastmod>2026-12-12</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261210.html</loc><lastmod>2026-12-10</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261209-balance.html</loc><lastmod>2026-12-10</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1851095567593082.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852987287.html</loc><lastmod>2026-11-27</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852982409.html</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110430249.html</loc><lastmod>2026-11-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110426441.html</loc><lastmod>2026-11-19</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849458702695438.html</loc><lastmod>2026-11-18</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184669.html</loc><lastmod>2026-11-13</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184215.html</loc><lastmod>2026-11-13</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643360717.html</loc><lastmod>2026-11-11</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643347036.html</loc><lastmod>2026-11-07</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643342057.html</loc><lastmod>2026-11-06</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/</loc></url>  <url>
+    <loc>https://mexastarted.github.io/apex/?v=frank</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mexastarted.github.io/apex/news/leak-s32-kings-canyon.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mexastarted.github.io/apex/news/leak-s31-split2-balance.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mexastarted.github.io/apex/news/leak-s31-split2-battlepass.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
