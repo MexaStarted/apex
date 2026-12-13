@@ -1,6 +1,7 @@
 /* APEX激やばツール Service Worker: network-first（常に最新を優先、オフライン時のみキャッシュ） */
-var C='apex-v10';
+var C='apex-v12';
 self.addEventListener('install',function(e){self.skipWaiting();});
+self.addEventListener('message',function(e){if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&(k.indexOf('apex-')===0||k.indexOf('dash2-')===0);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(function(){if(self.registration.navigationPreload)return self.registration.navigationPreload.enable();}));});
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;

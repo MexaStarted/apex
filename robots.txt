@@ -9,5 +9,7 @@ Disallow: /apex/*?v=daiko*
 Disallow: /apex/*?v=job*
 Disallow: /apex/*?v=mons*
 Disallow: /apex/*?q=*
+Disallow: /apex/scripts/
+Allow: /apex/.well-known/security.txt
 
 Sitemap: https://mexastarted.github.io/apex/sitemap.xml

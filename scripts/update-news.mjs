@@ -15,7 +15,7 @@ if (!m) { console.error('NEWS_DATA not found'); process.exit(1); }
 const existing = Function('"use strict";return (' + m[1] + ')')();
 const seen = new Set(existing.flatMap(n => [n.id, n.sourceUrl]));
 
-const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' } });
+const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
 const items = (await res.json())?.appnews?.newsitems ?? [];
 if (!items.length) { console.error('no news items'); process.exit(1); }
@@ -29,17 +29,19 @@ const clean = s => String(s || '')
 let added = 0;
 for (const it of items) {
   if (it.feedname !== 'steam_community_announcements') continue;
+  if (!/^\d+$/.test(String(it.gid || ''))) continue;
+  if (!Number.isFinite(it.date) || it.date <= 0) continue;
   if (!KEEP.test(it.title) || SKIP.test(it.title)) continue;
   const id = 'steam-' + it.gid;
   const url = 'https://store.steampowered.com/news/app/1172470/view/' + it.gid;
   if (seen.has(id) || seen.has(url)) continue;
   const date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date(it.date*1000));
-  let summary = clean(it.contents);
+  let summary = clean(typeof it.contents === 'string' ? it.contents : '');
   if (summary.length > 220) summary = summary.slice(0, 217) + '…';
   if (!summary) summary = '公式アナウンスが公開されました。詳細は出典先をご確認ください。';
   existing.push({
     id, date, type: 'official', reliability: '公式確定',
-    title: it.title.replace(/^Apex Legends[:™\s]*/i, '').trim() || it.title,
+    title: (String(it.title || '').replace(/^Apex Legends[:™\s]*/i, '').trim() || String(it.title || '')).slice(0, 200),
     summary: '【公式発表】' + summary,
     sourceUrl: url, tags: ['公式', 'Steam']
   });
@@ -52,7 +54,7 @@ const capped = existing.slice(0, 20);
 console.log(`fetched=${items.length} added=${added} total=${capped.length}`);
 if (!added) { console.log('no change'); process.exit(0); }
 const block = 'var NEWS_DATA=' + JSON.stringify(capped, null, 1).replace(/</g, '\\u003c') + ';';
-const out = html.replace(m[0], block);
+const out = html.replace(m[0], () => block);
 if (out === html) { console.error('replace failed'); process.exit(1); }
 if (DRY) { console.log('[dry-run] would update index.html'); process.exit(0); }
 writeFileSync(FILE, out);
