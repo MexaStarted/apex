@@ -6,9 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="description" content="APEX激やばツールの解析ダッシュボード（運営用・非公開ページ）。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -902,7 +903,7 @@ function setLoading(){['p-sum','p-chart','p-list','p-ins'].forEach(function(id){
 function loadFail(msg,detail){
  var cache=lsGet('dash2cache',null);
  var extra=detail?'<div class="hint" style="margin-top:6px;word-break:break-all">応答の先頭: '+esc(String(detail).slice(0,140))+'</div>':'';
- $g('p-sum').innerHTML='<div class="alertbar bad">⚠️ '+esc(msg)+'<div class="btnrow"><button class="chip" onclick="loadData(true)">🔄 再試行</button><button class="chip" onclick="window.open(KNOWN_URL+\'?action=dashboard\',\'_blank\',\'noopener\')">🔗 GASを直接開いて確認</button></div>'+extra+'<div class="hint" style="margin-top:8px">「GASを直接開く」で <b>{"ok":true,...}</b> のような文字が出れば接続OK（このページの問題）。Googleのログイン画面や「承認が必要」が出る場合は、GASのデプロイ設定「アクセスできるユーザー」を<b>全員</b>にして<b>新しいデプロイ</b>を作り直し、新しいURLに差し替えてください。</div></div>';
+ $g('p-sum').innerHTML='<div class="alertbar bad">⚠️ '+esc(msg)+'<div class="btnrow"><button class="chip" onclick="loadData(true)">🔄 再試行</button><button class="chip" onclick="window.open(KNOWN_URL+\'?action=dashboard\',\'_blank\',\'noopener,noreferrer\')">🔗 GASを直接開いて確認</button></div>'+extra+'<div class="hint" style="margin-top:8px">「GASを直接開く」で <b>{"ok":true,...}</b> のような文字が出れば接続OK（このページの問題）。Googleのログイン画面や「承認が必要」が出る場合は、GASのデプロイ設定「アクセスできるユーザー」を<b>全員</b>にして<b>新しいデプロイ</b>を作り直し、新しいURLに差し替えてください。</div></div>';
  ['p-chart','p-list','p-ins'].forEach(function(id){$g(id).innerHTML='';});
  if(cache){D=cache.d;D._dv=deriv(D);try{renderAlerts();renderCharts();renderLists();renderInsights();renderSettings();}catch(e){}$g('cacheage').textContent='⚠️ '+Math.round((Date.now()-cache.t)/6e4)+'分前のキャッシュを下に表示中';}
 }

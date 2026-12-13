@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /apex/dashboard.html
+Disallow: /apex/ad-rect.html
 
 Sitemap: https://mexastarted.github.io/apex/sitemap.xml
