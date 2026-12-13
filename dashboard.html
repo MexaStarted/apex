@@ -553,8 +553,11 @@ function loadPeopleCounts(){
         else repEl.textContent='リピート人数 12/13夜から計測開始（まだ記録なし）';
       }
       if(newEl){
-        if(np&&np.today)newEl.textContent='確定新規 今日'+fmtN(np.today.uu||0)+'人（12/13夜開始）';
-        else newEl.textContent='確定新規 12/13夜から計測開始（まだ記録なし）';
+        var er=sites['apexest-repeat'],en=sites['apexest-new'],eu=sites['apexest-unknown'];
+        var estT=((er&&er.today&&er.today.uu)||0),estN=((en&&en.today&&en.today.uu)||0),estU=((eu&&eu.today&&eu.today.uu)||0);
+        var est7=((er&&er.d7&&er.d7.uu)||0)+((en&&en.d7&&en.d7.uu)||0);
+        if(np&&np.today)newEl.textContent='確定新規 今日'+fmtN(np.today.uu||0)+'人（12/13夜開始）／ 推定リピート 今日'+fmtN(estT)+'人 ・ 推定新規 今日'+fmtN(estN)+'人 ・ 判定不能 '+fmtN(estU)+'人（直近7日 推定計'+fmtN(est7)+'人）';
+        else newEl.textContent='確定新規・推定新規/推定リピート 12/13夜から計測開始（まだ記録なし）';
       }
     }catch(e){if(repEl)repEl.textContent='リピート人数 取得エラー';}
   }
@@ -568,7 +571,7 @@ function renderSummary(){
  var h='<div class="sec" data-sec="kpi"><h2 onclick="secToggle(this)">📌 今日のKPI <span class="bdg">タップで詳細/長押しで定義</span><span class="arr">▼</span></h2><div class="body"><div class="kpis">'+defs.map(function(x){return kpiCard(x,d,dv);}).join('')+'</div>'
  +'<div class="note">前週同曜日比: '+(function(){var t=dv.tr;if(t.length>=8){var a=t[t.length-1].v,b=t[t.length-8].v;return arrowMk(a,b)+' '+pctS(a,b)+'（'+WDN[wd(t[t.length-1].date)]+'曜同士）';}return '-';})()
  +' ・ 週間成長率 '+(dv.growth>=0?'+':'')+dv.growth.toFixed(0)+'% ・ 連続訪問 '+dv.streak+'日 ・ 今日の終了予測 '+fmtN(dv.pred)+'回（線形）</div>'
-  +'<div class="note">新規＝「初回ID」の人数（実人数ではない）。IDは localStorage＋Cookie＋IndexedDB に冗長保存し、片方消えても復元する（2026-12-13夜〜）。シークレット/別ブラウザ/Xアプリ内ブラウザ/別端末は保存領域が別のため別IDになる。リピート人数・確定新規人数は2026-12-13夜から計測開始で、それ以前は遡れない（開始日は途中から）。</div></div></div>';
+  +'<div class="note">新規＝「初回ID」の人数（実人数ではない）。IDは localStorage＋Cookie＋IndexedDB に冗長保存し、片方消えても復元する（2026-12-13夜〜）。シークレット/別ブラウザ/Xアプリ内ブラウザ/別端末は保存領域が別のため別IDになる。リピート人数・確定新規人数は2026-12-13夜から計測開始で、それ以前は遡れない（開始日は途中から）。推定リピート/推定新規は端末特徴ハッシュの照合による推定で、確定数字には含めない（別人混入の可能性あり。ありふれた構成は判定不能として分ける）。</div></div></div>';
  h+='<div class="sec" data-sec="yday"><h2 onclick="secToggle(this)">📅 昨日 / 日付指定 <span class="bdg">日別</span><span class="arr">▼</span></h2><div class="body"><div id="ydBlock"></div></div></div>';
  h+='<div class="sec" data-sec="growth"><h2 onclick="secToggle(this)">🚀 成長指標（k-factor / 継続率） <span class="bdg">武器</span><span class="arr">▼</span></h2><div class="body">'+growthBody()+'</div></div>';
  h+='<div class="sec" data-sec="mini"><h2 onclick="secToggle(this)">📈 直近14日 <span class="arr">▼</span></h2><div class="body">'

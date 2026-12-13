@@ -4163,6 +4163,61 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
  window.__apexIdReady=new Promise(function(r){_idReadyResolve=r;});
  var AN={id:_uid,t0:new Date().toISOString(),start:Date.now(),ev:[],sent:false};
  function hashId(s){var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=Math.imul(h1^c,0x01000193)>>>0;h2=Math.imul(h2+c,0x85ebca6b)>>>0;}return ('0000000'+h1.toString(16)).slice(-8)+('0000000'+h2.toString(16)).slice(-8);}
+
+ /* 推定リピート(案A, 2026-12-13 たろ承認): 初回ID訪問時に端末特徴をハッシュ化し、
+    過去のリピート者の特徴ハッシュ(SiteAnalytics slug=apexfp-<hash> の集計)と照合する。
+    一致=推定リピート(ID消えた常連の可能性)、不一致=推定新規。
+    確定数字には混ぜず別枠で記録。生の特徴は送らずハッシュのみ。
+    ありふれた構成(iPhone標準等)は衝突が多いため推定対象外(判定不能として分ける)。 */
+ function fpHash(){
+  try{
+   var u=navigator.userAgent||'', e=ua();
+   var cv='';
+   try{var c=document.createElement('canvas');c.width=200;c.height=40;var x=c.getContext('2d');
+    x.textBaseline='top';x.font='14px Arial';x.fillStyle='#f60';x.fillRect(10,5,80,20);
+    x.fillStyle='#069';x.fillText('apex-fp-\u30c6\u30b9\u30c8',12,8);
+    x.fillStyle='rgba(102,204,0,.7)';x.fillText('apex-fp-\u30c6\u30b9\u30c8',14,10);
+    cv=hashId(c.toDataURL());}catch(err){cv='nocanvas';}
+   var parts=[e.os,e.dev,screen.width+'x'+screen.height,(window.devicePixelRatio||1),
+     navigator.language||'',(Intl.DateTimeFormat().resolvedOptions().timeZone||''),
+     (navigator.hardwareConcurrency||0),(navigator.maxTouchPoints||0),cv];
+   var common=(e.os==='iOS'&&e.dev==='mobile'&&cv==='nocanvas');
+   return {h:hashId(parts.join('|')),common:common};
+  }catch(err){return null;}
+ }
+ function fpSend(slug,vid,ev){
+  try{
+   var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+   var payload={id:'f'+hashId(slug+vid),site:slug,vid:vid,isNew:false,t0:Date.now(),dur:0,phase:'start',ref:'',utm:'',lang:(window.LANG||'ja'),dev:'',os:'',br:'',sw:0,sh:0,ev:[['fp',ev]]};
+   var body=JSON.stringify(payload),ok=false;
+   try{if(navigator.sendBeacon)ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}catch(e){}
+   if(!ok&&window.fetch){try{fetch(U,{credentials:'omit',referrerPolicy:'no-referrer',method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
+  }catch(e){}
+ }
+ function fpJudge(returning){
+  try{
+   var fp=fpHash(); if(!fp)return;
+   var vid=hashId(AN.id);
+   if(returning){
+     /* リピート確定者の特徴を登録(90日保持は集計側d30/d7で自然減衰。1人1回) */
+     if(lsGetA('apexFpReg')===fp.h)return;
+     lsSetA('apexFpReg',fp.h);
+     fpSend('apexfp-'+fp.h,vid,'reg');
+     return;
+   }
+   /* 初回ID: 過去リピート者の特徴と照合 */
+   if(lsGetA('apexFpJudged'))return;
+   lsSetA('apexFpJudged','1');
+   if(fp.common){fpSend('apexest-unknown',vid,'common');push('person','est_unknown');return;}
+   var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+   fetch(U,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+     var sites=(d&&d.sites)||{}, reg=sites['apexfp-'+fp.h];
+     var matched=!!(reg&&reg.total&&reg.total.uu>0);
+     fpSend(matched?'apexest-repeat':'apexest-new',vid,matched?'est_repeat':'est_new');
+     push('person',matched?'est_repeat':'est_new');
+   }).catch(function(){fpSend('apexest-unknown',vid,'fetch_err');});
+  }catch(e){}
+ }
  function personMark(){
    try{
      var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
@@ -4186,6 +4241,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
      var body=JSON.stringify(payload),ok=false;
      try{if(navigator.sendBeacon)ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}catch(e){}
      if(!ok&&window.fetch){try{fetch(U,{credentials:'omit',referrerPolicy:'no-referrer',method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
+     fpJudge(returning);
    }catch(e){}
  }
  idbOp('get','',function(stored){
@@ -7068,7 +7124,7 @@ function renderSettings(){
  }).join('');
  var H='';
  // 安心表示
- H+='<div class="setcard safe"><div class="setsafe">🔒 あなたのデータは<b>この端末の中だけ</b>に保存されています。サーバーには送信されず、他人から見られることはありません。Cookieも使っていません。</div></div>';
+ H+='<div class="setcard safe"><div class="setsafe">🔒 あなたのデータは<b>この端末の中だけ</b>に保存されています。他人から見られることはありません。アクセス解析のため、匿名ID（Cookie・端末内保存）と端末特徴のハッシュ値（画面サイズ・OS・言語等を変換した値で、生データは送りません）を運営の集計にのみ送信します。個人を特定する情報は含みません。</div></div>';
  // ストレージ使用量
  H+='<div class="setcard"><div class="setttl">💾 データ使用量</div><div class="setbig">'+fmtBytes(bytes)+'</div><div class="setbar"><i style="width:'+Math.min(100,Math.round(bytes/5242880*100))+'%"></i></div><div class="sethint">目安上限5MB中。'+luStr+' 最終更新</div>'+(rows?'<div class="setbreak">'+rows+'</div>':'')+'</div>';
  // エクスポート/インポート
