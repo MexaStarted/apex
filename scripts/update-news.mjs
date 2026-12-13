@@ -51,7 +51,7 @@ existing.sort((a, b) => b.date.localeCompare(a.date));
 const capped = existing.slice(0, 20);
 console.log(`fetched=${items.length} added=${added} total=${capped.length}`);
 if (!added) { console.log('no change'); process.exit(0); }
-const block = 'var NEWS_DATA=' + JSON.stringify(capped, null, 1) + ';';
+const block = 'var NEWS_DATA=' + JSON.stringify(capped, null, 1).replace(/</g, '\\u003c') + ';';
 const out = html.replace(m[0], block);
 if (out === html) { console.error('replace failed'); process.exit(1); }
 if (DRY) { console.log('[dry-run] would update index.html'); process.exit(0); }
