@@ -1860,18 +1860,6 @@ html[data-theme="light"] .xbn{background:linear-gradient(135deg,#fff,#eef3fa)}
 .dlcard{background:#121a2c;border:1px solid #1f2b46;border-radius:18px;padding:14px;margin:10px 0 12px;position:relative;overflow:hidden}
 .dlcard.done{border-color:rgba(34,227,160,.4)}
 .dlcard::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 100px at 18% 0%,rgba(255,138,61,.12),transparent 70%);pointer-events:none}
-.dlsk{display:flex;align-items:center;gap:10px}
-.dlflame{font-size:24px;filter:drop-shadow(0 0 7px rgba(255,138,61,.6))}
-.dlskinfo .n{font-size:17px;font-weight:900;color:#eaf1ff}
-.dlskinfo .n b{color:#ff8a3d}
-.dlskinfo .s{font-size:10px;color:#6a7a9c}
-.dlweek{display:flex;gap:4px;margin-left:auto}
-.dlwd{width:16px;height:22px;border-radius:6px;background:#0e1626;border:1px solid #1f2b46;display:flex;align-items:center;justify-content:center}
-.dlwd .dot{width:6px;height:6px;border-radius:50%;background:#26304a}
-.dlwd.on .dot{background:#ff8a3d;box-shadow:0 0 5px rgba(255,138,61,.8)}
-.dlwd.on{border-color:rgba(255,138,61,.4)}
-.dlwd.today{border-color:#19e3ff}
-.dlwd.today .dot{background:#19e3ff}
 .dlhr{height:1px;background:#1f2b46;margin:12px 0}
 .dlrt{font-size:13px;font-weight:800;color:#19e3ff;margin-bottom:8px}
 .dlq-desc{font-size:12px;color:#94a6c9;margin-bottom:11px}
@@ -11229,11 +11217,6 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
    var cond=DL_COND[ans.cond]||DL_COND.MID;
    return {theme:m.th,play:m.ps,kw:m.kw,legend:legend,weapon:primary+' ＋ '+comp,caution:cond.full,cautionKw:cond.kw};
  }
- function dlStreakHeader(streak,best,days){
-   var today=dlToday();var dots='';
-   for(var i=6;i>=0;i--){var d=dlOff(today,-i);var on=days.indexOf(d)>=0;dots+='<div class="dlwd'+(on?' on':'')+(i===0?' today':'')+'"><span class="dot"></span></div>';}
-   return '<div class="dlsk"><div class="dlflame">🔥</div><div class="dlskinfo"><div class="n"><b>'+streak+'</b>日連続</div><div class="s">最高 '+best+'日</div></div><div class="dlweek">'+dots+'</div></div>';
- }
  function dispStreak(){
    var streak=parseInt(localStorage.getItem('apexDailyStreak')||'0',10);
    var last=localStorage.getItem('apexDailyLast');var today=dlToday();
@@ -11242,12 +11225,10 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
  function nextMile(s){for(var i=0;i<MILES.length;i++){if(MILES[i][0]>s)return MILES[i][0];}return null;}
  function renderPrompt(){
    var box=document.getElementById('dailyMount');if(!box)return;
-   var s=dispStreak();var best=parseInt(localStorage.getItem('apexDailyBest')||'0',10);
-   var nm=nextMile(s);var extra=(nm&&(nm-s)<=2&&s>0)?('（連続'+nm+'まであと'+(nm-s)+'日！）'):'';
-   box.innerHTML='<div class="dlcard">'+dlStreakHeader(s,best,dlDays())
-     +'<div class="dlhr"></div><div class="dlrt">🎯 今日の作戦診断</div>'
+   box.innerHTML='<div class="dlcard">'
+     +'<div class="dlrt">🎯 今日の作戦診断</div>'
      +'<div class="dlq-desc">今日の気持ち＆前回の調子から、使うべきキャラ・武器・立ち回りを提案。</div>'
-     +'<button class="dlcta" onclick="__dlStart()">🔥 今日の作戦を立てる'+extra+'</button></div>';
+     +'<button class="dlcta" onclick="__dlStart()">🔥 今日の作戦を立てる</button></div>';
  }
  function dlAsk(qi){
    var box=document.getElementById('dailyMount');if(!box)return;var q=DL_Q[qi];
@@ -11268,7 +11249,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
      localStorage.setItem('apexDailyLast',today);localStorage.setItem('apexDailyStreak',String(streak));localStorage.setItem('apexDailyBest',String(best));
      var days=dlDays();if(days.indexOf(today)<0){days.push(today);if(days.length>40)days=days.slice(-40);dlSet('apexDailyDays',days);}
      var fired=lsObj('apexDailyMile');
-     MILES.forEach(function(mm){if(streak>=mm[0]&&!fired[mm[0]]){fired[mm[0]]=1;try{if(window.grantCoin){var g=grantCoin(mm[1],{daily:'dstreak'+mm[0]+'_'+today,perDay:1})||0;if(g&&window.coinToast)coinToast('🪙 '+mm[0]+'日連続！ +'+g);}}catch(e){}if(!mile)mile={day:mm[0],coin:mm[1]};}});
+     MILES.forEach(function(mm){if(streak>=mm[0]&&!fired[mm[0]]){fired[mm[0]]=1;try{if(window.grantCoin){var g=grantCoin(mm[1],{daily:'dstreak'+mm[0]+'_'+today,perDay:1})||0;if(g&&window.coinToast)coinToast('🪙 デイリーボーナス +'+g);}}catch(e){}if(!mile)mile={day:mm[0],coin:mm[1]};}});
      localStorage.setItem('apexDailyMile',JSON.stringify(fired));
      T('daily','complete');T('daily','streak:'+streak);
    }
@@ -11277,11 +11258,8 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
  }
  function renderResult(r,mile){
    var box=document.getElementById('dailyMount');if(!box)return;
-   var nm=nextMile(r.streak);var rew='';
-   if(nm){var prev=0;for(var i=0;i<MILES.length;i++){if(MILES[i][0]<nm)prev=MILES[i][0];}var pct=Math.max(4,Math.round(((r.streak-prev)/(nm-prev))*100));rew='<div class="dlrew"><div class="rt"><span>次の報酬まで</span><span>'+r.streak+' / '+nm+'日</span></div><div class="rbar"><i style="width:'+pct+'%"></i></div></div>';}
-   var mi=mile?('<div class="dltoast"><div class="ic">🏅</div><div><div class="h">'+mile.day+'日連続 達成！</div><div class="s">記念バッジ＋コイン+'+mile.coin+'を獲得</div></div></div>'):'';
-   box.innerHTML='<div class="dlcard done">'+dlStreakHeader(r.streak,r.best,dlDays())+mi
-     +'<div class="dlhr"></div><div class="dlrt">🎯 今日の作戦</div>'
+   box.innerHTML='<div class="dlcard done">'
+     +'<div class="dlrt">🎯 今日の作戦</div>'
      +'<div class="dltheme"><div class="dlth-ic">🔥</div><div><div class="dlth-t">今日は「'+E(r.theme)+'」</div><div class="dlth-s">'+E(r.play)+'</div></div></div>'
      +'<div class="dlgrid"><div class="dlcell"><div class="l">おすすめレジェンド</div><div class="v cy">'+E(r.legend)+'</div></div>'
      +'<div class="dlcell"><div class="l">おすすめ武器</div><div class="v pp">'+E(r.weapon)+'</div></div>'
@@ -11289,7 +11267,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
      +'<div class="dlcell"><div class="l">注意</div><div class="v am">'+E(r.cautionKw)+'</div></div></div>'
      +'<div class="dlnote">⚠️ '+E(r.caution)+'</div>'
      +'<div class="dldone-row"><button class="dl-share" onclick="__dlShare()">𝕏 結果をシェア</button><button class="dl-next" onclick="if(window.open_)open_(\'diag\')">他の診断もやる</button></div>'
-     +rew+'<div class="dlnext-msg">✅ 今日の作戦、完了！ <b>明日も来て連続記録を伸ばそう</b> 🔥</div></div>';
+     +'<div class="dlnext-msg">✅ 今日の作戦、完了！</div></div>';
  }
  function render(){var box=document.getElementById('dailyMount');if(!box)return;var r=dlGet('apexDailyResult');if(r&&r.date===dlToday())renderResult(r,null);else renderPrompt();}
  window.__dlStart=function(){dlAns={};T('daily','open');dlAsk(0);};
