@@ -16738,5 +16738,86 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(init44,1600);
 })();
 </script>
+
+<!-- ===== シンプル化 2026-12-13: ウォッチ最小構成＋ホーム入口優先 ===== -->
+<style id="simple-style">
+/* ホーム: 入口を最初に、速報は最新3件まで */
+#home{display:flex;flex-direction:column}
+#home>*{order:4}
+#simpleEntry{order:1}
+#newsSec{order:2}
+#home .xbn,#home .dnbtn,#home #maisonHead{order:3}
+#simpleEntry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+@media(min-width:720px){#simpleEntry{grid-template-columns:repeat(4,1fr)}}
+#simpleEntry button{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),#0a0d14);color:var(--text);border-radius:16px;padding:20px 12px;cursor:pointer;text-align:left;font-family:inherit}
+#simpleEntry button:active{transform:scale(.98)}
+#simpleEntry .se-ic{font-size:30px;display:block}
+#simpleEntry .se-nm{font-size:19px;font-weight:800;display:block;margin-top:6px}
+#simpleEntry .se-ds{font-size:11.5px;color:var(--sub);display:block;margin-top:3px;line-height:1.4}
+#simpleEntry .se-main{border-color:var(--cy)}
+.news-card.simple-hide{display:none}
+#newsMoreBtn{width:100%;padding:13px;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+/* 成長パネル群をホーム表から外す */
+#home section[id^="home3"],#home section[id^="home4"]{display:none!important}
+/* スペシャルオファーFABを下部ナビの上へ */
+.so-fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+/* ウォッチ最小構成: 一覧・差・追加削除更新・並び替え/タブ・グラフ1つだけ表に */
+#v-frank .pwsum,#v-frank .frshare,#v-frank .frhubwrap,#v-frank .pwtools,
+#v-frank .pwgoal,#v-frank .frsessbar,#v-frank .pwcta,#v-frank .frwkrow,
+#v-frank .frtab[data-t="rise"]{display:none!important}
+#watchOther{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+#watchOther>summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:14px;color:var(--sub)}
+</style>
+<script>
+(function(){
+function entry(){
+  var home=document.getElementById('home');
+  if(!home||document.getElementById('simpleEntry'))return;
+  var d=document.createElement('div');d.id='simpleEntry';
+  d.innerHTML=
+   '<button type="button" class="se-main" onclick="open_(\'frank\')"><span class="se-ic">👥</span><span class="se-nm">ウォッチ</span><span class="se-ds">推し・フレンドのランクとオンライン</span></button>'
+  +'<button type="button" onclick="open_(\'find\')"><span class="se-ic">🔍</span><span class="se-nm">ランク確認</span><span class="se-ds">戦績検索・戦闘力採点</span></button>'
+  +'<button type="button" onclick="open_(\'diag\')"><span class="se-ic">🧪</span><span class="se-nm">診断</span><span class="se-ds">診断186種であそぶ</span></button>'
+  +'<button type="button" onclick="newsGo()"><span class="se-ic">📰</span><span class="se-nm">速報</span><span class="se-ds">アプデ＆リーク最新情報</span></button>';
+  home.insertBefore(d,home.firstChild);
+}
+var newsExpanded=false;
+function limitNews(){
+  var box=document.getElementById('newsSec');if(!box)return;
+  var cards=box.querySelectorAll('.news-card');
+  cards.forEach(function(c,i){c.classList.toggle('simple-hide',!newsExpanded&&i>=3);});
+  var btn=document.getElementById('newsMoreBtn');
+  if(cards.length>3&&!btn){
+    btn=document.createElement('button');btn.id='newsMoreBtn';btn.type='button';
+    btn.textContent='速報をすべて見る（全'+cards.length+'件）';
+    btn.onclick=function(){newsExpanded=!newsExpanded;limitNews();
+      btn.textContent=newsExpanded?'速報を最新3件だけに戻す':'速報をすべて見る（全'+cards.length+'件）';};
+    box.appendChild(btn);
+  }
+  if(btn&&box.lastChild!==btn)box.appendChild(btn);
+}
+function foldWatch(){
+  var host=document.getElementById('frWatch');if(!host)return;
+  var det=document.getElementById('watchOther');
+  if(!det){
+    det=document.createElement('details');det.id='watchOther';
+    det.innerHTML='<summary>その他（逆算・分布・募集文など）</summary>';
+    host.appendChild(det);
+  }
+  for(var n=31;n<=44;n++){
+    var el=document.getElementById('watch'+n);
+    if(el&&el.parentNode!==det)det.appendChild(el);
+  }
+}
+function init(){entry();limitNews();foldWatch();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+/* 速報/ウォッチパネルは後から描画されるため監視して畳み続ける */
+var mo=new MutationObserver(function(){limitNews();foldWatch();});
+function watch(){var b=document.body;if(b)mo.observe(b,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+setTimeout(init,800);setTimeout(init,2000);
+})();
+</script>
+
 </body>
 </html>
