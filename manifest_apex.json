@@ -25,12 +25,14 @@
     {
       "src": "/apex/favicon-32.png",
       "sizes": "32x32",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/apex/apple-touch-icon.png",
       "sizes": "180x180",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/apex/icon-192.png",
@@ -53,7 +55,8 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ],
       "description": "フレンド・ライバルのランクとRP差を確認",
@@ -65,7 +68,8 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ],
       "description": "戦績検索と戦闘力採点",
@@ -77,7 +81,8 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ],
       "description": "Apex診断・あそび全186種",
@@ -89,7 +94,8 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ],
       "description": "公式アップデートとリーク速報",
@@ -109,5 +115,8 @@
     "standalone",
     "minimal-ui"
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
 }
