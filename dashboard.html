@@ -350,13 +350,13 @@ function renderYD(){
  var isY=(sel===ydDef);
  var opts=av.slice().reverse().map(function(x){return '<option value="'+x.date+'"'+(x.date===sel?' selected':'')+'>'+x.date+'（'+WDN[wd(x.date)]+'）'+(x.date===ydDef?' ←昨日':'')+'</option>';}).join('');
  var cards='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">'
-   +ydCard('訪問',day.visits||0,'#19e3ff')+ydCard('新規',day.nu||0,'#22e3a0')+ydCard('リピート',day.ret||0,'#c062ff');
+   +ydCard('訪問',day.visits||0,'#19e3ff')+ydCard('新規（初回ID）',day.nu||0,'#22e3a0')+ydCard('リピート（回）',day.ret||0,'#c062ff');
  if(full)cards+=ydCard('診断',day.diag||0,'#ffc23d')+ydCard('シェア',day.shares||0,'#ff3df2')+ydCard('商品クリック',day.prod||0,'#ff6a1f');
  cards+='</div>';
  var head='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<button type="button" class="chip '+(isY?'on':'')+'" onclick="ydPick(\''+ydDef+'\')">昨日</button>'
    +'<select onchange="ydPick(this.value)" style="flex:1;min-width:140px">'+opts+'</select></div>';
- var note=full?'':'<div class="note">いまは 訪問 / 新規 / リピート のみ表示中。診断・シェア等の日別は、GASに daily 配列を足すと自動で増えます（直近14日→60日にも拡張）。</div>';
+ var note='<div class="note">新規は初回IDの人数、リピートは回数。リピート人数は上のKPI（今日・直近7日、2026-12-13夜開始）で確認。日別のリピート人数は過去分を遡れない。</div>'+(full?'':'<div class="note">いまは 訪問 / 新規 / リピート のみ表示中。診断・シェア等の日別は、GASに daily 配列を足すと自動で増えます（直近14日→60日にも拡張）。</div>');
  box.innerHTML=head+cards+note;
 }
 function growthBody(){
@@ -373,10 +373,10 @@ function growthBody(){
    +'<div style="font-size:34px;font-weight:900;color:'+kc+'">'+k.toFixed(2)+'</div>'
    +'<div><div style="font-size:13px;font-weight:800">k-factor（バイラル係数）</div><div style="font-size:12px;color:var(--sub)">'+esc(kmsg)+'</div></div></div>';
  h+='<div class="bars" style="margin-bottom:12px">'
-   +'<div class="bar"><div class="bl">新規ユーザー</div><div class="bt"><i style="width:100%"></i></div><div class="bv">'+fmtN(newU)+'</div></div>'
+   +'<div class="bar"><div class="bl">新規（初回ID）</div><div class="bt"><i style="width:100%"></i></div><div class="bv">'+fmtN(newU)+'</div></div>'
    +'<div class="bar"><div class="bl">シェア総数</div><div class="bt"><i style="width:'+(newU?Math.min(100,Math.round(shares/newU*100)):0)+'%"></i></div><div class="bv">'+fmtN(shares)+'</div></div>'
    +'<div class="bar"><div class="bl">シェア経由の着地</div><div class="bt"><i style="width:'+(newU?Math.min(100,Math.round(refLand/newU*100)):0)+'%"></i></div><div class="bv">'+fmtN(refLand)+'</div></div>'
-   +'<div class="bar"><div class="bl">シェア経由の新規</div><div class="bt"><i style="width:'+(newU?Math.round(refNew/newU*100):0)+'%;background:'+kc+'"></i></div><div class="bv">'+fmtN(refNew)+'</div></div>'
+   +'<div class="bar"><div class="bl">シェア経由の新規（初回ID）</div><div class="bt"><i style="width:'+(newU?Math.round(refNew/newU*100):0)+'%;background:'+kc+'"></i></div><div class="bv">'+fmtN(refNew)+'</div></div>'
    +'</div>';
  h+='<div style="font-weight:800;font-size:13px;margin:6px 0 6px">継続率（新規のうち、また来た割合）</div><div class="bars">'
    +ret.map(function(r){return '<div class="bar"><div class="bl">'+r.lbl+'</div><div class="bt"><i style="width:'+r.pct+'%"></i></div><div class="bv">'+r.pct+'%（'+fmtN(r.n)+'）</div></div>';}).join('')
@@ -387,7 +387,7 @@ function growthBody(){
   +'<div class="bar"><div class="bl">シェア（完了比 '+(done?Math.round(shd/done*100):0)+'%）</div><div class="bt"><i style="width:'+(done?Math.min(100,Math.round(shd/done*100)):0)+'%"></i></div><div class="bv">'+fmtN(shd)+'</div></div>'
   +'<div class="bar"><div class="bl">シェア着地</div><div class="bt"><i style="width:'+(shd?Math.min(100,Math.round(land/shd*100)):0)+'%"></i></div><div class="bv">'+fmtN(land)+'</div></div></div>'
   +'<div class="note">完了あたりシェア率＝シェア÷診断完了。着地は?r=/?d=経由。母数が貯まるまで数日は参考値。</div>';
- h+='<div class="note">k-factor＝新規1人が連れてくる新規の数。1.0以上で自走的に増殖。継続率＝新規のうちN日後以降にまた来た割合。<b>公開直後は値が低めに出ます（既存ユーザーの扱い・経過日数のため）。安定まで数日〜数週間</b>。シェアは結果リンク(?r=)経由の新規のみ帰属。</div>';
+ h+='<div class="note">新規は初回ID基準（別ブラウザ等は別ID）。k-factor＝新規1人が連れてくる新規の数。1.0以上で自走的に増殖。継続率＝新規のうちN日後以降にまた来た割合。<b>公開直後は値が低めに出ます（既存ユーザーの扱い・経過日数のため）。安定まで数日〜数週間</b>。シェアは結果リンク(?r=)経由の新規のみ帰属。</div>';
  return h;
 }
 /* スナップショット履歴 */
@@ -424,7 +424,7 @@ function stackChart(tr){
   s+='<rect x="'+(cx-bw/2)+'" y="'+(H-26-hRet)+'" width="'+bw+'" height="'+hRet+'" fill="var(--cy)" opacity=".85"><title>'+x.date+' リピート '+x.ret+'</title></rect>';
   s+='<rect x="'+(cx-bw/2)+'" y="'+(H-26-hRet-hNu)+'" width="'+bw+'" height="'+hNu+'" fill="var(--mg)" opacity=".85"><title>'+x.date+' 新規 '+x.nu+'</title></rect>';
   if(i%2===0)s+='<text x="'+cx+'" y="'+(H-8)+'" font-size="8.5" fill="var(--sub)" text-anchor="middle">'+x.date.slice(5)+'</text>';});
- s+='<text x="'+P+'" y="14" font-size="10" fill="var(--mg)">■新規</text><text x="'+(P+52)+'" y="14" font-size="10" fill="var(--cy)">■リピート</text>';
+ s+='<text x="'+P+'" y="14" font-size="10" fill="var(--mg)">■新規（初回ID）</text><text x="'+(P+86)+'" y="14" font-size="10" fill="var(--cy)">■リピート（回）</text>';
  return s+'</svg>';
 }
 function areaChart(tr,cum){
@@ -471,7 +471,7 @@ function bandChart(tr){
  tr.forEach(function(x,i){var tot=x.v||1;var cx=P+(W-P*2)*(i+0.5)/n;var hNu=(H-44)*(x.nu/tot),hRet=(H-44)-hNu;
   s+='<rect x="'+(cx-bw/2)+'" y="22" width="'+bw+'" height="'+hNu+'" fill="var(--mg)" opacity=".8"/><rect x="'+(cx-bw/2)+'" y="'+(22+hNu)+'" width="'+bw+'" height="'+hRet+'" fill="var(--cy)" opacity=".8"/>';
   if(i%3===0)s+='<text x="'+cx+'" y="'+(H-6)+'" font-size="8.5" fill="var(--sub)" text-anchor="middle">'+x.date.slice(5)+'</text>';});
- s+='<text x="'+P+'" y="14" font-size="10" fill="var(--sub)">新規率の推移（マゼンタ=新規）</text>';
+ s+='<text x="'+P+'" y="14" font-size="10" fill="var(--sub)">新規（初回ID）率の推移（マゼンタ=新規）</text>';
  return s+'</svg>';
 }
 function radar(items){
@@ -506,12 +506,12 @@ function sparkline(vals,w,h){
 /* ===== 描画: サマリー/グラフ/ランキング ===== */
 var KPILIST=[
  {id:'todayVisits',l:'今日の訪問',u:'回',f:'その日のアクセス数（同一人物の複数回も含む）',cmp:'ydayVisits'},
- {id:'todayNew',l:'今日の新規',u:'人',f:'今日はじめて来た人数'},
- {id:'todayReturning',l:'リピート',u:'回',f:'過去に来たことがある人の訪問'},
+ {id:'todayNew',l:'今日の新規（初回ID）',u:'人',f:'この端末・ブラウザで初めて記録された匿名IDの人数。同一人物でも別ブラウザ/シークレット/別端末は別IDとして数える'},
+ {id:'todayReturning',l:'リピート（回）',u:'回',f:'過去に来たことがあるIDの訪問回数。人数は下の「リピート人数」を参照'},
  {id:'avgDurSec',l:'平均滞在',u:'秒',f:'滞在時間合計÷件数'},
- {id:'totalUsers',l:'総ユーザー',u:'人',f:'これまでに来たユニーク人数（匿名ID基準）'},
- {id:'wau',l:'WAU',u:'人',f:'直近7日に来たユニーク人数'},
- {id:'mau',l:'MAU',u:'人',f:'直近30日に来たユニーク人数'},
+ {id:'totalUsers',l:'総ユーザー（ID数）',u:'人',f:'これまでに記録された匿名IDの総数。同一人物の別ブラウザ等は別IDのため実人数より多めに出る'},
+ {id:'wau',l:'WAU（ID数）',u:'人',f:'直近7日に来た匿名IDの数'},
+ {id:'mau',l:'MAU（ID数）',u:'人',f:'直近30日に来た匿名IDの数'},
  {id:'todayShares',l:'今日のシェア',u:'回',f:'Xシェアボタンが押された回数'},
  {id:'todayDiag',l:'今日の診断',u:'回',f:'診断が開かれた回数'},
  {id:'todayProductClicks',l:'商品クリック',u:'回',f:'アフィリンクのクリック数'}
@@ -534,18 +534,41 @@ function kpiCard(def,d,dv){
   html+='<div class="rng"><i style="left:'+pos+'%"></i></div>';
  }
  if(def.id==='totalUsers'&&k.mau!==undefined){html+='<div class="sub2">休眠 '+fmtN(Math.max(0,v-(k.mau||0)))+'人（30日来てない）</div>';}
- if(def.id==='todayNew'&&k.todayVisits){html+='<div class="sub2">新規:リピート = '+(k.todayVisits?Math.round((k.todayNew||0)/k.todayVisits*100):0)+'% : '+(k.todayVisits?Math.round((k.todayReturning||0)/k.todayVisits*100):0)+'%</div>';}
+ if(def.id==='todayNew'&&k.todayVisits){html+='<div class="sub2">新規:リピート = '+(k.todayVisits?Math.round((k.todayNew||0)/k.todayVisits*100):0)+'% : '+(k.todayVisits?Math.round((k.todayReturning||0)/k.todayVisits*100):0)+'%</div><div class="sub2" id="newPeople">確定新規人数 計測中…</div>';}
+  if(def.id==='todayReturning'){html+='<div class="sub2" id="repPeople">リピート人数 計測中…</div>';}
  if(def.id==='todayShares'&&k.todayVisits){html+='<div class="sub2">訪問あたり '+(k.todayVisits?(v/k.todayVisits*100).toFixed(1):0)+'%</div>';}
  var goal=CFG.goals[def.id];
  if(goal){var gp=Math.min(100,Math.round(v/goal*100));html+='<div class="sub2">目標'+fmtN(goal)+'：'+gp+'%</div><div class="rng"><i style="left:'+gp+'%;background:var(--ok)"></i></div>';}
  return html+'</div>';
+}
+var PEOPLE_CACHE=null;
+function loadPeopleCounts(){
+  var repEl=$g('repPeople'),newEl=$g('newPeople');if(!repEl&&!newEl)return;
+  function draw(data){
+    try{
+      var sites=(data&&data.sites)||{};
+      var rp=sites['apexrep-person'],np=sites['apexnew-person'];
+      if(repEl){
+        if(rp&&rp.today)repEl.textContent='リピート人数 今日'+fmtN(rp.today.uu||0)+'人 ・ 直近7日'+fmtN((rp.d7&&rp.d7.uu)||0)+'人（12/13夜開始）';
+        else repEl.textContent='リピート人数 12/13夜から計測開始（まだ記録なし）';
+      }
+      if(newEl){
+        if(np&&np.today)newEl.textContent='確定新規 今日'+fmtN(np.today.uu||0)+'人（12/13夜開始）';
+        else newEl.textContent='確定新規 12/13夜から計測開始（まだ記録なし）';
+      }
+    }catch(e){if(repEl)repEl.textContent='リピート人数 取得エラー';}
+  }
+  if(PEOPLE_CACHE){draw(PEOPLE_CACHE);return;}
+  var url=(typeof DIAGDAILY_URL!=='undefined'&&DIAGDAILY_URL)?DIAGDAILY_URL:'https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+  fetch(url+'?_t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){PEOPLE_CACHE=d;draw(d);}).catch(function(){if(repEl)repEl.textContent='リピート人数 取得失敗（通信）';if(newEl)newEl.textContent='確定新規 取得失敗（通信）';});
 }
 function renderSummary(){
  var d=D,dv=D._dv,k=d.kpi||{};
  var defs=KPILIST.slice().sort(function(a,b){return (CFG.pins.indexOf(b.id)>=0?1:0)-(CFG.pins.indexOf(a.id)>=0?1:0);});
  var h='<div class="sec" data-sec="kpi"><h2 onclick="secToggle(this)">📌 今日のKPI <span class="bdg">タップで詳細/長押しで定義</span><span class="arr">▼</span></h2><div class="body"><div class="kpis">'+defs.map(function(x){return kpiCard(x,d,dv);}).join('')+'</div>'
  +'<div class="note">前週同曜日比: '+(function(){var t=dv.tr;if(t.length>=8){var a=t[t.length-1].v,b=t[t.length-8].v;return arrowMk(a,b)+' '+pctS(a,b)+'（'+WDN[wd(t[t.length-1].date)]+'曜同士）';}return '-';})()
- +' ・ 週間成長率 '+(dv.growth>=0?'+':'')+dv.growth.toFixed(0)+'% ・ 連続訪問 '+dv.streak+'日 ・ 今日の終了予測 '+fmtN(dv.pred)+'回（線形）</div></div></div>';
+ +' ・ 週間成長率 '+(dv.growth>=0?'+':'')+dv.growth.toFixed(0)+'% ・ 連続訪問 '+dv.streak+'日 ・ 今日の終了予測 '+fmtN(dv.pred)+'回（線形）</div>'
+  +'<div class="note">新規＝「初回ID」の人数（実人数ではない）。IDは localStorage＋Cookie＋IndexedDB に冗長保存し、片方消えても復元する（2026-12-13夜〜）。シークレット/別ブラウザ/Xアプリ内ブラウザ/別端末は保存領域が別のため別IDになる。リピート人数・確定新規人数は2026-12-13夜から計測開始で、それ以前は遡れない（開始日は途中から）。</div></div></div>';
  h+='<div class="sec" data-sec="yday"><h2 onclick="secToggle(this)">📅 昨日 / 日付指定 <span class="bdg">日別</span><span class="arr">▼</span></h2><div class="body"><div id="ydBlock"></div></div></div>';
  h+='<div class="sec" data-sec="growth"><h2 onclick="secToggle(this)">🚀 成長指標（k-factor / 継続率） <span class="bdg">武器</span><span class="arr">▼</span></h2><div class="body">'+growthBody()+'</div></div>';
  h+='<div class="sec" data-sec="mini"><h2 onclick="secToggle(this)">📈 直近14日 <span class="arr">▼</span></h2><div class="body">'
@@ -565,20 +588,20 @@ function renderSummary(){
   +'<div class="note">累計値（全期間）。寄付ボタン押下＝モーダルを開いた回数 / PayPayへ＝モーダル内リンクのクリック。日別内訳が要る場合はGAS側に集計列の追加が必要</div>'
   +'</div></div>';
  $g('p-sum').innerHTML=h;
- bindKpi();bindPoints();countUp();renderYD();
+ bindKpi();bindPoints();countUp();renderYD();loadPeopleCounts();
 }
 function renderCharts(){
  var d=D,dv=D._dv;
  var h='<div class="grid2">';
- h+='<div class="sec"><h2 onclick="secToggle(this)">👥 新規+リピート <span class="arr">▼</span></h2><div class="body">'+stackChart(dv.tr)+'</div></div>';
+ h+='<div class="sec"><h2 onclick="secToggle(this)">👥 新規（初回ID）+リピート（回） <span class="arr">▼</span></h2><div class="body">'+stackChart(dv.tr)+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🌱 累計訪問 <span class="arr">▼</span></h2><div class="body">'+areaChart(dv.tr,dv.cum)+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">📱 デバイス比率 <span class="arr">▼</span></h2><div class="body">'+donut((d.env&&d.env.dev||[]).map(function(x){return {k:x.k,c:x.c};}),'端末')+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🔗 流入元 <span class="arr">▼</span></h2><div class="body">'+donut(d.referrers||[],'流入')+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">⏰ 時間帯 <span class="arr">▼</span></h2><div class="body">'+hourBars(d.hourly||[])+'<div style="margin-top:14px">'+polarClock(d.hourly||[])+'</div></div></div>';
- h+='<div class="sec"><h2 onclick="secToggle(this)">🧬 新規率の推移 <span class="arr">▼</span></h2><div class="body">'+bandChart(dv.tr)+'</div></div>';
+ h+='<div class="sec"><h2 onclick="secToggle(this)">🧬 新規（初回ID）率の推移 <span class="arr">▼</span></h2><div class="body">'+bandChart(dv.tr)+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🕸 機能バランス <span class="arr">▼</span></h2><div class="body">'+radar(d.views||[])+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">🧩 クリックシェア <span class="arr">▼</span></h2><div class="body">'+treemap(d.products||[])+'</div></div>';
- h+='<div class="sec"><h2 onclick="secToggle(this)">🎯 訪問×新規 相関 <span class="arr">▼</span></h2><div class="body">'+scatter(dv.tr)+'</div></div>';
+ h+='<div class="sec"><h2 onclick="secToggle(this)">🎯 訪問×新規（初回ID） 相関 <span class="arr">▼</span></h2><div class="body">'+scatter(dv.tr)+'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)">📅 曜日の傾向 <span class="arr">▼</span></h2><div class="body"><div class="bars">'+dv.wdAvg.map(function(v,i){var mx=Math.max.apply(null,dv.wdAvg)||1;return '<div class="bar"><div class="bl">'+WDN[i]+'曜'+(i===dv.best?' 🏆':'')+(i===dv.worst?' 🐢':'')+'</div><div class="bt"><i style="width:'+Math.round(v/mx*100)+'%"></i></div><div class="bv">'+v.toFixed(1)+'</div></div>';}).join('')+'</div></div></div>';
  h+='</div>';
  $g('p-chart').innerHTML=h;

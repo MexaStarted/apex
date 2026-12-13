@@ -4126,8 +4126,82 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 /* ===== アクセス解析（匿名・1訪問1送信） ===== */
 (function(){
  var AURL=window.ANALYTICS_URL||'';
- function uid(){try{var u=localStorage.getItem('apexUid');if(!u){u=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('apexUid',u);}return u;}catch(e){return 'anon';}}
- var AN={id:uid(),t0:new Date().toISOString(),start:Date.now(),ev:[],sent:false};
+ /* 新規判定の精度改善(2026-12-13): 匿名IDを localStorage + Cookie + IndexedDB の3箇所に冗長保存。
+    片方だけ消えても同じIDを復元し、同一人物を「新規」と誤判定しない。
+    既存IDはそのまま使い続けるため、過去の累計ユーザー数とは互換(跳ねない)。
+    シークレット/別ブラウザ/別端末は保存領域自体が別なので原理的に別IDになる(限界はダッシュボードに注記)。 */
+ function ckGet(n){try{var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}catch(e){return '';}}
+ function ckSet(n,v,days){try{document.cookie=n+'='+encodeURIComponent(v)+'; max-age='+(days*86400)+'; path=/apex/; SameSite=Lax; Secure';}catch(e){}}
+ function lsGetA(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+ function lsSetA(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+ function validUid(u){return /^[A-Za-z0-9_-]{6,64}$/.test(u||'');}
+ function priorEvidence(){try{
+   if(lsGetA('apexFirstDay')||lsGetA('apexWelcomeV1')||lsGetA('apexLastDay')||lsGetA('apexFirstVisit')||ckGet('apex_seen'))return true;
+   var d=JSON.parse(lsGetA('apexDiagDone')||'{}');return !!(d&&Object.keys(d).length);
+ }catch(e){return false;}}
+ var _prior=priorEvidence();
+ var _lsUid=lsGetA('apexUid'), _ckUid=ckGet('apex_uid');
+ if(!validUid(_lsUid))_lsUid=''; if(!validUid(_ckUid))_ckUid='';
+ var _uid=_lsUid||_ckUid, _idSrc=_lsUid?'local':(_ckUid?'cookie':'new'), _isNewId=!_uid;
+ if(!_uid){_uid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);}
+ lsSetA('apexUid',_uid); ckSet('apex_uid',_uid,730);
+ var IDSTATE={isNewId:_isNewId,src:_idSrc,prior:_prior,returning:(!_isNewId||_prior),idlost:(_isNewId&&_prior)};
+ window.__apexIdState=IDSTATE;
+ window.__apexMarkSeen=function(){ckSet('apex_seen','1',730);};
+ function idbOp(mode,val,cb){try{
+   if(!window.indexedDB){cb('');return;}
+   var rq=indexedDB.open('apex-id',1);
+   rq.onupgradeneeded=function(){try{rq.result.createObjectStore('kv');}catch(e){}};
+   rq.onerror=function(){cb('');};
+   rq.onsuccess=function(){try{
+     var db=rq.result, tx=db.transaction('kv',mode==='get'?'readonly':'readwrite'), st=tx.objectStore('kv');
+     if(mode==='get'){var g=st.get('uid');g.onsuccess=function(){cb(validUid(g.result)?g.result:'');try{db.close();}catch(e){}};g.onerror=function(){cb('');};}
+     else{st.put(val,'uid');tx.oncomplete=function(){cb(val);try{db.close();}catch(e){}};tx.onerror=function(){cb('');};}
+   }catch(e){cb('');}};
+ }catch(e){cb('');}}
+ var _idReadyResolve=null;
+ window.__apexIdReady=new Promise(function(r){_idReadyResolve=r;});
+ var AN={id:_uid,t0:new Date().toISOString(),start:Date.now(),ev:[],sent:false};
+ function hashId(s){var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=Math.imul(h1^c,0x01000193)>>>0;h2=Math.imul(h2+c,0x85ebca6b)>>>0;}return ('0000000'+h1.toString(16)).slice(-8)+('0000000'+h2.toString(16)).slice(-8);}
+ function personMark(){
+   try{
+     var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+     var returning=IDSTATE.returning;
+     if(returning){
+       /* 今日はじめて来た人は、同日に再訪しても今日のリピート人数には入れない(明日から) */
+       if(lsGetA('apexNewPersonSent')===today||ckGet('apex_new_sent')===today||lsGetA('apexFirstDay')===today){lsSetA('apexRepDay',today);ckSet('apex_rep_day',today,730);return;}
+       if(lsGetA('apexRepDay')===today||ckGet('apex_rep_day')===today)return;
+       lsSetA('apexRepDay',today);ckSet('apex_rep_day',today,730);
+     }else{
+       if(lsGetA('apexNewPersonSent')||ckGet('apex_new_sent'))return;
+       lsSetA('apexNewPersonSent',today);ckSet('apex_new_sent',today,730);
+     }
+     push('person',returning?'repeat_day':'new');
+     if(IDSTATE.idlost)push('person','idlost');
+     /* リピート/新規の「人数」計測: SiteAnalyticsに1人1日1回だけ送る。
+        vidは匿名IDのハッシュ(生IDは送らない)。集計側の today.uu=今日の人数、d7.uu=直近7日の人数。 */
+     var U='https://script.google.com/macros/s/AKfycbwt44T7hDoQMJyLhxQGICQRGTGhwrcXrxHfmPKIRG4Hg_s1ZObtinBu89P4jhTzQu1K/exec';
+     var vid=hashId(AN.id), slug=returning?'apexrep-person':'apexnew-person';
+     var payload={id:'p'+hashId(slug+vid+(returning?today:'')),site:slug,vid:vid,isNew:!returning,t0:Date.now(),dur:0,phase:'start',ref:'',utm:'',lang:(window.LANG||'ja'),dev:'',os:'',br:'',sw:0,sh:0,ev:[['person',returning?'repeat':'new']]};
+     var body=JSON.stringify(payload),ok=false;
+     try{if(navigator.sendBeacon)ok=navigator.sendBeacon(U,new Blob([body],{type:'text/plain'}));}catch(e){}
+     if(!ok&&window.fetch){try{fetch(U,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}}
+   }catch(e){}
+ }
+ idbOp('get','',function(stored){
+   try{
+     if(stored&&stored!==AN.id&&IDSTATE.isNewId){
+       /* localStorageとCookieが消えていてもIndexedDBに旧IDが残っていれば復元=新規にしない */
+       AN.id=stored;lsSetA('apexUid',stored);ckSet('apex_uid',stored,730);
+       IDSTATE.isNewId=false;IDSTATE.src='indexeddb';IDSTATE.returning=true;IDSTATE.idlost=false;
+     }else{
+       idbOp('put',AN.id,function(){});
+     }
+   }catch(e){}
+   personMark();
+   if(_idReadyResolve)_idReadyResolve(IDSTATE);
+ });
+ setTimeout(function(){if(_idReadyResolve)_idReadyResolve(IDSTATE);},1200);
  function push(t,v){try{if(AN.ev.length<80)AN.ev.push({t:String(t||'').slice(0,40),v:(v==null?'':String(v).slice(0,80))});}catch(e){}}
  window.track=push;
  function ua(){var u=navigator.userAgent||'';return {dev:/iPad|Tablet/.test(u)?'tablet':/Mobi|Android|iPhone/.test(u)?'mobile':'desktop',os:/iPhone|iPad|iPod|iOS/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'other',br:/CriOS/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Edg/.test(u)?'Edge':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'other'};}
@@ -11105,22 +11179,27 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
 </script>
 <script>
 (function(){
+ function run(){
   function T(t,v){ try{ if(window.track) window.track(t,(v==null?'':String(v))); }catch(e){} }
   function L(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function S(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function diagDoneN(){ try{ return Object.keys(JSON.parse(L('apexDiagDone')||'{}')).length; }catch(e){ return 0; } }
   var today = new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-  var seenBefore = !!( L('apexFirstDay') || L('apexWelcomeV1') || L('apexLastDay') || diagDoneN()>0 );
+  /* ID復元(local/Cookie/IndexedDB)で既存と分かった人は、フラグが消えていても新規にしない */
+  var idSt=window.__apexIdState||null;
+  var seenBefore = !!( L('apexFirstDay') || L('apexWelcomeV1') || L('apexLastDay') || L('apexFirstVisit') || diagDoneN()>0 || (idSt&&idSt.returning) );
   var isNew = !seenBefore;
   var member = (L('apexCohortMember')==='1');
+  try{if(window.__apexMarkSeen)window.__apexMarkSeen();}catch(e){}
   if(isNew){
     S('apexFirstDay', today); S('apexFirstVisit', String(Date.now())); S('apexCohortMember','1'); S('apexLastDay', today);
     member = true; T('cohort','new');
   } else if(member){
     if(L('apexLastDay') !== today){
       S('apexLastDay', today); T('cohort','return_day');
-      var firstDay = L('apexFirstDay') || today;
-      var off = Math.round((Date.parse(today) - Date.parse(firstDay))/864e5);
+      var firstDay = L('apexFirstDay');
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(firstDay||''))firstDay=null;
+      var off = firstDay?Math.round((Date.parse(today) - Date.parse(firstDay))/864e5):-1;
       var fired={}; try{ fired=JSON.parse(L('apexRetFired')||'{}'); }catch(e){}
       [['d1',1],['d3',3],['d7',7],['d14',14],['d30',30]].forEach(function(m){ if(off>=m[1] && !fired[m[0]]){ fired[m[0]]=1; T('cohort',m[0]); } });
       S('apexRetFired', JSON.stringify(fired));
@@ -11136,6 +11215,10 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
       if(isNew) T('viral','ref_new');
     }
   }catch(e){}
+ }
+ /* IndexedDBからのID復元を待ってから新規判定する(最大700ms、来なければそのまま判定) */
+ if(window.__apexIdReady){var _done=false;var _go=function(){if(!_done){_done=true;run();}};window.__apexIdReady.then(_go);setTimeout(_go,700);}
+ else run();
 })();
 </script>
 <div id="rankOv" class="rank-ov" aria-hidden="true" onclick="if(event.target===this&&window.__rankCloseAll)__rankCloseAll()">
