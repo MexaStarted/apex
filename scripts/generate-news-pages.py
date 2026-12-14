@@ -26,6 +26,10 @@ for n in data:
     assert str(n.get('sourceUrl','')).startswith('https://'), 'bad sourceUrl'
     assert len(str(n.get('summary', ''))) <= 1000, 'summary too long'
     assert isinstance(n.get('sourceLabel',''), str) and len(n.get('sourceLabel','')) <= 60, 'bad sourceLabel'
+import datetime as _dt
+for n in data: _dt.date.fromisoformat(n['date'])
+assert len({n.get('sourceUrl') for n in data}) == len(data), 'duplicate sourceUrl'
+assert all(len(set(n.get('tags', []))) == len(n.get('tags', [])) for n in data), 'duplicate tags'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))

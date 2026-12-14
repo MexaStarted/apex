@@ -18,7 +18,10 @@ const seen = new Set(existing.flatMap(n => [n.id, n.sourceUrl]));
 for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id || ''))) { console.error('bad existing id', n.id); process.exit(1); }
   if (typeof n.title !== 'string' || !n.title || n.title.length > 300) { console.error('bad existing title', n.id); process.exit(1); }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(n.date || ''))) { console.error('bad existing date', n.id); process.exit(1); }
-  if (n.sourceUrl && !String(n.sourceUrl).startsWith('https://')) { console.error('bad existing sourceUrl', n.id); process.exit(1); } }
+  if (n.sourceUrl && !String(n.sourceUrl).startsWith('https://')) { console.error('bad existing sourceUrl', n.id); process.exit(1); }
+  if (typeof n.summary !== 'string' || n.summary.length > 1000) { console.error('bad existing summary', n.id); process.exit(1); }
+  if (!['official','leak','rumor'].includes(n.type)) { console.error('bad existing type', n.id); process.exit(1); }
+  if (typeof n.reliability !== 'string' || n.reliability.length > 20) { console.error('bad existing reliability', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, redirect: 'error', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

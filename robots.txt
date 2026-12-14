@@ -12,6 +12,8 @@ Disallow: /apex/*?q=*
 Disallow: /apex/*?r=*
 Disallow: /apex/*?d=*
 Disallow: /apex/*?utm_*
+Disallow: /apex/*?fbclid=*
+Disallow: /apex/*?gclid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
