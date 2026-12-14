@@ -92,14 +92,16 @@ Disallow: /apex/*?ranEAID=*
 Disallow: /apex/*?ranSiteID=*
 Disallow: /apex/*?click_id=*
 Disallow: /apex/*?aff_click_id=*
-Disallow: /apex/*?trk=*
-Disallow: /apex/*?sc_campaign=*
-Disallow: /apex/*?sc_channel=*
-Disallow: /apex/*?ncid=*
-Disallow: /apex/*?soc_src=*
-Disallow: /apex/*?soc_trk=*
-Disallow: /apex/*?cmpid=*
-Disallow: /apex/*?mbid=*
+Disallow: /apex/*?fb_action_types=*
+Disallow: /apex/*?fb_action_ids=*
+Disallow: /apex/*?fb_ref=*
+Disallow: /apex/*?fb_source=*
+Disallow: /apex/*?action_object_map=*
+Disallow: /apex/*?action_type_map=*
+Disallow: /apex/*?action_ref_map=*
+Disallow: /apex/*?_openstat=*
+Disallow: /apex/*?openstat=*
+Disallow: /apex/*?gs_l=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

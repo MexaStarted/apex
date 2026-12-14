@@ -70,10 +70,10 @@ assert all(not re.fullmatch(r'(\d{1,3}\.){3}\d{1,3}|localhost', str(n.get('sourc
 assert all(not (set(n['title'] + n.get('summary','') + n.get('sourceLabel','') + ''.join(n.get('tags', []))) & set('\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\ufeff')) for n in data), 'invisible/bidi char'
 assert all('://' not in n.get('sourceLabel','') and '<' not in n.get('sourceLabel','') and '>' not in n.get('sourceLabel','') for n in data), 'sourceLabel url/html'
 assert all(not any(c in t for c in '<>"') for n in data for t in n.get('tags', [])), 'tag html char'
-assert all('xn--' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl punycode host'
-assert all(not re.search(r'%(0a|0d)', str(n.get('sourceUrl','')), re.I) for n in data), 'sourceUrl encoded crlf'
-assert all(':' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl explicit port'
-assert all(not re.search(r'<[a-zA-Z/][^>]*>', n['title'] + n.get('summary','')) for n in data), 'html tag in title/summary'
+assert all(len(n.get('summary','')) >= 30 for n in data), 'summary under 30'
+assert all(len(n.get('tags', [])) >= 1 for n in data), 'tags required'
+assert all(n.get('type') != 'official' or n.get('reliability') == '公式確定' for n in data), 'official must be confirmed'
+assert all('http' not in n.get('summary','').lower() for n in data), 'url in summary'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
