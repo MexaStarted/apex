@@ -32,18 +32,19 @@ let added = 0;
 for (const it of items) {
   if (it.feedname !== 'steam_community_announcements') continue;
   if (!/^\d{1,20}$/.test(String(it.gid || ''))) continue;
-  if (!Number.isFinite(it.date) || it.date <= 0 || it.date * 1000 > Date.now() + 86400000) continue;
+  if (!Number.isFinite(it.date) || it.date < 1577836800 || it.date * 1000 > Date.now() + 86400000) continue;
+  if (typeof it.title !== 'string' || it.title.length > 500) continue;
   if (!KEEP.test(it.title) || SKIP.test(it.title)) continue;
   const id = 'steam-' + it.gid;
   const url = 'https://store.steampowered.com/news/app/1172470/view/' + it.gid;
   if (seen.has(id) || seen.has(url)) continue;
   const date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date(it.date*1000));
-  let summary = clean(typeof it.contents === 'string' ? it.contents : '');
+  let summary = clean(typeof it.contents === 'string' ? it.contents.slice(0, 20000) : '');
   if (summary.length > 220) summary = summary.slice(0, 217) + '…';
   if (!summary) summary = '公式アナウンスが公開されました。詳細は出典先をご確認ください。';
   existing.push({
     id, date, type: 'official', reliability: '公式確定',
-    title: (String(it.title || '').replace(/^Apex Legends[:™\s]*/i, '').trim() || String(it.title || '')).slice(0, 200),
+    title: clean(String(it.title || '').replace(/^Apex Legends[:™\s]*/i, '')).slice(0, 200),
     summary: '【公式発表】' + summary,
     sourceUrl: url, tags: ['公式', 'Steam']
   });
