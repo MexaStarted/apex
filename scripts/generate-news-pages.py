@@ -30,6 +30,16 @@ import datetime as _dt
 for n in data: _dt.date.fromisoformat(n['date'])
 assert len({n.get('sourceUrl') for n in data}) == len(data), 'duplicate sourceUrl'
 assert all(len(set(n.get('tags', []))) == len(n.get('tags', [])) for n in data), 'duplicate tags'
+assert isinstance(data, list) and 1 <= len(data) <= 20, 'bad news count'
+assert all(isinstance(n, dict) for n in data), 'bad news item type'
+assert len({n['title'] for n in data}) == len(data), 'duplicate title'
+assert [n['date'] for n in data] == sorted((n['date'] for n in data), reverse=True), 'not sorted desc'
+assert all(n.get('reliability') in ('公式確定','有力リーク','未確認') for n in data), 'bad reliability value'
+assert all(n.get('sourceLabel') for n in data), 'empty sourceLabel'
+assert all(0 < len(n.get('summary','')) for n in data), 'empty summary'
+assert all(len(n.get('tags', [])) <= 10 for n in data), 'too many tags'
+assert all(not any(ord(c) < 32 for c in n['title']) for n in data), 'control char in title'
+assert all(re.fullmatch(r'steam-\d+', n['id']) for n in data if n['id'].startswith('steam-')), 'bad steam id'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))

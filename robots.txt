@@ -14,6 +14,14 @@ Disallow: /apex/*?d=*
 Disallow: /apex/*?utm_*
 Disallow: /apex/*?fbclid=*
 Disallow: /apex/*?gclid=*
+Disallow: /apex/*?gbraid=*
+Disallow: /apex/*?wbraid=*
+Disallow: /apex/*?msclkid=*
+Disallow: /apex/*?yclid=*
+Disallow: /apex/*?twclid=*
+Disallow: /apex/*?igshid=*
+Disallow: /apex/*?mc_cid=*
+Disallow: /apex/*?mc_eid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

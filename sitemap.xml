@@ -12,42 +12,49 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>プレデターボーダー｜APEX激やばツール</image:title><image:caption>プレデターボーダー — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=srv</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>サーバー状態｜APEX激やばツール</image:title><image:caption>サーバー状態 — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=map</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>マップローテーション｜APEX激やばツール</image:title><image:caption>マップローテーション — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=find</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>ランク確認・戦績検索｜APEX激やばツール</image:title><image:caption>ランク確認・戦績検索 — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=diag</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>Apex診断186種｜APEX激やばツール</image:title><image:caption>Apex診断186種 — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=gear</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>ギア・感度ツール｜APEX激やばツール</image:title><image:caption>ギア・感度ツール — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=shop</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>ショップ｜APEX激やばツール</image:title><image:caption>ショップ — APEX激やばツール</image:caption></image:image>
   </url>
   
   <url>
@@ -55,18 +62,21 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>募集｜APEX激やばツール</image:title><image:caption>募集 — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=update</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>アプデ＆リーク速報｜APEX激やばツール</image:title><image:caption>アプデ＆リーク速報 — APEX激やばツール</image:caption></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=links</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc><image:title>リンク集｜APEX激やばツール</image:title><image:caption>リンク集 — APEX激やばツール</image:caption></image:image>
   </url>
   <url><loc>https://mexastarted.github.io/apex/?d=sh</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://mexastarted.github.io/apex/?d=ts</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
