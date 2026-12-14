@@ -132,6 +132,14 @@ assert all('--' not in n['id'] and n['id'][-1:].isalnum() for n in data), 'id do
 assert all(len(n.get('tags',[])) == len(set(n.get('tags',[]))) for n in data), 'duplicate tags v71g'
 assert all('  ' not in n['title'] and '  ' not in n.get('summary','') for n in data), 'double space v71g'
 assert all(len(n.get('sourceLabel','')) >= 2 for n in data), 'sourceLabel too short v71g'
+assert all(len(n.get('tags',[])) >= 2 for n in data), 'tags under 2 v72'
+assert all(len(n['title']) <= 80 for n in data), 'title over 80 v72'
+assert all(len(n.get('summary','')) <= 400 for n in data), 'summary over 400 v72'
+assert all(len(n.get('sourceLabel','')) <= 40 for n in data), 'sourceLabel over 40 v72'
+assert all('-' in n['id'] for n in data), 'id without hyphen v72'
+assert all('%' not in str(n.get('sourceUrl','')) for n in data), 'sourceUrl percent v72'
+assert all(n.get('type') != 'official' or n.get('reliability') == '公式確定' for n in data), 'official must be confirmed v72'
+assert all(n['date'] >= '2025-01-01' for n in data), 'date before 2025 v72'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

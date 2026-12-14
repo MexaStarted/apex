@@ -21,12 +21,12 @@
 <meta name="dcterms.created" content="2025-09-01">
 <meta name="dcterms.issued" content="2025-09-01">
 <meta name="dcterms.audience" content="Apex Legendsプレイヤー">
-<meta name="dcterms.spatial" content="Japan"><meta name="dcterms.modified" content="2026-12-14">
+<meta name="dcterms.spatial" content="Japan"><meta name="dcterms.modified" content="2026-12-14"><meta name="dcterms.dateAccepted" content="2026-12-14"><meta name="dcterms.dateCopyrighted" content="2026-12-14"><meta name="dcterms.dateSubmitted" content="2026-12-14">
 <meta name="theme-color" content="#06070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
 <meta name="msapplication-TileColor" content="#06070d">
 <meta name="msapplication-config" content="none"><meta name="msapplication-TileImage" content="https://mexastarted.github.io/apex/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="激やばツール"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="canonical" href="https://mexastarted.github.io/apex/">
+<link rel="canonical" href="https://mexastarted.github.io/apex/"><meta property="al:web:url" content="https://mexastarted.github.io/apex/"><meta property="al:web:should_fallback" content="true">
 <link rel="me" href="https://x.com/omosirosaito120">
 <link rel="alternate" hreflang="ja" href="https://mexastarted.github.io/apex/">
 <link rel="alternate" hreflang="en" href="https://mexastarted.github.io/apex/?lang=en">
@@ -48,7 +48,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:see_also" content="https://mexastarted.github.io/apex/news/">
-<meta property="og:updated_time" content="2026-12-15T02:46:00+09:00">
+<meta property="og:updated_time" content="2026-12-15T03:46:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:domain" content="mexastarted.github.io">
 <meta name="twitter:site" content="@omosirosaito120">
@@ -4190,6 +4190,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+   {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第42弾）',x:'全ページへ日付系メタ（受理日・著作権日・提出日）とApp Links（正規URL・フォールバック）を補完し、SNS・アプリ内ブラウザからの遷移先を正規URLへ固定しました。速報記事の構造化データへスキーマ版・閲覧条件、フィードへ受理日・提出日とチャンネルの対象地域・関連・出典を補完。AppsFlyer計測パラメータ付き重複URLのクロール除外とキャッシュ非保存、速報生成・自動更新スクリプトのタグ数下限・項目長上限・公式と信頼度の対応等の検証強化も実施しています。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第41弾）',x:'表示領域の高さのClient Hintを全ページで無効化しました。速報記事の構造化データへクレジット表記・構造化データ公開日・アーカイブ先、フィードへ説明・要旨・年齢区分とチャンネルのアイコン等を補完。Yandex・Bing・Adjust等の計測パラメータ付き重複URLのクロール除外とキャッシュ非保存、速報生成・自動更新スクリプトの出典ラベル形式・ダウンロード拡張子拒否等の検証強化も実施しています。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第40弾）',x:'使っていない端末内音声認識・認識モデル導入・マルチモーダル入力を全ページで無効化しました。各ページへ公開範囲と準拠仕様のメタ情報、速報記事の構造化データへ対象地域・対象期間・形式、フィードへ貢献者と来歴を補完。Matomo・Meta広告等の計測パラメータ付き重複URLのクロール除外、メール・広告計測パラメータ付きURLのキャッシュ非保存、速報生成・自動更新スクリプトのタグ重複等の検証強化も実施しています。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第39弾）',x:'使っていないWeb NFC・キーボードロック・コントラスト設定の開示を全ページで無効化しました。各ページへ媒体形式と対象期間のメタ情報、速報記事の構造化データへ制作主体と出典組織、フィードへクレジットと代替タイトルを補完。旧Google Analytics等の計測パラメータ付き重複URLのクロール除外、SNS・広告クリックID付きURLのキャッシュ非保存、速報生成・自動更新スクリプトの予約ドメイン等の検証強化も実施しています。新機能の追加はありません。'},
@@ -13179,22 +13180,6 @@ try{
 /* ===== アプデ＆リーク速報 2026-12-12（データはNEWS_DATAを差し替えれば更新可能） ===== */
 var NEWS_NEXT={label:'Season 31 Split 2 開始予定',at:'2026-12-16T03:00:00+09:00',note:'予定・リーク情報に基づく（未公式・変更の可能性あり）'};
 var NEWS_DATA=[
- {
-  "id": "official-20261214",
-  "date": "2026-12-14",
-  "type": "official",
-  "reliability": "公式確定",
-  "title": "Nemesis・C.A.R.弱体化の理由を公式が説明（12/14）",
-  "summary": "Respawnが12/14に、NemesisとC.A.R.の弱体化理由を公式に説明しました。変更前は両武器の組み合わせが全プレイヤーの約14%に使われており、特定2武器への依存が武器バランス上不健全だったため緊急調整したとのことです。変更後は両武器への依存が下がり、他武器の使用が増えたとしています。今後は変更時にこうした背景もあわせて伝える方針です。",
-  "sourceUrl": "https://store.steampowered.com/news/app/1172470/view/737064457493022634",
-  "tags": [
-   "公式",
-   "Nemesis",
-   "CAR SMG",
-   "バランス調整"
-  ],
-  "sourceLabel": "Steam公式ニュースで見る"
- },
  {
   "id": "leak-s31-split2-start",
   "date": "2026-12-12",

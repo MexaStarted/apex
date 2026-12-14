@@ -122,7 +122,15 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.tags.some(t => String(t).length < 2)) { console.error('existing tag under 2 v71', n.id); process.exit(1); }
   if (String(n.title || '').length < 10) { console.error('existing title under 10 v71', n.id); process.exit(1); }
   if (String(n.summary || '').length < 50) { console.error('existing summary under 50 v71', n.id); process.exit(1); }
-  if (String(n.id || '').length < 10) { console.error('existing id under 10 v71', n.id); process.exit(1); } }
+  if (String(n.id || '').length < 10) { console.error('existing id under 10 v71', n.id); process.exit(1); }
+  if (!Array.isArray(n.tags) || n.tags.length < 2) { console.error('existing tags under 2 v72', n.id); process.exit(1); }
+  if (String(n.title || '').length > 80) { console.error('existing title over 80 v72', n.id); process.exit(1); }
+  if (String(n.summary || '').length > 400) { console.error('existing summary over 400 v72', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '').length > 40) { console.error('existing sourceLabel over 40 v72', n.id); process.exit(1); }
+  if (!String(n.id || '').includes('-')) { console.error('existing id without hyphen v72', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').includes('%')) { console.error('existing sourceUrl percent v72', n.id); process.exit(1); }
+  if (n.type === 'official' && n.reliability !== '公式確定') { console.error('existing official must be confirmed v72', n.id); process.exit(1); }
+  if (String(n.date || '') < '2025-01-01') { console.error('existing date before 2025 v72', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

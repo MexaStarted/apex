@@ -193,6 +193,16 @@ Disallow: /apex/*?appmetrica_tracking_id=*
 Disallow: /apex/*?clickid=*
 Disallow: /apex/*?subid=*
 Disallow: /apex/*?aff_sub=*
+Disallow: /apex/*?af_id=*
+Disallow: /apex/*?af_sub1=*
+Disallow: /apex/*?af_sub2=*
+Disallow: /apex/*?af_sub3=*
+Disallow: /apex/*?af_sub4=*
+Disallow: /apex/*?af_sub5=*
+Disallow: /apex/*?af_channel=*
+Disallow: /apex/*?af_c_id=*
+Disallow: /apex/*?af_adset_id=*
+Disallow: /apex/*?af_ad_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
