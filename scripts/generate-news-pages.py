@@ -56,6 +56,10 @@ assert all(n['id'] not in ('index','404','dashboard','ad-rect') for n in data), 
 assert all(len(n['title']) >= 5 for n in data), 'title too short'
 assert all(n['date'] >= '2024-01-01' for n in data), 'date too old'
 assert all(not any(t != t.strip() for t in n.get('tags', [])) for n in data), 'tag whitespace'
+assert all(n.get('sourceUrl','').count('://') == 1 for n in data), 'sourceUrl scheme'
+assert all(not n.get('sourceUrl','').endswith('/') or len(n['sourceUrl']) > 20 for n in data), 'sourceUrl root only'
+assert all(len(n.get('summary','')) >= 10 for n in data), 'summary too short'
+assert all(n['title'] == n['title'].strip() for n in data), 'title whitespace'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

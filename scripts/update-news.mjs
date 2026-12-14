@@ -37,6 +37,10 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.date < '2024-01-01') { console.error('existing date too old', n.id); process.exit(1); }
   if (['index','404','dashboard','ad-rect'].includes(n.id)) { console.error('reserved existing id', n.id); process.exit(1); }
   if (n.tags.some(t => t !== t.trim())) { console.error('tag whitespace', n.id); process.exit(1); }
+  if ((String(n.sourceUrl || '').match(/:\/\//g) || []).length > 1) { console.error('sourceUrl scheme dup', n.id); process.exit(1); }
+  if (n.summary.trim().length < 10) { console.error('summary too short', n.id); process.exit(1); }
+  if (n.title !== n.title.trim()) { console.error('title whitespace', n.id); process.exit(1); }
+  if (n.sourceLabel !== n.sourceLabel.trim()) { console.error('sourceLabel whitespace', n.id); process.exit(1); }
   if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); }
   if (n.date < '2020-01-01') { console.error('existing date too old', n.id); process.exit(1); }
   if (n.tags.some(t => !t || t.trim() !== t)) { console.error('blank existing tag', n.id); process.exit(1); }
