@@ -24,6 +24,8 @@ for n in data:
     assert isinstance(n.get('reliability',''), str) and len(n.get('reliability','')) <= 20, 'bad reliability'
     assert isinstance(n.get('tags', []), list) and all(isinstance(t, str) and len(t) <= 30 for t in n.get('tags', [])), 'bad tags'
     assert str(n.get('sourceUrl','')).startswith('https://'), 'bad sourceUrl'
+    assert len(str(n.get('summary', ''))) <= 1000, 'summary too long'
+    assert isinstance(n.get('sourceLabel',''), str) and len(n.get('sourceLabel','')) <= 60, 'bad sourceLabel'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
