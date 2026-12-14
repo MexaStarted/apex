@@ -165,6 +165,15 @@ Disallow: /apex/*?creative=*
 Disallow: /apex/*?keyword=*
 Disallow: /apex/*?placement=*
 Disallow: /apex/*?targetid=*
+Disallow: /apex/*?ga_source=*
+Disallow: /apex/*?ga_medium=*
+Disallow: /apex/*?ga_campaign=*
+Disallow: /apex/*?ga_content=*
+Disallow: /apex/*?ga_term=*
+Disallow: /apex/*?utm_id=*
+Disallow: /apex/*?utm_source_platform=*
+Disallow: /apex/*?utm_creative_format=*
+Disallow: /apex/*?utm_marketing_tactic=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

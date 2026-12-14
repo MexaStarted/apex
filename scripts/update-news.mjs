@@ -106,7 +106,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.type === 'rumor' && n.reliability !== '未確認') { console.error('existing rumor must be unconfirmed v70', n.id); process.exit(1); }
   if (n.type === 'leak' && !['有力リーク','未確認'].includes(n.reliability)) { console.error('existing leak reliability v70', n.id); process.exit(1); }
   if (/^[【「 ]/.test(String(n.title || ''))) { console.error('existing title leading bracket v70', n.id); process.exit(1); }
-  if ((String(n.sourceUrl || '').match(/\?/g) || []).length > 1) { console.error('existing sourceUrl multiple query v70', n.id); process.exit(1); } }
+  if ((String(n.sourceUrl || '').match(/\?/g) || []).length > 1) { console.error('existing sourceUrl multiple query v70', n.id); process.exit(1); }
+  if (!/^[a-z]/i.test(String(n.id || ''))) { console.error('existing id must start with letter v70g', n.id); process.exit(1); }
+  if (/\.(local|invalid|test|example)$/i.test(String(n.sourceUrl || '').split('/')[2] || '')) { console.error('existing sourceUrl reserved tld v70g', n.id); process.exit(1); }
+  if (n.tags.some(t => /[\u3000\t]/.test(String(t)))) { console.error('existing tag fullwidth space or tab v70g', n.id); process.exit(1); }
+  if (/[\t\u3000]/.test(String(n.summary || ''))) { console.error('existing summary tab or fullwidth space v70g', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

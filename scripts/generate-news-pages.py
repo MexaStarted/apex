@@ -116,6 +116,10 @@ assert all(n.get('type') != 'rumor' or n.get('reliability') == '未確認' for n
 assert all(n.get('type') != 'leak' or n.get('reliability') in ('有力リーク','未確認') for n in data), 'leak reliability v70'
 assert all(not n['title'].startswith(('【','「',' ')) for n in data), 'title leading bracket v70'
 assert all(str(n.get('sourceUrl','')).count('?') <= 1 for n in data), 'sourceUrl multiple query v70'
+assert all(n['id'][:1].isalpha() for n in data), 'id must start with letter v70g'
+assert all(not str(n.get('sourceUrl','')).split('/')[2].endswith(('.local','.invalid','.test','.example')) for n in data), 'sourceUrl reserved tld v70g'
+assert all(all('\u3000' not in t and '\t' not in t for t in n.get('tags',[])) for n in data), 'tag fullwidth space or tab v70g'
+assert all('\t' not in n.get('summary','') and '\u3000' not in n.get('summary','') for n in data), 'summary tab or fullwidth space v70g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
