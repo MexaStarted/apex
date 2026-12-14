@@ -65,7 +65,15 @@
       "name": "解析ダッシュボード",
       "short_name": "解析",
       "url": "./dashboard.html",
-      "description": "訪問・クリック等の集計"
+      "description": "訪問・クリック等の集計",
+      "icons": [
+        {
+          "src": "/apex/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   ],
   "launch_handler": {

@@ -8,3 +8,5 @@ Last update: 2026-12-14
 Technology: GitHub Pages, Service Worker
 Standards: HTML5, CSS3, JavaScript
 Thanks: Apex Legends community
+Doctype: HTML5
+Components: Service Worker, PWA manifest, RSS feed

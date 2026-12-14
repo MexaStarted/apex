@@ -22,6 +22,7 @@ Disallow: /apex/*?twclid=*
 Disallow: /apex/*?igshid=*
 Disallow: /apex/*?mc_cid=*
 Disallow: /apex/*?mc_eid=*
+Disallow: /apex/*?srsltid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

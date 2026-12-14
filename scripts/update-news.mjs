@@ -18,6 +18,8 @@ if (!Array.isArray(existing) || existing.length > 20) { console.error('NEWS_DATA
 if (new Set(existing.map(n => n && n.title)).size !== existing.length) { console.error('duplicate existing title'); process.exit(1); }
 if (new Set(existing.map(n => n && n.sourceUrl)).size !== existing.length) { console.error('duplicate existing sourceUrl'); process.exit(1); }
 const seen = new Set(existing.flatMap(n => [n.id, n.sourceUrl]));
+if (new Set(existing.map(n => n.id)).size !== existing.length) { console.error('duplicate existing id'); process.exit(1); }
+if (new Set(existing.map(n => n.sourceUrl)).size !== existing.length) { console.error('duplicate existing sourceUrl'); process.exit(1); }
 for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id || ''))) { console.error('bad existing id', n.id); process.exit(1); }
   if (typeof n.title !== 'string' || !n.title || n.title.length > 300) { console.error('bad existing title', n.id); process.exit(1); }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(n.date || ''))) { console.error('bad existing date', n.id); process.exit(1); }
@@ -28,10 +30,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (!Array.isArray(n.tags) || n.tags.length > 10 || n.tags.some(t => typeof t !== 'string' || t.length > 30)) { console.error('bad existing tags', n.id); process.exit(1); }
   if (typeof n.sourceLabel !== 'string' || !n.sourceLabel || n.sourceLabel.length > 60) { console.error('bad existing sourceLabel', n.id); process.exit(1); } }
 
-const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, redirect: 'error', signal: AbortSignal.timeout(15000) });
+const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
 const clen = Number(res.headers.get('content-length') || 0);
 if (clen > 2000000) { console.error('Steam API response too large', clen); process.exit(1); }
+if (!String(res.headers.get('content-type') || '').includes('json')) { console.error('bad content-type'); process.exit(1); }
 const payload = await res.json().catch(() => null);
 if (payload?.appnews?.appid && payload.appnews.appid !== 1172470) { console.error('unexpected appid'); process.exit(1); }
 const items = Array.isArray(payload?.appnews?.newsitems) ? payload.appnews.newsitems.slice(0, 20) : [];
@@ -64,7 +67,7 @@ for (const it of items) {
     id, date, type: 'official', reliability: '公式確定',
     title: (clean(it.title).replace(/^Apex Legends[:™\s]*/i, '').trim() || clean(it.title)).slice(0, 200),
     summary: '【公式発表】' + summary,
-    sourceUrl: url, tags: ['公式', 'Steam']
+    sourceUrl: url, sourceLabel: 'Steam公式ニュース', tags: ['公式', 'Steam']
   });
   seen.add(id); added++;
   console.log('ADD', date, it.title);
