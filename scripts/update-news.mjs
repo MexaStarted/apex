@@ -78,6 +78,12 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (Array.isArray(n.tags) && n.tags.length > 10) { console.error('existing tags over 10', n.id); process.exit(1); }
   if (String(n.sourceLabel || '').length > 60) { console.error('existing sourceLabel over 60', n.id); process.exit(1); }
   if (existing.filter(x => x.summary === n.summary).length > 1) { console.error('existing duplicate summary', n.id); process.exit(1); }
+  if (/https?:\/\//i.test(n.title)) { console.error('existing url in title v69', n.id); process.exit(1); }
+  if (String(n.summary || '').length < 10) { console.error('existing summary too short v69', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '').includes('://')) { console.error('existing url in sourceLabel v69', n.id); process.exit(1); }
+  if (n.tags.some(t => t.includes('://'))) { console.error('existing url in tag v69', n.id); process.exit(1); }
+  if (n.summary === n.title) { console.error('existing summary equals title v69', n.id); process.exit(1); }
+  if (!/\.[a-z]{2,}$/i.test(String(n.sourceUrl || '').split('/')[2] || '')) { console.error('existing sourceUrl bad tld v69', n.id); process.exit(1); }
   if (String(n.id || '').length > 60) { console.error('existing id over 60', n.id); process.exit(1); }
   if (Array.isArray(n.tags) && n.tags.reduce((a, t) => a + String(t).length, 0) > 120) { console.error('existing tags total over 120', n.id); process.exit(1); }
   if (!/^(出典：|Steam公式|EA公式)/.test(String(n.sourceLabel || ''))) { console.error('existing sourceLabel prefix', n.id); process.exit(1); }

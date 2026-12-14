@@ -149,6 +149,12 @@ Disallow: /apex/*?gad_term=*
 Disallow: /apex/*?mibextid=*
 Disallow: /apex/*?wt_mc=*
 Disallow: /apex/*?et_cid=*
+Disallow: /apex/*?_kx=*
+Disallow: /apex/*?dm_i=*
+Disallow: /apex/*?clickref=*
+Disallow: /apex/*?zanpid=*
+Disallow: /apex/*?tduid=*
+Disallow: /apex/*?_branch_match_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
