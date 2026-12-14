@@ -155,6 +155,16 @@ Disallow: /apex/*?clickref=*
 Disallow: /apex/*?zanpid=*
 Disallow: /apex/*?tduid=*
 Disallow: /apex/*?_branch_match_id=*
+Disallow: /apex/*?campaignid=*
+Disallow: /apex/*?adgroupid=*
+Disallow: /apex/*?matchtype=*
+Disallow: /apex/*?network=*
+Disallow: /apex/*?device=*
+Disallow: /apex/*?devicemodel=*
+Disallow: /apex/*?creative=*
+Disallow: /apex/*?keyword=*
+Disallow: /apex/*?placement=*
+Disallow: /apex/*?targetid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

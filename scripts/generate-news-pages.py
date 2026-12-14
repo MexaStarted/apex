@@ -108,6 +108,14 @@ assert all(all(t and t == t.strip() for t in n.get('tags',[])) for n in data), '
 assert all(not n['id'].endswith('-') and '--' not in n['id'] for n in data), 'bad id hyphen'
 assert all('  ' not in n['title'] and '  ' not in n.get('sourceLabel','') for n in data), 'double space in title/sourceLabel'
 assert all(_dt.date.fromisoformat(n['date']) <= _dt.date.today() + _dt.timedelta(days=60) for n in data), 'date too far in future'
+assert all(all(len(t) <= 20 for t in n.get('tags',[])) for n in data), 'tag over 20 v70'
+assert all(not n.get('summary','').endswith(('、',',')) for n in data), 'summary trailing comma v70'
+assert all(len(str(n.get('sourceUrl','')).split('/',3)[3]) <= 200 for n in data), 'sourceUrl path over 200 v70'
+assert all(_dt.date.fromisoformat(n['date']) >= _dt.date(2020,1,1) for n in data), 'date before 2020 v70'
+assert all(n.get('type') != 'rumor' or n.get('reliability') == '未確認' for n in data), 'rumor must be unconfirmed v70'
+assert all(n.get('type') != 'leak' or n.get('reliability') in ('有力リーク','未確認') for n in data), 'leak reliability v70'
+assert all(not n['title'].startswith(('【','「',' ')) for n in data), 'title leading bracket v70'
+assert all(str(n.get('sourceUrl','')).count('?') <= 1 for n in data), 'sourceUrl multiple query v70'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
