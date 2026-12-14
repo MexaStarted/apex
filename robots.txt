@@ -71,14 +71,14 @@ Disallow: /apex/*?feature=*
 Disallow: /apex/*?campaign=*
 Disallow: /apex/*?_bta_tid=*
 Disallow: /apex/*?_bta_c=*
-Disallow: /apex/*?ck_subscriber_id=*
+Disallow: /apex/*?hsCtaTracking=*
 Disallow: /apex/*?ml_subscriber=*
 Disallow: /apex/*?ml_subscriber_hash=*
-Disallow: /apex/*?sscid=*
-Disallow: /apex/*?icid=*
-Disallow: /apex/*?__hssc=*
-Disallow: /apex/*?__hstc=*
-Disallow: /apex/*?__hsfp=*
+Disallow: /apex/*?ck_subscriber_id=*
+Disallow: /apex/*?s_cid2=*
+Disallow: /apex/*?xtor=*
+Disallow: /apex/*?at_custom1=*
+Disallow: /apex/*?at_custom2=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

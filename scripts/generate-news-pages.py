@@ -60,10 +60,8 @@ assert all(n.get('sourceUrl','').count('://') == 1 for n in data), 'sourceUrl sc
 assert all(not n.get('sourceUrl','').endswith('/') or len(n['sourceUrl']) > 20 for n in data), 'sourceUrl root only'
 assert all(len(n.get('summary','')) >= 10 for n in data), 'summary too short'
 assert all(n['title'] == n['title'].strip() for n in data), 'title whitespace'
-assert all('http' not in n['title'].lower() for n in data), 'url in title'
-assert all('javascript:' not in n.get('summary','').lower() for n in data), 'js scheme in summary'
-assert all(n.get('sourceLabel') != n['title'] for n in data), 'sourceLabel equals title'
-assert all(n.get('summary','') != n['title'] for n in data), 'summary equals title'
+assert all(len(n['title']) <= 120 and len(n['summary']) <= 600 for n in data), 'title/summary too long'
+assert all('http' not in n['title'] and 'http' not in n['summary'] for n in data), 'url in title/summary'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

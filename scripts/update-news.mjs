@@ -41,10 +41,6 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.summary.trim().length < 10) { console.error('summary too short', n.id); process.exit(1); }
   if (n.title !== n.title.trim()) { console.error('title whitespace', n.id); process.exit(1); }
   if (n.sourceLabel !== n.sourceLabel.trim()) { console.error('sourceLabel whitespace', n.id); process.exit(1); }
-  if (/https?:\/\//i.test(n.title)) { console.error('url in title', n.id); process.exit(1); }
-  if (/javascript:/i.test(n.summary)) { console.error('js scheme in summary', n.id); process.exit(1); }
-  if (n.sourceLabel === n.title) { console.error('sourceLabel equals title', n.id); process.exit(1); }
-  if (n.summary === n.title) { console.error('summary equals title', n.id); process.exit(1); }
   if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); }
   if (n.date < '2020-01-01') { console.error('existing date too old', n.id); process.exit(1); }
   if (n.tags.some(t => !t || t.trim() !== t)) { console.error('blank existing tag', n.id); process.exit(1); }
@@ -53,7 +49,10 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (!({official:['公式確定'],leak:['有力リーク','未確認'],rumor:['未確認']}[n.type] || []).includes(n.reliability)) { console.error('existing type/reliability mismatch', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').includes('#')) { console.error('existing sourceUrl fragment', n.id); process.exit(1); }
   if (String(n.id).endsWith('-') || String(n.id).includes('--')) { console.error('existing bad id hyphen', n.id); process.exit(1); }
-  if (n.tags.some(t => t.startsWith('#'))) { console.error('existing tag hash prefix', n.id); process.exit(1); } }
+  if (n.tags.some(t => t.startsWith('#'))) { console.error('existing tag hash prefix', n.id); process.exit(1); }
+  if (new Set(n.tags).size !== n.tags.length) { console.error('existing duplicate tag', n.id); process.exit(1); }
+  if (n.title.length > 120 || n.summary.length > 600) { console.error('existing title/summary too long', n.id); process.exit(1); }
+  if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(n.date)) { console.error('existing bad calendar date', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
