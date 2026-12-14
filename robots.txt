@@ -13,3 +13,4 @@ Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
 Sitemap: https://mexastarted.github.io/apex/sitemap.xml
+Sitemap: https://mexastarted.github.io/apex/news-sitemap.xml

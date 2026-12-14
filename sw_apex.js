@@ -1,7 +1,7 @@
 /* APEX激やばツール Service Worker: network-first（常に最新を優先、オフライン時のみキャッシュ） */
-var C='apex-v14';
+var C='apex-v15';
 self.addEventListener('install',function(e){self.skipWaiting();});
-self.addEventListener('message',function(e){if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',function(e){if(!e.source||e.source.url&&e.source.url.indexOf(location.origin)!==0)return;if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&(k.indexOf('apex-')===0||k.indexOf('dash2-')===0);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(function(){if(self.registration.navigationPreload)return self.registration.navigationPreload.enable();}));});
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;
@@ -10,11 +10,11 @@ self.addEventListener('fetch',function(e){
  var u;
  try{u=new URL(e.request.url);}catch(err){return;}
  if(u.origin!==location.origin)return;
- if(/\/(dashboard\.html|ad-rect\.html|feed\.xml|sitemap\.xml|robots\.txt|security\.txt|manifest(_apex)?\.json)$/.test(u.pathname))return;
+ if(/\/(dashboard\.html|ad-rect\.html|feed\.xml|sitemap\.xml|robots\.txt|security\.txt|manifest(_apex)?\.json|news-sitemap\.xml|opensearch\.xml|humans\.txt)$/.test(u.pathname))return;
  var cacheable=e.request.mode==='navigate'||/\.(?:html|css|js|png|svg|jpg|jpeg|webp|ico)$/.test(u.pathname);
  if(!cacheable)return;
  e.respondWith((e.preloadResponse?e.preloadResponse.then(function(pr){return pr||fetch(e.request);}):fetch(e.request)).then(function(r){
    if(r&&r.ok&&r.type==='basic'&&r.status===200){var cl=r.clone();e.waitUntil(caches.open(C).then(function(c){return c.put(e.request,cl);}).catch(function(){}));}
    return r;
- }).catch(function(){return caches.match(e.request).then(function(m){return m||(e.request.mode==='navigate'?caches.match(e.request,{ignoreSearch:true}).then(function(m2){return m2||caches.match('./');}):Response.error());});}));
+ }).catch(function(){return caches.match(e.request,{ignoreVary:true}).then(function(m){return m||(e.request.mode==='navigate'?caches.match(e.request,{ignoreSearch:true}).then(function(m2){return m2||caches.match('./');}):Response.error());});}));
 });

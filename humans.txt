@@ -1,0 +1,8 @@
+/* TEAM */
+Site: APEX激やばツール
+Contact: https://mexastarted.github.io/links/
+Language: Japanese
+
+/* SITE */
+Last update: 2026-12-14
+Standards: HTML5, CSS3, JavaScript
