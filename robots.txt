@@ -9,6 +9,9 @@ Disallow: /apex/*?v=daiko*
 Disallow: /apex/*?v=job*
 Disallow: /apex/*?v=mons*
 Disallow: /apex/*?q=*
+Disallow: /apex/*?r=*
+Disallow: /apex/*?d=*
+Disallow: /apex/*?utm_*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

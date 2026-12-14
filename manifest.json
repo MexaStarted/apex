@@ -67,5 +67,10 @@
       "url": "./dashboard.html",
       "description": "訪問・クリック等の集計"
     }
-  ]
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "related_applications": [],
+  "handle_links": "preferred"
 }

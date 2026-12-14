@@ -11,7 +11,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="沼サイト製作所">
 <meta name="application-name" content="APEX激やばツール">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=()">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), interest-cohort=(), browsing-topics=(), attribution-reporting=(), xr-spatial-tracking=(), screen-wake-lock=(), idle-detection=()">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="dark light">
 <meta name="rating" content="general"><meta name="dc.title" content="APEX激やばツール"><meta name="dc.creator" content="沼サイト製作所"><meta name="dc.language" content="ja"><meta name="dcterms.language" content="ja"><meta name="dcterms.date" content="2025-09-01"><meta name="dcterms.modified" content="2026-12-14">
@@ -39,7 +39,7 @@
 <meta property="og:site_name" content="APEX激やばツール">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:updated_time" content="2026-12-14T11:46:00+09:00">
+<meta property="og:updated_time" content="2026-12-14T12:46:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:domain" content="mexastarted.github.io">
 <meta name="twitter:site" content="@omosirosaito120">
@@ -2715,7 +2715,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
 .news-note{font-size:10.5px;color:#8b94ad;line-height:1.6;margin-top:4px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}html{scrollbar-gutter:stable}::selection{background:#19e3ff;color:#06070d}@media (forced-colors:active){a,button{forced-color-adjust:auto}:focus-visible{outline:2px solid Highlight}}@media (prefers-contrast:more){:focus-visible{outline-width:3px}}@media print{a[href^="https://"]::after{content:" (" attr(href) ")";font-size:10px;word-break:break-all}}h2[id],h3[id],h4[id]{scroll-margin-top:76px}h1,h2,h3,h4{text-wrap:balance}input,textarea{caret-color:var(--cy)}html{overscroll-behavior-x:none}img{max-width:100%}@media print{a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;word-break:break-all}}
 button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}body{-webkit-tap-highlight-color:transparent}a{overflow-wrap:anywhere}</style>
-<link rel="preconnect" href="https://thumbnail.image.rakuten.co.jp" crossorigin><link rel="dns-prefetch" href="https://rpx.a8.net"><link rel="preconnect" href="https://px.a8.net"><link rel="dns-prefetch" href="https://www.youtube.com"><link rel="dns-prefetch" href="https://platform.twitter.com"><link rel="dns-prefetch" href="https://www.ea.com"><link rel="dns-prefetch" href="https://store.steampowered.com"><link rel="dns-prefetch" href="https://x.com"></head>
+<link rel="preconnect" href="https://thumbnail.image.rakuten.co.jp" crossorigin><link rel="dns-prefetch" href="https://rpx.a8.net"><link rel="preconnect" href="https://px.a8.net"><link rel="dns-prefetch" href="https://www.youtube.com"><link rel="dns-prefetch" href="https://platform.twitter.com"><link rel="dns-prefetch" href="https://www.ea.com"><link rel="dns-prefetch" href="https://store.steampowered.com"><link rel="dns-prefetch" href="https://x.com"><meta name="dc.identifier" content="https://mexastarted.github.io/apex/"><meta name="dcterms.identifier" content="https://mexastarted.github.io/apex/"></head>
 <body>
 <!-- ★解放演出ガード：演出が出る日は、ページ表示の瞬間に全画面ブロッカーを出して
      誤タップ・画面切替を防ぐ。同時に当日のオープニング幕をスキップする。 -->
@@ -2751,7 +2751,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
 <div id="grandCurtain"><b class="t"></b><b class="d"></b><div class="gc-crest">👑</div></div>
 <div id="grandFlash"></div>
 <div class="shell">
-  <div class="hd"><h1 class="brand" onclick="home()" style="margin:0"><b>APEX</b><i>激やば</i>ツール</h1><div style="display:flex;align-items:center;gap:10px"><button type="button" class="skinbtn" id="skinBtn" onclick="switchSkin()" title="表示を切り替え">シンプル</button><button type="button" class="back" id="themeBtn" onclick="toggleTheme()" style="font-size:14px;padding:6px 10px" title="テーマ" aria-label="テーマ">🌗</button><button type="button" class="back" onclick="open_('settings')" style="font-size:14px;padding:6px 10px" title="設定" aria-label="設定">⚙️</button><button type="button" class="back" id="langBtn" onclick="toggleLang()" style="font-size:12px;padding:6px 11px">EN</button><div class="live"><span class="d"></span>LIVE</div></div></div>
+  <div class="hd"><h1 id="site-title" class="brand" onclick="home()" style="margin:0"><b>APEX</b><i>激やば</i>ツール</h1><div style="display:flex;align-items:center;gap:10px"><button type="button" class="skinbtn" id="skinBtn" onclick="switchSkin()" title="表示を切り替え">シンプル</button><button type="button" class="back" id="themeBtn" onclick="toggleTheme()" style="font-size:14px;padding:6px 10px" title="テーマ" aria-label="テーマ">🌗</button><button type="button" class="back" onclick="open_('settings')" style="font-size:14px;padding:6px 10px" title="設定" aria-label="設定">⚙️</button><button type="button" class="back" id="langBtn" onclick="toggleLang()" style="font-size:12px;padding:6px 11px">EN</button><div class="live"><span class="d"></span>LIVE</div></div></div>
 
   <!-- ===== HUB ===== -->
   <div id="home" role="main" aria-label="ホーム">
@@ -3289,7 +3289,7 @@ var A8ADS=[
 ];
 (function(){var SITE="apex",CU="https://script.google.com/macros/s/AKfycbysy658Zhkvc07oEl_mqM7T9C_RifLzxA5Nt1aVxU60gXu4TYTK3P1fuxtsi4AU7XHL/exec";try{fetch(CU+"?site="+encodeURIComponent(SITE),{mode:"no-cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});}catch(e){}})();
 var $=function(id){return document.getElementById(id);};
-function fetchT(u,o,ms){o=o||{};if(window.AbortController&&!o.signal){var c=new AbortController();o.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},ms||15000);}return fetch(u,o);}
+function fetchT(u,o,ms){o=o||{};if(!o.credentials)o.credentials='omit';if(!o.referrerPolicy)o.referrerPolicy='no-referrer';var tm=null;if(window.AbortController&&!o.signal){var c=new AbortController();o.signal=c.signal;tm=setTimeout(function(){try{c.abort();}catch(e){}},ms||15000);}var pr=fetch(u,o);if(tm)pr.then(function(){clearTimeout(tm);},function(){clearTimeout(tm);});return pr;}
 function gas(type,extra){return fetchT(APEX_GAS_URL+"?type="+type+(extra||""),{credentials:'omit',referrerPolicy:'no-referrer',cache:"no-store"},20000).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
 var GAS_CACHE={};
 function gasCached(type,ttlMs){ttlMs=ttlMs||120000;var c=GAS_CACHE[type],now=Date.now();if(c){if(c.data!==undefined&&(now-c.t)<ttlMs)return Promise.resolve(c.data);if(c.p&&(now-c.t)<ttlMs)return c.p;}var e={t:now,data:undefined,p:null};GAS_CACHE[type]=e;e.p=gas(type).then(function(d){if(d&&!d.error){e.data=d;e.t=Date.now();}else{if(GAS_CACHE[type]===e)delete GAS_CACHE[type];}return d;},function(err){if(GAS_CACHE[type]===e)delete GAS_CACHE[type];throw err;});return e.p;}
@@ -4009,7 +4009,7 @@ function dxRender(){
 function dxFile(canvas){var durl=canvas.toDataURL('image/png');var arr=durl.split(',');var bstr=atob(arr[1]);var n=bstr.length;var u8=new Uint8Array(n);while(n--)u8[n]=bstr.charCodeAt(n);return {file:new File([u8],'apex-result.png',{type:'image/png'}),durl:durl};}
 function dxShow(durl){
  var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(2,5,10,.93);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px';
- var im=document.createElement('img');im.src=durl;im.style.cssText='max-width:100%;max-height:68vh;border-radius:14px;box-shadow:0 0 44px rgba(25,227,255,.32)';
+ var im=document.createElement('img');im.alt='診断結果カード画像';im.decoding='async';im.referrerPolicy='no-referrer';im.draggable=false;im.src=durl;im.style.cssText='max-width:100%;max-height:68vh;border-radius:14px;box-shadow:0 0 44px rgba(25,227,255,.32)';
  var cap=document.createElement('div');cap.textContent='👆 画像を長押しして保存 → Xに添付して投稿！';cap.style.cssText='color:#eaf2ff;font-size:14px;text-align:center;line-height:1.6';
  var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';
  var dlb=document.createElement('a');dlb.href=durl;dlb.download='apex-result.png';dlb.textContent='⬇ 保存';dlb.style.cssText='color:#19e3ff;font-weight:700;text-decoration:none;border:1px solid #1d2740;border-radius:10px;padding:10px 18px';
@@ -4312,6 +4312,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+   {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第16弾）',x:'未使用デバイス機能・追跡系の無効化（Permissions-Policy拡張）、速報記事の出典明示（構造化データcitation・フィードsource・ニュースサイトマップ画像）、正規URLの識別子明示、紹介パラメータ付き重複URLのクロール除外、通信タイムアウト処理と静的ファイルキャッシュの改善、生成スクリプトの入力検証強化を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第15弾）',x:'同時刻の更新で消えていた入力欄ツールチップとCSP整理を復元し、未使用デバイス機能の無効化（Permissions-Policy）、保存データ読み書きの例外耐性、テーマ値検証、速報の構造化データ・フィード・ニュースサイトマップ補完、検索欄の入力補助を実施しました。新機能の追加はありません。'},
 {d:'2026-12-14',t:'セキュリティ・SEO改善（第14弾）',x:'共有リンクを開く際のタブ乗っ取り対策、メディア読み込み先の限定、外部データ取得時のURL検証、広告・外部リンクの読み上げ名、速報の構造化データとフィード・サイトマップ情報の補完を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第13弾）',x:'選択肢の値の明示、画像ドラッグ防止、ボタンのツールチップ、コピー失敗時の処理、コンテンツセキュリティポリシーの明示、速報のニュース用サイトマップ情報とフィードのリンク補完を実施しました。新機能の追加はありません。'},
@@ -9779,7 +9780,7 @@ function mzReadyAssets(cb){
  function fonts(){try{if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){cb();}).catch(function(){cb();});return;}}catch(e){}cb();}
  if(_mzImgReady){fonts();return;}
  var keys=['emb','fr'],srcs={emb:MZ_EMB,fr:MZ_FR},n=0,done=false;
- keys.forEach(function(k){var im=new Image();im.onload=im.onerror=function(){n++;if(n>=keys.length&&!done){done=true;_mzImgReady=true;fonts();}};im.src=srcs[k];_mzImg[k]=im;});
+ keys.forEach(function(k){var im=new Image();im.decoding='async';im.referrerPolicy='no-referrer';im.onload=im.onerror=function(){n++;if(n>=keys.length&&!done){done=true;_mzImgReady=true;fonts();}};im.src=srcs[k];_mzImg[k]=im;});
 }
 function mzWrapLines(x,txt,cx,cy,maxw,lh,maxlines){var ch=(txt||'').split(''),line='',y=cy,used=0;for(var i=0;i<ch.length;i++){var t=line+ch[i];if(x.measureText(t).width>maxw&&line){x.fillText(line,cx,y);used++;if(maxlines&&used>=maxlines){return;}line=ch[i];y+=lh;}else{line=t;}}if(line)x.fillText(line,cx,y);}
 function mzFitFont(x,txt,maxw,base,weight,fam){var fs=base;while(fs>10){x.font=(weight||'800')+' '+fs+'px '+fam;if(x.measureText(txt).width<=maxw)break;fs-=2;}return fs;}
@@ -14484,7 +14485,7 @@ function renderShop35(){
  var bandCounts=BANDS.map(function(b){return S.filter(function(p){var n=price(p);return n>=b[0]&&n<b[1];}).length;});
  var maxBand=Math.max(1,Math.max.apply(null,bandCounts));
  var hist=BANDS.map(function(b,i){var h=Math.max(22,Math.round(bandCounts[i]/maxBand*84));
-  return '<button type="button" style="height:'+h+'px" class="'+(st.band===i?'on':'')+'" aria-pressed="'+(st.band===i)+'" aria-label="'+b[2]+' '+bandCounts[i]+'点" onclick="g35Set(\'band\','+(st.band===i?-1:i)+')">'+bandCounts[i]+'</button>';}).join('');
+  return '<button type="button" style="height:'+h+'px" class="'+(st.band===i?'on':'')+'" aria-pressed="'+(st.band===i)+'" aria-label="'+b[2]+' '+bandCounts[i]+'点" onclick="g35Set(\'band\','+(st.band===i?-1:i)+')" title="'+b[2]+' '+bandCounts[i]+'点">'+bandCounts[i]+'</button>';}).join('');
  var histLabels='<div class="row" style="justify-content:space-between">'+BANDS.map(function(b){return '<span class="mini" style="flex:1;text-align:center">'+b[2]+'</span>';}).join('')+'</div>';
  /* ブランド */
  var brandCounts=BRANDS.map(function(br){return [br,S.filter(function(p){return hay(p).indexOf(br.toLowerCase())>=0;}).length];})

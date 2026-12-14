@@ -20,6 +20,8 @@ for n in data:
     assert isinstance(n.get('title'), str) and 0 < len(n['title']) <= 300, 'bad title'
     assert isinstance(n.get('date'), str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', n['date']), 'bad date'
     assert all(isinstance(n.get(k, ''), str) for k in ('summary','source','url')), 'bad field type'
+    assert not n.get('sourceUrl') or str(n['sourceUrl']).startswith('https://'), 'bad sourceUrl'
+    assert len(str(n.get('summary', ''))) <= 1000, 'summary too long'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
