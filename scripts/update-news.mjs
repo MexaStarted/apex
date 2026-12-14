@@ -56,7 +56,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.tags.some(t => t.startsWith('#'))) { console.error('existing tag hash prefix', n.id); process.exit(1); }
   if (new Set(n.tags).size !== n.tags.length) { console.error('existing duplicate tag', n.id); process.exit(1); }
   if (n.title.length > 120 || n.summary.length > 600) { console.error('existing title/summary too long', n.id); process.exit(1); }
-  if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(n.date)) { console.error('existing bad calendar date', n.id); process.exit(1); } }
+  if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(n.date)) { console.error('existing bad calendar date', n.id); process.exit(1); }
+  if (/^(\d{1,3}\.){3}\d{1,3}$/.test(String(n.sourceUrl || '').split('/')[2]?.split(':')[0] || '') || String(n.sourceUrl || '').split('/')[2]?.split(':')[0] === 'localhost') { console.error('existing sourceUrl ip/localhost host', n.id); process.exit(1); }
+  if (/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(n.title + n.summary + n.sourceLabel + n.tags.join(''))) { console.error('existing invisible/bidi char', n.id); process.exit(1); }
+  if (n.sourceLabel.includes('://') || /[<>]/.test(n.sourceLabel)) { console.error('existing sourceLabel url/html', n.id); process.exit(1); }
+  if (n.tags.some(t => /[<>\"]/.test(t))) { console.error('existing tag html char', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

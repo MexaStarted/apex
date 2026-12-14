@@ -84,6 +84,14 @@ Disallow: /apex/*?s_cid2=*
 Disallow: /apex/*?xtor=*
 Disallow: /apex/*?at_custom1=*
 Disallow: /apex/*?at_custom2=*
+Disallow: /apex/*?awc=*
+Disallow: /apex/*?irclickid=*
+Disallow: /apex/*?cjevent=*
+Disallow: /apex/*?ranMID=*
+Disallow: /apex/*?ranEAID=*
+Disallow: /apex/*?ranSiteID=*
+Disallow: /apex/*?click_id=*
+Disallow: /apex/*?aff_click_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

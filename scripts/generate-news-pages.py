@@ -66,6 +66,10 @@ assert all('http' not in n['title'].lower() for n in data), 'url in title'
 assert all('javascript:' not in n.get('summary','').lower() for n in data), 'js scheme in summary'
 assert all(n.get('sourceLabel') != n['title'] for n in data), 'sourceLabel equals title'
 assert all(n.get('summary','') != n['title'] for n in data), 'summary equals title'
+assert all(not re.fullmatch(r'(\d{1,3}\.){3}\d{1,3}|localhost', str(n.get('sourceUrl','')).split('/')[2].split(':')[0]) for n in data), 'sourceUrl ip/localhost host'
+assert all(not (set(n['title'] + n.get('summary','') + n.get('sourceLabel','') + ''.join(n.get('tags', []))) & set('\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\ufeff')) for n in data), 'invisible/bidi char'
+assert all('://' not in n.get('sourceLabel','') and '<' not in n.get('sourceLabel','') and '>' not in n.get('sourceLabel','') for n in data), 'sourceLabel url/html'
+assert all(not any(c in t for c in '<>"') for n in data for t in n.get('tags', [])), 'tag html char'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
