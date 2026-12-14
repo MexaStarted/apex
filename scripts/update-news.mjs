@@ -114,7 +114,15 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (String(n.id || '').includes('--') || !/[a-z0-9]$/i.test(String(n.id || ''))) { console.error('existing id double hyphen or trailing v71g', n.id); process.exit(1); }
   if (new Set(n.tags).size !== n.tags.length) { console.error('existing duplicate tags v71g', n.id); process.exit(1); }
   if (String(n.title || '').includes('  ') || String(n.summary || '').includes('  ')) { console.error('existing double space v71g', n.id); process.exit(1); }
-  if (String(n.sourceLabel || '').length < 2) { console.error('existing sourceLabel too short v71g', n.id); process.exit(1); } }
+  if (String(n.sourceLabel || '').length < 2) { console.error('existing sourceLabel too short v71g', n.id); process.exit(1); }
+  if (/[、，,]$/.test(String(n.title || ''))) { console.error('existing title trailing comma v71', n.id); process.exit(1); }
+  if (/^[、，,]/.test(String(n.summary || ''))) { console.error('existing summary leading comma v71', n.id); process.exit(1); }
+  if (!String(n.sourceLabel || '').endsWith('で見る')) { console.error('existing sourceLabel suffix v71', n.id); process.exit(1); }
+  if (/\.(exe|msi|dmg|zip|apk|bat|ps1|sh)(\?|$)/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl download ext v71', n.id); process.exit(1); }
+  if (n.tags.some(t => String(t).length < 2)) { console.error('existing tag under 2 v71', n.id); process.exit(1); }
+  if (String(n.title || '').length < 10) { console.error('existing title under 10 v71', n.id); process.exit(1); }
+  if (String(n.summary || '').length < 50) { console.error('existing summary under 50 v71', n.id); process.exit(1); }
+  if (String(n.id || '').length < 10) { console.error('existing id under 10 v71', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

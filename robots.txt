@@ -183,6 +183,16 @@ Disallow: /apex/*?mtm_placement=*
 Disallow: /apex/*?fbadid=*
 Disallow: /apex/*?campaign_id=*
 Disallow: /apex/*?adset_id=*
+Disallow: /apex/*?ysclid=*
+Disallow: /apex/*?ymclid=*
+Disallow: /apex/*?hmb_campaign=*
+Disallow: /apex/*?hmb_medium=*
+Disallow: /apex/*?hmb_source=*
+Disallow: /apex/*?adjust_t=*
+Disallow: /apex/*?appmetrica_tracking_id=*
+Disallow: /apex/*?clickid=*
+Disallow: /apex/*?subid=*
+Disallow: /apex/*?aff_sub=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

@@ -1,5 +1,5 @@
 /* APEX激やばツール Service Worker: network-first（常に最新を優先、オフライン時のみキャッシュ） */
-var C='apex-v43';
+var C='apex-v44';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('message',function(e){var _so='';try{_so=new URL(e.source&&e.source.url).origin;}catch(err){}if(_so!==location.origin)return;if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&(k.indexOf('apex-')===0||k.indexOf('dash2-')===0);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(function(){if(self.registration.navigationPreload)return self.registration.navigationPreload.enable();}));});
@@ -12,7 +12,7 @@ self.addEventListener('fetch',function(e){
  if(u.origin!==location.origin)return;
  if(u.pathname.indexOf('/.well-known/')!==-1)return;
  if(/\/(dashboard\.html|ad-rect\.html|feed\.xml|sitemap\.xml|robots\.txt|security\.txt|manifest(_apex)?\.json|news-sitemap\.xml|opensearch\.xml|humans\.txt)$/.test(u.pathname))return;
- var sens=/[?&](?:uid|r|d|q)=/.test(u.search)||/[?&]v=(?:mypage|settings|daiko|job|mons)(?:&|$)/.test(u.search)||/[?&](?:utm_[a-z]+|gclid|fbclid|msclkid|yclid)=/.test(u.search)||/[?&](?:mtm_|pk_)[a-z]+=/.test(u.search)||/[?&]hsa_[a-z]+=/.test(u.search)||/[?&](?:gbraid|wbraid|dclid|twclid|ttclid|li_fat_id)=/.test(u.search)||/[?&](?:igshid|epik|rdt_cid|ScCid|srsltid)=/.test(u.search)||/[?&](?:mc_cid|mc_eid|oly_enc_id|rb_clickid|ef_id|vero_id)=/.test(u.search)||/[?&](?:token|auth|session|password|passwd|secret|api_key|access_token)=/.test(u.search)||/[?&](?:code|otp|nonce|state)=/.test(u.search)||/[?&](?:refresh_token|id_token|jwt|signature|client_secret)=/.test(u.search)||/[?&](?:email|phone|tel)=/.test(u.search);
+ var sens=/[?&](?:uid|r|d|q)=/.test(u.search)||/[?&]v=(?:mypage|settings|daiko|job|mons)(?:&|$)/.test(u.search)||/[?&](?:utm_[a-z]+|gclid|fbclid|msclkid|yclid)=/.test(u.search)||/[?&](?:mtm_|pk_)[a-z]+=/.test(u.search)||/[?&]hsa_[a-z]+=/.test(u.search)||/[?&](?:gbraid|wbraid|dclid|twclid|ttclid|li_fat_id)=/.test(u.search)||/[?&](?:igshid|epik|rdt_cid|ScCid|srsltid)=/.test(u.search)||/[?&](?:mc_cid|mc_eid|oly_enc_id|rb_clickid|ef_id|vero_id)=/.test(u.search)||/[?&](?:ysclid|ymclid|hmb_campaign|hmb_medium|hmb_source|adjust_t|appmetrica_tracking_id|clickid|subid|aff_sub)=/.test(u.search)||/[?&](?:token|auth|session|password|passwd|secret|api_key|access_token)=/.test(u.search)||/[?&](?:code|otp|nonce|state)=/.test(u.search)||/[?&](?:refresh_token|id_token|jwt|signature|client_secret)=/.test(u.search)||/[?&](?:email|phone|tel)=/.test(u.search);
  var cacheable=e.request.mode==='navigate'||/\.(?:html|css|js|png|svg|jpg|jpeg|webp|ico)$/.test(u.pathname);
  if(!cacheable)return;
  var isImg=['image','style','font','script'].indexOf(e.request.destination)!==-1||/\.(?:png|svg|ico|jpg|jpeg|webp|css|js|woff2?)$/.test(u.pathname);
