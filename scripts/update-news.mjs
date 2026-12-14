@@ -65,6 +65,14 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (/%(0a|0d)/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl encoded crlf', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').split('/')[2]?.includes(':')) { console.error('existing sourceUrl explicit port', n.id); process.exit(1); }
   if (/<[a-zA-Z/][^>]*>/.test(n.title + n.summary)) { console.error('existing html tag in title/summary', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').includes('\\')) { console.error('existing sourceUrl backslash', n.id); process.exit(1); }
+  if (/%(2f|5c)/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl encoded slash', n.id); process.exit(1); }
+  if (/[?&](token|auth|password|passwd|secret|api_key|access_token)=/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl secret query', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').split('/')[2]?.endsWith('.')) { console.error('existing sourceUrl trailing dot host', n.id); process.exit(1); }
+  if (['bit.ly','t.co','tinyurl.com','goo.gl','ow.ly','is.gd','buff.ly','rebrand.ly'].includes(String(n.sourceUrl || '').split('/')[2])) { console.error('existing sourceUrl shortener', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').includes('/../') || String(n.sourceUrl || '').endsWith('/..')) { console.error('existing sourceUrl traversal', n.id); process.exit(1); }
+  if (/(data|vbscript):/i.test(n.title + n.summary)) { console.error('existing dangerous scheme in title/summary', n.id); process.exit(1); }
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(String(n.summary || ''))) { console.error('existing email in summary', n.id); process.exit(1); }
   if (String(n.title || '').length > 100) { console.error('existing title over 100', n.id); process.exit(1); }
   if (String(n.summary || '').length > 500) { console.error('existing summary over 500', n.id); process.exit(1); }
   if (Array.isArray(n.tags) && n.tags.length > 10) { console.error('existing tags over 10', n.id); process.exit(1); }

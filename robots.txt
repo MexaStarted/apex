@@ -119,6 +119,16 @@ Disallow: /apex/*?hsa_kw=*
 Disallow: /apex/*?hsa_mt=*
 Disallow: /apex/*?hsa_net=*
 Disallow: /apex/*?hsa_ver=*
+Disallow: /apex/*?hmsr=*
+Disallow: /apex/*?hmmd=*
+Disallow: /apex/*?hmpl=*
+Disallow: /apex/*?hmkw=*
+Disallow: /apex/*?hmci=*
+Disallow: /apex/*?bd_vid=*
+Disallow: /apex/*?qhclickid=*
+Disallow: /apex/*?adobe_mc=*
+Disallow: /apex/*?vero_conv=*
+Disallow: /apex/*?pin_unauth=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
