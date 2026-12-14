@@ -38,12 +38,18 @@ Disallow: /apex/*?gad_source=*
 Disallow: /apex/*?gclsrc=*
 Disallow: /apex/*?_hsenc=*
 Disallow: /apex/*?_hsmi=*
+Disallow: /apex/*?vero_id=*
+Disallow: /apex/*?rb_clickid=*
+Disallow: /apex/*?s_cid=*
+Disallow: /apex/*?mkt_tok=*
+Disallow: /apex/*?oly_anon_id=*
+Disallow: /apex/*?oly_enc_id=*
+Disallow: /apex/*?__s=*
+Disallow: /apex/*?hsa_acc=*
 Disallow: /apex/*?hsa_*=*
 Disallow: /apex/*?mtm_*=*
 Disallow: /apex/*?pk_*=*
-Disallow: /apex/*?vero_id=*
 Disallow: /apex/*?wickedid=*
-Disallow: /apex/*?oly_anon_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

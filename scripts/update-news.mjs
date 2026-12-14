@@ -37,7 +37,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (n.date < '2024-01-01') { console.error('existing date too old', n.id); process.exit(1); }
   if (['index','404','dashboard','ad-rect'].includes(n.id)) { console.error('reserved existing id', n.id); process.exit(1); }
   if (n.tags.some(t => t !== t.trim())) { console.error('tag whitespace', n.id); process.exit(1); }
-  if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); } }
+  if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); }
+  if (n.date < '2020-01-01') { console.error('existing date too old', n.id); process.exit(1); }
+  if (n.tags.some(t => !t || t.trim() !== t)) { console.error('blank existing tag', n.id); process.exit(1); }
+  if (n.sourceLabel.trim() !== n.sourceLabel) { console.error('existing sourceLabel spaces', n.id); process.exit(1); }
+  if (n.title.trim() !== n.title) { console.error('existing title spaces', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
