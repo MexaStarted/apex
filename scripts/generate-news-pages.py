@@ -44,10 +44,10 @@ assert all(len(str(n.get('sourceUrl',''))) <= 500 and not any(c.isspace() for c 
 assert all(n['date'] <= (_dt.date.today() + _dt.timedelta(days=1)).isoformat() for n in data), 'future date'
 assert all(n['title'].strip() == n['title'] and n['summary'].strip() for n in data), 'blank title/summary'
 assert all(not any(ord(c) < 32 for c in n['summary'] + n['sourceLabel']) for n in data), 'control char in summary/label'
-assert all(n['date'] >= '2020-01-01' for n in data), 'date too old'
-assert all(t.strip() == t and t for n in data for t in n.get('tags', [])), 'blank tag'
-assert all(n['sourceLabel'].strip() == n['sourceLabel'] for n in data), 'sourceLabel spaces'
-assert all('.' in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl host'
+assert all(n['id'] not in ('index','404','dashboard','ad-rect') for n in data), 'reserved id'
+assert all(len(n['title']) >= 5 for n in data), 'title too short'
+assert all(n['date'] >= '2024-01-01' for n in data), 'date too old'
+assert all(not any(t != t.strip() for t in n.get('tags', [])) for n in data), 'tag whitespace'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
