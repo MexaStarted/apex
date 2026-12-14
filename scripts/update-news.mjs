@@ -61,6 +61,10 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(n.title + n.summary + n.sourceLabel + n.tags.join(''))) { console.error('existing invisible/bidi char', n.id); process.exit(1); }
   if (n.sourceLabel.includes('://') || /[<>]/.test(n.sourceLabel)) { console.error('existing sourceLabel url/html', n.id); process.exit(1); }
   if (n.tags.some(t => /[<>\"]/.test(t))) { console.error('existing tag html char', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').split('/')[2]?.includes('xn--')) { console.error('existing sourceUrl punycode host', n.id); process.exit(1); }
+  if (/%(0a|0d)/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl encoded crlf', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').split('/')[2]?.includes(':')) { console.error('existing sourceUrl explicit port', n.id); process.exit(1); }
+  if (/<[a-zA-Z/][^>]*>/.test(n.title + n.summary)) { console.error('existing html tag in title/summary', n.id); process.exit(1); }
   if (String(n.summary || '').length < 30) { console.error('existing summary too short', n.id); process.exit(1); }
   if (!Array.isArray(n.tags) || n.tags.length < 1) { console.error('existing tags required', n.id); process.exit(1); }
   if (n.type === 'official' && n.reliability !== '公式確定') { console.error('existing official must be confirmed', n.id); process.exit(1); }

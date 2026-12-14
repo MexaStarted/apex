@@ -74,6 +74,10 @@ assert all(len(n.get('summary','')) >= 30 for n in data), 'summary under 30'
 assert all(len(n.get('tags', [])) >= 1 for n in data), 'tags required'
 assert all(n.get('type') != 'official' or n.get('reliability') == '公式確定' for n in data), 'official must be confirmed'
 assert all('http' not in n.get('summary','').lower() for n in data), 'url in summary'
+assert all('xn--' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl punycode host'
+assert all(not re.search(r'%(0a|0d)', str(n.get('sourceUrl','')), re.I) for n in data), 'sourceUrl encoded crlf'
+assert all(':' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl explicit port'
+assert all(not re.search(r'<[a-zA-Z/][^>]*>', n['title'] + n.get('summary','')) for n in data), 'html tag in title/summary'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
