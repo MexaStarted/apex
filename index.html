@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self' https://www.youtube.com https://platform.twitter.com https://www.tiktok.com; child-src 'self' https://www.youtube.com https://platform.twitter.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://script.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://apex-proxy.clasickout06.workers.dev; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self' https://www.youtube.com https://platform.twitter.com https://www.tiktok.com; child-src 'self' https://www.youtube.com https://platform.twitter.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://script.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://apex-proxy.clasickout06.workers.dev; prefetch-src 'self' https://script.google.com https://script.googleusercontent.com https://apex-proxy.clasickout06.workers.dev; upgrade-insecure-requests">
 <meta name="google-site-verification" content="TLLXqn_keVoDKLSakrUyYTUuGmSkghTq-ylSOPZRuFo" />
 <title>Apexプレデターボーダー今シーズン｜サーバー状態・マップ・戦績・診断186種 - 激やばツール</title>
 <meta name="description" content="Apex Legendsの現在のプレデターボーダー（到達RP）をリアルタイム表示。サーバー障害の確認・マップローテ・戦績検索・186種の診断・ランク停滞の原因特定・募集文スコア診断・プレイヤー名刺メーカーまで、Apexの「今」と「困った」がわかるツールを全部無料で。">
@@ -39,7 +39,7 @@
 <meta property="og:site_name" content="APEX激やばツール">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:updated_time" content="2026-12-14T09:55:00+09:00">
+<meta property="og:updated_time" content="2026-12-14T09:46:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:domain" content="mexastarted.github.io">
 <meta name="twitter:site" content="@omosirosaito120">
@@ -2724,7 +2724,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
   <div class="so-glow" id="soGlow"></div>
   <canvas class="so-fx" id="soFx" aria-hidden="true"></canvas>
   <div class="so-box" id="soBox">
-    <button type="button" class="so-x" id="soX" aria-label="閉じる">×</button>
+    <button type="button" class="so-x" id="soX" aria-label="閉じる" title="閉じる">×</button>
     <div class="so-ribbon"><span>SPECIAL</span></div>
     <div class="so-crown">👑</div>
     <div class="so-head">
@@ -2742,7 +2742,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     <div class="so-foot-note">※ 本オファーは予告なく終了する場合があります</div>
   </div>
 </div>
-<button type="button" class="so-fab" id="soFab" aria-label="スペシャルオファーを見る">
+<button type="button" class="so-fab" id="soFab" aria-label="スペシャルオファーを見る" title="スペシャルオファーを見る">
   <span class="so-fab-spark">✦</span>
   <span class="so-fab-tx">スペシャルオファー</span>
   <span class="so-fab-badge" id="soFabBadge">1</span>
@@ -2975,12 +2975,12 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     </div>
     <div id="rcPane_make">
     <button type="button" class="btn x" style="width:100%;margin-bottom:8px" onclick="lfgNow()">⚡ 今から募集（即X投稿）</button>
-    <div class="field"><label for="rcAim">目的</label><select id="rcAim" name="rcAim" aria-label="募集の目的" autocomplete="off"><option>ランク回し</option><option>カジュアル</option><option>エンジョイ</option><option>ガチ/競技</option><option>バッジ・チャレンジ</option><option>まったり</option></select></div>
-    <div class="field"><label for="rcRank">ランク帯</label><select id="rcRank" name="rcRank" aria-label="募集のランク帯" autocomplete="off"><option>指定なし</option><option>ブロンズ〜シルバー</option><option>ゴールド</option><option>プラチナ</option><option>ダイヤ</option><option>マスター以上</option><option>ミックス可</option></select></div>
-    <div class="field"><label for="rcNum">募集人数</label><select id="rcNum" name="rcNum" aria-label="募集人数" autocomplete="off"><option>@1</option><option>@2</option><option>フルパ(あと2人)</option></select></div>
-    <div class="field"><label for="rcVc">VC</label><select id="rcVc" name="rcVc" aria-label="ボイスチャットの有無" autocomplete="off"><option>VCあり</option><option>VC無し</option><option>聞き専OK</option><option>どちらでも</option></select></div>
-    <div class="field"><label for="rcPlat">環境</label><select id="rcPlat" name="rcPlat" aria-label="募集のプラットフォーム" autocomplete="off"><option>指定なし</option><option>PC</option><option>PS</option><option>Switch</option><option>クロスプレイ</option></select></div>
-    <div class="field"><label for="rcVibe">雰囲気</label><select id="rcVibe" name="rcVibe" aria-label="募集の雰囲気" autocomplete="off"><option>指定なし</option><option>怒らない人・エンジョイ歓迎</option><option>初心者歓迎</option><option>無言OK・気楽に</option><option>ガチ・指示歓迎</option></select></div>
+    <div class="field"><label for="rcAim">目的</label><select id="rcAim" name="rcAim" aria-label="募集の目的" autocomplete="off"><option value="ランク回し">ランク回し</option><option value="カジュアル">カジュアル</option><option value="エンジョイ">エンジョイ</option><option value="ガチ/競技">ガチ/競技</option><option value="バッジ・チャレンジ">バッジ・チャレンジ</option><option value="まったり">まったり</option></select></div>
+    <div class="field"><label for="rcRank">ランク帯</label><select id="rcRank" name="rcRank" aria-label="募集のランク帯" autocomplete="off"><option value="指定なし">指定なし</option><option value="ブロンズ〜シルバー">ブロンズ〜シルバー</option><option value="ゴールド">ゴールド</option><option value="プラチナ">プラチナ</option><option value="ダイヤ">ダイヤ</option><option value="マスター以上">マスター以上</option><option value="ミックス可">ミックス可</option></select></div>
+    <div class="field"><label for="rcNum">募集人数</label><select id="rcNum" name="rcNum" aria-label="募集人数" autocomplete="off"><option value="@1">@1</option><option value="@2">@2</option><option value="フルパ(あと2人)">フルパ(あと2人)</option></select></div>
+    <div class="field"><label for="rcVc">VC</label><select id="rcVc" name="rcVc" aria-label="ボイスチャットの有無" autocomplete="off"><option value="VCあり">VCあり</option><option value="VC無し">VC無し</option><option value="聞き専OK">聞き専OK</option><option value="どちらでも">どちらでも</option></select></div>
+    <div class="field"><label for="rcPlat">環境</label><select id="rcPlat" name="rcPlat" aria-label="募集のプラットフォーム" autocomplete="off"><option value="指定なし">指定なし</option><option value="PC">PC</option><option value="PS">PS</option><option value="Switch">Switch</option><option value="クロスプレイ">クロスプレイ</option></select></div>
+    <div class="field"><label for="rcVibe">雰囲気</label><select id="rcVibe" name="rcVibe" aria-label="募集の雰囲気" autocomplete="off"><option value="指定なし">指定なし</option><option value="怒らない人・エンジョイ歓迎">怒らない人・エンジョイ歓迎</option><option value="初心者歓迎">初心者歓迎</option><option value="無言OK・気楽に">無言OK・気楽に</option><option value="ガチ・指示歓迎">ガチ・指示歓迎</option></select></div>
     <div class="field"><label for="rcNote">時間・ひとこと（任意・下のチップでも入力できます）</label><input type="text" autocomplete="off" id="rcNote" name="rcNote" maxlength="60" aria-label="時間・ひとこと" placeholder="例：今すぐ〜2時間／安全降りで順位守りめに回したいです・怒らない人希望です" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">今すぐ〜2時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者歓迎</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">エンジョイ勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">無言OK・気楽に</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">IGLできます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">サポート希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">火力枠希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCあり・聞き専OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗したら休憩します</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">深夜帯です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">朝活です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末メイン</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">同帯希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ランク上げたい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアルで練習</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">射撃訓練場から</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">2時間ほど</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">毎日この時間</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">通話はDiscord</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">固定メンバー探し</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">毎日21時から</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末ランク</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアル回し</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位重視</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">キルムーブ練習</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">復帰勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">社会人です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">学生です</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">IGL希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">オーダーできます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">サポート寄り</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">アタッカー寄り</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">スキャンキャラ使えます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">移動キャラ使えます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">蘇生・回復優先</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ピン多め</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCあり</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCなし聞き専</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ソロ多め</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">野良歓迎</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ピン多めでOK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">無言OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位重視</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安置ムーブ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">キルムーブ控えめ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初動被り回避</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗したら解散OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">短時間だけ</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗リセット中</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり回したい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">休憩挟みながら</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">煽りなしで</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位守りめ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初動安全め</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">短時間で切り上げ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">目標は行動1つ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">終わり時刻決めてます</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">今日のテーマ決めてます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">行動目標1つで回します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初動安全め</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">遮蔽意識します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安置早め移動</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">フォーカス合わせます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ウルト積極的に使います</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">漁り短め</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">テーマ意識して回します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">結果より行動重視</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">リプかDMください</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者・復帰勢も歓迎</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">同帯希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VC聞き専OK</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ピン多めで連携します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">あと1人募集</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">固定メンバーも探してます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">雰囲気重視で回したい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">反応もらえたら招待します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">気楽に声かけてください</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">昇格まであと少し</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">収支プラス目指してます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位守りめで回したい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">溶けない立ち回り希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">1日5試合ペースで回してます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">シーズン内に次ランク目標</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安定して盛りたい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初動安全め希望</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ペース合わせて回したい</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週末だけ回してます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">平日は短時間だけ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">復帰勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">週3日ペースです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">社会人で夜だけ</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ウォームアップから付き合える人</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">1時間だけ回したい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">不定期ですがよろしく</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">重点テーマ決めて回してます</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">深夜は回線不安定かも</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">有線接続です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ラグい日はまったり</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">PS5でやってます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">PC勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">Switch勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ping安定してます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">落ちたらごめんなさい</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">VCは有線イヤホン</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">環境は安定してます</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">味方の後ろで合わせ撃ちします</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">蘇生・回復がんばります</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">聞き専です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初心者・復帰勢です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">置いていかれたらピンください</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位守りめでいきます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">暴言なしでお願いします</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">漁りは1建物で合流します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり楽しみたいです</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">テーマ1つ決めて回します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">短時間だけお願いします</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">勝敗より楽しさ優先です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">復帰勢で慣らし中です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">好きなキャラで回します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">連敗中なので気楽にいきたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">カジュアル中心でもOKです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">休憩挟みながら回しましょう</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">漁夫回避を意識して回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">引く判断早めでお願いします</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">遮蔽物で戦う意識でいきます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安置早めムーブ希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">戦闘は短く切り上げたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">勝ったら即回復・即移動で</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位守りめで回しましょう</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">検問避けて回りたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">声かけしながら回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安置早めムーブで回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">ピン多めで連携したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">順位守りめで回しましょう</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">検問避けて回りたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安置内側の遮蔽物を先に取りたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">漁り短めで移動優先です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">声かけしながら回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり順位上げたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">終盤まで生き残る意識で</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">合わせ撃ち意識して回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">同じ敵を狙って回しましょう</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">敵ピン多めで連携したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">中距離で削る役割できます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">攻める味方に合わせます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり順位上げたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">聞き専ですがピン連携できます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">フォーカス合わせたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">声かけしながら回したいです</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">安全降りで順位守りめに回したいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">激戦区は避けたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">降下候補を決めて回しましょう</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">初動死を減らしたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">被せたら逃げましょう</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">怒らない人希望です</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">まったり順位上げたいです</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">聞き専ですがピン連携できます</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">漁り早めに移動します</button><button type="button" class="schip" onclick="rcNoteChip(this.textContent)">声かけしながら回したいです</button></div><button type="button" class="btn primary" onclick="recruitGen()">📝 募集文を作る</button>
     <div id="rcResult" style="display:none;margin-top:14px">
@@ -3007,7 +3007,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     <div id="rcPane_code" style="display:none">
       <div class="note" style="margin-bottom:10px">フレンドのIGN（ゲーム内の名前）を登録。🔍でそのまま戦績検索できる。端末内だけに保存。</div>
       <div class="field"><label for="codeIgn">IGN（ゲーム内の名前）</label><input type="text" maxlength="64" autocomplete="off" id="codeIgn" name="codeIgn" aria-label="フレンドコード用IGN" placeholder="例：ApexPlayer123" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div>
-      <div class="seafields"><div class="seaf"><label for="codePlat">環境</label><select id="codePlat" name="codePlat" aria-label="フレンドコードのプラットフォーム" autocomplete="off"><option>PC</option><option>PS</option><option>Xbox</option><option>Switch</option></select></div>
+      <div class="seafields"><div class="seaf"><label for="codePlat">環境</label><select id="codePlat" name="codePlat" aria-label="フレンドコードのプラットフォーム" autocomplete="off"><option value="PC">PC</option><option value="PS">PS</option><option value="Xbox">Xbox</option><option value="Switch">Switch</option></select></div>
       <div class="seaf" style="flex:2"><label for="codeMemo">メモ（任意）</label><input type="text" maxlength="120" autocomplete="off" id="codeMemo" name="codeMemo" aria-label="フレンドコードのメモ" placeholder="例：日曜の固定／IGL" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div></div>
       <button type="button" class="btn primary" style="width:100%" onclick="codeAdd()">＋ 登録</button>
       <div id="codeBox" style="margin-top:12px"></div>
@@ -3015,7 +3015,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     <div id="rcPane_team" style="display:none">
       <div class="note" style="margin-bottom:10px">固定パのメンバー（最大5人）を登録 → 全員の戦闘力をまとめて取得＆ランキング表示。</div>
       <div class="field"><label for="teamIgn">IGN</label><input type="text" maxlength="64" autocomplete="off" id="teamIgn" name="teamIgn" aria-label="メンバーのIGN" placeholder="メンバーのIGN" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div>
-      <div class="seafields"><div class="seaf"><label for="teamPlat">環境</label><select id="teamPlat" name="teamPlat" aria-label="チームのプラットフォーム" autocomplete="off"><option>PC</option><option>PS</option><option>Xbox</option><option>Switch</option></select></div>
+      <div class="seafields"><div class="seaf"><label for="teamPlat">環境</label><select id="teamPlat" name="teamPlat" aria-label="チームのプラットフォーム" autocomplete="off"><option value="PC">PC</option><option value="PS">PS</option><option value="Xbox">Xbox</option><option value="Switch">Switch</option></select></div>
       <div class="seaf" style="display:flex;align-items:flex-end"><button type="button" class="btn primary" style="width:100%" onclick="teamAdd()">＋ 追加</button></div></div>
       <div id="teamBox" style="margin-top:12px"></div>
       <button type="button" class="btn x" id="teamFetchBtn" style="width:100%;margin-top:10px;display:none" onclick="teamFetchAll()">📊 全員の戦績を取得</button>
@@ -3023,10 +3023,10 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     </div>
     <div id="rcPane_status" style="display:none">
       <div class="note" style="margin-bottom:10px">「今やってる」をワンタップでX/コピー。タイムラインで仲間を集める用。</div>
-      <div class="field"><label for="stAim">目的</label><select id="stAim" name="stAim" aria-label="募集の目的" autocomplete="off"><option>ランク回し</option><option>カジュアル</option><option>エンジョイ</option><option>ガチ/競技</option><option>初心者歓迎</option></select></div>
-      <div class="field"><label for="stRank">ランク帯</label><select id="stRank" name="stRank" aria-label="募集のランク帯" autocomplete="off"><option>ランク不問</option><option>ブロンズ〜シルバー</option><option>ゴールド</option><option>プラチナ</option><option>ダイヤ</option><option>マスター以上</option></select></div>
-      <div class="seafields"><div class="seaf"><label for="stVc">VC</label><select id="stVc" name="stVc" aria-label="ボイスチャットの有無" autocomplete="off"><option>VCあり</option><option>VC無し</option><option>聞き専OK</option><option>どちらでも</option></select></div>
-      <div class="seaf"><label for="stNum">募集</label><select id="stNum" name="stNum" aria-label="募集人数" autocomplete="off"><option>@1</option><option>@2</option><option>あと2人</option></select></div></div>
+      <div class="field"><label for="stAim">目的</label><select id="stAim" name="stAim" aria-label="募集の目的" autocomplete="off"><option value="ランク回し">ランク回し</option><option value="カジュアル">カジュアル</option><option value="エンジョイ">エンジョイ</option><option value="ガチ/競技">ガチ/競技</option><option value="初心者歓迎">初心者歓迎</option></select></div>
+      <div class="field"><label for="stRank">ランク帯</label><select id="stRank" name="stRank" aria-label="募集のランク帯" autocomplete="off"><option value="ランク不問">ランク不問</option><option value="ブロンズ〜シルバー">ブロンズ〜シルバー</option><option value="ゴールド">ゴールド</option><option value="プラチナ">プラチナ</option><option value="ダイヤ">ダイヤ</option><option value="マスター以上">マスター以上</option></select></div>
+      <div class="seafields"><div class="seaf"><label for="stVc">VC</label><select id="stVc" name="stVc" aria-label="ボイスチャットの有無" autocomplete="off"><option value="VCあり">VCあり</option><option value="VC無し">VC無し</option><option value="聞き専OK">聞き専OK</option><option value="どちらでも">どちらでも</option></select></div>
+      <div class="seaf"><label for="stNum">募集</label><select id="stNum" name="stNum" aria-label="募集人数" autocomplete="off"><option value="@1">@1</option><option value="@2">@2</option><option value="あと2人">あと2人</option></select></div></div>
       <button type="button" class="btn primary" style="width:100%" onclick="statusGen()">📡 ステータス文を作る</button>
       <div id="stResult" style="display:none;margin-top:12px">
         <textarea maxlength="2000" id="stOut" name="stOut" aria-label="募集文の出力" rows="5" class="rcout" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
@@ -3085,7 +3085,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
         <div id="jobAdGrid" class="jb-adgrid"></div>
         <div class="jb-realad">
           <div class="jb-adlbl">― P R ―</div>
-          <a href="https://px.a8.net/svt/ejp?a8mat=4B5UWB+74LUIA+4LJQ+609HT" rel="sponsored nofollow noopener noreferrer" target="_blank"><img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=260613803431&wid=001&eno=01&mid=s00000021455001009000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>
+          <a href="https://px.a8.net/svt/ejp?a8mat=4B5UWB+74LUIA+4LJQ+609HT" rel="sponsored nofollow noopener noreferrer" target="_blank"><img border="0" width="120" height="60" alt="" src="https://www25.a8.net/svt/bgt?aid=260613803431&wid=001&eno=01&mid=s00000021455001009000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>
         </div>
       </section>
       <section class="jb-trust" aria-label="安心して始めてくれ">
@@ -3242,49 +3242,49 @@ var ANALYTICS_URL="https://script.google.com/macros/s/AKfycbwSF3v0hCeZb4KpynjfXI
    target/rel は付けておくと安全。空にすると下のZucks iframeにフォールバック。
    ★表示比率を上げたいバナーは {w:2,h:'<a ...></a>'} の形にする（wが出やすさの倍率）。 */
 var A8ADS=[
-{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u8lt4.2bo11565.g00u8lt4.2bo12347%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fpixiogaming%252Fpx248wave%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fpixiogaming%252Fi%252F10000116%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="Pixio PX248WAVE 24インチ 240Hz（IPS/公式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/pixiogaming/cabinet/px248wave/px248wave.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">Pixio PX248WAVE 24インチ 240Hz（IPS/公式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥22,900〜</span></a>'},
-{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00tpxd4.2bo11c8e.g00tpxd4.2bo12f79%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Flogicool%252Fg304%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Flogicool%252Fi%252F10000191%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="Logicool G304 LIGHTSPEED 無線（99g/電池式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g304/g304_01_r_1.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">Logicool G304 LIGHTSPEED 無線（99g/電池式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥5,200</span></a>'},
-{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00ue0u4.2bo11442.g00ue0u4.2bo12dbd%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fhyperx%252Fhxhsc3%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fhyperx%252Fi%252F10000083%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="HyperX Cloud III ゲーミングヘッドセット（有線/公式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/hyperx/cabinet/260604/hxhsc3_m01a.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">HyperX Cloud III ゲーミングヘッドセット（有線/公式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥12,980</span></a>'},
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+33C2WI+5U1O+5Z6WX" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="OZ GAMING ゲーミングPC" src="https://www22.a8.net/svt/bgt?aid=260610772187&wid=001&eno=01&mid=s00000027222001004000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- {w:2,h:'<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+3MDY9E+XTI+15RZIP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="Pixio ゲーミングモニター" src="https://www20.a8.net/svt/bgt?aid=260610772219&wid=001&eno=01&mid=s00000004383007017000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>'},
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+3PYJW2+348+4ATCFL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="ロリポップ for Gamers ゲームサーバー" src="https://www26.a8.net/svt/bgt?aid=260610772225&wid=001&eno=01&mid=s00000000404026003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+4TULF6+5DVQ+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="うちの子グッズ Qoo" src="https://www25.a8.net/svt/bgt?aid=260610772292&wid=001&eno=01&mid=s00000025127002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B0IPO2+5P1E+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=260615817666&wid=001&eno=01&mid=s00000026573001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+C3TBLE+5PWS+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817732&wid=001&eno=01&mid=s00000026686002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B7NWXE+47GS+HVNAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260615817678&wid=001&eno=01&mid=s00000019630003003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+BD0TDE+5PWS+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www20.a8.net/svt/bgt?aid=260615817687&wid=001&eno=01&mid=s00000026686001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+AXJJN6+2J9U+HYFLT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839661&wid=001&eno=01&mid=s00000011829003016000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+8NDQ5U+2J9U+68U4X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="640" height="200" alt="" src="https://www27.a8.net/svt/bgt?aid=260617839523&wid=001&eno=01&mid=s00000011829001049000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BPIX2Q+ONS+TVYKH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="1000" height="1000" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839708&wid=001&eno=01&mid=s00000003196005020000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BRWNHU+4V0U+ZRALD" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=260617839712&wid=001&eno=01&mid=s00000022683006006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+B1459U+42Y0+62U35" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839667&wid=001&eno=01&mid=s00000019044001021000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BX9JXU+3SPO+BQTME9" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260617839721&wid=001&eno=01&mid=s00000017718071018000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+CEJ4HE+56WW+5ZMCH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839750&wid=001&eno=01&mid=s00000024224001006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+C6SHMA+25IK+61C2P" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839737&wid=001&eno=01&mid=s00000010046001014000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DBVECY+2EBI+63H8H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839806&wid=001&eno=01&mid=s00000011187001024000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DFFZZM+3SPO+NUMHT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839812&wid=001&eno=01&mid=s00000017718004006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DT4YWI+2Z0I+O976P" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=260617839835&wid=001&eno=01&mid=s00000013869004074000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DTQEIA+2990+TU14H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839836&wid=001&eno=01&mid=s00000010530005011000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="728" height="90" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+67C4H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001042000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+67RK1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001044000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+6IHCX" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www28.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001094000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+6GZCH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="468" height="60" alt="" src="https://www23.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001087000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+ELPRXU+4N6C+64C3L" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839883&wid=001&eno=01&mid=s00000021666001028000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+EMB7JM+4N6C+CPE1T" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839884&wid=001&eno=01&mid=s00000021666002134000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+GDF5O2+2UOE+TXOAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839990&wid=001&eno=01&mid=s00000013307005028000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+GF7GHE+4K9C+TSYJL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839993&wid=001&eno=01&mid=s00000021288005006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+2DR76+4K7E+609HT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840004&wid=001&eno=01&mid=s00000021281001009000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+14HHWY+3WGO+BY641" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840068&wid=001&eno=01&mid=s00000018204002007000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- {w:3,h:'<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+1X2AYA+4SU8+601S1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="EKATO 炭酸ガスパック" src="https://www21.a8.net/svt/bgt?aid=260617840116&wid=001&eno=01&mid=s00000022400001008000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>'},
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5UWB+8Y3J1U+4V0U+C2GFL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260613803541&wid=001&eno=01&mid=s00000022683002027000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+CO225U+2L6G+TU14H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840766&wid=001&eno=01&mid=s00000012076005011000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+CS83EA+4X26+TSJ41" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260617840773&wid=001&eno=01&mid=s00000022947005004000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+D1R12Q+2P0S+BXQOH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840789&wid=001&eno=01&mid=s00000012574002005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EKIWQA+OE2+HYV1D" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="500" height="417" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840881&wid=001&eno=01&mid=s00000003161003018000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+D5X2B6+33C2+CC3NL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617840796&wid=001&eno=01&mid=s00000014429002072000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EOOXYQ+5QFE+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617840888&wid=001&eno=01&mid=s00000026753002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EPADKI+20EO+63WO1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840889&wid=001&eno=01&mid=s00000009384001026000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>'
+{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00u8lt4.2bo11565.g00u8lt4.2bo12347%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fpixiogaming%252Fpx248wave%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fpixiogaming%252Fi%252F10000116%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="Pixio PX248WAVE 24インチ 240Hz（IPS/公式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/pixiogaming/cabinet/px248wave/px248wave.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">Pixio PX248WAVE 24インチ 240Hz（IPS/公式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥22,900〜</span></a>'},
+{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00tpxd4.2bo11c8e.g00tpxd4.2bo12f79%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Flogicool%252Fg304%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Flogicool%252Fi%252F10000191%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="Logicool G304 LIGHTSPEED 無線（99g/電池式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g304/g304_01_r_1.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">Logicool G304 LIGHTSPEED 無線（99g/電池式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥5,200</span></a>'},
+{w:2,h:'<a href="https://rpx.a8.net/svt/ejp?a8mat=4B5RSB+EV8PMA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00ue0u4.2bo11442.g00ue0u4.2bo12dbd%2Fa26060923721_4B5RSB_EV8PMA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fhyperx%252Fhxhsc3%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fhyperx%252Fi%252F10000083%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;width:300px;height:250px;background:#10182e;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;font-family:sans-serif"><span style="display:block;font-size:10px;color:#ffd166;padding:6px 10px 0">PR｜楽天市場</span><img width="300" height="150" alt="HyperX Cloud III ゲーミングヘッドセット（有線/公式）" src="https://thumbnail.image.rakuten.co.jp/@0_mall/hyperx/cabinet/260604/hxhsc3_m01a.jpg?_ex=300x300" style="object-fit:cover;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"><span style="display:block;font-size:13px;font-weight:bold;padding:8px 10px 2px;line-height:1.35">HyperX Cloud III ゲーミングヘッドセット（有線/公式）</span><span style="display:block;font-size:13px;color:#ffd166;padding:0 10px">¥12,980</span></a>'},
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+33C2WI+5U1O+5Z6WX" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="OZ GAMING ゲーミングPC" src="https://www22.a8.net/svt/bgt?aid=260610772187&wid=001&eno=01&mid=s00000027222001004000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ {w:2,h:'<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+3MDY9E+XTI+15RZIP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="Pixio ゲーミングモニター" src="https://www20.a8.net/svt/bgt?aid=260610772219&wid=001&eno=01&mid=s00000004383007017000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>'},
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+3PYJW2+348+4ATCFL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="ロリポップ for Gamers ゲームサーバー" src="https://www26.a8.net/svt/bgt?aid=260610772225&wid=001&eno=01&mid=s00000000404026003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5SK4+4TULF6+5DVQ+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="うちの子グッズ Qoo" src="https://www25.a8.net/svt/bgt?aid=260610772292&wid=001&eno=01&mid=s00000025127002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B0IPO2+5P1E+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=260615817666&wid=001&eno=01&mid=s00000026573001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+C3TBLE+5PWS+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817732&wid=001&eno=01&mid=s00000026686002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B7NWXE+47GS+HVNAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260615817678&wid=001&eno=01&mid=s00000019630003003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+BD0TDE+5PWS+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www20.a8.net/svt/bgt?aid=260615817687&wid=001&eno=01&mid=s00000026686001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+AXJJN6+2J9U+HYFLT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839661&wid=001&eno=01&mid=s00000011829003016000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+8NDQ5U+2J9U+68U4X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="640" height="200" alt="" src="https://www27.a8.net/svt/bgt?aid=260617839523&wid=001&eno=01&mid=s00000011829001049000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BPIX2Q+ONS+TVYKH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="1000" height="1000" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839708&wid=001&eno=01&mid=s00000003196005020000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BRWNHU+4V0U+ZRALD" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=260617839712&wid=001&eno=01&mid=s00000022683006006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+B1459U+42Y0+62U35" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839667&wid=001&eno=01&mid=s00000019044001021000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+BX9JXU+3SPO+BQTME9" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260617839721&wid=001&eno=01&mid=s00000017718071018000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+CEJ4HE+56WW+5ZMCH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839750&wid=001&eno=01&mid=s00000024224001006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+C6SHMA+25IK+61C2P" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839737&wid=001&eno=01&mid=s00000010046001014000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DBVECY+2EBI+63H8H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=260617839806&wid=001&eno=01&mid=s00000011187001024000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DFFZZM+3SPO+NUMHT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839812&wid=001&eno=01&mid=s00000017718004006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DT4YWI+2Z0I+O976P" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=260617839835&wid=001&eno=01&mid=s00000013869004074000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+DTQEIA+2990+TU14H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839836&wid=001&eno=01&mid=s00000010530005011000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="728" height="90" alt="" src="https://www24.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+67C4H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001042000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+67RK1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001044000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+6IHCX" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www28.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001094000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+E3URSI+2UOE+6GZCH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="468" height="60" alt="" src="https://www23.a8.net/svt/bgt?aid=260617839853&wid=001&eno=01&mid=s00000013307001087000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+ELPRXU+4N6C+64C3L" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839883&wid=001&eno=01&mid=s00000021666001028000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+EMB7JM+4N6C+CPE1T" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839884&wid=001&eno=01&mid=s00000021666002134000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+GDF5O2+2UOE+TXOAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260617839990&wid=001&eno=01&mid=s00000013307005028000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0F+GF7GHE+4K9C+TSYJL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617839993&wid=001&eno=01&mid=s00000021288005006000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+2DR76+4K7E+609HT" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840004&wid=001&eno=01&mid=s00000021281001009000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+14HHWY+3WGO+BY641" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840068&wid=001&eno=01&mid=s00000018204002007000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ {w:3,h:'<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+1X2AYA+4SU8+601S1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="EKATO 炭酸ガスパック" src="https://www21.a8.net/svt/bgt?aid=260617840116&wid=001&eno=01&mid=s00000022400001008000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>'},
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5UWB+8Y3J1U+4V0U+C2GFL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260613803541&wid=001&eno=01&mid=s00000022683002027000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+CO225U+2L6G+TU14H" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840766&wid=001&eno=01&mid=s00000012076005011000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+CS83EA+4X26+TSJ41" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=260617840773&wid=001&eno=01&mid=s00000022947005004000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+D1R12Q+2P0S+BXQOH" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840789&wid=001&eno=01&mid=s00000012574002005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EKIWQA+OE2+HYV1D" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="500" height="417" alt="" src="https://www29.a8.net/svt/bgt?aid=260617840881&wid=001&eno=01&mid=s00000003161003018000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+D5X2B6+33C2+CC3NL" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617840796&wid=001&eno=01&mid=s00000014429002072000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EOOXYQ+5QFE+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=260617840888&wid=001&eno=01&mid=s00000026753002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5Y0G+EPADKI+20EO+63WO1" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="350" height="240" alt="" src="https://www24.a8.net/svt/bgt?aid=260617840889&wid=001&eno=01&mid=s00000009384001026000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>'
  /* ←ここに次のバナーを ,'...' で追加 */
 ];
 (function(){var SITE="apex",CU="https://script.google.com/macros/s/AKfycbysy658Zhkvc07oEl_mqM7T9C_RifLzxA5Nt1aVxU60gXu4TYTK3P1fuxtsi4AU7XHL/exec";try{fetch(CU+"?site="+encodeURIComponent(SITE),{mode:"no-cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});}catch(e){}})();
@@ -3352,7 +3352,7 @@ function a2hsTip(){
   if(document.getElementById('a2hsBar'))return;
   var bar=document.createElement('div');bar.id='a2hsBar';
   bar.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:linear-gradient(160deg,#1a1330,#0c1020);border:1px solid rgba(255,61,242,.32);border-radius:14px;padding:11px 12px;box-shadow:0 8px 28px rgba(0,0,0,.5);display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#dbe6f7;line-height:1.6';
-  bar.innerHTML='<div style="font-size:18px;line-height:1.2">📲</div><div style="flex:1">このサイトを<b style="color:#fff">ホーム画面に追加</b>すると、アプリみたいにワンタップで開けます。<br><b style="color:#fff">共有ボタン → 「ホーム画面に追加」</b>でOK👌（最新情報や新機能もすぐ見れます）</div><button id="a2hsX" type="button" style="background:none;border:none;color:#9fb0cc;font-size:18px;line-height:1;padding:0 4px;cursor:pointer" aria-label="閉じる">✕</button>';
+  bar.innerHTML='<div style="font-size:18px;line-height:1.2">📲</div><div style="flex:1">このサイトを<b style="color:#fff">ホーム画面に追加</b>すると、アプリみたいにワンタップで開けます。<br><b style="color:#fff">共有ボタン → 「ホーム画面に追加」</b>でOK👌（最新情報や新機能もすぐ見れます）</div><button id="a2hsX" type="button" style="background:none;border:none;color:#9fb0cc;font-size:18px;line-height:1;padding:0 4px;cursor:pointer" aria-label="閉じる" title="閉じる">✕</button>';
   document.body.appendChild(bar);
   try{localStorage.setItem('apexA2HSeen','1');}catch(e){}
   var x=document.getElementById('a2hsX');
@@ -3368,7 +3368,7 @@ function iabBanner(){
   if(document.getElementById('iabBar'))return;
   var bar=document.createElement('div');bar.id='iabBar';
   bar.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:linear-gradient(160deg,#16213e,#0c1020);border:1px solid rgba(25,227,255,.35);border-radius:14px;padding:11px 12px;box-shadow:0 8px 28px rgba(0,0,0,.5);display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#dbe6f7;line-height:1.6';
-  bar.innerHTML='<div style="font-size:18px;line-height:1.2">🌐</div><div style="flex:1">アプリ内ブラウザで開いています。<b style="color:#fff">商品リンクや一部機能</b>を正しく動かすには、右上の<b style="color:#fff">【⋯】→「ブラウザで開く」</b>（Safari/Chrome）がおすすめです。</div><button id="iabX" type="button" style="background:none;border:none;color:#9fb0cc;font-size:18px;line-height:1;padding:0 4px;cursor:pointer" aria-label="閉じる">✕</button>';
+  bar.innerHTML='<div style="font-size:18px;line-height:1.2">🌐</div><div style="flex:1">アプリ内ブラウザで開いています。<b style="color:#fff">商品リンクや一部機能</b>を正しく動かすには、右上の<b style="color:#fff">【⋯】→「ブラウザで開く」</b>（Safari/Chrome）がおすすめです。</div><button id="iabX" type="button" style="background:none;border:none;color:#9fb0cc;font-size:18px;line-height:1;padding:0 4px;cursor:pointer" aria-label="閉じる" title="閉じる">✕</button>';
   document.body.appendChild(bar);
   var x=document.getElementById('iabX');
   if(x)x.addEventListener('click',function(){try{localStorage.setItem('iabHideV1','1');}catch(e){}if(bar.parentNode)bar.parentNode.removeChild(bar);try{if(window.track)track('iab_dismiss');}catch(e){}});
@@ -3942,7 +3942,7 @@ function gearData(){return SHOPDATA||PRODUCTS;}
 function gearEnsure(cb){if(SHOPDATA){cb();return;}gas('products').then(function(d){SHOPDATA=(d&&d.ok&&d.items&&d.items.length)?normProducts(d.items).concat(PRODUCTS):PRODUCTS;cb();}).catch(function(){SHOPDATA=PRODUCTS;cb();});}
 function priceNum(p){var s=String(p&&p.price||'').replace(/[^0-9]/g,'');return s?parseInt(s,10):999999;}
 function gearPick(keys,cap,cheap,ex){var SRC=gearData();var m=SRC.filter(function(p){if(!p.url||p.url==='#')return false;var txt=(String(p.cat||'')+' '+String(p.name||'')).toLowerCase();if(ex&&ex.some(function(e){return txt.indexOf(e.toLowerCase())>=0;}))return false;return keys.some(function(k){return txt.indexOf(k.toLowerCase())>=0;});});if(!m.length)return null;var under=m.filter(function(p){return priceNum(p)<=cap;});var pool=under.length?under:m;pool.sort(function(a,b){return priceNum(a)-priceNum(b);});return cheap?pool[0]:pool[pool.length-1];}
-function gearCard(p){if(!p)return '<a class="gfind" href="?v=shop" onclick="home();open_(\'shop\');return false;">🛒 ショップで探す</a>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)" fetchpriority="low"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var _pn=shopPriceNum(p.price);var band=(_pn>0&&_pn<999999)?('<div class="pband">'+(_pn<=3000?'〜3千円帯':_pn<=10000?'〜1万円帯':_pn<=30000?'〜3万円帯':'3万円超')+' ・ 1日あたり約¥'+Math.max(1,Math.round(_pn/365)).toLocaleString()+'</div>'):'';var btn='<a class="pbtn" href="'+esc(safeHttpsUrl(p.url)||'#')+'" target="_blank" rel="sponsored nofollow noopener noreferrer">'+t('shop_buy')+' ↗</a>';return '<div class="pcard gcard"><span class="frprtag">PR</span><span class="pcrown">♛</span>'+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+band+'<div class="prow">'+price+btn+'</div></div></div>';}
+function gearCard(p){if(!p)return '<a class="gfind" href="?v=shop" onclick="home();open_(\'shop\');return false;">🛒 ショップで探す</a>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)" fetchpriority="low" draggable="false"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var _pn=shopPriceNum(p.price);var band=(_pn>0&&_pn<999999)?('<div class="pband">'+(_pn<=3000?'〜3千円帯':_pn<=10000?'〜1万円帯':_pn<=30000?'〜3万円帯':'3万円超')+' ・ 1日あたり約¥'+Math.max(1,Math.round(_pn/365)).toLocaleString()+'</div>'):'';var btn='<a class="pbtn" href="'+esc(safeHttpsUrl(p.url)||'#')+'" target="_blank" rel="sponsored nofollow noopener noreferrer">'+t('shop_buy')+' ↗</a>';return '<div class="pcard gcard"><span class="frprtag">PR</span><span class="pcrown">♛</span>'+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+band+'<div class="prow">'+price+btn+'</div></div></div>';}
 var BUDGET=[
  {name:'〜3万円：まず始める入門構成',slots:[{l:'モニター',k:['モニター'],cap:16500},{l:'マウス（PC勢）',k:['マウス'],cap:5500,ex:['パッド','pad']},{l:'エイム補助',k:['フリーク'],cap:2500},{l:'有線LAN',k:['lan','ケーブル'],cap:2000}]},
  {name:'3〜6万円：標準おすすめ構成',slots:[{l:'モニター',k:['モニター'],cap:23000},{l:'マウス（PC勢）',k:['マウス'],cap:13000,ex:['パッド','pad']},{l:'ヘッドセット/イヤホン',k:['ヘッドセット','イヤホン'],cap:15000},{l:'デスク',k:['デスク'],cap:12000}]},
@@ -4312,6 +4312,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
+   {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第13弾）',x:'選択肢の値の明示、画像ドラッグ防止、ボタンのツールチップ、コピー失敗時の処理、コンテンツセキュリティポリシーの明示、速報のニュース用サイトマップ情報とフィードのリンク補完を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第12弾）',x:'速報ページの画像読み込み制限の強化、キーボード操作用のスキップリンク、パンくずの構造化データ、ニュース用サイトマップとブラウザ検索連携、外部画像の参照元情報の抑制、コピー・共有操作の例外耐性を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第11弾）',x:'共有リンクを開く際のhttps検証とタブ乗っ取り対策、画像の読み込み優先度、速報ページのアプリ用メタ情報、サイトマップの画像情報、速報自動更新スクリプトの入力検証を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第10弾）',x:'データ取得のタイムアウトとHTTPエラー検知、動的フォームのname属性・URL形式・日付範囲の検証、アイコンボタンの読み上げ名、カード画像の寸法予約、速報ページの引用メタと構造化データの連携を実施しました。新機能の追加はありません。'},
@@ -4697,20 +4698,20 @@ function renderMyPage(){
  var body='';
  if(MPTAB==='diag'){
   var _dq=(MPQ||'').toLowerCase();var _dlist=diag.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !_dq||String(x.r.n||'').toLowerCase().indexOf(_dq)>=0||String(x.r.c||'').indexOf(_dq)>=0;});
-  body=diag.length?'<div class="lfgttl">診断履歴（最新30件）</div><div class="shopsearch" style="margin:6px 0"><input id="mpq" name="mpq" type="search" aria-label="診断履歴を検索" placeholder="🔍 履歴を検索（診断名・結果名・日付で絞り込み）" value="'+esc(MPQ)+'" oninput="mpQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off"></div>'+(_dlist.length?_dlist.map(function(x){var r=x.r,i=x.i;return '<div class="myrow"><div class="mybody" onclick="myReopen('+i+')" role="button" tabindex="0"><div class="myt">'+esc(r.n||'結果')+(r.num!=null?' <span class="mynum">'+esc(String(r.num))+esc(r.suf||'')+'</span>':'')+'</div><div class="myd">'+mpFmtT(r.t)+' ・ '+esc(r.c||'')+'</div></div>'+(r.pct!=null?'<button type="button" class="lfgx2" title="フレンド比較リンクをコピー" onclick="myCmpCopy('+i+')" aria-label="フレンド比較リンクをコピー">👥</button>':'')+'<button type="button" class="lfgx2" aria-label="Xで自分の募集をシェア" onclick="myShare('+i+')">𝕏</button><button type="button" class="lfgx2 del" onclick="myDel('+i+')" aria-label="削除">×</button></div>';}).join(''):mpEmptyRow('検索に合う履歴がありません。')):mpEmptyRow('まだ診断履歴がありません。診断を遊ぶと自動保存されます。');
+  body=diag.length?'<div class="lfgttl">診断履歴（最新30件）</div><div class="shopsearch" style="margin:6px 0"><input id="mpq" name="mpq" type="search" aria-label="診断履歴を検索" placeholder="🔍 履歴を検索（診断名・結果名・日付で絞り込み）" value="'+esc(MPQ)+'" oninput="mpQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off"></div>'+(_dlist.length?_dlist.map(function(x){var r=x.r,i=x.i;return '<div class="myrow"><div class="mybody" onclick="myReopen('+i+')" role="button" tabindex="0"><div class="myt">'+esc(r.n||'結果')+(r.num!=null?' <span class="mynum">'+esc(String(r.num))+esc(r.suf||'')+'</span>':'')+'</div><div class="myd">'+mpFmtT(r.t)+' ・ '+esc(r.c||'')+'</div></div>'+(r.pct!=null?'<button type="button" class="lfgx2" title="フレンド比較リンクをコピー" onclick="myCmpCopy('+i+')" aria-label="フレンド比較リンクをコピー">👥</button>':'')+'<button type="button" class="lfgx2" aria-label="Xで自分の募集をシェア" onclick="myShare('+i+')" title="Xで自分の募集をシェア">𝕏</button><button type="button" class="lfgx2 del" onclick="myDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('検索に合う履歴がありません。')):mpEmptyRow('まだ診断履歴がありません。診断を遊ぶと自動保存されます。');
  }else if(MPTAB==='pclick'){
-  body=pc.length?'<div class="lfgttl">クリックした商品（最新40件）</div>'+pc.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'shop\')" role="button" tabindex="0"><div class="myt">'+esc(r.n)+'</div><div class="myd">'+mpFmtT(r.t)+(r.c?' ・ '+esc(r.c):'')+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexProdClick\','+i+')" aria-label="削除">×</button></div>';}).join(''):mpEmptyRow('ショップで購入リンクを押すと、ここに履歴が残ります。');
+  body=pc.length?'<div class="lfgttl">クリックした商品（最新40件）</div>'+pc.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'shop\')" role="button" tabindex="0"><div class="myt">'+esc(r.n)+'</div><div class="myd">'+mpFmtT(r.t)+(r.c?' ・ '+esc(r.c):'')+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexProdClick\','+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('ショップで購入リンクを押すと、ここに履歴が残ります。');
  }else if(MPTAB==='pview'){
-  body=pv.length?'<div class="lfgttl">最近見た商品（最新40件）</div>'+pv.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'shop\')" role="button" tabindex="0"><div class="myt">'+esc(r.n)+'</div><div class="myd">'+mpFmtT(r.t)+(r.c?' ・ '+esc(r.c):'')+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexProdView\','+i+')" aria-label="削除">×</button></div>';}).join(''):mpEmptyRow('ショップを見ると、表示した商品がここに記録されます。');
+  body=pv.length?'<div class="lfgttl">最近見た商品（最新40件）</div>'+pv.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'shop\')" role="button" tabindex="0"><div class="myt">'+esc(r.n)+'</div><div class="myd">'+mpFmtT(r.t)+(r.c?' ・ '+esc(r.c):'')+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexProdView\','+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('ショップを見ると、表示した商品がここに記録されます。');
  }else if(MPTAB==='find'){
-  body=fh.length?'<div class="lfgttl">検索したプレイヤー</div>'+fh.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="mpFindGo('+i+')" role="button" tabindex="0"><div class="myt">🔍 '+esc(r.n)+'</div><div class="myd">'+esc(r.p)+'</div></div><button type="button" class="lfgx2 del" onclick="fhDel('+i+');renderMyPage()" aria-label="削除">×</button></div>';}).join(''):mpEmptyRow('スタッツ検索すると、検索したIDがここに残ります。');
+  body=fh.length?'<div class="lfgttl">検索したプレイヤー</div>'+fh.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="mpFindGo('+i+')" role="button" tabindex="0"><div class="myt">🔍 '+esc(r.n)+'</div><div class="myd">'+esc(r.p)+'</div></div><button type="button" class="lfgx2 del" onclick="fhDel('+i+');renderMyPage()" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('スタッツ検索すると、検索したIDがここに残ります。');
  }else if(MPTAB==='lfg'){
-  body=lfg.length?'<div class="lfgttl">募集テンプレ履歴</div>'+lfg.map(function(tx,i){return '<div class="myrow"><div class="mybody" style="white-space:normal"><div class="myt" style="white-space:normal;font-weight:500;font-size:12px">'+esc(tx)+'</div></div><button type="button" class="lfgx2" aria-label="Xで募集文を投稿" onclick="openX(\'https://twitter.com/intent/tweet?text=\'+encodeURIComponent(lfgGet()['+i+']))">𝕏</button></div>';}).join(''):mpEmptyRow('募集テンプレを作ると履歴が残ります。');
+  body=lfg.length?'<div class="lfgttl">募集テンプレ履歴</div>'+lfg.map(function(tx,i){return '<div class="myrow"><div class="mybody" style="white-space:normal"><div class="myt" style="white-space:normal;font-weight:500;font-size:12px">'+esc(tx)+'</div></div><button type="button" class="lfgx2" aria-label="Xで募集文を投稿" onclick="openX(\'https://twitter.com/intent/tweet?text=\'+encodeURIComponent(lfgGet()['+i+']))" title="Xで募集文を投稿">𝕏</button></div>';}).join(''):mpEmptyRow('募集テンプレを作ると履歴が残ります。');
  }else if(MPTAB==='battle'){
   var tot=bat.w+bat.l,wr=tot?Math.round(bat.w/tot*100):0;
   body='<div class="lfgttl">対決バトル戦績</div><div class="mpsum"><div class="mpc"><div class="mpv" style="color:var(--ok)">'+bat.w+'</div><div class="mpl">勝ち</div></div><div class="mpc"><div class="mpv" style="color:var(--down)">'+bat.l+'</div><div class="mpl">負け</div></div><div class="mpc"><div class="mpv">'+wr+'%</div><div class="mpl">勝率</div></div></div>'+(tot?'':mpEmptyRow('対決バトルで遊ぶと戦績が記録されます。'));
  }else if(MPTAB==='card'){
-  body=cards.length?'<div class="lfgttl">作成した名刺</div>'+cards.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'card\')" role="button" tabindex="0"><div class="myt">🏷️ '+esc(r.n)+' <span class="mynum">戦闘力'+esc(String(r.s))+'</span></div><div class="myd">'+mpFmtT(r.t)+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexCardHist\','+i+')" aria-label="削除">×</button></div>';}).join(''):mpEmptyRow('名刺メーカーで作ると履歴が残ります。');
+  body=cards.length?'<div class="lfgttl">作成した名刺</div>'+cards.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'card\')" role="button" tabindex="0"><div class="myt">🏷️ '+esc(r.n)+' <span class="mynum">戦闘力'+esc(String(r.s))+'</span></div><div class="myd">'+mpFmtT(r.t)+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexCardHist\','+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('名刺メーカーで作ると履歴が残ります。');
  }else if(MPTAB==='feat'){
   var keys=Object.keys(fc).sort(function(a,b){return fc[b]-fc[a];});
   var map={diag:'診断',shop:'ショップ',map:'マップ',pred:'プレデター',srv:'サーバー',find:'検索',battle:'対決バトル',gear:'デバイス選び',recruit:'募集',card:'名刺',mypage:'マイページ',siteupd:'更新情報',share:'シェア'};
@@ -4755,7 +4756,7 @@ function cardMake(){
   x.fillStyle='#eaf2ff';x.font='700 28px sans-serif';x.fillText('▶ mexastarted.github.io',60,498);
   x.fillStyle='#7e8db0';x.font='500 21px sans-serif';x.textAlign='right';x.fillText('#APEX激やばツール',940,498);
   var durl=c.toDataURL('image/png');
-  $('cdOut').innerHTML='<img width="1200" height="630" src="'+durl+'" alt="Apex診断結果のシェア画像" loading="lazy" decoding="async" style="width:100%;border-radius:12px;border:1px solid var(--line)" referrerpolicy="no-referrer" fetchpriority="low"><div class="rcbtns" style="margin-top:10px"><a class="btn" style="text-align:center;text-decoration:none" href="'+durl+'" download="apex-card.png">⬇ 保存</a><button type="button" class="btn x" onclick="cardShare()">𝕏 シェア</button></div><div class="note" style="margin-top:8px">プロフィール画像やヘッダー、固定ポストにどうぞ。</div>';
+  $('cdOut').innerHTML='<img width="1200" height="630" src="'+durl+'" alt="Apex診断結果のシェア画像" loading="lazy" decoding="async" style="width:100%;border-radius:12px;border:1px solid var(--line)" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"><div class="rcbtns" style="margin-top:10px"><a class="btn" style="text-align:center;text-decoration:none" href="'+durl+'" download="apex-card.png">⬇ 保存</a><button type="button" class="btn x" onclick="cardShare()">𝕏 シェア</button></div><div class="note" style="margin-top:8px">プロフィール画像やヘッダー、固定ポストにどうぞ。</div>';
   window._cardData={durl:durl,name:p.name,score:p.score};try{mpCardSave(p.name,p.score);}catch(e){}
  });
 }
@@ -4776,7 +4777,7 @@ function fhDel(i){try{var a=fhGet();a.splice(i,1);localStorage.setItem('apexFind
 function fhGo(i){var r=fhGet()[i];if(!r)return;$('pname').value=r.n;$('pplat').value=r.p;findPlayer();}
 function renderFindHist(){var box=$('findHist');if(!box)return;var a=fhGet();
  if(!a.length){box.innerHTML='';return;}
- box.innerHTML='<div class="lfgttl">検索履歴（タップで再検索）</div>'+a.map(function(r,i){return '<div class="lfgrow"><div class="lfgsnip" onclick="fhGo('+i+')" role="button" tabindex="0">🔍 '+esc(r.n)+'<span style="color:var(--sub)"> ／ '+esc(r.p)+'</span></div><button type="button" class="lfgx2 del" onclick="fhDel('+i+')" aria-label="削除">×</button></div>';}).join('');}
+ box.innerHTML='<div class="lfgttl">検索履歴（タップで再検索）</div>'+a.map(function(r,i){return '<div class="lfgrow"><div class="lfgsnip" onclick="fhGo('+i+')" role="button" tabindex="0">🔍 '+esc(r.n)+'<span style="color:var(--sub)"> ／ '+esc(r.p)+'</span></div><button type="button" class="lfgx2 del" onclick="fhDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join('');}
 
 /* ===== 拡張診断30（ファクトリー） ===== */
 var XDIAGS={
@@ -6007,7 +6008,7 @@ function genRun(type){
  var sh=type==='iiwake'?('【今日の負けの言い訳】\n「'+v+'」\n#APEX激やばツール'):type==='yameru'?(''+v+'\n#APEX激やばツール'):('Apexあるある:\n「'+v+'」\n#APEX激やばツール');
  out.innerHTML='<div class="gencard"><div class="genlabel">'+label+'</div><div class="gentext">'+esc(v)+'</div><div class="genbtns"><button type="button" class="btn" onclick="genRun(\''+type+'\')">🔄 もう一回</button><button type="button" class="btn x" onclick="share(\''+jesc(sh)+'\')">𝕏 シェア</button><button type="button" class="btn" onclick="genCopy(\''+jesc(v)+'\')">📋 コピー</button></div></div>';
 }
-function genCopy(t){try{navigator.clipboard.writeText(t).then(function(){alert('コピーした！');}).catch(function(){});}catch(e){prompt('コピー',t);}}
+function genCopy(t){try{navigator.clipboard.writeText(t).then(function(){alert('コピーした！');},function(){prompt('コピー',t);}).catch(function(){});}catch(e){prompt('コピー',t);}}
 
 /* ===== レジェンド名言（毎日表示・94） ===== */
 var QUOTES=['"勝つために生きてるんじゃない、生きるために勝つんだ"','"伝説は一日にして成らず"','"最後に立っていた者が勝者だ"','"恐れを力に変えろ"','"チームを信じろ、自分を信じろ"','"逃げるが勝ち、時に"','"一発の弾より一つの判断"','"高所を制す者が試合を制す"','"漁夫は最後に笑う"','"焦りは死を招く"','"無音こそ最大の武器"','"生き残れ、それが全て"','"今日のデスは明日の糧"','"ピンひとつで勝敗は変わる"','"安置は待ってくれない"'];
@@ -6058,7 +6059,7 @@ function reportCard(){
  x.textAlign='center';x.fillStyle='#eaf2ff';x.font='700 32px sans-serif';x.fillText('▶ mexastarted.github.io',540,1250);
  x.fillStyle='#7e8db0';x.font='500 26px sans-serif';x.fillText('#APEX激やばツール',540,1295);
  var durl=c.toDataURL('image/png');
- out.innerHTML='<img width="1200" height="630" src="'+durl+'" alt="Apexプレイヤー名刺カード" loading="lazy" decoding="async" style="width:100%;border-radius:14px;border:1px solid var(--line)" referrerpolicy="no-referrer" fetchpriority="low"><div class="rcbtns" style="margin-top:10px;display:flex;gap:8px"><a class="btn" style="flex:1;text-align:center;text-decoration:none" href="'+durl+'" download="apex-report.png">⬇ 保存</a><button type="button" class="btn x" style="flex:1" onclick="repShare()">𝕏 シェア</button></div>';
+ out.innerHTML='<img width="1200" height="630" src="'+durl+'" alt="Apexプレイヤー名刺カード" loading="lazy" decoding="async" style="width:100%;border-radius:14px;border:1px solid var(--line)" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"><div class="rcbtns" style="margin-top:10px;display:flex;gap:8px"><a class="btn" style="flex:1;text-align:center;text-decoration:none" href="'+durl+'" download="apex-report.png">⬇ 保存</a><button type="button" class="btn x" style="flex:1" onclick="repShare()">𝕏 シェア</button></div>';
  window._repData={durl:durl,score:score,title:title.t};
 }
 function repShare(){var d=window._repData;if(!d)return;var txt='【APEX激やばツール】私のApex通信簿\n総合スコア'+d.score+'点「'+d.title+'」\n'+location.href.split('#')[0].split('?')[0]+'\n#APEX激やばツール';
@@ -6170,7 +6171,7 @@ function renderCalls(){
   }).join('')+'</div>';
  }).join('');
 }
-function copyCall(t){try{navigator.clipboard.writeText(t).then(function(){toast2('コピーした：'+t);}).catch(function(){});}catch(e){prompt('コピー',t);}}
+function copyCall(t){try{navigator.clipboard.writeText(t).then(function(){toast2('コピーした：'+t);},function(){prompt('コピー',t);}).catch(function(){});}catch(e){prompt('コピー',t);}}
 function toast2(m){var d=document.createElement('div');d.className='minitoast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},400);},1400);}
 /* --- フレンドコード（IGN）管理 --- */
 function codesGet(){return lsArr('apexFriendCodes');}
@@ -6186,7 +6187,7 @@ function codeSearch(i){var r=codesGet()[i];if(!r)return;open_('find');$('pname')
 function renderCodes(){
  var box=$('codeBox');if(!box)return;var a=codesGet();
  box.innerHTML=a.length?a.map(function(r,i){
-  return '<div class="coderow"><div class="codebody"><div class="codeign">🎮 '+esc(r.ign)+' <span class="codeplat">'+esc(r.plat)+'</span></div>'+(r.memo?'<div class="codememo">'+esc(r.memo)+'</div>':'')+'</div><button type="button" class="lfgx2" onclick="codeSearch('+i+')" title="戦績検索" aria-label="戦績検索">🔍</button><button type="button" class="lfgx2 del" onclick="codeDel('+i+')" aria-label="削除">×</button></div>';
+  return '<div class="coderow"><div class="codebody"><div class="codeign">🎮 '+esc(r.ign)+' <span class="codeplat">'+esc(r.plat)+'</span></div>'+(r.memo?'<div class="codememo">'+esc(r.memo)+'</div>':'')+'</div><button type="button" class="lfgx2" onclick="codeSearch('+i+')" title="戦績検索" aria-label="戦績検索">🔍</button><button type="button" class="lfgx2 del" onclick="codeDel('+i+')" aria-label="削除" title="削除">×</button></div>';
  }).join(''):'<div class="lfgempty">フレンドのIGNを登録しておくと、ワンタップで戦績検索できる。</div>';
 }
 /* --- 固定パメンバー戦績まとめ --- */
@@ -6219,7 +6220,7 @@ function teamRender(results){
 }
 function renderTeam(){
  var box=$('teamBox');if(!box)return;var a=teamGet();
- box.innerHTML=a.length?a.map(function(m,i){return '<div class="coderow"><div class="codebody"><div class="codeign">🎮 '+esc(m.ign)+' <span class="codeplat">'+esc(m.plat)+'</span></div></div><button type="button" class="lfgx2 del" onclick="teamDel('+i+')" aria-label="削除">×</button></div>';}).join(''):'<div class="lfgempty">固定パのメンバー（最大5人）を登録すると、全員の戦闘力をまとめて比較できる。</div>';
+ box.innerHTML=a.length?a.map(function(m,i){return '<div class="coderow"><div class="codebody"><div class="codeign">🎮 '+esc(m.ign)+' <span class="codeplat">'+esc(m.plat)+'</span></div></div><button type="button" class="lfgx2 del" onclick="teamDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):'<div class="lfgempty">固定パのメンバー（最大5人）を登録すると、全員の戦闘力をまとめて比較できる。</div>';
  var btn=$('teamFetchBtn');if(btn)btn.style.display=a.length?'block':'none';
 }
 /* --- プレイヤーウォッチ --- */
@@ -6501,7 +6502,7 @@ function frHome(){
    +'<div class="frhic">'+(id==='main'?'👑':'📋')+'</div>'
    +'<div class="frhmid"><div class="frhn">'+esc(L.name)+'</div><div class="frhs">'+sub+'</div></div>'
    +(dc?'<span class="frhdup">⚠重複'+dc+'</span>':'')
-   +(id!=='main'?'<button class="frhren" type="button" onclick="frRenameList(\''+id+'\');event.stopPropagation();return false;" aria-label="名前変更">✏️</button>':'')
+   +(id!=='main'?'<button class="frhren" type="button" onclick="frRenameList(\''+id+'\');event.stopPropagation();return false;" aria-label="名前変更" title="名前変更">✏️</button>':'')
    +'<div class="frharr">›</div></div>';
  });
  html+='</div><div class="frhubwrap"><div class="frhublbl">他の機能へ</div><div class="frhub"><button class="frnavchip" type="button" onclick="frNav(\'gear\')">🧰 デバイス選び</button><button class="frnavchip" type="button" onclick="frNav(\'shop\')">🛒 ショップ</button><button class="frnavchip" type="button" onclick="frNav(\'diag\')">🧪 診断</button><button class="frnavchip" type="button" onclick="frNav(\'tools\')">🧩 便利ツール</button></div></div>';box.innerHTML=html;
@@ -6543,7 +6544,7 @@ function frShareOpen(){
  var o=frListsGet(),id=frActiveId(),L=o.lists[id]||{players:[]};
  if(!(L.players||[]).length){toast2('先にこのリストへプレイヤーを追加してね');return;}
  var url=frShareUrl(),n=(L.players||[]).length,box=$('frShareBox');if(!box)return;
- box.innerHTML='<div class="frmh"><b>🔗 「'+esc(L.name)+'」を共有</b><button class="frhx" type="button" onclick="frShareClose()" aria-label="閉じる">✕</button></div>'
+ box.innerHTML='<div class="frmh"><b>🔗 「'+esc(L.name)+'」を共有</b><button class="frhx" type="button" onclick="frShareClose()" aria-label="閉じる" title="閉じる">✕</button></div>'
   +'<div class="note" style="margin:6px 0 10px">'+n+'人ぶんをリンクに埋め込みました。LINE・DM・Xで送れます。受け取った人は好きなリストに上書きで取り込めます。</div>'
   +'<input type="text" maxlength="2000" autocomplete="off" id="frShareUrl" name="frShareUrl" aria-label="共有URL" class="frshareurl" readonly value="'+esc(url)+'" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off">'
   +'<div class="note" style="margin:2px 2px 10px;font-size:11px">リンク長：'+url.length+'文字</div>'
@@ -6576,7 +6577,7 @@ function frImpRender(dec){
  FR_IMP=dec;var o=frListsGet();
  var opts=FR_LIST_IDS.map(function(id){var L=o.lists[id]||{};var cnt=(L.players||[]).length;return '<option value="'+id+'"'+(id==='sub1'?' selected':'')+'>'+esc(L.name)+'（現在'+cnt+'人）'+(id==='main'?' ※マイ':'')+'</option>';}).join('');
  var box=$('frImpBox');if(!box)return;
- box.innerHTML='<div class="frmh"><b>📥 リストを受け取る</b><button class="frhx" type="button" onclick="frImpClose()" aria-label="閉じる">✕</button></div>'
+ box.innerHTML='<div class="frmh"><b>📥 リストを受け取る</b><button class="frhx" type="button" onclick="frImpClose()" aria-label="閉じる" title="閉じる">✕</button></div>'
   +'<div class="note" style="margin:6px 0 10px">「<b>'+esc(dec.name)+'</b>」（'+dec.players.length+'人）を受け取ります。<b>上書き先</b>を選んでね（選んだリストの中身は置き換わります）。</div>'
   +'<select id="frImpTarget" name="frImpTarget" aria-label="インポート先" class="frimpsel" autocomplete="off">'+opts+'</select>'
   +'<div class="note" style="margin:8px 2px;font-size:11px">※既定はサブリスト。マイを選ぶと今の内容が消えるので注意。</div>'
@@ -6614,12 +6615,12 @@ function frRender(){
 sorted.sort(function(x,y){return ((y.m.pin||y.m.tag==='oshi')?1:0)-((x.m.pin||x.m.tag==='oshi')?1:0);});
 var cards=sorted.map(function(o){var i=o.i,m=o.m,p=m.data;
 if(!p)return '<div class="fc load"><div class="avwrap"><div class="em">⏳</div></div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="meta">取得中…</div></div></div>';
-if(!p.ok)return '<div class="fc off2" onclick="frShow('+i+')" role="button" tabindex="0"><button type="button" class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">❓</div><span class="pdot off"></span></div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="meta">取得できず（タップで対処法）</div></div></div>';
+if(!p.ok)return '<div class="fc off2" onclick="frShow('+i+')" role="button" tabindex="0"><button type="button" class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除" title="削除">🗑️</button><div class="avwrap"><div class="em">❓</div><span class="pdot off"></span></div><div class="mid"><div class="nm">'+esc(m.ign)+'</div><div class="meta">取得できず（タップで対処法）</div></div></div>';
 var nx=frNextRank(p.rp),wg=frWeekGain(m);
 var stateTxt=p.state==='match'?'オンライン中 ・ ランクマッチ':p.state==='lobby'?'オンライン中 ・ ロビー':(m.lastOnline?('最終オンライン '+frAgo(m.lastOnline)):'オフライン');
 var wkHtml=wg?('<div class="wk'+(wg.gain<0?' dn':wg.gain===0?' flat':'')+'">'+(wg.gain>0?'▲ +':wg.gain<0?'▼ −':'±')+Math.abs(wg.gain).toLocaleString()+' / '+(wg.week?'週':'前回比')+'</div>'):'<div class="wk flat">履歴記録中</div>';
 var tagHtml=(m.tag&&FR_TAGLBL[m.tag]?'<span class="ptag">'+FR_TAGLBL[m.tag]+'</span>':'')+(m.self?'<span class="ptag self">自分</span>':'')+(m.pin?'<span class="ptag">📌</span>':'');var _self=a.filter(function(x){return x.self&&x.data&&x.data.ok;})[0];var selfDiff=(_self&&!m.self)?(' ・ 自分と'+((p.rp-_self.data.rp)>=0?'+':'−')+Math.abs(p.rp-_self.data.rp).toLocaleString()+'RP'):'';var memoHtml=m.memo?('<div class="meta">📝 '+esc(m.memo)+'</div>'):'';
-return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+((m.pin||m.tag==='oshi')?' hero':'')+'" onclick="frShow('+i+')" role="button" tabindex="0"><button type="button" class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除">🗑️</button><div class="avwrap"><div class="em">'+esc(p.emoji||'')+'</div><span class="pdot'+(p.online?'':' off')+'"></span></div><div class="mid"><div class="nm">'+esc(p.name)+tagHtml+'</div><div class="meta">'+stateTxt+' ・ '+esc(m.plat||'')+selfDiff+(m.stale?' ・ ⚠前回値('+frAgo(m.t)+')':'')+'</div>'+memoHtml+'<div class="pbar"><i style="width:'+nx.pct+'%"></i></div><div class="next">'+esc(nx.label)+' あと'+nx.left.toLocaleString()+' RP</div></div><div class="right"><div class="rankl">'+esc(p.rankName||'-')+'</div><div class="rpv mono">'+safeNum(p.rp).toLocaleString()+'</div>'+wkHtml+'</div></div>';
+return '<div class="fc'+(p.online?' fonline':' foffline')+(m.stale?' frstale':'')+((m.pin||m.tag==='oshi')?' hero':'')+'" onclick="frShow('+i+')" role="button" tabindex="0"><button type="button" class="del" onclick="frDel('+i+');event.stopPropagation();return false;" aria-label="削除" title="削除">🗑️</button><div class="avwrap"><div class="em">'+esc(p.emoji||'')+'</div><span class="pdot'+(p.online?'':' off')+'"></span></div><div class="mid"><div class="nm">'+esc(p.name)+tagHtml+'</div><div class="meta">'+stateTxt+' ・ '+esc(m.plat||'')+selfDiff+(m.stale?' ・ ⚠前回値('+frAgo(m.t)+')':'')+'</div>'+memoHtml+'<div class="pbar"><i style="width:'+nx.pct+'%"></i></div><div class="next">'+esc(nx.label)+' あと'+nx.left.toLocaleString()+' RP</div></div><div class="right"><div class="rankl">'+esc(p.rankName||'-')+'</div><div class="rpv mono">'+safeNum(p.rp).toLocaleString()+'</div>'+wkHtml+'</div></div>';
 });
 if(!cards.length)cards=['<div class="frempty">このタブはまだ空っぽ。カードをタップして詳細から「推し／フレンド／ライバル」を付けられるよ。</div>'];  var prC=FR_GEAR_RDY?frPrSlot(['マウス','ゲーミング'],20000):'';
   if(prC&&cards.length>=2)cards.splice(Math.floor(cards.length/2),0,prC);else if(prC&&cards.length)cards.push(prC);
@@ -6750,7 +6751,7 @@ function pwHomeIntroMaybe(){
 }
 function frAlsRegister(){
  var a=frGet(),m=a[FR_CUR]||{};var nm=(m.ign||'').replace(/^取得中…$/,'');
- try{if(nm&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(nm);}catch(e){}
+ try{if(nm&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(nm).catch(function(){});}catch(e){}
  try{window.open('https://apexlegendsstatus.com/stats','_blank','noopener,noreferrer');}catch(e){}
  toast2(nm?('「'+nm+'」をコピーしたよ。als.comの検索に貼って一度開いて。数分後にアプリで名前検索OK'):'als.comで名前を一度検索してね。数分後にアプリで出るよ');
  try{if(window.track)window.track('frank','als_register');}catch(e){}
@@ -6775,10 +6776,10 @@ function frHistRe(i){var a=frHistGet();var o=a[i];if(!o)return;if($('frIgn'))$('
 function frHistRender(){
  var box=$('frHistBox');if(!box)return;
  var a=frHistGet();
- var head='<button class="frhx" type="button" onclick="frHistClose()" aria-label="閉じる">×</button><div class="frht" style="margin-bottom:4px">🕘 検索履歴</div><div class="frhsub">タップでもう一度検索（最大50件・端末内のみ保存）</div>';
+ var head='<button class="frhx" type="button" onclick="frHistClose()" aria-label="閉じる" title="閉じる">×</button><div class="frht" style="margin-bottom:4px">🕘 検索履歴</div><div class="frhsub">タップでもう一度検索（最大50件・端末内のみ保存）</div>';
  if(!a.length){box.innerHTML=head+'<div class="frhempty">まだ履歴はないよ。<br>プレイヤーを検索すると、ここに残るよ。</div>';return;}
  var rows=a.map(function(o,i){
-  return '<div class="frhrow"><button class="frhre" type="button" onclick="frHistRe('+i+')"><span class="frhname">'+esc(o.label||o.q)+'</span><span class="frhplat">'+esc(o.plat)+'</span><span class="frhgo">🔍 再検索</span></button><button class="frhdel" type="button" onclick="frHistDel('+i+')" aria-label="削除">×</button></div>';
+  return '<div class="frhrow"><button class="frhre" type="button" onclick="frHistRe('+i+')"><span class="frhname">'+esc(o.label||o.q)+'</span><span class="frhplat">'+esc(o.plat)+'</span><span class="frhgo">🔍 再検索</span></button><button class="frhdel" type="button" onclick="frHistDel('+i+')" aria-label="削除" title="削除">×</button></div>';
  }).join('');
  box.innerHTML=head+'<div class="frhlist">'+rows+'</div><button class="frhnb" type="button" style="width:100%;margin-top:12px" onclick="frHistClear()">履歴をすべて消す</button>';
 }
@@ -6795,7 +6796,7 @@ function frRegClose(){var ov=$('frRegOv');if(ov)ov.classList.remove('on');}
 function frRegRender(state,msg){
  var box=$('frRegBox');if(!box||!frRegCur)return;
  var nm=esc(frRegCur.ign||frRegCur.q||'');
- var H='<button class="frhx" type="button" onclick="frRegClose()" aria-label="閉じる">×</button>';
+ var H='<button class="frhx" type="button" onclick="frRegClose()" aria-label="閉じる" title="閉じる">×</button>';
  if(state==='start'){
   H+='<div class="frhem">📡</div><div class="frht">alsに登録をリクエスト</div>'
    +'<div class="frhbody">「<b>'+nm+'</b>」はまだ <b>als</b> に登録されていないみたい。<br><br>でも大丈夫。<b>今の検索で「この人を登録して」というリクエストは自動で送られた</b>よ（als.comを開く必要はないよ）。<br><br>登録が終わるまで<b>数分</b>かかることがある。下のボタンで取得をためせるよ。</div>'
@@ -6850,7 +6851,7 @@ function frHelpShow(p){
  var nav;
  if(last){nav='<div class="frhnav"><button class="frhnb" type="button" onclick="frHelpShow('+(p-1)+')">← 戻る</button><button class="frhbtn" type="button" onclick="frHelpClose();frReload(FR_CUR)">↻ 再取得する</button></div>';}
  else{nav='<div class="frhnav">'+(p>0?'<button class="frhnb" type="button" onclick="frHelpShow('+(p-1)+')">← 戻る</button>':'<span></span>')+'<button class="frhbtn" type="button" onclick="frHelpShow('+(p+1)+')">次へ →</button></div>';}
- box.innerHTML='<button class="frhx" type="button" onclick="frHelpClose()" aria-label="閉じる">×</button>'
+ box.innerHTML='<button class="frhx" type="button" onclick="frHelpClose()" aria-label="閉じる" title="閉じる">×</button>'
   +'<div class="frhstep">STEP '+(p+1)+' / '+FR_HELP.length+'</div>'
   +'<div class="frhem">'+pg.em+'</div>'
   +'<div class="frht">'+pg.t+'</div>'
@@ -7110,7 +7111,7 @@ function statusGen(){
  var out=$('stOut');if(out){out.value=txt;$('stResult').style.display='block';}
 }
 function statusPost(){var v=$('stOut')?$('stOut').value:'';if(!v){statusGen();v=$('stOut').value;}openX('https://twitter.com/intent/tweet?text='+encodeURIComponent(v));}
-function statusCopy(){var v=$('stOut')?$('stOut').value:'';if(v){try{navigator.clipboard.writeText(v).then(function(){toast2('コピーした！');}).catch(function(){});}catch(e){}}}
+function statusCopy(){var v=$('stOut')?$('stOut').value:'';if(v){try{navigator.clipboard.writeText(v).then(function(){toast2('コピーした！');},function(){} ).catch(function(){});}catch(e){}}}
 
 /* ===== 設定・データ管理（v-settings） ===== */
 var APP_VERSION='2.6.0';
@@ -7740,11 +7741,11 @@ var JOB2=[
  {ic:'✍️',n:'webライター案件',c:'文字打てれば稼げる。ゲーム記事も。',tags:['在宅完結','スキル系'],rw:'文字単価0.5円〜（目安）',apex:'',url:''}
 ];
 var JOBADS=[
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B0IPO2+5P1E+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=260615817666&wid=001&eno=01&mid=s00000026573001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+C3TBLE+5PWS+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817732&wid=001&eno=01&mid=s00000026686002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B7NWXE+47GS+HVNAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260615817678&wid=001&eno=01&mid=s00000019630003003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+BD0TDE+5PWS+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www20.a8.net/svt/bgt?aid=260615817687&wid=001&eno=01&mid=s00000026686001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a>',
- '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+EPADKI+5BJK+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817889&wid=001&eno=01&mid=s00000024824001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a><img width="1" height="1" alt="" src="https://www17.a8.net/0.gif?a8mat=4B5WG9+EPADKI+5BJK+5ZEMP" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">'
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B0IPO2+5P1E+5YZ75" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=260615817666&wid=001&eno=01&mid=s00000026573001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+C3TBLE+5PWS+BXB8X" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817732&wid=001&eno=01&mid=s00000026686002003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+B7NWXE+47GS+HVNAP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=260615817678&wid=001&eno=01&mid=s00000019630003003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+BD0TDE+5PWS+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="336" height="280" alt="" src="https://www20.a8.net/svt/bgt?aid=260615817687&wid=001&eno=01&mid=s00000026686001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a>',
+ '<a href="https://px.a8.net/svt/ejp?a8mat=4B5WG9+EPADKI+5BJK+5ZEMP" target="_blank" rel="sponsored nofollow noopener noreferrer"><img width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260615817889&wid=001&eno=01&mid=s00000024824001005000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a><img width="1" height="1" alt="" src="https://www17.a8.net/0.gif?a8mat=4B5WG9+EPADKI+5BJK+5ZEMP" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">'
 ];
 function renderJobs(){
  var g=$('jobAdGrid');
@@ -7787,7 +7788,7 @@ function recoBlock(code){
   html+='<div class="recoprod">'
    +'<div class="recoprod-h">🎯 この診断のあなたに</div>'
    +'<div class="recoprod-card" onclick="recoGo('+idx+',\''+code+'\')" role="button" tabindex="0">'
-   +'<div class="recoprod-img"><img width="600" height="600" loading="lazy" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="" onerror="this.style.display=\'none\'" decoding="async" referrerpolicy="no-referrer" fetchpriority="low"></div>'
+   +'<div class="recoprod-img"><img width="600" height="600" loading="lazy" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="" onerror="this.style.display=\'none\'" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"></div>'
    +'<div class="recoprod-body">'
    +'<div class="recoprod-name">'+esc(p.name)+'</div>'
    +'<div class="recoprod-pitch">'+esc(pitch)+'</div>'
@@ -7835,8 +7836,8 @@ function lfgSave(t){try{var a=lfgGet();if(a[0]===t)return;a.unshift(t);if(a.leng
 function lfgDel(i){try{var a=lfgGet();a.splice(i,1);localStorage.setItem('apexLfg',JSON.stringify(a));}catch(e){}renderLfgHist();}
 function lfgLoad(i){var t=lfgGet()[i];if(t==null)return;$('rcOut').value=t;$('rcResult').style.display='block';}
 function lfgRepost(i){var t=lfgGet()[i];if(t!=null)lfgOpenX(t);}
-function renderLfgHist(){var box=$('lfgHist');if(!box)return;var a=lfgGet();if(!a.length){box.innerHTML='<div class="lfgempty">保存した募集はまだありません</div>';return;}box.innerHTML='<div class="lfgttl">履歴（ワンタップで再投稿）</div>'+a.map(function(t,i){var snip=esc(t.split('\n').join(' / ').slice(0,46));return '<div class="lfgrow"><div class="lfgsnip" onclick="lfgLoad('+i+')" role="button" tabindex="0">'+snip+'…</div><button type="button" class="lfgx2" aria-label="Xで募集を再投稿" onclick="lfgRepost('+i+')">𝕏</button><button type="button" class="lfgx2 del" onclick="lfgDel('+i+')" aria-label="削除">×</button></div>';}).join('');}
-function recruitCopy(){var ta=$('rcOut');if(!ta.value){recruitGen();}ta.select();ta.setSelectionRange(0,99999);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value);}else{document.execCommand('copy');}var bb=$('rcCopyBtn');if(bb){var o=bb.textContent;bb.textContent='コピーしました ✓';setTimeout(function(){bb.textContent=o;},1500);}}catch(e){}}
+function renderLfgHist(){var box=$('lfgHist');if(!box)return;var a=lfgGet();if(!a.length){box.innerHTML='<div class="lfgempty">保存した募集はまだありません</div>';return;}box.innerHTML='<div class="lfgttl">履歴（ワンタップで再投稿）</div>'+a.map(function(t,i){var snip=esc(t.split('\n').join(' / ').slice(0,46));return '<div class="lfgrow"><div class="lfgsnip" onclick="lfgLoad('+i+')" role="button" tabindex="0">'+snip+'…</div><button type="button" class="lfgx2" aria-label="Xで募集を再投稿" onclick="lfgRepost('+i+')" title="Xで募集を再投稿">𝕏</button><button type="button" class="lfgx2 del" onclick="lfgDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join('');}
+function recruitCopy(){var ta=$('rcOut');if(!ta.value){recruitGen();}ta.select();ta.setSelectionRange(0,99999);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).catch(function(){});}else{document.execCommand('copy');}var bb=$('rcCopyBtn');if(bb){var o=bb.textContent;bb.textContent='コピーしました ✓';setTimeout(function(){bb.textContent=o;},1500);}}catch(e){}}
 function recruitPost(){if(!$('rcOut').value){recruitGen();}lfgOpenX($('rcOut').value);}
 
 /* ===== 商品紹介（アフィリエイト） =====
@@ -7978,7 +7979,7 @@ function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;va
   list=mixed;
  }
  if(!list.length){box.innerHTML='<div class="note" style="grid-column:1/-1">'+t('shop_empty')+'（0件）条件をゆるめてみてね<br><span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="schip" onclick="SHOPBUDGET=0;renderShop();">予算を広げる</button><button type="button" class="schip" onclick="SHOP_PURPOSE=\'\';SHOP_FAVONLY=false;renderShop();">目的・お気に入りを外す</button><button type="button" class="schip" onclick="SHOPBUDGET=0;SHOP_PURPOSE=\'\';SHOP_FAVONLY=false;shopClearQ();">全部リセット</button></span></div>';return;}
- box.innerHTML=((shopCat==='all'&&!sq&&SHOPSORT==='default'&&!SHOP_PURPOSE)?shopSetsHtml(SRC)+shopDiagStrip():'')+shopGuideHtml()+'<div style="grid-column:1/-1;font-size:12px;opacity:.8">'+list.length+'件表示中'+(SHOPBUDGET>0?'（〜¥'+SHOPBUDGET.toLocaleString()+'）':'')+(sq?'（「'+esc(SHOPQ)+'」で検索中）':'')+'</div>'+list.map(function(p){var isFav=shopFav().indexOf(p.name)>=0;var favBtn='<button type="button" class="pfav'+(isFav?' on':'')+'" aria-label="お気に入り" onclick="return shopToggleFav(\''+jesc(p.name||'')+'\',event)">'+(isFav?'♥':'♡')+'</button>';var _cmp=shopCmpGet().indexOf(p.name)>=0;var cmpBtn='<button type="button" class="pcmp'+(_cmp?' on':'')+'" aria-label="比較に追加" title="比較に追加" onclick="return shopCmpToggle(\''+jesc(p.name||'')+'\',event)">⚖</button>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)" fetchpriority="low"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var who=p.who?('<span class="pwho">'+esc(p.who)+'</span>'):'';if(/楽天1位|人気|定番/.test(String(p.note||'')+String(p.name||'')))who+='<span class="pbadge">人気</span>';if(p.nw)who+='<span class="pbadge">新着</span>';var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var dead=!safeHttpsUrl(p.url);var btn=dead?('<span class="pbtn off">'+t('shop_soon')+'</span>'):('<a class="pbtn" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="shopTrackClick(\''+jesc(p.name||'')+'\',\''+jesc(p.cat||'')+'\')">'+t('shop_buy')+' ↗</a>');return '<div class="pcard"><span class="frprtag">PR</span><span class="pcrown">♛</span>'+favBtn+cmpBtn+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+who+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}).join('');
+ box.innerHTML=((shopCat==='all'&&!sq&&SHOPSORT==='default'&&!SHOP_PURPOSE)?shopSetsHtml(SRC)+shopDiagStrip():'')+shopGuideHtml()+'<div style="grid-column:1/-1;font-size:12px;opacity:.8">'+list.length+'件表示中'+(SHOPBUDGET>0?'（〜¥'+SHOPBUDGET.toLocaleString()+'）':'')+(sq?'（「'+esc(SHOPQ)+'」で検索中）':'')+'</div>'+list.map(function(p){var isFav=shopFav().indexOf(p.name)>=0;var favBtn='<button type="button" class="pfav'+(isFav?' on':'')+'" aria-label="お気に入り" onclick="return shopToggleFav(\''+jesc(p.name||'')+'\',event)" title="お気に入り">'+(isFav?'♥':'♡')+'</button>';var _cmp=shopCmpGet().indexOf(p.name)>=0;var cmpBtn='<button type="button" class="pcmp'+(_cmp?' on':'')+'" aria-label="比較に追加" title="比較に追加" onclick="return shopCmpToggle(\''+jesc(p.name||'')+'\',event)">⚖</button>';var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="pthumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(p.name||p.cat||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="'+catIcon(p.cat)+'" onerror="shopImgErr(this)" fetchpriority="low" draggable="false"></div>'):('<div class="pthumb ph">'+catIcon(p.cat)+'</div>');var who=p.who?('<span class="pwho">'+esc(p.who)+'</span>'):'';if(/楽天1位|人気|定番/.test(String(p.note||'')+String(p.name||'')))who+='<span class="pbadge">人気</span>';if(p.nw)who+='<span class="pbadge">新着</span>';var price=p.price?('<span class="pprice mono">'+esc(p.price)+'</span>'):'';var dead=!safeHttpsUrl(p.url);var btn=dead?('<span class="pbtn off">'+t('shop_soon')+'</span>'):('<a class="pbtn" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="shopTrackClick(\''+jesc(p.name||'')+'\',\''+jesc(p.cat||'')+'\')">'+t('shop_buy')+' ↗</a>');return '<div class="pcard"><span class="frprtag">PR</span><span class="pcrown">♛</span>'+favBtn+cmpBtn+thumb+'<div class="pbody"><div class="pcat">'+esc(p.cat||'')+who+'</div><div class="pname">'+esc(p.name||'')+'</div>'+(p.note?'<div class="pnote">'+esc(p.note)+'</div>':'')+'<div class="prow">'+price+btn+'</div></div></div>';}).join('');
  try{(list||[]).slice(0,12).forEach(function(p){mpProdView(p.name,p.cat);});}catch(e){}
  if(shopCat==='all'&&!sq&&SHOPSORT==='default'){
   var recent=lsArr('apexProdView').filter(function(r){return r&&typeof r==='object'&&typeof r.n==='string';}).slice(0,8);
@@ -8014,7 +8015,7 @@ function shopCmpOpen(){var items=shopCmpItems();if(items.length<2){toast2('比�
  +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn" onclick="shopCmpShare()">𝕏 比較をシェア</button><button type="button" class="btn ghost" onclick="shopCmpClear();closeShopCmp()">比較をクリア</button></div>'
  +'<div class="note" style="margin-top:8px">価格・在庫はリンク先で最新を確認してね（PR）</div>';
  var ov=document.getElementById('shopCmpOv');if(!ov){ov=document.createElement('div');ov.id='shopCmpOv';ov.className='lgmodal';ov.onclick=function(e){if(e.target===ov)closeShopCmp();};document.body.appendChild(ov);}
- ov.innerHTML='<div class="lgbox" style="max-width:640px;width:94vw;max-height:86vh;overflow:auto;text-align:left"><button type="button" style="float:right;background:none;border:none;color:inherit;font-size:20px;cursor:pointer" onclick="closeShopCmp()" aria-label="閉じる">×</button><div class="lgttl" style="font-size:18px">⚖ 商品比較</div>'+html+'</div>';
+ ov.innerHTML='<div class="lgbox" style="max-width:640px;width:94vw;max-height:86vh;overflow:auto;text-align:left"><button type="button" style="float:right;background:none;border:none;color:inherit;font-size:20px;cursor:pointer" onclick="closeShopCmp()" aria-label="閉じる" title="閉じる">×</button><div class="lgttl" style="font-size:18px">⚖ 商品比較</div>'+html+'</div>';
  ov.classList.add('on');try{if(window.track)track('shop','compare_open');}catch(e){}}
 function closeShopCmp(){var ov=document.getElementById('shopCmpOv');if(ov)ov.classList.remove('on');}
 function shopCmpShare(){var items=shopCmpItems();var txt='APEXデバイス比較\n'+items.map(function(p){return '・'+p.name+' '+(p.price||'');}).join('\n')+'\n'+location.href.split('#')[0].split('?')[0]+'?v=shop\n#APEX激やばツール';try{if(window.track)track('shop','compare_share');}catch(e){}if(navigator.share){navigator.share({text:txt}).catch(function(){});return;}window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');}
@@ -8045,7 +8046,7 @@ try{var _sl=localStorage.getItem("apexLang");if(_sl)LANG=_sl;}catch(e){}applySta
 <div id="skinLoad"><div class="sl-spin"></div><div class="sl-tx" id="skinLoadTx">表示を切り替えています…</div></div>
 <div id="adModal" class="admodal" onclick="if(event.target===this)closeAdModal()" role="button" tabindex="0">
   <div class="admodalcard">
-    <button class="admodalx" type="button" onclick="closeAdModal()" aria-label="閉じる">×</button>
+    <button class="admodalx" type="button" onclick="closeAdModal()" aria-label="閉じる" title="閉じる">×</button>
     <div class="admodalad"></div>
     <div class="admodalfoot"><span id="adModalTimer">5</span> 秒後に自動で閉じます</div>
   </div>
@@ -8067,7 +8068,7 @@ try{var _sl=localStorage.getItem("apexLang");if(_sl)LANG=_sl;}catch(e){}applySta
 
   <div class="wlov" id="wlOv" onclick="if(event.target===this)closeWelcome()" role="button" tabindex="0">
     <div class="wlbox" role="dialog" aria-modal="true" aria-label="ようこそ">
-      <button class="wlxc" type="button" onclick="closeWelcome()" aria-label="閉じる">×</button>
+      <button class="wlxc" type="button" onclick="closeWelcome()" aria-label="閉じる" title="閉じる">×</button>
       <div class="wlemo">🎉</div>
       <div class="wlh">来てくれてありがとう！</div>
       <div class="wlmsg">APEX激やばツールは完全無料・個人開発です。使ってくれて本当にうれしいです🙏<br>よかったら公式Xのフォローと、開発の応援（寄付）をしてもらえると、開発者が今日もラーメンを食べられます🍜</div>
@@ -8081,7 +8082,7 @@ try{var _sl=localStorage.getItem("apexLang");if(_sl)LANG=_sl;}catch(e){}applySta
 
   <div class="dnov" id="dnOv" onclick="if(event.target===this)closeDonate()" role="button" tabindex="0">
     <div class="dnbox" role="dialog" aria-modal="true" aria-label="開発者へ寄付">
-      <button class="dnx" type="button" onclick="closeDonate()" aria-label="閉じる">×</button>
+      <button class="dnx" type="button" onclick="closeDonate()" aria-label="閉じる" title="閉じる">×</button>
       <div class="dnh">🍜 開発者へ寄付</div>
       <div class="dnsub">このサイトは完全無料・個人開発。応援は開発の燃料になります</div>
       <div class="dnjoke" id="dnJoke">…</div>
@@ -8159,7 +8160,7 @@ try{var _sl=localStorage.getItem("apexLang");if(_sl)LANG=_sl;}catch(e){}applySta
 
   <div class="frov" id="frModal">
     <div class="frmo">
-      <div class="frmoh"><b id="frModName">—</b><button class="frx" type="button" onclick="frCloseMod()" aria-label="閉じる">×</button></div>
+      <div class="frmoh"><b id="frModName">—</b><button class="frx" type="button" onclick="frCloseMod()" aria-label="閉じる" title="閉じる">×</button></div>
       <div class="frgate" id="frGate">
         <div class="fradbox"><span class="tag">SPONSORED</span><div class="frad" id="frAdBox"></div></div>
         <div class="frcd"><span class="frcdn" id="frCdNum">5</span><span>データ表示まで…</span></div>
@@ -9521,8 +9522,8 @@ function cardFaceHTML(item){
  var splat=R.gb?'<div class="mz-splat"></div>':'';
  return ''+
  '<div class="mz-face front"><div class="mz-glow"></div><div class="mz-clip">'+
-   '<img class="mz-cbg" width="500" height="750" src="'+MZ_EMB+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">'+
-   '<img class="mz-cframe" width="620" height="930" src="'+MZ_FR+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">'+
+   '<img class="mz-cbg" width="500" height="750" src="'+MZ_EMB+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">'+
+   '<img class="mz-cframe" width="620" height="930" src="'+MZ_FR+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">'+
    artbd+
    '<div class="mz-ov mz-name nm">'+c.n+'</div>'+
    '<div class="mz-orb'+len3+'" style="background:radial-gradient(circle at 36% 30%,'+tint(R.orb)+','+R.orb+' 60%,'+shade(R.orb)+')"><span>'+R.label+'</span></div>'+
@@ -9533,7 +9534,7 @@ function cardFaceHTML(item){
    splat+
  '</div></div>'+
  '<div class="mz-mid"></div>'+
- '<div class="mz-face back"><div class="mz-clip"><img class="mz-cbg" width="500" height="729" src="'+MZ_BK+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></div></div>'+
+ '<div class="mz-face back"><div class="mz-clip"><img class="mz-cbg" width="500" height="729" src="'+MZ_BK+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></div></div>'+
  bd;
 }
 function fitH(el,max,min){if(!el||el.clientHeight<4)return;var s=max,g=0;el.style.fontSize=s+'px';while(s>min&&el.scrollHeight>el.clientHeight&&g<120){s-=0.5;el.style.fontSize=s+'px';g++;}}
@@ -9656,8 +9657,8 @@ function showResults(){
    var R=RARITY[item.rar],c=item.c;
    var t=document.createElement('div');t.className='mz-tc'+(item._new?' mz-new':'')+(item._dupe?' mz-dupe':'')+(i===4?' mz-g5':'');
    t.innerHTML=''+
-     '<img class="mz-tbg" width="500" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_EMB+'" referrerpolicy="no-referrer" fetchpriority="low">'+
-     '<img class="mz-tfr" width="620" height="930" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_FR+'" referrerpolicy="no-referrer" fetchpriority="low">'+
+     '<img class="mz-tbg" width="500" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_EMB+'" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">'+
+     '<img class="mz-tfr" width="620" height="930" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_FR+'" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">'+
      '<div class="mz-tem">'+c.e+'</div>'+
      '<div class="mz-trr" style="background:radial-gradient(circle at 36% 30%,'+tint(R.orb)+','+R.orb+' 60%,'+shade(R.orb)+')">'+R.label+'</div>'+
      '<div class="mz-tnm">'+c.n+'</div>'+
@@ -9757,7 +9758,7 @@ function mzResultsMulti(all){state='results';show('mzResults');try{if(window.mzA
  var g=M('mzGrid');g.innerHTML='';
  all.forEach(function(item,i){var R=RARITY[item.rar],c=item.c;
   var t=document.createElement('div');t.className='mz-tc'+(item._new?' mz-new':'')+(item._dupe?' mz-dupe':'');
-  t.innerHTML='<img class="mz-tbg" width="500" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_EMB+'" referrerpolicy="no-referrer" fetchpriority="low"><img class="mz-tfr" width="620" height="930" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_FR+'" referrerpolicy="no-referrer" fetchpriority="low"><div class="mz-tem">'+c.e+'</div><div class="mz-trr" style="background:radial-gradient(circle at 36% 30%,'+tint(R.orb)+','+R.orb+' 60%,'+shade(R.orb)+')">'+R.label+'</div><div class="mz-tnm">'+c.n+'</div><div class="mz-sbd" style="box-shadow:inset 0 0 0 2px '+(item.rar==='N'?'transparent':R.col)+(item.rar==='N'?'':' ,0 0 12px '+R.col+'88')+'"></div>';
+  t.innerHTML='<img class="mz-tbg" width="500" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_EMB+'" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"><img class="mz-tfr" width="620" height="930" alt="" aria-hidden="true" loading="lazy" decoding="async" src="'+MZ_FR+'" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"><div class="mz-tem">'+c.e+'</div><div class="mz-trr" style="background:radial-gradient(circle at 36% 30%,'+tint(R.orb)+','+R.orb+' 60%,'+shade(R.orb)+')">'+R.label+'</div><div class="mz-tnm">'+c.n+'</div><div class="mz-sbd" style="box-shadow:inset 0 0 0 2px '+(item.rar==='N'?'transparent':R.col)+(item.rar==='N'?'':' ,0 0 12px '+R.col+'88')+'"></div>';
   g.appendChild(t);setTimeout(function(){t.classList.add('in');},40+i*20);
   mzBindHold(t,function(){mzShowDetail(item.rar,c);});
  });
@@ -10002,7 +10003,7 @@ function mzBookToast(){var s=dexStats();coinToast('📕 コレクターズブッ
 window.mzBookToast=mzBookToast;
 /* ホーム描画 */
 function mzPackCardHTML(p){var rb='';if(p.ribbon){var q=p.ribbon.split(':');rb='<div class="mzh-ribbon '+q[0]+'">'+q[1]+'</div>';}
- return '<div class="mzh-pk t-'+p.tone+'">'+rb+'<img width="500" height="729" src="'+MZ_BK+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"><div class="edge"></div><div class="seal"><div class="s">'+p.sub+'</div><div class="m">'+p.name+'</div></div></div>';}
+ return '<div class="mzh-pk t-'+p.tone+'">'+rb+'<img width="500" height="729" src="'+MZ_BK+'" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"><div class="edge"></div><div class="seal"><div class="s">'+p.sub+'</div><div class="m">'+p.name+'</div></div></div>';}
 function mzHomeRender(){var host=M('mzHomeBody');if(!host)return;var n=MZPACKS.length,L=MZPACKS[(mzCur-1+n)%n],Mp=MZPACKS[mzCur],R=MZPACKS[(mzCur+1)%n];
  var dots='';for(var i=0;i<n;i++)dots+='<i class="'+(i===mzCur?'on':'')+'" data-i="'+i+'"></i>';
  var gb=(Mp.guaranteed||(Mp.free&&!mzFirstDone()))?'<div class="mzh-gb">★ '+((Mp.free&&!mzFirstDone())?'初回 SSR以上 確定':'最終カード SSR以上 確定')+' ★</div>':'';
@@ -10109,7 +10110,7 @@ window.monsAskHome=function(){ var ov=document.getElementById('pwOv'); if(ov)ov.
 <!-- 🃏 APEXモンスターズ カード詳細（長押し）— body直下でviewport固定 -->
 <div id="mzDetail">
   <div class="mzd-card">
-    <button class="mzd-x" type="button" id="mzdX" aria-label="閉じる">×</button>
+    <button class="mzd-x" type="button" id="mzdX" aria-label="閉じる" title="閉じる">×</button>
     <div class="mzd-rl"><b id="mzdRL">N</b><span id="mzdRN">NORMAL</span></div>
     <div class="mzd-em" id="mzdEm">🃏</div>
     <div class="mzd-nm" id="mzdNm">—</div>
@@ -10379,7 +10380,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
   var cards=list.map(function(p){
    var short=String(p.name||'').split('（')[0].split('(')[0].trim();
    var dead=!safeHttpsUrl(p.url);
-   var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="svp-thumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(short)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.textContent=\'🥤\'" decoding="async" fetchpriority="low"></div>'):('<div class="svp-thumb ph">🥤</div>');
+   var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="svp-thumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(short)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.textContent=\'🥤\'" decoding="async" fetchpriority="low" draggable="false"></div>'):('<div class="svp-thumb ph">🥤</div>');
    var btn=dead?'<span class="svp-btn off">準備中</span>':'<span class="svp-btn">買う ↗</span>';
    var inner='<span class="svp-crown">♛</span>'+thumb+'<div class="svp-body"><div class="svp-cat">'+esc(p.cat||'エナドリ')+'</div><div class="svp-name">'+esc(short)+'</div>'+(p.note?'<div class="svp-note">'+esc(p.note)+'</div>':'')+'<div class="svp-row"><span class="svp-price">'+esc(p.price||'')+'</span>'+btn+'</div></div>';
    return dead?('<div class="svp">'+inner+'</div>'):('<a class="svp" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer">'+inner+'</a>');
@@ -10546,7 +10547,7 @@ window.dkOpenDetail=function(id){id=safeNum(id);var v=byId(id);if(!v)return;var 
   if(safeHttpsUrl(v.x))links+='<a class="linkbtn" href="'+esc(safeHttpsUrl(v.x))+'" target="_blank" rel="noopener noreferrer" data-dk="xlink"><span class="lic">𝕏</span><div class="lt"><div class="a">X（旧Twitter）</div><div class="b">'+esc(xhandle(v.x))+'</div></div><span class="arr">↗</span></a>';
   if(v.other&&safeHttpsUrl(v.other))links+='<a class="linkbtn" href="'+esc(safeHttpsUrl(v.other))+'" target="_blank" rel="noopener noreferrer" data-dk="otherlink"><span class="lic">🔗</span><div class="lt"><div class="a">その他リンク</div><div class="b">'+esc(v.other)+'</div></div><span class="arr">↗</span></a>';
   $('detailModal').innerHTML=
-    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/detail</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる">✕</button></div>'
+    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/detail</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる" title="閉じる">✕</button></div>'
     +'<div class="mbody">'
     +'<div class="dt-name">'+esc(v.name)+'</div>'
     +'<div class="dt-tags"><span class="tag '+vt+'">'+TAGLABEL[vt]+'</span>'+(v.pr?'<span class="tag pr">PR</span>':'')+(v.flag?'<span class="tag" style="color:var(--red2);border-color:rgba(255,46,77,.4)">⚠ 低評価が多い業者</span>':'')+'</div>'
@@ -10580,7 +10581,7 @@ var regType='daiko';
 var GUMROAD_URL='https://kaihatusha0001.gumroad.com/l/mfeevo'; // あなたのGumroad商品
 window.dkOpenReg=function(){regType='daiko';try{if(window.track)track('dk','reg_open');}catch(e){}
   $('regModal').innerHTML=
-    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/register</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる">✕</button></div>'
+    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/register</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる" title="閉じる">✕</button></div>'
     +'<div class="mbody">'
     +'<p class="lead">あなたの代行/同行サービスを一覧に掲載します。掲載内容はあなたの責任で管理してください。当ツールは内容を保証しません。</p>'
     +'<div class="field"><label>カテゴリ<span class="req">必須</span></label><div class="typesel" id="typesel">'
@@ -10629,7 +10630,7 @@ window.dkSubmitReg=function(){var name=($('rName').value||'').trim(),x=($('rX').
 var dkEditKey='';
 window.dkOpenEdit=function(){try{if(window.track)track('dk','edit_open');}catch(e){}
   $('regModal').innerHTML=
-    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/edit</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる">✕</button></div>'
+    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/edit</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる" title="閉じる">✕</button></div>'
     +'<div class="mbody">'
     +'<p class="lead">登録時に使った<b style="color:var(--cyan2)">ライセンスキー</b>を貼り付けると、登録内容を読み込んで編集できます。<br><span style="color:var(--mut)">※ 評価（イイネ/バッド）はそのまま引き継がれます。追加の購入は不要です。</span></p>'
     +'<div class="field"><label for="eKey">ライセンスキー<span class="req">必須</span></label><input id="eKey" name="eKey" class="mono" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%" aria-label="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" enterkeyhint="done" autocorrect="off"></div>'
@@ -10657,7 +10658,7 @@ window.dkEditLoad=function(){var key=($('eKey').value||'').trim();var m=$('eMsg'
 };
 window.dkEditForm=function(v){regType=v.type||'daiko';
   $('regModal').innerHTML=
-    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/edit</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる">✕</button></div>'
+    '<div class="mhead"><div class="dots"><i></i><i></i><i></i></div><div class="fn">vendor/edit</div><button type="button" class="x" onclick="dkCloseModal()" aria-label="閉じる" title="閉じる">✕</button></div>'
     +'<div class="mbody">'
     +'<p class="lead">登録内容を編集します。変更して「更新する」を押してください。</p>'
     +'<div class="field"><label>カテゴリ<span class="req">必須</span></label><div class="typesel" id="typesel">'
@@ -10707,7 +10708,7 @@ window.dkReload=loadList;
 
 <div id="vfFeed" class="vf-feed" aria-hidden="true">
   <div class="vf-hint">上下スワイプで切替 ・ タップで再生</div>
-  <button class="vf-close" type="button" onclick="vfClose()" aria-label="閉じる">&#10005;</button>
+  <button class="vf-close" type="button" onclick="vfClose()" aria-label="閉じる" title="閉じる">&#10005;</button>
   <div class="vf-scroll" id="vfScroll"></div>
 </div>
 <script>
@@ -10762,7 +10763,7 @@ window.dkReload=loadList;
       return;
     }
     sc.innerHTML=VF.map(function(v,i){
-      var th=(v.thumb&&safeHttpsUrl(v.thumb))?'<img width="1280" height="720" src="'+esc(safeHttpsUrl(v.thumb))+'" alt="'+esc(v.title||'動画サムネイル')+'" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">':'';
+      var th=(v.thumb&&safeHttpsUrl(v.thumb))?'<img width="1280" height="720" src="'+esc(safeHttpsUrl(v.thumb))+'" alt="'+esc(v.title||'動画サムネイル')+'" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">':'';
       var sub=(v.author?esc(v.author)+' ・ ':'')+(safeHttpsUrl(v.url)?'<a href="'+esc(safeHttpsUrl(v.url))+'" target="_blank" rel="noopener noreferrer">元動画 &#8599;</a>':'');
       return '<div class="vf-slide" data-i="'+i+'">'
         +'<div class="vf-embed"></div>'
@@ -10852,7 +10853,7 @@ window.dkReload=loadList;
 
 <div id="dgmOv" class="dgm-ov" aria-hidden="true">
   <div class="dgm-card" role="dialog" aria-modal="true" aria-label="診断のおすすめ">
-    <button class="dgm-x" type="button" onclick="__dgmDismiss()" aria-label="閉じる">&#10005;</button>
+    <button class="dgm-x" type="button" onclick="__dgmDismiss()" aria-label="閉じる" title="閉じる">&#10005;</button>
     <div class="dgm-emo">&#129514;</div>
     <div class="dgm-ttl">サッと自己分析、どう？</div>
     <div class="dgm-joke">30秒で終わる人気の診断、置いときます。</div>
@@ -11297,7 +11298,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
 <div id="rankOv" class="rank-ov" aria-hidden="true" onclick="if(event.target===this&&window.__rankCloseAll)__rankCloseAll()" role="button" tabindex="0">
   <div class="rank-sheet">
     <div class="rank-top">
-      <button class="rank-x" type="button" aria-label="閉じる">&#10005;</button>
+      <button class="rank-x" type="button" aria-label="閉じる" title="閉じる">&#10005;</button>
       <div class="rank-ttl">&#128293; 人気ランキング</div>
       <div class="rank-sub">みんながよく使っている順</div>
     </div>
@@ -11737,9 +11738,9 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   window.frImgOpenX=function(){var t=window._frImgTxt||'';window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');};
   function frImgShow(durl,txt){
     var box=$('frShareBox');if(!box)return;window._frImgTxt=txt;
-    box.innerHTML='<div class="frmh"><b>🖼️ 画像を保存してシェア</b><button class="frhx" type="button" onclick="frShareClose()" aria-label="閉じる">✕</button></div>'
+    box.innerHTML='<div class="frmh"><b>🖼️ 画像を保存してシェア</b><button class="frhx" type="button" onclick="frShareClose()" aria-label="閉じる" title="閉じる">✕</button></div>'
      +'<div class="note" style="margin:6px 0 10px">画像を長押し（PCは右クリック）で保存 → Xに添付して投稿してね。下のボタンで本文＋取り込みリンク付きのXが開きます。</div>'
-     +'<img width="1200" height="630" src="'+durl+'" alt="ウォッチリスト" style="width:100%;border-radius:12px;border:1px solid #1f2b46;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">'
+     +'<img width="1200" height="630" src="'+durl+'" alt="ウォッチリスト" style="width:100%;border-radius:12px;border:1px solid #1f2b46;display:block" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">'
      +'<button class="btn x" type="button" onclick="frImgOpenX()" style="width:100%">𝕏 本文（取り込みリンク付き）を開く</button>';
     var ov=$('frShareOv');if(ov)ov.classList.add('on');
   }
@@ -11770,7 +11771,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   ['dxShare','share'].forEach(function(fn){var _f=window[fn];if(typeof _f==='function'){window[fn]=function(){var r=_f.apply(this,arguments);try{window.__shareReward();}catch(e){}return r;};}});
 })();
 </script><div class="rprt-ov" id="rprtOv"><div class="rprt-sheet">
-<div class="rprt-head"><div class="rprt-title">🚨 規約違反をEAに通報</div><button type="button" class="rprt-x" onclick="rprtClose()" aria-label="閉じる">✕</button></div>
+<div class="rprt-head"><div class="rprt-title">🚨 規約違反をEAに通報</div><button type="button" class="rprt-x" onclick="rprtClose()" aria-label="閉じる" title="閉じる">✕</button></div>
 <div class="rprt-note">公式アンチチート担当 <b>@SatoshiRSPN</b> 宛に、整った通報を作成します。チート・コンバーター・放置などの<b>本物の違反のみ</b>報告してください。</div>
 <div class="rprt-warn">⚠️ プレイヤーIDは <b>1文字でも間違うと無関係の人が通報されます</b>。正確に入力してください。虚偽・私怨の通報はしないでください。</div>
 <div class="rprt-field"><label class="rprt-label" for="rprtName">対象プレイヤーの表示名<span class="req">*</span></label><input type="text" maxlength="64" class="rprt-input" id="rprtName" name="rprtName" aria-label="通報するプレイヤー名" placeholder="例: [THE] Adam Bradley" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"><div class="rprt-hint2">観戦画面の<b>左下</b>に出る名前。キルされた時に画面に出る名前でもOK</div></div>
@@ -11864,7 +11865,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   };
   function fallbackCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toastR('コピーしました');}catch(e){}}
   window.rprtCopyText=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(_lastText).then(function(){toastR('通報テキストをコピーしました');},function(){fallbackCopy(_lastText);});}else{fallbackCopy(_lastText);}}catch(e){fallbackCopy(_lastText);}};
-  window.rprtOpenX=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(_lastText);}catch(e){}}var u='https://twitter.com/intent/tweet?text='+encodeURIComponent(_lastText);try{if(window.track)track('report','open_x');}catch(e){}window.open(u,'_blank','noopener,noreferrer');}catch(e){}};
+  window.rprtOpenX=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(_lastText).catch(function(){});}catch(e){}}var u='https://twitter.com/intent/tweet?text='+encodeURIComponent(_lastText);try{if(window.track)track('report','open_x');}catch(e){}window.open(u,'_blank','noopener,noreferrer');}catch(e){}};
   function toastR(m){try{var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1a1d24;border:1px solid #2a2f3a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:100020;max-width:80%;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}catch(e){}}
 })();
 </script><div class="rprtu-ov" id="rprtuOv"><canvas id="rprtuFx" aria-hidden="true"></canvas><div class="rprtu-flash" id="rprtuFlash"></div><div class="rprtu-stage" id="rprtuStage"></div></div><script>
@@ -11959,7 +11960,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   var DEFAULT_OFFERS = [
     {
       uid:'acer_default',
-      a8tag:'<a href="https://px.a8.net/svt/ejp?a8mat=4B85OY+APSWS2+5G54+5YZ75" rel="nofollow noopener noreferrer" target="_blank"><img border="0" width="300" height="250" alt="Acer公式オンラインストア" src="https://www28.a8.net/svt/bgt?aid=260721106648&wid=001&eno=01&mid=s00000025420001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B85OY+APSWS2+5G54+5YZ75" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low">',
+      a8tag:'<a href="https://px.a8.net/svt/ejp?a8mat=4B85OY+APSWS2+5G54+5YZ75" rel="nofollow sponsored noopener noreferrer" target="_blank"><img border="0" width="300" height="250" alt="Acer公式オンラインストア" src="https://www28.a8.net/svt/bgt?aid=260721106648&wid=001&eno=01&mid=s00000025420001003000&mc=1" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4B85OY+APSWS2+5G54+5YZ75" alt="" decoding="async" referrerpolicy="no-referrer" loading="lazy" fetchpriority="low" draggable="false">',
       desc:'世界160か国以上で展開する台湾発のPCメーカー【Acer公式オンラインストア】',
       end: Date.now()+3*86400000
     }
@@ -12368,7 +12369,7 @@ function showShareImageModal(dataUrl,o,code){
   if(!m){
     m=document.createElement('div'); m.id='shimgModal'; m.className='shimg-ov';
     m.innerHTML='<div class="shimg-box">'
-      +'<div class="shimg-h"><b>🖼️ 結果カード</b><button type="button" class="shimg-x" onclick="closeShareImage()" aria-label="閉じる">✕</button></div>'
+      +'<div class="shimg-h"><b>🖼️ 結果カード</b><button type="button" class="shimg-x" onclick="closeShareImage()" aria-label="閉じる" title="閉じる">✕</button></div>'
       +'<div class="shimg-body"><img width="1200" height="630" id="shimgImg" alt="診断結果カード" decoding="async" loading="lazy" referrerpolicy="no-referrer" fetchpriority="low"></div>'
       +'<div class="shimg-acts">'
       +'<button type="button" class="shimg-btn tw" onclick="shareImageToX()">𝕏 画像付きでポスト</button>'
@@ -12420,7 +12421,7 @@ function copyShareText(){
   var o=SHIMG.lastMeta; if(!o)return;
   var txt=shareImageText(o)+'\n\n診断はこちら → https://mexastarted.github.io/apex/\n#APEX #ApexLegends #エーペックス #Apex診断';
   try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){shimgToast('コピーしました！');}).catch(function(){});}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){shimgToast('コピーしました！');},function(){}).catch(function(){});}
     else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();shimgToast('コピーしました！');}
     try{if(window.track)track('share_img','copy');}catch(e){}
   }catch(e){}
@@ -12450,7 +12451,7 @@ function twShow(text, regenFn, kind){
   if(!m){
     m=document.createElement('div'); m.id='twgModal'; m.className='twg-ov';
     m.innerHTML='<div class="twg-box">'
-      +'<div class="twg-h"><b>📝 ツイート文ができました</b><button type="button" class="twg-x" onclick="twClose()" aria-label="閉じる">✕</button></div>'
+      +'<div class="twg-h"><b>📝 ツイート文ができました</b><button type="button" class="twg-x" onclick="twClose()" aria-label="閉じる" title="閉じる">✕</button></div>'
       +'<div class="twg-body"><textarea id="twgText" name="twgText" aria-label="投稿文" class="twg-ta" rows="7" maxlength="1000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'
       +'<div class="twg-cnt" id="twgCnt"></div></div>'
       +'<div class="twg-acts">'
@@ -12483,7 +12484,7 @@ function twPostNow(){
 function twCopy(){
   var ta=document.getElementById('twgText'); if(!ta)return;
   try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){twToast('コピーしました！');}).catch(function(){});}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){twToast('コピーしました！');},function(){}).catch(function(){});}
     else{ta.select();document.execCommand('copy');twToast('コピーしました！');}
   }catch(e){}
 }
@@ -12596,7 +12597,7 @@ function openTweetGen(){
   if(!m){
     m=document.createElement('div'); m.id='twgMenu'; m.className='twg-ov';
     m.innerHTML='<div class="twg-box">'
-      +'<div class="twg-h"><b>📝 ツイート文を作る</b><button type="button" class="twg-x" onclick="twMenuClose()" aria-label="閉じる">✕</button></div>'
+      +'<div class="twg-h"><b>📝 ツイート文を作る</b><button type="button" class="twg-x" onclick="twMenuClose()" aria-label="閉じる" title="閉じる">✕</button></div>'
       +'<div class="twg-menu">'
       +'<button type="button" class="twg-item" onclick="twGenPred()"><span class="twg-ic">👑</span><span><b>プレデターボーダー</b><small>現在のボーダーを取得して投稿文を生成</small></span></button>'
       +'<button type="button" class="twg-item" onclick="twGenMap()"><span class="twg-ic">🗺️</span><span><b>今日のマップ</b><small>今のマップ・次のマップ・残り時間で生成</small></span></button>'
@@ -13074,7 +13075,7 @@ try{
    if(ps.length){
     html+='<div class="recoprod"><div class="recoprod-h">🛒 この診断のテーマに合うデバイス（PR）</div>'
      +ps.map(function(p){return '<div class="recoprod-card" onclick="window.open(\''+jesc(safeHttpsUrl(p.url)||'#')+'\',\'_blank\',\'noopener,noreferrer\');try{window.track&&window.track(\'product_theme\',\''+jesc(code)+'\')}catch(e){}" role="button" tabindex="0">'
-      +'<div class="recoprod-img"><img width="600" height="600" loading="lazy" decoding="async" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="'+esc(p.name||p.cat||'')+'" onerror="this.style.display=\'none\'" referrerpolicy="no-referrer" fetchpriority="low"></div>'
+      +'<div class="recoprod-img"><img width="600" height="600" loading="lazy" decoding="async" src="'+esc(safeHttpsUrl(p.img)||'')+'" alt="'+esc(p.name||p.cat||'')+'" onerror="this.style.display=\'none\'" referrerpolicy="no-referrer" fetchpriority="low" draggable="false"></div>'
       +'<div class="recoprod-body"><div class="recoprod-name">'+esc(p.name)+'</div>'
       +'<div class="recoprod-pitch">'+esc(p.cat||'')+'</div>'
       +'<div class="recoprod-price">'+esc(p.price||'')+' <span class="recoprod-go">楽天で見る →</span></div></div></div>';}).join('')
@@ -13614,9 +13615,9 @@ window.g31Detail=function(name){var p=byName(name);if(!p)return;pushRecent(name)
  var up=same.filter(function(x){return price(x)>price(p);})[0],down=same.filter(function(x){return price(x)<price(p);}).slice(-1)[0];
  var fav=(typeof shopFav==='function'&&shopFav().indexOf(name)>=0);
  var pw=priceWatch();
- var html='<div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+E(p.name)+'</h3><button type="button" class="chip" onclick="g31Close()" aria-label="閉じる">×</button></div>'
+ var html='<div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+E(p.name)+'</h3><button type="button" class="chip" onclick="g31Close()" aria-label="閉じる" title="閉じる">×</button></div>'
  +'<p><b style="color:#ffc94d;font-size:18px">'+E(p.price||'')+'</b> <span class="mini">'+E(p.cat||'')+'（PR）</span></p>'
- +(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#fff" fetchpriority="low">':'')
+ +(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#fff" fetchpriority="low" draggable="false">':'')
  +'<p>'+E(p.note||'')+'</p><table aria-label="データ表"><caption class="sr-only">データ表</caption>'
  +'<tr><th scope="col">スペック目安</th><td>'+E(specOf(p))+'</td></tr>'
  +'<tr><th scope="col">向いてる人</th><td>'+E(p.who||'予算と用途が合う人')+'</td></tr>'
@@ -13773,7 +13774,7 @@ function renderWatch31(){
    var absent=m.lastOnline&&(Date.now()-m.lastOnline>7*864e5);
    return '<tr><td>'+E((m.g31icon||'')+nm(m))+(m.pin?' 📌':'')+(m.self?'（自分）':'')+(m.g31stamp?'<br><span class="mini">'+E(m.g31stamp)+'</span>':'')+(m.g31birth?'<br><span class="mini">🎂 '+E(m.g31birth)+'</span>':'')+'</td>'
    +'<td>'+(p.ok?(p.online?'🟢 オンライン':'🌙 オフライン')+'<br>'+E(p.rankName||'')+' '+safeNum(p.rp).toLocaleString()+'RP':'取得待ち')+'<br><span class="mini">最終ON: '+last+(absent?'（久しぶり）':'')+'</span></td>'
-   +'<td><button type="button" class="chip" onclick="frShow('+i+')">詳細</button> <button type="button" class="chip" onclick="g31wMove('+i+',-1)" aria-label="上へ">↑</button><button type="button" class="chip" onclick="g31wMove('+i+',1)" aria-label="下へ">↓</button>'
+   +'<td><button type="button" class="chip" onclick="frShow('+i+')">詳細</button> <button type="button" class="chip" onclick="g31wMove('+i+',-1)" aria-label="上へ" title="上へ">↑</button><button type="button" class="chip" onclick="g31wMove('+i+',1)" aria-label="下へ" title="下へ">↓</button>'
    +' <button type="button" class="chip" onclick="g31wTag('+i+')">タグ:'+E(m.tag||'なし')+'</button> <button type="button" class="chip" onclick="g31wIcon('+i+')">アイコン</button>'
    +' <button type="button" class="chip" onclick="g31wStamp('+i+')">応援</button> <button type="button" class="chip" onclick="g31wBirth('+i+')">記念日</button>'
    +(p.online?' <button type="button" class="chip" onclick="frInviteCopy(\''+String(nm(m)).replace(/'/g,"\\'")+'\')">誘い文</button>':'')
@@ -13809,7 +13810,7 @@ function pick(keys,cap,n){var m=src().filter(function(p){return p.url&&p.url!=='
 m.sort(function(a,b){return price(a)-price(b);});var under=m.filter(function(p){return price(p)<=cap;});
 var pool=under.length>=n?under:m;var out=[];var step=Math.max(1,Math.floor(pool.length/Math.max(1,n)));
 for(var i=0;i<pool.length&&out.length<n;i+=step)out.push(pool[i]);return out;}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
 +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
 +'<div class="row"><button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>'
 +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" style="text-decoration:none" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g32Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'<button type="button" class="chip" onclick="g32CopyName('+Q(p.name)+')">商品名コピー</button></div>'+(function(){var cheap=src().filter(function(x){return x.cat===p.cat&&x.name!==p.name&&price(x)<price(p);}).sort(function(a,b){return price(a)-price(b);})[0];return cheap?'<div class="mini">型落ち・安い候補: '+E(cheap.name)+' '+E(cheap.price)+'</div>':'';})()+'</div>';}
@@ -14009,7 +14010,7 @@ el.innerHTML='<h3 id="sec3-home-7">📊 戦績スナップショット＆総括<
 +(rival&&self?'<div class="mini">🎯 最も近いライバル: <b>'+E(nm(rival))+'</b>（差 '+Math.abs((rival.data.rp||0)-self.data.rp)+'RP）。差が縮んだらここで分かります。</div>':'')
 +(Object.keys(tags).length?'<div class="mini">👥 グループ対抗（タグ別RP合計）: '+Object.keys(tags).map(function(t){return E(t)+' '+tags[t].toLocaleString()+'RP';}).join(' ／ ')+'</div>':'')
 +'<h4 id="sec4-home-18">＋ 戦績検索・募集文・名刺から登録</h4><div class="row"><input id="g32wname" name="g32wname" type="text" placeholder="名前 / UID" style="flex:1;min-width:140px" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="名前 / UID" enterkeyhint="done" autocorrect="off">'
-+'<select id="g32wplat" name="g32wplat" aria-label="プラットフォーム" autocomplete="off"><option>PC</option><option>PS</option><option>Xbox</option><option>Switch</option></select>'
++'<select id="g32wplat" name="g32wplat" aria-label="プラットフォーム" autocomplete="off"><option value="PC">PC</option><option value="PS">PS</option><option value="Xbox">Xbox</option><option value="Switch">Switch</option></select>'
 +'<button type="button" class="chip" onclick="g32wAddFrom()">ワンタップ登録</button></div>'
 +'<div class="row"><textarea id="g32wpaste" name="g32wpaste" rows="2" placeholder="募集文・名刺テキストを貼ると名前候補を順に登録（最大10人）" style="flex:1;min-width:200px" maxlength="4000" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="貼り付けから登録するテキスト"></textarea>'
 +'<button type="button" class="chip" onclick="g32wAddPaste()">貼り付けから登録</button></div>'
@@ -14087,7 +14088,7 @@ function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(functio
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
 function dl(name,text,type){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}catch(e){copyTxt(text,'コピーした！');}}
 function byName(n){return src().filter(function(p){return p.name===n;})[0];}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +'<button type="button" class="chip" onclick="g33WishAdd('+Q(p.name)+')">フォルダへ</button>'
@@ -14214,7 +14215,7 @@ function renderShop33(){
  +[['click','クリック人気順'],['asc','価格が安い順'],['desc','価格が高い順'],['name','名前順']].map(function(o){return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
  +'<div class="row" role="group" aria-label="価格帯">'+chips({0:'価格帯すべて',3000:'〜3,000円',10000:'〜1万円',30000:'〜3万円'},'band')+'</div>'
  +'<div class="row" role="group" aria-label="プリセット"><button type="button" class="chip" onclick="g33Preset(\'cheap\')">1万円以下</button><button type="button" class="chip" onclick="g33Preset(\'sale\')">セール</button><button type="button" class="chip" onclick="g33Preset(\'wireless\')">無線</button><button type="button" class="chip" onclick="g33Preset(\'wired\')">有線</button></div>'
- +(searches.length?'<div class="row"><span class="mini">保存検索:</span>'+searches.map(function(q){return '<button type="button" class="chip" onclick="g33Set(\'q\','+Q(q)+')">'+E(q)+'</button><button type="button" class="chip" aria-label="保存検索を削除" onclick="g33DelSearch('+Q(q)+')">×</button>';}).join('')+'</div>':'')
+ +(searches.length?'<div class="row"><span class="mini">保存検索:</span>'+searches.map(function(q){return '<button type="button" class="chip" onclick="g33Set(\'q\','+Q(q)+')">'+E(q)+'</button><button type="button" class="chip" aria-label="保存検索を削除" onclick="g33DelSearch('+Q(q)+')" title="保存検索を削除">×</button>';}).join('')+'</div>':'')
  +(qhist.length?'<div class="row"><span class="mini">最近の検索: '+qhist.slice(0,5).map(E).join(' / ')+'</span><button type="button" class="chip" onclick="g33ClearHist()">履歴を消す</button></div>':'')
  +'<div class="row" role="group" aria-label="表示件数"><span class="mini">1回の表示:</span>'+[12,24,48,999].map(function(n){return '<button type="button" class="chip'+(st.page===n?' on':'')+'" onclick="g33Page('+n+')">'+(n===999?'全部':n+'点')+'</button>';}).join('')+'</div>'
  +(shown.length?'<div class="grid">'+shown.map(function(p){return card(p);}).join('')+'</div>':'<div class="mini">該当なし。価格帯を広げるか、検索語を短くしてみてください。</div>')
@@ -14429,7 +14430,7 @@ function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(functio
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
 function dl(name,text,type){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}catch(e){copyTxt(text,'コピーした！');}}
 function byName(n){return src().filter(function(p){return p.name===n;})[0];}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g35Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -14727,7 +14728,7 @@ function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(functio
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
 function dl(name,text,type){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}catch(e){copyTxt(text,'コピーした！');}}
 function byName(n){return src().filter(function(p){return p.name===n;})[0];}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g36Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -14943,7 +14944,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
 function byName(n){return src().filter(function(p){return p.name===n;})[0];}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g37Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -15190,7 +15191,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
 function byName(n){return src().filter(function(p){return p.name===n;})[0];}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g38Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -15456,7 +15457,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g39Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -15707,7 +15708,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g40Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -15982,7 +15983,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g41Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -16209,7 +16210,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g42Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -16439,7 +16440,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g43Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}
@@ -16683,7 +16684,7 @@ function copyTxt(t,msg){function ok(){if(typeof toast2==='function')toast2(msg||
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('このテキストをコピー',t);});else prompt('このテキストをコピー',t);}
 function shareTxt(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}
  else window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');}
-function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low">':'')
+function card(p,tag){return '<div class="card">'+(p.img&&safeHttpsUrl(p.img)?'<img width="600" height="600" src="'+E(safeHttpsUrl(p.img))+'" alt="'+E(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" fetchpriority="low" draggable="false">':'')
  +'<b>'+E(p.name)+'</b> <span class="pr">PR</span><br><span class="price">'+E(p.price||'')+'</span> <span class="mini">'+E(p.cat||'')+(tag?' ・ '+E(tag):'')+'</span>'
  +'<div class="row">'+(typeof g31Detail==='function'?'<button type="button" class="chip" onclick="g31Detail('+Q(p.name)+')">詳細</button>':'')
  +(p.url&&safeHttpsUrl(p.url)?'<a class="chip" href="'+E(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="g44Buy('+Q(p.name)+')">リンク先 ↗</a>':'')+'</div></div>';}

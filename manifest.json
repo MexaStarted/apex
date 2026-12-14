@@ -50,5 +50,22 @@
   "display_override": [
     "standalone",
     "minimal-ui"
+  ],
+  "screenshots": [
+    {
+      "src": "ogp.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "APEX激やばツール 解析ダッシュボード"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "解析ダッシュボード",
+      "short_name": "解析",
+      "url": "./dashboard.html",
+      "description": "訪問・クリック等の集計"
+    }
   ]
 }
