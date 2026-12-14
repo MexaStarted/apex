@@ -129,16 +129,16 @@ Disallow: /apex/*?qhclickid=*
 Disallow: /apex/*?adobe_mc=*
 Disallow: /apex/*?vero_conv=*
 Disallow: /apex/*?pin_unauth=*
-Disallow: /apex/*?mtm_campaign=*
-Disallow: /apex/*?mtm_source=*
-Disallow: /apex/*?mtm_medium=*
-Disallow: /apex/*?mtm_keyword=*
-Disallow: /apex/*?mtm_content=*
-Disallow: /apex/*?pk_campaign=*
-Disallow: /apex/*?pk_source=*
-Disallow: /apex/*?pk_medium=*
-Disallow: /apex/*?pk_keyword=*
-Disallow: /apex/*?pk_content=*
+Disallow: /apex/*?_gcl_au=*
+Disallow: /apex/*?_gcl_aw=*
+Disallow: /apex/*?_gcl_dc=*
+Disallow: /apex/*?gad_medium=*
+Disallow: /apex/*?gad_campaign=*
+Disallow: /apex/*?gad_content=*
+Disallow: /apex/*?gad_term=*
+Disallow: /apex/*?mibextid=*
+Disallow: /apex/*?wt_mc=*
+Disallow: /apex/*?et_cid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

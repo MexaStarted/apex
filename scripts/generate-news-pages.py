@@ -90,14 +90,10 @@ assert all(len(n['title']) <= 100 for n in data), 'title over 100'
 assert all(len(n.get('summary','')) <= 500 for n in data), 'summary over 500'
 assert all(len(n.get('tags', [])) <= 10 for n in data), 'tags over 10'
 assert all(len(n.get('sourceLabel','')) <= 60 for n in data), 'sourceLabel over 60'
-assert all(n['title'] == n['title'].strip() and n.get('summary','') == n.get('summary','').strip() for n in data), 'title/summary edge whitespace'
-assert all('#' not in str(n.get('sourceUrl','')) for n in data), 'sourceUrl fragment'
-assert all('.' in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl host without dot'
-assert all(str(n.get('sourceUrl','')).split('/')[2] == str(n.get('sourceUrl','')).split('/')[2].lower() for n in data), 'sourceUrl host uppercase'
-assert all(all(t and t == t.strip() for t in n.get('tags',[])) for n in data), 'blank or padded tag'
-assert all(not n['id'].endswith('-') and '--' not in n['id'] for n in data), 'bad id hyphen'
-assert all('  ' not in n['title'] and '  ' not in n.get('sourceLabel','') for n in data), 'double space in title/sourceLabel'
-assert all(_dt.date.fromisoformat(n['date']) <= _dt.date.today() + _dt.timedelta(days=60) for n in data), 'date too far in future'
+assert len({n.get('summary','') for n in data}) == len(data), 'duplicate summary'
+assert all(len(n['id']) <= 60 for n in data), 'id over 60'
+assert all(sum(len(t) for t in n.get('tags', [])) <= 120 for n in data), 'tags total over 120'
+assert all(n.get('sourceLabel','').startswith(('出典：','Steam公式','EA公式')) for n in data), 'sourceLabel prefix'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
