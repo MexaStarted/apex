@@ -10,7 +10,7 @@
 <title>APEX激やばツール ・ 解析ダッシュ v2</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="dc.title" content="APEX激やばツール 解析ダッシュ"><meta name="dc.creator" content="沼サイト製作所"><meta name="dcterms.language" content="ja">
 <meta name="description" content="APEX激やばツールの解析ダッシュボード（運営用・非公開ページ）。">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="沼サイト製作所"><meta name="rating" content="general">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=()"><meta name="author" content="沼サイト製作所"><meta name="rating" content="general">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'none'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; prefetch-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<noscript></noscript>
 <style>
 :root{--bg:#080b12;--panel:#111827;--panel2:#0c1220;--line:#1d2740;--cy:#19e3ff;--mg:#ff3df2;--text:#eaf2ff;--sub:#7e8db0;--ok:#22e3a0;--warn:#ffc23d;--down:#ff3d5e;--disp:'Chakra Petch',sans-serif;--jp:'Zen Kaku Gothic New',sans-serif;--fs:1;--pad:14px;--glow:1}
 html.light{--bg:#eef2f8;--panel:#ffffff;--panel2:#f4f7fc;--line:#d4dbe8;--cy:#0077b6;--mg:#c2187a;--text:#15233c;--sub:#5d6b85;--ok:#0d8f63;--warn:#a87900;--down:#cc2244}
@@ -632,7 +632,7 @@ function listSec(title,emo,items,key,opts){
 }
 function renderLists(){
  var d=D;
- var tb='<div class="tbar"><input type="search" name="dashListSearch" placeholder="🔍 検索" value="'+esc(LISTSTATE.q)+'" oninput="LISTSTATE.q=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" autocomplete="off" maxlength="200" aria-label="リスト検索" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off" title="リスト検索">'
+ var tb='<div class="tbar"><input type="search" name="dashListSearch" placeholder="🔍 検索" value="'+esc(LISTSTATE.q)+'" oninput="LISTSTATE.q=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" autocomplete="off" maxlength="200" aria-label="リスト検索" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off" title="リスト検索" inputmode="search">'
  +'<select name="listCount" autocomplete="off" onchange="LISTSTATE.n=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示件数" title="表示件数"><option value="5"'+(LISTSTATE.n===5?' selected':'')+'>TOP5</option><option value="10"'+(LISTSTATE.n===10?' selected':'')+'>TOP10</option><option value="999"'+(LISTSTATE.n===999?' selected':'')+'>全部</option></select>'
  +'<select name="listSort" autocomplete="off" onchange="LISTSTATE.sort=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="並び順" title="並び順"><option value="c"'+(LISTSTATE.sort==='c'?' selected':'')+'>多い順</option><option value="k"'+(LISTSTATE.sort==='k'?' selected':'')+'>名前順</option></select>'
  +'<select name="listMin" autocomplete="off" onchange="LISTSTATE.min=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示の最小値" title="表示の最小値"><option value="0"'+(LISTSTATE.min===0?' selected':'')+'>すべて</option><option value="2"'+(LISTSTATE.min===2?' selected':'')+'>2件以上</option><option value="5"'+(LISTSTATE.min===5?' selected':'')+'>5件以上</option></select></div>';

@@ -11,7 +11,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="沼サイト製作所">
 <meta name="application-name" content="APEX激やばツール">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=()">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="dark light">
 <meta name="rating" content="general"><meta name="dc.title" content="APEX激やばツール"><meta name="dc.creator" content="沼サイト製作所"><meta name="dc.language" content="ja"><meta name="dcterms.language" content="ja"><meta name="dcterms.date" content="2025-09-01"><meta name="dcterms.modified" content="2026-12-14">
@@ -2769,7 +2769,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
     </div>
     <section class="news-sec" id="newsSec" aria-label="アプデ＆リーク速報"></section>
     <div id="homeMap"></div><div id="homeOnline"></div><div id="predWidget"></div><div id="dailyMount"></div><div id="rankWidget"></div><div id="homeNotice"></div><div class="rprt-entry" onclick="rprtOpen()" role="button" tabindex="0"><div class="rprt-entry-ic">🚨</div><div class="rprt-entry-tx"><div class="rprt-entry-t">害悪プレイヤーをEAに通報</div><div class="rprt-entry-d">公式アンチチート担当 @SatoshiRSPN へ正式に報告</div></div><div class="rprt-entry-go">›</div></div>
-    <div class="homesearch"><input id="globalq" name="globalq" type="search" enterkeyhint="search" aria-label="機能・診断・商品を検索" placeholder="🔍 機能・診断・商品を検索（例：連敗、停滞、募集）" oninput="globalSearch(this.value)" autocomplete="off" maxlength="120" autocapitalize="off" spellcheck="false" autocorrect="off" title="機能・診断・商品を検索"><div id="globalRes" class="globalres"></div></div>
+    <div class="homesearch"><input id="globalq" name="globalq" type="search" enterkeyhint="search" aria-label="機能・診断・商品を検索" placeholder="🔍 機能・診断・商品を検索（例：連敗、停滞、募集）" oninput="globalSearch(this.value)" autocomplete="off" maxlength="120" autocapitalize="off" spellcheck="false" autocorrect="off" title="機能・診断・商品を検索" inputmode="search"><div id="globalRes" class="globalres"></div></div>
     <div id="popularRank"></div>
     <div id="vfCard" class="vf-card" onclick="vfOpen()" role="button" tabindex="0">
       <div class="vf-card-eyebrow">🎬 APEX爆笑動画集</div>
@@ -3343,8 +3343,8 @@ function tileTap(sec){
 function isInApp(){var u=navigator.userAgent||'';return /Twitter|FBAN|FBAV|FB_IAB|Instagram|Line\/|musical_ly|TikTok|BytedanceWebview|MicroMessenger|Snapchat/i.test(u);}
 function a2hsTip(){
  try{
-  if(localStorage.getItem('apexA2HSeen'))return;            // 既に表示済み
-  if(!localStorage.getItem('apexWelcomeV1'))return;          // 初回はウェルカム優先→2回目以降
+  try{if(localStorage.getItem('apexA2HSeen'))return;}catch(e){return;}            // 既に表示済み
+  try{if(!localStorage.getItem('apexWelcomeV1'))return;}catch(e){return;}          // 初回はウェルカム優先→2回目以降
   var u=navigator.userAgent||'';
   if(!/iPhone|iPad|iPod/.test(u))return;                     // iOSのみ
   if(navigator.standalone)return;                            // 既にホーム追加済みは出さない
@@ -3364,7 +3364,7 @@ function a2hsTip(){
 function iabBanner(){
  try{
   if(!isInApp())return;
-  if(localStorage.getItem('iabHideV1'))return;
+  try{if(localStorage.getItem('iabHideV1'))return;}catch(e){return;}
   if(document.getElementById('iabBar'))return;
   var bar=document.createElement('div');bar.id='iabBar';
   bar.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:linear-gradient(160deg,#16213e,#0c1020);border:1px solid rgba(25,227,255,.35);border-radius:14px;padding:11px 12px;box-shadow:0 8px 28px rgba(0,0,0,.5);display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#dbe6f7;line-height:1.6';
@@ -3434,9 +3434,9 @@ var loaded={};
 function grandOpen(){
  try{
   var today=new Date().toISOString().slice(0,10);
-  var last=localStorage.getItem('grandOpenDay');
+  var last=null;try{last=localStorage.getItem('grandOpenDay');}catch(e){}
   if(last===today)return; // 今日もう見た
-  localStorage.setItem('grandOpenDay',today);
+  try{localStorage.setItem('grandOpenDay',today);}catch(e){}
   var c=document.getElementById('grandCurtain'),f=document.getElementById('grandFlash');
   if(!c)return;
   c.classList.add('go');f.classList.add('go');
@@ -4312,8 +4312,7 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
-{d:'2026-12-14',t:'セキュリティ・SEO改善（第15弾）',x:'入力欄・選択欄のツールチップ補完、コンテンツセキュリティポリシーの整理（非推奨指定の除去とメディア読み込み制限の明示）、速報自動更新・生成スクリプトの入力検証強化、更新時刻の鮮度更新を実施しました。新機能の追加はありません。'},
-
+   {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第15弾）',x:'同時刻の更新で消えていた入力欄ツールチップとCSP整理を復元し、未使用デバイス機能の無効化（Permissions-Policy）、保存データ読み書きの例外耐性、テーマ値検証、速報の構造化データ・フィード・ニュースサイトマップ補完、検索欄の入力補助を実施しました。新機能の追加はありません。'},
 {d:'2026-12-14',t:'セキュリティ・SEO改善（第14弾）',x:'共有リンクを開く際のタブ乗っ取り対策、メディア読み込み先の限定、外部データ取得時のURL検証、広告・外部リンクの読み上げ名、速報の構造化データとフィード・サイトマップ情報の補完を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第13弾）',x:'選択肢の値の明示、画像ドラッグ防止、ボタンのツールチップ、コピー失敗時の処理、コンテンツセキュリティポリシーの明示、速報のニュース用サイトマップ情報とフィードのリンク補完を実施しました。新機能の追加はありません。'},
    {d:'2026-12-14',tag:'fix',f:'news',t:'セキュリティと検索対策の追加整備（第12弾）',x:'速報ページの画像読み込み制限の強化、キーボード操作用のスキップリンク、パンくずの構造化データ、ニュース用サイトマップとブラウザ検索連携、外部画像の参照元情報の抑制、コピー・共有操作の例外耐性を実施しました。新機能の追加はありません。'},
@@ -4701,7 +4700,7 @@ function renderMyPage(){
  var body='';
  if(MPTAB==='diag'){
   var _dq=(MPQ||'').toLowerCase();var _dlist=diag.map(function(r,i){return {r:r,i:i};}).filter(function(x){return !_dq||String(x.r.n||'').toLowerCase().indexOf(_dq)>=0||String(x.r.c||'').indexOf(_dq)>=0;});
-  body=diag.length?'<div class="lfgttl">診断履歴（最新30件）</div><div class="shopsearch" style="margin:6px 0"><input id="mpq" name="mpq" type="search" aria-label="診断履歴を検索" placeholder="🔍 履歴を検索（診断名・結果名・日付で絞り込み）" value="'+esc(MPQ)+'" oninput="mpQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off" title="診断履歴を検索"></div>'+(_dlist.length?_dlist.map(function(x){var r=x.r,i=x.i;return '<div class="myrow"><div class="mybody" onclick="myReopen('+i+')" role="button" tabindex="0"><div class="myt">'+esc(r.n||'結果')+(r.num!=null?' <span class="mynum">'+esc(String(r.num))+esc(r.suf||'')+'</span>':'')+'</div><div class="myd">'+mpFmtT(r.t)+' ・ '+esc(r.c||'')+'</div></div>'+(r.pct!=null?'<button type="button" class="lfgx2" title="フレンド比較リンクをコピー" onclick="myCmpCopy('+i+')" aria-label="フレンド比較リンクをコピー">👥</button>':'')+'<button type="button" class="lfgx2" aria-label="Xで自分の募集をシェア" onclick="myShare('+i+')" title="Xで自分の募集をシェア">𝕏</button><button type="button" class="lfgx2 del" onclick="myDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('検索に合う履歴がありません。')):mpEmptyRow('まだ診断履歴がありません。診断を遊ぶと自動保存されます。');
+  body=diag.length?'<div class="lfgttl">診断履歴（最新30件）</div><div class="shopsearch" style="margin:6px 0"><input id="mpq" name="mpq" type="search" aria-label="診断履歴を検索" placeholder="🔍 履歴を検索（診断名・結果名・日付で絞り込み）" value="'+esc(MPQ)+'" oninput="mpQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off" title="診断履歴を検索" inputmode="search"></div>'+(_dlist.length?_dlist.map(function(x){var r=x.r,i=x.i;return '<div class="myrow"><div class="mybody" onclick="myReopen('+i+')" role="button" tabindex="0"><div class="myt">'+esc(r.n||'結果')+(r.num!=null?' <span class="mynum">'+esc(String(r.num))+esc(r.suf||'')+'</span>':'')+'</div><div class="myd">'+mpFmtT(r.t)+' ・ '+esc(r.c||'')+'</div></div>'+(r.pct!=null?'<button type="button" class="lfgx2" title="フレンド比較リンクをコピー" onclick="myCmpCopy('+i+')" aria-label="フレンド比較リンクをコピー">👥</button>':'')+'<button type="button" class="lfgx2" aria-label="Xで自分の募集をシェア" onclick="myShare('+i+')" title="Xで自分の募集をシェア">𝕏</button><button type="button" class="lfgx2 del" onclick="myDel('+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('検索に合う履歴がありません。')):mpEmptyRow('まだ診断履歴がありません。診断を遊ぶと自動保存されます。');
  }else if(MPTAB==='pclick'){
   body=pc.length?'<div class="lfgttl">クリックした商品（最新40件）</div>'+pc.map(function(r,i){return '<div class="myrow"><div class="mybody" onclick="open_(\'shop\')" role="button" tabindex="0"><div class="myt">'+esc(r.n)+'</div><div class="myd">'+mpFmtT(r.t)+(r.c?' ・ '+esc(r.c):'')+'</div></div><button type="button" class="lfgx2 del" onclick="mpDelItem(\'apexProdClick\','+i+')" aria-label="削除" title="削除">×</button></div>';}).join(''):mpEmptyRow('ショップで購入リンクを押すと、ここに履歴が残ります。');
  }else if(MPTAB==='pview'){
@@ -5916,7 +5915,7 @@ function renderHub(){
  var catLabel={ranking:'🔥 人気順',all:'すべて',fav:'★ お気に入り','新着':'🆕 新着','性格':'性格','戦闘':'戦闘','対人':'対人','運':'運','生活':'生活','ネタ':'ネタ','あそび':'あそび'};
  var q=(HUBSTATE.q||'').toLowerCase();
  var tb='<div class="hubbar">'
-  +'<div class="hubsearch"><input id="hubq" name="hubq" type="search" aria-label="診断を検索" placeholder="🔍 診断を探す（例：連敗、相性／全'+total+'種）" value="'+esc(HUBSTATE.q)+'" oninput="hubSearch(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off" title="診断を検索"><button type="button" class="hubrand" onclick="diagRandom()">🎲 ランダム</button></div>'
+  +'<div class="hubsearch"><input id="hubq" name="hubq" type="search" aria-label="診断を検索" placeholder="🔍 診断を探す（例：連敗、相性／全'+total+'種）" value="'+esc(HUBSTATE.q)+'" oninput="hubSearch(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autocorrect="off" title="診断を検索" inputmode="search"><button type="button" class="hubrand" onclick="diagRandom()">🎲 ランダム</button></div>'
   +'<div class="hubcomp"><div class="hubcompbar"><i style="width:'+Math.round(doneN/total*100)+'%"></i></div><span class="hubcompt">コンプ '+doneN+'/'+total+'（'+Math.round(doneN/total*100)+'%）</span>'+(doneN<total?'<button type="button" class="hubnext" onclick="diagNextNew()">未挑戦をやる →</button>':'<span class="hubdone">🎉 全制覇</span>')+'</div>'
   +'<div class="hubcats">'+cats.map(function(c){return '<button type="button" class="hubcat'+(HUBSTATE.cat===c?' on':'')+'" onclick="hubSetCat(\''+c+'\')">'+catLabel[c]+'</button>';}).join('')+'</div>'
   +'</div>';
@@ -5957,7 +5956,7 @@ function renderHub(){
  grid.innerHTML=tb+rescue+'<div class="dchips">'+(tiles||'<div class="note">該当する診断がありません</div>')+'</div>';
 }
 
-function applyTheme(){var th=localStorage.getItem('apexTheme')||'dark';document.documentElement.setAttribute('data-theme',th);var b=document.getElementById('themeBtn');if(b)b.textContent=th==='light'?'🌙':th==='night'?'🌃':'🌗';}
+function applyTheme(){var th='dark';try{th=localStorage.getItem('apexTheme')||'dark';}catch(e){}if(['dark','night','light'].indexOf(th)<0)th='dark';document.documentElement.setAttribute('data-theme',th);var b=document.getElementById('themeBtn');if(b)b.textContent=th==='light'?'🌙':th==='night'?'🌃':'🌗';}
 function toggleTheme(){var order=['dark','night','light'];var cur=localStorage.getItem('apexTheme')||'dark';var i=order.indexOf(cur);if(i<0)i=0;localStorage.setItem('apexTheme',order[(i+1)%order.length]);applyTheme();}
 function updateSkinBtn(){var b=$('skinBtn');if(!b)return;var on=document.documentElement.getAttribute('data-skin')==='simple';b.textContent=on?'激やば':'シンプル';}
 function swapThemeColor(){try{var on=document.documentElement.getAttribute('data-skin')==='simple';var col=on?'#d12b2f':'#06070d';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute('content',col);});}catch(e){}}
@@ -7960,7 +7959,7 @@ function renderShop(){var box=$('shopGrid'),tabs=$('shopTabs');if(!box)return;va
  if(tabs){tabs.innerHTML=SHOPCATS.map(function(c,i){var lab=(c==="all")?t("shop_all"):(c==="新着"?"🆕 新着":c);var cnt=(c==='all')?SRC.length:(c==='新着'?SRC.filter(function(p){return p.nw;}).length:SRC.filter(function(p){return (p.cat||'').trim()===c;}).length);return '<button type="button" class="schip'+(shopCat===c?" on":"")+'" aria-pressed="'+(shopCat===c)+'" onclick="shopFilter('+i+')">'+esc(lab)+' '+cnt+'</button>';}).join("")+'<button type="button" class="schip refresh" aria-label="ショップを更新" title="'+t("shop_refresh")+'" onclick="loadShop()">🔄</button>';tabs.style.display=cats.length>=1?"flex":"none";}
  var ctrl=$('shopCtrl');
  if(!ctrl){var sc=document.createElement('div');sc.id='shopCtrl';sc.className='shopctrl';var tabsEl=$('shopTabs');tabsEl.parentNode.insertBefore(sc,tabsEl);ctrl=sc;}
- ctrl.innerHTML='<div class="shopbudget" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px">'+[['beginner','🔰 初心者向け'],['cospa','💰 コスパ重視'],['pro','🏆 上級者向け']].map(function(b){return '<button type="button" class="schip'+(SHOP_PURPOSE===b[0]?' on':'')+'" onclick="shopPurposeSet(\''+b[0]+'\')">'+b[1]+'</button>';}).join('')+'<button type="button" class="schip'+(SHOP_FAVONLY?' on':'')+'" onclick="shopFavOnlyToggle()">♥ お気に入りだけ</button></div><div class="shopbudget" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px">'+[[0,'💰 予算：すべて'],[3000,'〜¥3,000'],[10000,'〜¥10,000'],[30000,'〜¥30,000']].map(function(b){return '<button type="button" class="schip'+(SHOPBUDGET===b[0]?' on':'')+'" aria-pressed="'+(SHOPBUDGET===b[0])+'" onclick="shopBudgetSet('+b[0]+')">'+b[1]+'</button>';}).join('')+'</div><div class="shopsearch"><input id="shopq" name="shopq" type="search" enterkeyhint="search" aria-label="商品を探す" placeholder="🔍 商品を探す" value="'+esc(SHOPQ)+'" oninput="shopSearchInput(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" title="商品を探す">'+(SHOPQ?'<button type="button" class="schip" onclick="shopClearQ()">✕ クリア</button>':'')+'<select name="shopSort" aria-label="並び替え" onchange="shopSortSet(this.value)" autocomplete="off" title="並び替え"><option value="default"'+(SHOPSORT==='default'?' selected':'')+'>標準</option><option value="plow"'+(SHOPSORT==='plow'?' selected':'')+'>価格が安い順</option><option value="phigh"'+(SHOPSORT==='phigh'?' selected':'')+'>価格が高い順</option><option value="fav"'+(SHOPSORT==='fav'?' selected':'')+'>お気に入り優先</option><option value="pop"'+(SHOPSORT==='pop'?' selected':'')+'>クリック人気順</option><option value="new"'+(SHOPSORT==='new'?' selected':'')+'>新着優先</option></select></div>';
+ ctrl.innerHTML='<div class="shopbudget" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px">'+[['beginner','🔰 初心者向け'],['cospa','💰 コスパ重視'],['pro','🏆 上級者向け']].map(function(b){return '<button type="button" class="schip'+(SHOP_PURPOSE===b[0]?' on':'')+'" onclick="shopPurposeSet(\''+b[0]+'\')">'+b[1]+'</button>';}).join('')+'<button type="button" class="schip'+(SHOP_FAVONLY?' on':'')+'" onclick="shopFavOnlyToggle()">♥ お気に入りだけ</button></div><div class="shopbudget" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px">'+[[0,'💰 予算：すべて'],[3000,'〜¥3,000'],[10000,'〜¥10,000'],[30000,'〜¥30,000']].map(function(b){return '<button type="button" class="schip'+(SHOPBUDGET===b[0]?' on':'')+'" aria-pressed="'+(SHOPBUDGET===b[0])+'" onclick="shopBudgetSet('+b[0]+')">'+b[1]+'</button>';}).join('')+'</div><div class="shopsearch"><input id="shopq" name="shopq" type="search" enterkeyhint="search" aria-label="商品を探す" placeholder="🔍 商品を探す" value="'+esc(SHOPQ)+'" oninput="shopSearchInput(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" title="商品を探す" inputmode="search">'+(SHOPQ?'<button type="button" class="schip" onclick="shopClearQ()">✕ クリア</button>':'')+'<select name="shopSort" aria-label="並び替え" onchange="shopSortSet(this.value)" autocomplete="off" title="並び替え"><option value="default"'+(SHOPSORT==='default'?' selected':'')+'>標準</option><option value="plow"'+(SHOPSORT==='plow'?' selected':'')+'>価格が安い順</option><option value="phigh"'+(SHOPSORT==='phigh'?' selected':'')+'>価格が高い順</option><option value="fav"'+(SHOPSORT==='fav'?' selected':'')+'>お気に入り優先</option><option value="pop"'+(SHOPSORT==='pop'?' selected':'')+'>クリック人気順</option><option value="new"'+(SHOPSORT==='new'?' selected':'')+'>新着優先</option></select></div>';
  var list=(shopCat==="all")?SRC.slice():(shopCat==="新着"?SRC.filter(function(p){return p.nw;}):SRC.filter(function(p){return (p.cat||"").trim()===shopCat;}));
  var sq=(SHOPQ||"").toLowerCase();
  if(sq)list=list.filter(function(p){return shopMatchQ(p,sq);});
@@ -8030,7 +8029,7 @@ function shopDiagStrip(){try{var h=(typeof diagHistGet==='function')?diagHistGet
 var FR_ONLINE_ONLY=false,FR_Q='',FR_LAST_DEL=null;
 function frOnlineOnlyToggle(){FR_ONLINE_ONLY=!FR_ONLINE_ONLY;try{pwTrack('online_only');}catch(e){}frRender();}
 function frQSet(v){FR_Q=v;frRender();var q=document.getElementById('frq');if(q&&document.activeElement!==q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length);}catch(e){}}}
-function frToolsHtml(){return '<div class="pwtools"><input id="frq" name="frq" type="search" placeholder="🔍 名前・タグで絞り込み" value="'+esc(FR_Q)+'" oninput="frQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="🔍 名前・タグで絞り込み" enterkeyhint="search" autocorrect="off" title="🔍 名前・タグで絞り込み"><button type="button" class="pwtag'+(FR_ONLINE_ONLY?' on':'')+'" onclick="frOnlineOnlyToggle()">🟢 オンラインだけ</button><button type="button" class="pwtag" onclick="frBulkAdd()">一括登録</button><button type="button" class="pwtag" onclick="frExport()">書き出し</button><button type="button" class="pwtag" onclick="frImportJson()">取り込み</button></div>';}
+function frToolsHtml(){return '<div class="pwtools"><input id="frq" name="frq" type="search" placeholder="🔍 名前・タグで絞り込み" value="'+esc(FR_Q)+'" oninput="frQSet(this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="🔍 名前・タグで絞り込み" enterkeyhint="search" autocorrect="off" title="🔍 名前・タグで絞り込み" inputmode="search"><button type="button" class="pwtag'+(FR_ONLINE_ONLY?' on':'')+'" onclick="frOnlineOnlyToggle()">🟢 オンラインだけ</button><button type="button" class="pwtag" onclick="frBulkAdd()">一括登録</button><button type="button" class="pwtag" onclick="frExport()">書き出し</button><button type="button" class="pwtag" onclick="frImportJson()">取り込み</button></div>';}
 function frBulkAdd(){var v=prompt('プレイヤーIDを改行で貼り付け（最大20人まで追加）');if(!v)return;var names=v.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean).slice(0,20);if(!names.length)return;var a=frGet();var added=0;names.forEach(function(n){if(a.length>=20)return;if(a.some(function(m){return String(m.ign).toLowerCase()===n.toLowerCase();}))return;a.push({ign:n,plat:'PC',uid:'',data:null,t:0,tag:(FR_TAG!=='all'?FR_TAG:'')});added++;});frSave(a);frRender();toast2(added+'人追加した！「↻ 全員更新」で取得してね');try{pwTrack('bulk_add');}catch(e){}}
 function frExport(){var txt=JSON.stringify(frGet().map(function(m){return {ign:m.ign,plat:m.plat,uid:m.uid,tag:m.tag||'',pin:!!m.pin,self:!!m.self,memo:m.memo||''};}));if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast2('リストをコピーした！端末移行に使えるよ');},function(){prompt('このテキストをコピー',txt);});}else prompt('このテキストをコピー',txt);}
 function frImportJson(){var v=prompt('書き出したリストのテキストを貼り付け');if(!v)return;try{var arr=JSON.parse(v);if(!Array.isArray(arr))throw 0;var cur=frGet();var added=0;arr.slice(0,20).forEach(function(m){if(cur.length>=20||!m.ign)return;if(cur.some(function(x){return String(x.ign).toLowerCase()===String(m.ign).toLowerCase();}))return;cur.push({ign:String(m.ign).slice(0,32),plat:m.plat||'PC',uid:m.uid||'',data:null,t:0,tag:m.tag||'',pin:!!m.pin,self:!!m.self,memo:String(m.memo||'').slice(0,80)});added++;});frSave(cur);frRender();toast2(added+'人取り込んだ！');}catch(e){toast2('読み取れませんでした');}}
@@ -11286,8 +11285,9 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
   }
   try{
     var P = new URLSearchParams(location.search);
-    if((P.get('r') || P.get('d')) && !sessionStorage.getItem('apexRefCounted')){
-      sessionStorage.setItem('apexRefCounted','1');
+    var _refCounted=false;try{_refCounted=!!sessionStorage.getItem('apexRefCounted');}catch(e){}
+      if((P.get('r') || P.get('d')) && !_refCounted){
+      try{sessionStorage.setItem('apexRefCounted','1');}catch(e){}
       T('viral','ref_land');
       if(isNew) T('viral','ref_new');
     }
@@ -11942,9 +11942,9 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
        再度使う場合はこのreturnを外す。ただしその際は他の演出を必ず無効化すること。 */
     return;
     try{
-      if(localStorage.getItem('apexRprtAnnV1'))return;
+      try{if(localStorage.getItem('apexRprtAnnV1'))return;}catch(e){return;}
       if(overlayOpen()){if((retry||0)<12)setTimeout(function(){maybe((retry||0)+1);},1500);return;}
-      localStorage.setItem('apexRprtAnnV1','1');
+      try{localStorage.setItem('apexRprtAnnV1','1');}catch(e){}
       window.rprtUnlockShow();
     }catch(e){}
   }
@@ -13189,8 +13189,8 @@ try{
  document.addEventListener('mouseleave',function(e){
   try{
    if(e.clientY>8)return;
-   if(sessionStorage.getItem('apexExitOffer'))return;
-   sessionStorage.setItem('apexExitOffer','1');
+   try{if(sessionStorage.getItem('apexExitOffer'))return;}catch(e){return;}
+   try{sessionStorage.setItem('apexExitOffer','1');}catch(e){}
    window.__offerExit=true;
    if(window.__soTryShow)window.__soTryShow();
   }catch(err){}
@@ -14212,7 +14212,7 @@ function renderShop33(){
  +'<div class="mini">カテゴリをタップで絞り込み（もう一度で解除）。カタログは少しずつ描画するので商品が増えても重くなりにくい設計です。価格・在庫はリンク先で確認してください。更新 '+new Date().toLocaleDateString('ja-JP')+'</div>'
  +'<div class="hero" role="group" aria-label="カテゴリ別ヒーロー">'+heroes+'</div>'
  +'<h4 id="sec4-home-23">🔎 高速カタログ（'+list.length+'点中 '+shown.length+'点表示）</h4>'
- +'<div class="row"><input type="search" name="g33q" aria-label="カタログ検索" placeholder="商品名・カテゴリで検索" value="'+E(st.q)+'" onchange="g33Set(\'q\',this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" autocorrect="off" title="カタログ検索">'
+ +'<div class="row"><input type="search" name="g33q" aria-label="カタログ検索" placeholder="商品名・カテゴリで検索" value="'+E(st.q)+'" onchange="g33Set(\'q\',this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" autocorrect="off" title="カタログ検索" inputmode="search">'
  +'<button type="button" class="chip" onclick="g33SaveSearch()">検索を保存</button>'
  +'<select name="g33sort" aria-label="並び替え" onchange="g33Set(\'sort\',this.value)" autocomplete="off" title="並び替え">'
  +[['click','クリック人気順'],['asc','価格が安い順'],['desc','価格が高い順'],['name','名前順']].map(function(o){return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
@@ -14551,7 +14551,7 @@ function renderShop35(){
  +'<div class="hist" role="group" aria-label="価格帯ヒストグラム">'+hist+'</div>'+histLabels
  +'<h4 id="sec4-home-41">🏷 ブランドで絞る</h4><div class="row">'+(brandChips||'<span class="mini">ブランド名を含む商品がありません</span>')+'</div>'
  +'<h4 id="sec4-home-42">🔎 条件で探す（'+list.length+'点）</h4>'
- +'<div class="row"><input type="search" name="g35q" aria-label="商品検索" placeholder="商品名・カテゴリで検索" value="'+E(st.q)+'" onchange="g35Set(\'q\',this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" autocorrect="off" title="商品検索">'
+ +'<div class="row"><input type="search" name="g35q" aria-label="商品検索" placeholder="商品名・カテゴリで検索" value="'+E(st.q)+'" onchange="g35Set(\'q\',this.value)" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" autocorrect="off" title="商品検索" inputmode="search">'
  +'<select name="g35sort" aria-label="並び替え" onchange="g35Set(\'sort\',this.value)" autocomplete="off" title="並び替え">'
  +[['click','よく見た順'],['asc','安い順'],['desc','高い順'],['name','名前順'],['new','新着順']].map(function(o){return '<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
  +'<select name="g35density" aria-label="表示密度" onchange="g35Set(\'density\',this.value)" autocomplete="off" title="表示密度">'
