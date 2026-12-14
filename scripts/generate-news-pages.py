@@ -78,6 +78,10 @@ assert all('xn--' not in str(n.get('sourceUrl','')).split('/')[2] for n in data)
 assert all(not re.search(r'%(0a|0d)', str(n.get('sourceUrl','')), re.I) for n in data), 'sourceUrl encoded crlf'
 assert all(':' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl explicit port'
 assert all(not re.search(r'<[a-zA-Z/][^>]*>', n['title'] + n.get('summary','')) for n in data), 'html tag in title/summary'
+assert all(len(n['title']) <= 100 for n in data), 'title over 100'
+assert all(len(n.get('summary','')) <= 500 for n in data), 'summary over 500'
+assert all(len(n.get('tags', [])) <= 10 for n in data), 'tags over 10'
+assert all(len(n.get('sourceLabel','')) <= 60 for n in data), 'sourceLabel over 60'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

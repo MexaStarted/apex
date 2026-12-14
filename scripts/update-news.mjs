@@ -65,6 +65,10 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (/%(0a|0d)/i.test(String(n.sourceUrl || ''))) { console.error('existing sourceUrl encoded crlf', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').split('/')[2]?.includes(':')) { console.error('existing sourceUrl explicit port', n.id); process.exit(1); }
   if (/<[a-zA-Z/][^>]*>/.test(n.title + n.summary)) { console.error('existing html tag in title/summary', n.id); process.exit(1); }
+  if (String(n.title || '').length > 100) { console.error('existing title over 100', n.id); process.exit(1); }
+  if (String(n.summary || '').length > 500) { console.error('existing summary over 500', n.id); process.exit(1); }
+  if (Array.isArray(n.tags) && n.tags.length > 10) { console.error('existing tags over 10', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '').length > 60) { console.error('existing sourceLabel over 60', n.id); process.exit(1); }
   if (String(n.summary || '').length < 30) { console.error('existing summary too short', n.id); process.exit(1); }
   if (!Array.isArray(n.tags) || n.tags.length < 1) { console.error('existing tags required', n.id); process.exit(1); }
   if (n.type === 'official' && n.reliability !== '公式確定') { console.error('existing official must be confirmed', n.id); process.exit(1); }

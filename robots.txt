@@ -110,6 +110,15 @@ Disallow: /apex/*?action_ref_map=*
 Disallow: /apex/*?_openstat=*
 Disallow: /apex/*?openstat=*
 Disallow: /apex/*?gs_l=*
+Disallow: /apex/*?hsa_cam=*
+Disallow: /apex/*?hsa_grp=*
+Disallow: /apex/*?hsa_ad=*
+Disallow: /apex/*?hsa_src=*
+Disallow: /apex/*?hsa_tgt=*
+Disallow: /apex/*?hsa_kw=*
+Disallow: /apex/*?hsa_mt=*
+Disallow: /apex/*?hsa_net=*
+Disallow: /apex/*?hsa_ver=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
