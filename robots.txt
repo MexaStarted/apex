@@ -23,9 +23,14 @@ Disallow: /apex/*?igshid=*
 Disallow: /apex/*?mc_cid=*
 Disallow: /apex/*?mc_eid=*
 Disallow: /apex/*?srsltid=*
-Disallow: /apex/*&q=*
-Disallow: /apex/*&r=*
-Disallow: /apex/*&d=*
+Disallow: /apex/*?_ga=*
+Disallow: /apex/*?_gl=*
+Disallow: /apex/*?dclid=*
+Disallow: /apex/*?li_fat_id=*
+Disallow: /apex/*?ttclid=*
+Disallow: /apex/*?epik=*
+Disallow: /apex/*?rdt_cid=*
+Disallow: /apex/*?ScCid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

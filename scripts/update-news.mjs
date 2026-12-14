@@ -24,15 +24,12 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (typeof n.title !== 'string' || !n.title || n.title.length > 300) { console.error('bad existing title', n.id); process.exit(1); }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(n.date || ''))) { console.error('bad existing date', n.id); process.exit(1); }
   if (n.sourceUrl && !String(n.sourceUrl).startsWith('https://')) { console.error('bad existing sourceUrl', n.id); process.exit(1); }
+  if (n.sourceUrl && (n.sourceUrl.length > 2048 || /@/.test(String(n.sourceUrl).split('/')[2] || ''))) { console.error('bad existing sourceUrl credentials', n.id); process.exit(1); }
   if (typeof n.summary !== 'string' || n.summary.length > 1000) { console.error('bad existing summary', n.id); process.exit(1); }
   if (!['official','leak','rumor'].includes(n.type)) { console.error('bad existing type', n.id); process.exit(1); }
   if (typeof n.reliability !== 'string' || n.reliability.length > 20) { console.error('bad existing reliability', n.id); process.exit(1); }
   if (!Array.isArray(n.tags) || n.tags.length > 10 || n.tags.some(t => typeof t !== 'string' || t.length > 30)) { console.error('bad existing tags', n.id); process.exit(1); }
-  if (typeof n.sourceLabel !== 'string' || !n.sourceLabel || n.sourceLabel.length > 60) { console.error('bad existing sourceLabel', n.id); process.exit(1); }
-  if (/[\u0000-\u001f\u007f]/.test(n.title + n.summary + n.sourceLabel)) { console.error('control char in existing', n.id); process.exit(1); }
-  if (n.sourceUrl && (String(n.sourceUrl).length > 500 || /\s/.test(String(n.sourceUrl)))) { console.error('bad existing sourceUrl form', n.id); process.exit(1); }
-  if (n.date > new Date(Date.now() + 86400000).toISOString().slice(0, 10)) { console.error('future existing date', n.id); process.exit(1); }
-  if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); } }
+  if (typeof n.sourceLabel !== 'string' || !n.sourceLabel || n.sourceLabel.length > 60) { console.error('bad existing sourceLabel', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
@@ -58,6 +55,8 @@ for (const it of items) {
   if (it.appid && it.appid !== 1172470) continue;
   if (!Number.isInteger(it.date) || it.date < 1577836800 || it.date * 1000 > Date.now() + 86400000) continue;
   if (typeof it.title !== 'string' || it.title.length > 500) continue;
+  if (it.url != null && (typeof it.url !== 'string' || it.url.length > 2048)) continue;
+  if (it.contents != null && typeof it.contents !== 'string') continue;
   if (!KEEP.test(it.title) || SKIP.test(it.title)) continue;
   if (!clean(it.title)) continue;
   const id = 'steam-' + it.gid;
