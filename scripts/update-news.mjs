@@ -84,7 +84,15 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (String(n.summary || '').length < 30) { console.error('existing summary too short', n.id); process.exit(1); }
   if (!Array.isArray(n.tags) || n.tags.length < 1) { console.error('existing tags required', n.id); process.exit(1); }
   if (n.type === 'official' && n.reliability !== '公式確定') { console.error('existing official must be confirmed', n.id); process.exit(1); }
-  if (/http/i.test(String(n.summary || ''))) { console.error('existing url in summary', n.id); process.exit(1); } }
+  if (/http/i.test(String(n.summary || ''))) { console.error('existing url in summary', n.id); process.exit(1); }
+  if (n.summary !== n.summary.trim()) { console.error('existing summary edge whitespace', n.id); process.exit(1); }
+  if (!String(n.sourceUrl || '').split('/')[2]?.includes('.')) { console.error('existing sourceUrl host without dot', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').split('/')[2] !== String(n.sourceUrl || '').split('/')[2]?.toLowerCase()) { console.error('existing sourceUrl host uppercase', n.id); process.exit(1); }
+  if (/  /.test(n.title) || /  /.test(n.sourceLabel)) { console.error('existing double space in title/sourceLabel', n.id); process.exit(1); }
+  if (/\u3000/.test(n.title + n.summary)) { console.error('existing fullwidth space in title/summary', n.id); process.exit(1); }
+  if (!/^[a-z]/.test(String(n.id || ''))) { console.error('existing id must start with letter', n.id); process.exit(1); }
+  if (n.date > new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10)) { console.error('existing date too far in future', n.id); process.exit(1); }
+  if (n.tags.some(t => /\u3000/.test(t))) { console.error('existing fullwidth space in tag', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
