@@ -10388,7 +10388,7 @@ button,a,[role="button"]{touch-action:manipulation}html{-webkit-text-size-adjust
    var thumb=(p.img&&safeHttpsUrl(p.img))?('<div class="svp-thumb"><img width="600" height="600" src="'+esc(safeHttpsUrl(p.img))+'" alt="'+esc(short)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.textContent=\'🥤\'" decoding="async" fetchpriority="low" draggable="false"></div>'):('<div class="svp-thumb ph">🥤</div>');
    var btn=dead?'<span class="svp-btn off">準備中</span>':'<span class="svp-btn">買う ↗</span>';
    var inner='<span class="svp-crown">♛</span>'+thumb+'<div class="svp-body"><div class="svp-cat">'+esc(p.cat||'エナドリ')+'</div><div class="svp-name">'+esc(short)+'</div>'+(p.note?'<div class="svp-note">'+esc(p.note)+'</div>':'')+'<div class="svp-row"><span class="svp-price">'+esc(p.price||'')+'</span>'+btn+'</div></div>';
-   return dead?('<div class="svp">'+inner+'</div>'):('<a class="svp" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="'+inner+'（新しいタブで開く）">'+inner+'</a>');
+   return dead?('<div class="svp">'+inner+'</div>'):('<a class="svp" href="'+esc(safeHttpsUrl(p.url))+'" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="'+esc(short)+'（新しいタブで開く）" title="'+esc(short)+'（新しいタブで開く）">'+inner+'</a>');
   }).join('');
   return '<div class="svshop"><div class="svshop-head"><span class="t"><span class="e">⚡</span>エナジードリンク</span><a class="more" href="?v=shop" onclick="try{open_(\'shop\')}catch(e){}">すべて見る →</a></div><div class="svshop-rail">'+cards+'<a class="svp-tail" href="?v=shop" onclick="try{open_(\'shop\')}catch(e){}"><span class="arw">→</span>ショップで<br>すべて見る</a></div></div>';
  }
@@ -11344,7 +11344,7 @@ B:[[85,'歩くマップ 🧭','全マップを完璧に記憶した地理マス�
    var w=Math.max(8,Math.round((x.count/(max||1))*100));
    var cnt=x.count>0?'<span class="rkcnt">\uD83D\uDD25'+x.count+'</span>':'';
    var inner='<span class="rknum'+g+'">'+(i+1)+'</span><span class="rkemo">'+x.emoji+'</span><div class="rkmain"><div class="rkname">'+esc2(x.name)+'</div><div class="rkbar"><i style="width:'+w+'%"></i></div></div>'+cnt;
-   if(x.kind==='shop'){return '<a class="rk rklink" href="'+esc2((typeof safeHttpsUrl==='function'?safeHttpsUrl(x.url):null)||'#')+'" target="_blank" rel="sponsored nofollow noopener noreferrer" data-kind="shop" data-name="'+esc2(x.key)+'" data-cat="'+esc2(x.cat)+'" aria-label="'+inner+'（新しいタブで開く）">'+inner+'</a>';}
+   if(x.kind==='shop'){return '<a class="rk rklink" href="'+esc2((typeof safeHttpsUrl==='function'?safeHttpsUrl(x.url):null)||'#')+'" target="_blank" rel="sponsored nofollow noopener noreferrer" data-kind="shop" data-name="'+esc2(x.key)+'" data-cat="'+esc2(x.cat)+'" aria-label="'+esc2(x.name)+'（新しいタブで開く）" title="'+esc2(x.name)+'（新しいタブで開く）">'+inner+'</a>';}
    return '<div class="rk" data-kind="'+x.kind+'" data-key="'+esc2(x.key)+'">'+inner+'</div>';
  }
  function listHTML(tab,limit){
