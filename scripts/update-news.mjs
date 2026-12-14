@@ -28,7 +28,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (!['official','leak','rumor'].includes(n.type)) { console.error('bad existing type', n.id); process.exit(1); }
   if (typeof n.reliability !== 'string' || n.reliability.length > 20) { console.error('bad existing reliability', n.id); process.exit(1); }
   if (!Array.isArray(n.tags) || n.tags.length > 10 || n.tags.some(t => typeof t !== 'string' || t.length > 30)) { console.error('bad existing tags', n.id); process.exit(1); }
-  if (typeof n.sourceLabel !== 'string' || !n.sourceLabel || n.sourceLabel.length > 60) { console.error('bad existing sourceLabel', n.id); process.exit(1); } }
+  if (typeof n.sourceLabel !== 'string' || !n.sourceLabel || n.sourceLabel.length > 60) { console.error('bad existing sourceLabel', n.id); process.exit(1); }
+  if (/[\u0000-\u001f\u007f]/.test(n.title + n.summary + n.sourceLabel)) { console.error('control char in existing', n.id); process.exit(1); }
+  if (n.sourceUrl && (String(n.sourceUrl).length > 500 || /\s/.test(String(n.sourceUrl)))) { console.error('bad existing sourceUrl form', n.id); process.exit(1); }
+  if (n.date > new Date(Date.now() + 86400000).toISOString().slice(0, 10)) { console.error('future existing date', n.id); process.exit(1); }
+  if (n.tags.some(t => /[\u0000-\u001f\u007f]/.test(t))) { console.error('control char in tags', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

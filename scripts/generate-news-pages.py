@@ -40,6 +40,10 @@ assert all(0 < len(n.get('summary','')) for n in data), 'empty summary'
 assert all(len(n.get('tags', [])) <= 10 for n in data), 'too many tags'
 assert all(not any(ord(c) < 32 for c in n['title']) for n in data), 'control char in title'
 assert all(re.fullmatch(r'steam-\d+', n['id']) for n in data if n['id'].startswith('steam-')), 'bad steam id'
+assert all(len(str(n.get('sourceUrl',''))) <= 500 and not any(c.isspace() for c in str(n.get('sourceUrl',''))) for n in data), 'bad sourceUrl form'
+assert all(n['date'] <= (_dt.date.today() + _dt.timedelta(days=1)).isoformat() for n in data), 'future date'
+assert all(n['title'].strip() == n['title'] and n['summary'].strip() for n in data), 'blank title/summary'
+assert all(not any(ord(c) < 32 for c in n['summary'] + n['sourceLabel']) for n in data), 'control char in summary/label'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
