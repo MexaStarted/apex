@@ -120,6 +120,10 @@ assert all(n['id'][:1].isalpha() for n in data), 'id must start with letter v70g
 assert all(not str(n.get('sourceUrl','')).split('/')[2].endswith(('.local','.invalid','.test','.example')) for n in data), 'sourceUrl reserved tld v70g'
 assert all(all('\u3000' not in t and '\t' not in t for t in n.get('tags',[])) for n in data), 'tag fullwidth space or tab v70g'
 assert all('\t' not in n.get('summary','') and '\u3000' not in n.get('summary','') for n in data), 'summary tab or fullwidth space v70g'
+assert all('--' not in n['id'] and n['id'][-1:].isalnum() for n in data), 'id double hyphen or trailing v71g'
+assert all(len(n.get('tags',[])) == len(set(n.get('tags',[]))) for n in data), 'duplicate tags v71g'
+assert all('  ' not in n['title'] and '  ' not in n.get('summary','') for n in data), 'double space v71g'
+assert all(len(n.get('sourceLabel','')) >= 2 for n in data), 'sourceLabel too short v71g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
