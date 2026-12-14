@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="dc.title" content="APEX激やばツール 解析ダッシュ"><meta name="dc.creator" content="沼サイト製作所"><meta name="dcterms.language" content="ja">
 <meta name="description" content="APEX激やばツールの解析ダッシュボード（運営用・非公開ページ）。">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="沼サイト製作所"><meta name="rating" content="general">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; prefetch-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'none'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; prefetch-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,7 +357,7 @@ function renderYD(){
  cards+='</div>';
  var head='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
    +'<button type="button" class="chip '+(isY?'on':'')+'" onclick="ydPick(\''+ydDef+'\')">昨日</button>'
-   +'<select name="ydPick" autocomplete="off" onchange="ydPick(this.value)" style="flex:1;min-width:140px" aria-label="対象日" title="対象日">'+opts+'</select></div>';
+   +'<select name="ydPick" autocomplete="off" onchange="ydPick(this.value)" style="flex:1;min-width:140px" aria-label="対象日">'+opts+'</select></div>';
  var note='<div class="note">新規は初回IDの人数、リピートは回数。リピート人数は上のKPI（今日・直近7日、2026-12-13夜開始）で確認。日別のリピート人数は過去分を遡れない。</div>'+(full?'':'<div class="note">いまは 訪問 / 新規 / リピート のみ表示中。診断・シェア等の日別は、GASに daily 配列を足すと自動で増えます（直近14日→60日にも拡張）。</div>');
  box.innerHTML=head+cards+note;
 }
@@ -624,18 +624,18 @@ function listSec(title,emo,items,key,opts){
  var rows=top.map(function(x,i){
   var ch=rc[x.k];var chMark=ch==='up'?'<span class="rkch up">▲</span>':ch==='dn'?'<span class="rkch dn">▼</span>':ch==='new'?'<span class="rkch new">NEW</span>':'';
   var label=(i<3?medals[i]+' ':'')+(opts.nameMap?nEmo(x.k)+' ':'')+esc(String(x.n).length>16?String(x.n).slice(0,8)+'…'+String(x.n).slice(-5):x.n);
-  return '<div class="bar"><div class="bl" title="'+esc(x.n)+'">'+label+chMark+'</div><div class="bt"><i style="width:'+Math.round(x.c/(max||1)*100)+'%"></i></div><div class="bv" onclick="copyTxt(\''+(Number(x.c)||0)+'\')">'+fmtN(x.c)+'</div></div>';
+  return '<div class="bar"><div class="bl" title="'+esc(x.n)+'">'+label+chMark+'</div><div class="bt"><i style="width:'+Math.round(x.c/(max||1)*100)+'%"></i></div><div class="bv" onclick="copyTxt(\''+(Number(x.c)||0)+'\')" role="button" tabindex="0">'+fmtN(x.c)+'</div></div>';
  }).join('');
  if(rest.length){var restSum=rest.reduce(function(a,x){return a+x.c;},0);
-  rows+='<div class="bar" style="opacity:.75;cursor:pointer" onclick="LISTSTATE.n=999;lsSet(\'dash2list\',LISTSTATE);renderLists()"><div class="bl">その他 '+rest.length+'件（タップで展開）</div><div class="bt"><i style="width:'+Math.round(restSum/(max||1)*100)+'%;background:var(--line)"></i></div><div class="bv">'+fmtN(restSum)+'</div></div>';}
+  rows+='<div class="bar" style="opacity:.75;cursor:pointer" onclick="LISTSTATE.n=999;lsSet(\'dash2list\',LISTSTATE);renderLists()" role="button" tabindex="0"><div class="bl">その他 '+rest.length+'件（タップで展開）</div><div class="bt"><i style="width:'+Math.round(restSum/(max||1)*100)+'%;background:var(--line)"></i></div><div class="bv">'+fmtN(restSum)+'</div></div>';}
  return '<div class="sec"><h2 onclick="secToggle(this)" id="dsec-21">'+emo+' '+title+' <span class="bdg">'+arr.length+'</span><span class="arr">▼</span></h2><div class="body"><div class="bars">'+(rows||'<div class="hint">データなし</div>')+'</div>'+(opts.foot?'<div class="note">'+opts.foot+'</div>':'')+'</div></div>';
 }
 function renderLists(){
  var d=D;
- var tb='<div class="tbar"><input type="search" name="dashListSearch" placeholder="🔍 検索" value="'+esc(LISTSTATE.q)+'" oninput="LISTSTATE.q=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" autocomplete="off" maxlength="200" aria-label="リスト検索" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off" title="リスト検索">'
- +'<select name="listCount" autocomplete="off" onchange="LISTSTATE.n=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示件数" title="表示件数"><option value="5"'+(LISTSTATE.n===5?' selected':'')+'>TOP5</option><option value="10"'+(LISTSTATE.n===10?' selected':'')+'>TOP10</option><option value="999"'+(LISTSTATE.n===999?' selected':'')+'>全部</option></select>'
- +'<select name="listSort" autocomplete="off" onchange="LISTSTATE.sort=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="並び順" title="並び順"><option value="c"'+(LISTSTATE.sort==='c'?' selected':'')+'>多い順</option><option value="k"'+(LISTSTATE.sort==='k'?' selected':'')+'>名前順</option></select>'
- +'<select name="listMin" autocomplete="off" onchange="LISTSTATE.min=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示の最小値" title="表示の最小値"><option value="0"'+(LISTSTATE.min===0?' selected':'')+'>すべて</option><option value="2"'+(LISTSTATE.min===2?' selected':'')+'>2件以上</option><option value="5"'+(LISTSTATE.min===5?' selected':'')+'>5件以上</option></select></div>';
+ var tb='<div class="tbar"><input type="search" name="dashListSearch" placeholder="🔍 検索" value="'+esc(LISTSTATE.q)+'" oninput="LISTSTATE.q=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" autocomplete="off" maxlength="200" aria-label="リスト検索" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off">'
+ +'<select name="listCount" autocomplete="off" onchange="LISTSTATE.n=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示件数"><option value="5"'+(LISTSTATE.n===5?' selected':'')+'>TOP5</option><option value="10"'+(LISTSTATE.n===10?' selected':'')+'>TOP10</option><option value="999"'+(LISTSTATE.n===999?' selected':'')+'>全部</option></select>'
+ +'<select name="listSort" autocomplete="off" onchange="LISTSTATE.sort=this.value;lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="並び順"><option value="c"'+(LISTSTATE.sort==='c'?' selected':'')+'>多い順</option><option value="k"'+(LISTSTATE.sort==='k'?' selected':'')+'>名前順</option></select>'
+ +'<select name="listMin" autocomplete="off" onchange="LISTSTATE.min=Number(this.value);lsSet(\'dash2list\',LISTSTATE);renderLists()" aria-label="表示の最小値"><option value="0"'+(LISTSTATE.min===0?' selected':'')+'>すべて</option><option value="2"'+(LISTSTATE.min===2?' selected':'')+'>2件以上</option><option value="5"'+(LISTSTATE.min===5?' selected':'')+'>5件以上</option></select></div>';
  var c=d.kpi&&d.kpi.todayProductClicks;
  var h=tb;
  h+=listSec('画面（機能）','🖥',d.views,'views',{nameMap:true,foot:'順位変動は前回スナップショット比'});
@@ -715,13 +715,13 @@ function renderInsights(){
   +'・過去最高(14日内)まであと <b>'+fmtN(Math.max(0,dv.max-(k.todayVisits||0)))+'</b></div></div></div>';
  // 目標
  h+='<div class="sec"><h2 onclick="secToggle(this)" id="dsec-27">🎯 目標 <span class="arr">▼</span></h2><div class="body">'
-  +'<div class="field"><label for="cfgGoalVisits">今日の訪問目標</label><input id="cfgGoalVisits" name="cfgGoalVisits" type="number" step="1" max="999999999" value="'+(CFG.goals.todayVisits||'')+'" onchange="CFG.goals.todayVisits=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="今日の訪問目標" enterkeyhint="done" autocapitalize="off" spellcheck="false" title="今日の訪問目標"></div>'
-  +'<div class="field"><label for="cfgGoalClicks">商品クリック目標/日</label><input id="cfgGoalClicks" name="cfgGoalClicks" type="number" step="1" max="999999999" value="'+(CFG.goals.todayProductClicks||'')+'" onchange="CFG.goals.todayProductClicks=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="今日の商品クリック目標" enterkeyhint="done" autocapitalize="off" spellcheck="false" title="今日の商品クリック目標"></div>'
+  +'<div class="field"><label for="cfgGoalVisits">今日の訪問目標</label><input id="cfgGoalVisits" name="cfgGoalVisits" type="number" step="1" max="999999999" value="'+(CFG.goals.todayVisits||'')+'" onchange="CFG.goals.todayVisits=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="今日の訪問目標" enterkeyhint="done" autocapitalize="off" spellcheck="false"></div>'
+  +'<div class="field"><label for="cfgGoalClicks">商品クリック目標/日</label><input id="cfgGoalClicks" name="cfgGoalClicks" type="number" step="1" max="999999999" value="'+(CFG.goals.todayProductClicks||'')+'" onchange="CFG.goals.todayProductClicks=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="今日の商品クリック目標" enterkeyhint="done" autocapitalize="off" spellcheck="false"></div>'
   +'<div class="note">設定するとKPIカードに進捗バーが出ます。</div></div></div>';
  // メモ（施策フラグ）
  h+='<div class="sec"><h2 onclick="secToggle(this)" id="dsec-28">📝 施策メモ <span class="bdg">'+CFG.notes.length+'</span><span class="arr">▼</span></h2><div class="body">'
-  +'<div class="tbar"><input id="noteDate" name="noteDate" type="date" min="2020-01-01" max="2100-12-31" enterkeyhint="done" value="'+jstDate(0)+'" autocomplete="off" aria-label="メモの日付" autocapitalize="off" spellcheck="false" title="メモの日付"><input type="text" id="noteText" name="noteText" placeholder="例：Xで宣伝ポスト" autocomplete="off" maxlength="200" aria-label="メモ本文" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off" title="メモ本文"><button type="button" class="chip" onclick="addNote()">＋追加</button></div>'
-  +(CFG.notes.length?'<div class="bars">'+CFG.notes.map(function(n,i){return '<div class="bar"><div class="bl">🚩 '+esc(n.date)+'</div><div class="bt" style="border:none;background:none;font-size:12px;overflow:hidden">'+esc(n.text)+'</div><div class="bv" style="cursor:pointer" onclick="CFG.notes.splice('+i+',1);saveCfg();renderAll()">×</div></div>';}).join('')+'</div>':'<div class="hint">投稿や施策をメモすると、グラフに🚩が立って効果が見える</div>')
+  +'<div class="tbar"><input id="noteDate" name="noteDate" type="date" min="2020-01-01" max="2100-12-31" enterkeyhint="done" value="'+jstDate(0)+'" autocomplete="off" aria-label="メモの日付" autocapitalize="off" spellcheck="false"><input type="text" id="noteText" name="noteText" placeholder="例：Xで宣伝ポスト" autocomplete="off" maxlength="200" aria-label="メモ本文" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"><button type="button" class="chip" onclick="addNote()">＋追加</button></div>'
+  +(CFG.notes.length?'<div class="bars">'+CFG.notes.map(function(n,i){return '<div class="bar"><div class="bl">🚩 '+esc(n.date)+'</div><div class="bt" style="border:none;background:none;font-size:12px;overflow:hidden">'+esc(n.text)+'</div><div class="bv" style="cursor:pointer" onclick="CFG.notes.splice('+i+',1);saveCfg();renderAll()" role="button" tabindex="0">×</div></div>';}).join('')+'</div>':'<div class="hint">投稿や施策をメモすると、グラフに🚩が立って効果が見える</div>')
   +'</div></div>';
  // やることリスト自動生成
  var todo=[];
@@ -760,7 +760,7 @@ function renderAlerts(){
  if(h&&CFG.notif&&'Notification' in window&&Notification.permission==='granted'&&h.indexOf('bad')>=0){try{new Notification('解析ダッシュ',{body:'要確認のアラートがあります'});}catch(e){}}
 }
 /* ===== 設定タブ・エクスポート・PWA ===== */
-function swRow(label,key,extra){var on=CFG[key];return '<div class="swrow"><span>'+label+(extra?' <span class="hint">'+extra+'</span>':'')+'</span><div class="sw'+(on?' on':'')+'" onclick="CFG[\''+key+'\']=CFG[\''+key+'\']?0:1;saveCfg();applyCfg();renderAll()"></div></div>';}
+function swRow(label,key,extra){var on=CFG[key];return '<div class="swrow"><span>'+label+(extra?' <span class="hint">'+extra+'</span>':'')+'</span><div class="sw'+(on?' on':'')+'" onclick="CFG[\''+key+'\']=CFG[\''+key+'\']?0:1;saveCfg();applyCfg();renderAll()" role="button" tabindex="0"></div></div>';}
 function renderSettings(){
  var h='';
  h+='<div class="sec"><h2 onclick="secToggle(this)" id="dsec-32">🎨 見た目 <span class="arr">▼</span></h2><div class="body">'
@@ -775,13 +775,13 @@ function renderSettings(){
   +swRow('片手モード','onehand')
   +swRow('K/M略記','kmode')
   +'<div class="field" style="margin-top:8px"><label for="cfgKpiColor">KPIの数字色（空=デフォルト）</label><input id="cfgKpiColor" name="cfgKpiColor" type="text" maxlength="7" value="'+esc(CFG.kpicolor||'')+'" placeholder="#19e3ff" pattern="#[0-9a-fA-F]{6}" title="#RRGGBB形式" onchange="CFG.kpicolor=this.value.trim();saveCfg();renderAll()" autocomplete="off" aria-label="KPIカラー" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div>'
-  +'<div class="field"><label for="cfgNick">ニックネーム</label><input type="text" id="cfgNick" name="cfgNick" value="'+esc(CFG.nick)+'" onchange="CFG.nick=this.value;saveCfg();applyCfg()" autocomplete="off" maxlength="40" aria-label="ニックネーム" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off" title="ニックネーム"></div>'
+  +'<div class="field"><label for="cfgNick">ニックネーム</label><input type="text" id="cfgNick" name="cfgNick" value="'+esc(CFG.nick)+'" onchange="CFG.nick=this.value;saveCfg();applyCfg()" autocomplete="off" maxlength="40" aria-label="ニックネーム" enterkeyhint="done" autocapitalize="off" spellcheck="false" autocorrect="off"></div>'
  +'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)" id="dsec-33">🧮 計算設定 <span class="arr">▼</span></h2><div class="body">'
-  +'<div class="field"><label for="cfgPrice">アフィリ想定単価（円/クリック）→ 推定報酬に使用</label><input id="cfgPrice" name="cfgPrice" type="number" step="any" max="999999" value="'+CFG.price+'" onchange="CFG.price=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="単価（円）" enterkeyhint="done" autocapitalize="off" spellcheck="false" title="単価（円）"></div>'
-  +'<div class="field"><label for="cfgRound">小数の丸め桁</label><select id="cfgRound" name="cfgRound" autocomplete="off" onchange="CFG.round=Number(this.value);saveCfg();renderAll()" aria-label="小数の丸め桁" title="小数の丸め桁"><option value="0"'+(CFG.round===0?' selected':'')+'>整数</option><option value="1"'+(CFG.round===1?' selected':'')+'>小数1桁</option></select></div>'
-  +'<div class="field"><label for="cfgStartTab">起動時に開くタブ</label><select id="cfgStartTab" name="cfgStartTab" autocomplete="off" onchange="CFG.startTab=this.value;saveCfg()" aria-label="起動時に開くタブ" title="起動時に開くタブ">'+['sum','chart','list','ins','set'].map(function(t){return '<option value="'+t+'"'+(CFG.startTab===t?' selected':'')+'>'+({sum:'サマリー',chart:'グラフ',list:'ランキング',ins:'インサイト',set:'設定'})[t]+'</option>';}).join('')+'</select></div>'
-  +'<div class="field"><label for="cfgAutoMin">自動更新間隔</label><select id="cfgAutoMin" name="cfgAutoMin" autocomplete="off" onchange="CFG.autoMin=Number(this.value);saveCfg();setupAuto()" aria-label="自動更新間隔" title="自動更新間隔"><option value="0"'+(CFG.autoMin===0?' selected':'')+'>OFF</option><option value="1"'+(CFG.autoMin===1?' selected':'')+'>1分</option><option value="5"'+(CFG.autoMin===5?' selected':'')+'>5分</option><option value="10"'+(CFG.autoMin===10?' selected':'')+'>10分</option></select></div>'
+  +'<div class="field"><label for="cfgPrice">アフィリ想定単価（円/クリック）→ 推定報酬に使用</label><input id="cfgPrice" name="cfgPrice" type="number" step="any" max="999999" value="'+CFG.price+'" onchange="CFG.price=Number(this.value)||0;saveCfg();renderAll()" autocomplete="off" min="0" inputmode="numeric" aria-label="単価（円）" enterkeyhint="done" autocapitalize="off" spellcheck="false"></div>'
+  +'<div class="field"><label for="cfgRound">小数の丸め桁</label><select id="cfgRound" name="cfgRound" autocomplete="off" onchange="CFG.round=Number(this.value);saveCfg();renderAll()" aria-label="小数の丸め桁"><option value="0"'+(CFG.round===0?' selected':'')+'>整数</option><option value="1"'+(CFG.round===1?' selected':'')+'>小数1桁</option></select></div>'
+  +'<div class="field"><label for="cfgStartTab">起動時に開くタブ</label><select id="cfgStartTab" name="cfgStartTab" autocomplete="off" onchange="CFG.startTab=this.value;saveCfg()" aria-label="起動時に開くタブ">'+['sum','chart','list','ins','set'].map(function(t){return '<option value="'+t+'"'+(CFG.startTab===t?' selected':'')+'>'+({sum:'サマリー',chart:'グラフ',list:'ランキング',ins:'インサイト',set:'設定'})[t]+'</option>';}).join('')+'</select></div>'
+  +'<div class="field"><label for="cfgAutoMin">自動更新間隔</label><select id="cfgAutoMin" name="cfgAutoMin" autocomplete="off" onchange="CFG.autoMin=Number(this.value);saveCfg();setupAuto()" aria-label="自動更新間隔"><option value="0"'+(CFG.autoMin===0?' selected':'')+'>OFF</option><option value="1"'+(CFG.autoMin===1?' selected':'')+'>1分</option><option value="5"'+(CFG.autoMin===5?' selected':'')+'>5分</option><option value="10"'+(CFG.autoMin===10?' selected':'')+'>10分</option></select></div>'
   +swRow('変化があればブラウザ通知','notif')
  +'</div></div>';
  h+='<div class="sec"><h2 onclick="secToggle(this)" id="dsec-34">🤖 Claude相談用テキスト <span class="bdg">貼って改善相談</span><span class="arr">▼</span></h2><div class="body">'
@@ -1260,4 +1260,4 @@ function renderHero(){
 }
 
 </script>
-</body></html>
+<script>/*dash2KeyBtn*/document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){e.preventDefault();e.target.click();}});</script></body></html>

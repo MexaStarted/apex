@@ -12,6 +12,10 @@ for j in range(i, len(s)):
         depth -= 1
         if depth == 0:
             data = json.loads(s[i:j+1]); break
+ids = [n['id'] for n in data]
+assert len(ids) == len(set(ids)), 'duplicate news id'
+for nid in ids:
+    assert re.fullmatch(r'[a-z0-9][a-z0-9-]{0,80}', nid), f'bad news id: {nid}'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
