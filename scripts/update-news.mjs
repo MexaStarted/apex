@@ -12,15 +12,17 @@ const SKIP = /(store|skin|sale|discount|bundle|charm|drop into|trailer|AMA)/i;
 const html = readFileSync(FILE, 'utf8');
 const m = html.match(/var NEWS_DATA=(\[[\s\S]*?\n\]);/);
 if (!m) { console.error('NEWS_DATA not found'); process.exit(1); }
-const existing = Function('"use strict";return (' + m[1] + ')')();
+let existing; try { existing = JSON.parse(m[1]); } catch { console.error('NEWS_DATA parse failed'); process.exit(1); }
+if (!Array.isArray(existing)) { console.error('NEWS_DATA not array'); process.exit(1); }
 const seen = new Set(existing.flatMap(n => [n.id, n.sourceUrl]));
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
-const items = (await res.json())?.appnews?.newsitems ?? [];
+const payload = await res.json().catch(() => null);
+const items = Array.isArray(payload?.appnews?.newsitems) ? payload.appnews.newsitems.slice(0, 20) : [];
 if (!items.length) { console.error('no news items'); process.exit(1); }
 
-const clean = s => String(s || '')
+const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ')
   .replace(/\[img\][^\[]*\[\/img\]/g, ' ')
   .replace(/\[[^\]]+\]/g, ' ')
   .replace(/https?:\/\/\S+/g, ' ')
@@ -29,8 +31,8 @@ const clean = s => String(s || '')
 let added = 0;
 for (const it of items) {
   if (it.feedname !== 'steam_community_announcements') continue;
-  if (!/^\d+$/.test(String(it.gid || ''))) continue;
-  if (!Number.isFinite(it.date) || it.date <= 0) continue;
+  if (!/^\d{1,20}$/.test(String(it.gid || ''))) continue;
+  if (!Number.isFinite(it.date) || it.date <= 0 || it.date * 1000 > Date.now() + 86400000) continue;
   if (!KEEP.test(it.title) || SKIP.test(it.title)) continue;
   const id = 'steam-' + it.gid;
   const url = 'https://store.steampowered.com/news/app/1172470/view/' + it.gid;

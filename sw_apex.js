@@ -1,5 +1,5 @@
 /* APEX激やばツール Service Worker: network-first（常に最新を優先、オフライン時のみキャッシュ） */
-var C='apex-v13';
+var C='apex-v14';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('message',function(e){if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&(k.indexOf('apex-')===0||k.indexOf('dash2-')===0);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(function(){if(self.registration.navigationPreload)return self.registration.navigationPreload.enable();}));});
@@ -14,7 +14,7 @@ self.addEventListener('fetch',function(e){
  var cacheable=e.request.mode==='navigate'||/\.(?:html|css|js|png|svg|jpg|jpeg|webp|ico)$/.test(u.pathname);
  if(!cacheable)return;
  e.respondWith((e.preloadResponse?e.preloadResponse.then(function(pr){return pr||fetch(e.request);}):fetch(e.request)).then(function(r){
-   if(r&&r.ok&&r.type==='basic'&&r.status===200){var cl=r.clone();caches.open(C).then(function(c){return c.put(e.request,cl);}).catch(function(){});}
+   if(r&&r.ok&&r.type==='basic'&&r.status===200){var cl=r.clone();e.waitUntil(caches.open(C).then(function(c){return c.put(e.request,cl);}).catch(function(){}));}
    return r;
  }).catch(function(){return caches.match(e.request).then(function(m){return m||(e.request.mode==='navigate'?caches.match(e.request,{ignoreSearch:true}).then(function(m2){return m2||caches.match('./');}):Response.error());});}));
 });
