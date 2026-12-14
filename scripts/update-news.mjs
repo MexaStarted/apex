@@ -130,7 +130,11 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (!String(n.id || '').includes('-')) { console.error('existing id without hyphen v72', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').includes('%')) { console.error('existing sourceUrl percent v72', n.id); process.exit(1); }
   if (n.type === 'official' && n.reliability !== '公式確定') { console.error('existing official must be confirmed v72', n.id); process.exit(1); }
-  if (String(n.date || '') < '2025-01-01') { console.error('existing date before 2025 v72', n.id); process.exit(1); } }
+  if (String(n.date || '') < '2025-01-01') { console.error('existing date before 2025 v72', n.id); process.exit(1); }
+  if (String(n.title || '') !== String(n.title || '').trim()) { console.error('existing title edge space v72g', n.id); process.exit(1); }
+  if (String(n.summary || '') !== String(n.summary || '').trim()) { console.error('existing summary edge space v72g', n.id); process.exit(1); }
+  if (!n.tags.every(t => t && t === String(t).trim())) { console.error('existing tag edge space v72g', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '') !== String(n.sourceLabel || '').trim()) { console.error('existing sourceLabel edge space v72g', n.id); process.exit(1); } }
 
 const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot', 'Accept': 'application/json' }, redirect: 'error', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }

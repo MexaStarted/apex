@@ -203,6 +203,16 @@ Disallow: /apex/*?af_channel=*
 Disallow: /apex/*?af_c_id=*
 Disallow: /apex/*?af_adset_id=*
 Disallow: /apex/*?af_ad_id=*
+Disallow: /apex/*?piwik_campaign=*
+Disallow: /apex/*?piwik_kwd=*
+Disallow: /apex/*?pk_kwd=*
+Disallow: /apex/*?matomo_campaign=*
+Disallow: /apex/*?matomo_keyword=*
+Disallow: /apex/*?ns_source=*
+Disallow: /apex/*?ns_linkname=*
+Disallow: /apex/*?ns_fee=*
+Disallow: /apex/*?trk_module=*
+Disallow: /apex/*?trk_sid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
