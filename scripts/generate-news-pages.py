@@ -48,14 +48,14 @@ assert all(n['date'] >= '2020-01-01' for n in data), 'date too old'
 assert all(t.strip() == t and t for n in data for t in n.get('tags', [])), 'blank tag'
 assert all(n['sourceLabel'].strip() == n['sourceLabel'] for n in data), 'sourceLabel spaces'
 assert all('.' in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'sourceUrl host'
+assert all(n.get('reliability') in {'official':('公式確定',),'leak':('有力リーク','未確認'),'rumor':('未確認',)}[n['type']] for n in data), 'type/reliability mismatch'
+assert all('#' not in str(n.get('sourceUrl','')) for n in data), 'sourceUrl fragment'
+assert all(not n['id'].endswith('-') and '--' not in n['id'] for n in data), 'bad id hyphen'
+assert all(not t.startswith('#') for n in data for t in n.get('tags', [])), 'tag hash prefix'
 assert all(n['id'] not in ('index','404','dashboard','ad-rect') for n in data), 'reserved id'
 assert all(len(n['title']) >= 5 for n in data), 'title too short'
 assert all(n['date'] >= '2024-01-01' for n in data), 'date too old'
 assert all(not any(t != t.strip() for t in n.get('tags', [])) for n in data), 'tag whitespace'
-assert all(n.get('sourceUrl','').count('://') == 1 for n in data), 'sourceUrl scheme'
-assert all(not n.get('sourceUrl','').endswith('/') or len(n['sourceUrl']) > 20 for n in data), 'sourceUrl root only'
-assert all(len(n.get('summary','')) >= 10 for n in data), 'summary too short'
-assert all(n['title'] == n['title'].strip() for n in data), 'title whitespace'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

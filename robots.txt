@@ -50,16 +50,16 @@ Disallow: /apex/*?hsa_*=*
 Disallow: /apex/*?mtm_*=*
 Disallow: /apex/*?pk_*=*
 Disallow: /apex/*?wickedid=*
+Disallow: /apex/*?ref=*
+Disallow: /apex/*?source=*
+Disallow: /apex/*?share=*
+Disallow: /apex/*?from=*
+Disallow: /apex/*?via=*
 Disallow: /apex/*?spm=*
-Disallow: /apex/*?scm=*
-Disallow: /apex/*?at_medium=*
-Disallow: /apex/*?at_campaign=*
-Disallow: /apex/*?matomo_*=*
-Disallow: /apex/*?piwik_*=*
-Disallow: /apex/*?ns_campaign=*
-Disallow: /apex/*?ns_mchannel=*
-Disallow: /apex/*?s_kwcid=*
-Disallow: /apex/*?ef_id=*
+Disallow: /apex/*?igsh=*
+Disallow: /apex/*?si=*
+Disallow: /apex/*?feature=*
+Disallow: /apex/*?campaign=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
