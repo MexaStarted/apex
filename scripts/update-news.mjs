@@ -15,13 +15,12 @@ if (!m) { console.error('NEWS_DATA not found'); process.exit(1); }
 let existing; try { existing = JSON.parse(m[1]); } catch { console.error('NEWS_DATA parse failed'); process.exit(1); }
 if (!Array.isArray(existing)) { console.error('NEWS_DATA not array'); process.exit(1); }
 const seen = new Set(existing.flatMap(n => [n.id, n.sourceUrl]));
-for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id || ''))) { console.error('bad existing id', n.id); process.exit(1); }
-  if (typeof n.title !== 'string' || !n.title || n.title.length > 300) { console.error('bad existing title', n.id); process.exit(1); }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(n.date || ''))) { console.error('bad existing date', n.id); process.exit(1); }
-  if (n.sourceUrl && !String(n.sourceUrl).startsWith('https://')) { console.error('bad existing sourceUrl', n.id); process.exit(1); } }
+for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id || ''))) { console.error('bad existing id', n.id); process.exit(1); } }
 
-const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, redirect: 'error', signal: AbortSignal.timeout(15000) });
+const res = await fetch(API, { headers: { 'User-Agent': 'apex-news-bot' }, signal: AbortSignal.timeout(15000) });
 if (!res.ok) { console.error('Steam API HTTP', res.status); process.exit(1); }
+const clen = Number(res.headers.get('content-length') || 0);
+if (clen > 2000000) { console.error('Steam API response too large', clen); process.exit(1); }
 const payload = await res.json().catch(() => null);
 const items = Array.isArray(payload?.appnews?.newsitems) ? payload.appnews.newsitems.slice(0, 20) : [];
 if (!items.length) { console.error('no news items'); process.exit(1); }
@@ -34,11 +33,13 @@ const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u0
 
 let added = 0;
 for (const it of items) {
+  if (!it || typeof it !== 'object') continue;
   if (it.feedname !== 'steam_community_announcements') continue;
   if (!/^\d{1,20}$/.test(String(it.gid || ''))) continue;
   if (!Number.isFinite(it.date) || it.date < 1577836800 || it.date * 1000 > Date.now() + 86400000) continue;
   if (typeof it.title !== 'string' || it.title.length > 500) continue;
   if (!KEEP.test(it.title) || SKIP.test(it.title)) continue;
+  if (!clean(it.title)) continue;
   const id = 'steam-' + it.gid;
   const url = 'https://store.steampowered.com/news/app/1172470/view/' + it.gid;
   if (seen.has(id) || seen.has(url)) continue;
