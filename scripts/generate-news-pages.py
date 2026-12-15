@@ -216,6 +216,14 @@ assert all(n.get('reliability') == '公式確定' for n in data if n.get('type')
 assert all(str(n.get('sourceUrl','')).count('/') >= 4 for n in data), 'sourceUrl too shallow v80g'
 assert all('/' not in t for n in data for t in n.get('tags', [])), 'slash in tag v80g'
 assert all('http' not in n['title'] and 'http' not in n.get('summary','') for n in data), 'url in text v80g'
+assert all(len(n.get('summary','')) <= 224 for n in data), 'summary over 224 v81g'
+assert all(len(str(n.get('sourceUrl',''))) <= 106 for n in data), 'sourceUrl over 106 v81g'
+assert all(n['date'] <= '2026-12-15' for n in data), 'future date v81g'
+assert all(n.get('type') in ('official','leak','rumor') for n in data), 'bad type v81g'
+assert all('?' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'query in host v81g'
+assert all(not t.startswith('#') for n in data for t in n.get('tags', [])), 'hash in tag v81g'
+assert all('\\' not in n['title'] and '\\' not in n.get('summary','') for n in data), 'backslash in text v81g'
+assert all(len(n.get('sourceLabel','')) >= 12 for n in data), 'sourceLabel under 12 v81g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

@@ -303,6 +303,14 @@ Disallow: /apex/*?_conv_v=*
 Disallow: /apex/*?_conv_s=*
 Disallow: /apex/*?dtCookie=*
 Disallow: /apex/*?rxVisitor=*
+Disallow: /apex/*?sca_esv=*
+Disallow: /apex/*?sca_upv=*
+Disallow: /apex/*?rlz=*
+Disallow: /apex/*?sourceid=*
+Disallow: /apex/*?uetmsclkid=*
+Disallow: /apex/*?aqs=*
+Disallow: /apex/*?oq=*
+Disallow: /apex/*?gs_lp=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
