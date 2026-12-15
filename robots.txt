@@ -295,6 +295,14 @@ Disallow: /apex/*?mboxPC=*
 Disallow: /apex/*?at_qa_mode=*
 Disallow: /apex/*?optimizely_x=*
 Disallow: /apex/*?optimizely_token=*
+Disallow: /apex/*?_vwo_uuid=*
+Disallow: /apex/*?_vwo_ds=*
+Disallow: /apex/*?abtasty=*
+Disallow: /apex/*?kameleoonVisitorCode=*
+Disallow: /apex/*?_conv_v=*
+Disallow: /apex/*?_conv_s=*
+Disallow: /apex/*?dtCookie=*
+Disallow: /apex/*?rxVisitor=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

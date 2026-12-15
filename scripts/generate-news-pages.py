@@ -208,6 +208,14 @@ assert all('<' not in n['title'] and '<' not in n.get('summary','') for n in dat
 assert all(' ' not in str(n.get('sourceUrl','')) for n in data), 'space in sourceUrl v79g'
 assert all('--' not in n['id'] and not n['id'].endswith('-') for n in data), 'bad id hyphen v79g'
 assert all(n.get('reliability') in ('公式確定','有力リーク','未確認') for n in data), 'bad reliability v79g'
+assert all(len(n.get('summary','')) <= 226 for n in data), 'summary over 226 v80g'
+assert all(len(str(n.get('sourceUrl',''))) <= 107 for n in data), 'sourceUrl over 107 v80g'
+assert all(n['date'] >= '2026-11-06' for n in data), 'date before 2026-11-06 v80g'
+assert all(n['date'] <= '2026-12-31' for n in data), 'date after 2026 v80g'
+assert all(n.get('reliability') == '公式確定' for n in data if n.get('type') == 'official'), 'official not confirmed v80g'
+assert all(str(n.get('sourceUrl','')).count('/') >= 4 for n in data), 'sourceUrl too shallow v80g'
+assert all('/' not in t for n in data for t in n.get('tags', [])), 'slash in tag v80g'
+assert all('http' not in n['title'] and 'http' not in n.get('summary','') for n in data), 'url in text v80g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
