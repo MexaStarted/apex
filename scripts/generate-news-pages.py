@@ -184,6 +184,14 @@ assert all(len(str(n.get('sourceUrl',''))) <= 120 for n in data), 'sourceUrl ove
 assert all(len(n['id']) <= 28 for n in data), 'id over 28 v76g'
 assert all(all(len(t) <= 15 for t in n.get('tags',[])) for n in data), 'tag over 15 v76g'
 assert all(n['date'] >= '2026-10-01' for n in data), 'date before 2026-10 v76g'
+assert all(len(n['title']) <= 63 for n in data), 'title over 63 v77g'
+assert all(len(n.get('summary','')) >= 73 for n in data), 'summary under 73 v77g'
+assert all(len(n.get('summary','')) <= 235 for n in data), 'summary over 235 v77g'
+assert all(len(n.get('tags',[])) <= 6 for n in data), 'tags over 6 v77g'
+assert all(len(n.get('sourceLabel','')) <= 26 for n in data), 'sourceLabel over 26 v77g'
+assert all(len(str(n.get('sourceUrl',''))) <= 115 for n in data), 'sourceUrl over 115 v77g'
+assert all(len(n['id']) <= 27 for n in data), 'id over 27 v77g'
+assert all(all(len(t) <= 14 for t in n.get('tags',[])) for n in data), 'tag over 14 v77g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

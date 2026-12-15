@@ -271,6 +271,14 @@ Disallow: /apex/*?embeds_referring_origin=*
 Disallow: /apex/*?share_medium=*
 Disallow: /apex/*?NaPm=*
 Disallow: /apex/*?openExternalBrowser=*
+Disallow: /apex/*?xtatc=*
+Disallow: /apex/*?xtcr=*
+Disallow: /apex/*?xts=*
+Disallow: /apex/*?xtdc=*
+Disallow: /apex/*?xtdt=*
+Disallow: /apex/*?xtn=*
+Disallow: /apex/*?at_custom3=*
+Disallow: /apex/*?at_custom4=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
