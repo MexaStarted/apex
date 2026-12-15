@@ -354,6 +354,14 @@ Disallow: /apex/*?sid=*
 Disallow: /apex/*?sessionid=*
 Disallow: /apex/*?jsessionid=*
 Disallow: /apex/*?auth_token=*
+Disallow: /apex/*?email=*
+Disallow: /apex/*?phone=*
+Disallow: /apex/*?tel=*
+Disallow: /apex/*?address=*
+Disallow: /apex/*?birthdate=*
+Disallow: /apex/*?user_id=*
+Disallow: /apex/*?member_id=*
+Disallow: /apex/*?customer_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

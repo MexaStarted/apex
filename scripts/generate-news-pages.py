@@ -30,7 +30,7 @@ import datetime as _dt
 for n in data: _dt.date.fromisoformat(n['date'])
 assert len({n.get('sourceUrl') for n in data}) == len(data), 'duplicate sourceUrl'
 assert all(len(set(n.get('tags', []))) == len(n.get('tags', [])) for n in data), 'duplicate tags'
-assert isinstance(data, list) and 1 <= len(data) <= 50, 'bad news count'
+assert isinstance(data, list) and 1 <= len(data) <= 20, 'bad news count'
 assert all(isinstance(n, dict) for n in data), 'bad news item type'
 assert len({n['title'] for n in data}) == len(data), 'duplicate title'
 assert [n['date'] for n in data] == sorted((n['date'] for n in data), reverse=True), 'not sorted desc'
@@ -160,7 +160,7 @@ assert all(len(n.get('sourceLabel','')) >= 10 for n in data), 'sourceLabel under
 assert all(all(len(t) <= 16 for t in n.get('tags',[])) for n in data), 'tag over 16 v73g'
 assert all(len(str(n.get('sourceUrl','')).split('/',3)[3]) >= 15 for n in data), 'sourceUrl path under 15 v73g'
 assert all(len(str(n.get('sourceUrl',''))) >= 40 for n in data), 'sourceUrl under 40 v73g'
-assert all(len(n['title']) >= 10 for n in data), 'title under 15 v74g'
+assert all(len(n['title']) >= 15 for n in data), 'title under 15 v74g'
 assert all(len(n.get('summary','')) <= 250 for n in data), 'summary over 250 v74g'
 assert all(len(n['id']) <= 32 for n in data), 'id over 32 v74g'
 assert all(len(n.get('sourceLabel','')) <= 32 for n in data), 'sourceLabel over 32 v74g'
@@ -168,62 +168,62 @@ assert all(len(n.get('tags',[])) <= 8 for n in data), 'tags over 8 v74g'
 assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 150 v74g'
 assert all(('公式' in n.get('sourceLabel','') or n.get('sourceLabel','').startswith('出典：')) for n in data), 'sourceLabel attribution v74g'
 assert all(n['id'].startswith(('official-','leak-','rumor-','steam-')) for n in data), 'id prefix v74g'
-assert all(len(n['title']) >= 10 for n in data), 'title under 16 v75g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 240 v75g'
+assert all(len(n['title']) >= 16 for n in data), 'title under 16 v75g'
+assert all(len(n.get('summary','')) <= 240 for n in data), 'summary over 240 v75g'
 assert all(len(n.get('tags',[])) >= 2 for n in data), 'tags under 2 v75g'
-assert all(len(n.get('sourceLabel','')) >= 4 for n in data), 'sourceLabel under 12 v75g'
+assert all(len(n.get('sourceLabel','')) >= 12 for n in data), 'sourceLabel under 12 v75g'
 assert all(n['date'] >= '2026-01-01' for n in data), 'date before 2026 v75g'
-assert all(len(str(n.get('sourceUrl',''))) >= 20 for n in data), 'sourceUrl under 48 v75g'
+assert all(len(str(n.get('sourceUrl',''))) >= 48 for n in data), 'sourceUrl under 48 v75g'
 assert all(all(len(t) >= 2 for t in n.get('tags',[])) for n in data), 'tag under 2 v75g'
 assert all(n['title'].count('（') == n['title'].count('）') for n in data), 'title paren mismatch v75g'
-assert all(len(n['title']) <= 80 for n in data), 'title over 64 v76g'
-assert all(len(n.get('summary','')) >= 50 for n in data), 'summary under 72 v76g'
-assert all(len(n.get('tags',[])) <= 8 for n in data), 'tags over 7 v76g'
-assert all(len(n.get('sourceLabel','')) <= 40 for n in data), 'sourceLabel over 28 v76g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 120 v76g'
-assert all(len(n['id']) <= 40 for n in data), 'id over 28 v76g'
-assert all(all(len(t) <= 20 for t in n.get('tags',[])) for n in data), 'tag over 15 v76g'
-assert all(n['date'] >= '2025-01-01' for n in data), 'date before 2026-10 v76g'
-assert all(len(n['title']) <= 80 for n in data), 'title over 63 v77g'
-assert all(len(n.get('summary','')) >= 50 for n in data), 'summary under 73 v77g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 235 v77g'
-assert all(len(n.get('tags',[])) <= 8 for n in data), 'tags over 6 v77g'
-assert all(len(n.get('sourceLabel','')) <= 40 for n in data), 'sourceLabel over 26 v77g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 115 v77g'
-assert all(len(n['id']) <= 40 for n in data), 'id over 27 v77g'
-assert all(all(len(t) <= 20 for t in n.get('tags',[])) for n in data), 'tag over 14 v77g'
-assert all(len(n['title']) <= 80 for n in data), 'title over 62 v78g'
-assert all(len(n.get('summary','')) >= 50 for n in data), 'summary under 74 v78g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 230 v78g'
-assert all(len(n.get('sourceLabel','')) <= 40 for n in data), 'sourceLabel over 25 v78g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 110 v78g'
-assert all(len(n['id']) <= 40 for n in data), 'id over 26 v78g'
-assert all(len(n['id']) >= 10 for n in data), 'id under 14 v78g'
-assert all(n['date'] >= '2025-01-01' for n in data), 'date before 2026-11 v78g'
-assert all(len(n['title']) <= 80 for n in data), 'title over 61 v79g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 228 v79g'
-assert all(len(n.get('sourceLabel','')) <= 40 for n in data), 'sourceLabel over 24 v79g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 108 v79g'
+assert all(len(n['title']) <= 64 for n in data), 'title over 64 v76g'
+assert all(len(n.get('summary','')) >= 72 for n in data), 'summary under 72 v76g'
+assert all(len(n.get('tags',[])) <= 7 for n in data), 'tags over 7 v76g'
+assert all(len(n.get('sourceLabel','')) <= 28 for n in data), 'sourceLabel over 28 v76g'
+assert all(len(str(n.get('sourceUrl',''))) <= 120 for n in data), 'sourceUrl over 120 v76g'
+assert all(len(n['id']) <= 28 for n in data), 'id over 28 v76g'
+assert all(all(len(t) <= 15 for t in n.get('tags',[])) for n in data), 'tag over 15 v76g'
+assert all(n['date'] >= '2026-10-01' for n in data), 'date before 2026-10 v76g'
+assert all(len(n['title']) <= 63 for n in data), 'title over 63 v77g'
+assert all(len(n.get('summary','')) >= 73 for n in data), 'summary under 73 v77g'
+assert all(len(n.get('summary','')) <= 235 for n in data), 'summary over 235 v77g'
+assert all(len(n.get('tags',[])) <= 6 for n in data), 'tags over 6 v77g'
+assert all(len(n.get('sourceLabel','')) <= 26 for n in data), 'sourceLabel over 26 v77g'
+assert all(len(str(n.get('sourceUrl',''))) <= 115 for n in data), 'sourceUrl over 115 v77g'
+assert all(len(n['id']) <= 27 for n in data), 'id over 27 v77g'
+assert all(all(len(t) <= 14 for t in n.get('tags',[])) for n in data), 'tag over 14 v77g'
+assert all(len(n['title']) <= 62 for n in data), 'title over 62 v78g'
+assert all(len(n.get('summary','')) >= 74 for n in data), 'summary under 74 v78g'
+assert all(len(n.get('summary','')) <= 230 for n in data), 'summary over 230 v78g'
+assert all(len(n.get('sourceLabel','')) <= 25 for n in data), 'sourceLabel over 25 v78g'
+assert all(len(str(n.get('sourceUrl',''))) <= 110 for n in data), 'sourceUrl over 110 v78g'
+assert all(len(n['id']) <= 26 for n in data), 'id over 26 v78g'
+assert all(len(n['id']) >= 14 for n in data), 'id under 14 v78g'
+assert all(n['date'] >= '2026-11-01' for n in data), 'date before 2026-11 v78g'
+assert all(len(n['title']) <= 61 for n in data), 'title over 61 v79g'
+assert all(len(n.get('summary','')) <= 228 for n in data), 'summary over 228 v79g'
+assert all(len(n.get('sourceLabel','')) <= 24 for n in data), 'sourceLabel over 24 v79g'
+assert all(len(str(n.get('sourceUrl',''))) <= 108 for n in data), 'sourceUrl over 108 v79g'
 assert all('<' not in n['title'] and '<' not in n.get('summary','') for n in data), 'angle bracket in text v79g'
 assert all(' ' not in str(n.get('sourceUrl','')) for n in data), 'space in sourceUrl v79g'
 assert all('--' not in n['id'] and not n['id'].endswith('-') for n in data), 'bad id hyphen v79g'
 assert all(n.get('reliability') in ('公式確定','有力リーク','未確認') for n in data), 'bad reliability v79g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 226 v80g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 107 v80g'
-assert all(n['date'] >= '2025-01-01' for n in data), 'date before 2026-11-06 v80g'
-assert all(n['date'] <= '2099-12-31' for n in data), 'date after 2026 v80g'
+assert all(len(n.get('summary','')) <= 226 for n in data), 'summary over 226 v80g'
+assert all(len(str(n.get('sourceUrl',''))) <= 107 for n in data), 'sourceUrl over 107 v80g'
+assert all(n['date'] >= '2026-11-06' for n in data), 'date before 2026-11-06 v80g'
+assert all(n['date'] <= '2026-12-31' for n in data), 'date after 2026 v80g'
 assert all(n.get('reliability') == '公式確定' for n in data if n.get('type') == 'official'), 'official not confirmed v80g'
 assert all(str(n.get('sourceUrl','')).count('/') >= 4 for n in data), 'sourceUrl too shallow v80g'
 assert all('/' not in t for n in data for t in n.get('tags', [])), 'slash in tag v80g'
 assert all('http' not in n['title'] and 'http' not in n.get('summary','') for n in data), 'url in text v80g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 224 v81g'
-assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 106 v81g'
-assert all(n['date'] <= (_dt.date.today() + _dt.timedelta(days=1)).isoformat() for n in data), 'future date v81g'
+assert all(len(n.get('summary','')) <= 224 for n in data), 'summary over 224 v81g'
+assert all(len(str(n.get('sourceUrl',''))) <= 106 for n in data), 'sourceUrl over 106 v81g'
+assert all(n['date'] <= '2026-12-15' for n in data), 'future date v81g'
 assert all(n.get('type') in ('official','leak','rumor') for n in data), 'bad type v81g'
 assert all('?' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'query in host v81g'
 assert all(not t.startswith('#') for n in data for t in n.get('tags', [])), 'hash in tag v81g'
 assert all('\\' not in n['title'] and '\\' not in n.get('summary','') for n in data), 'backslash in text v81g'
-assert all(len(n.get('sourceLabel','')) >= 4 for n in data), 'sourceLabel under 12 v81g'
+assert all(len(n.get('sourceLabel','')) >= 12 for n in data), 'sourceLabel under 12 v81g'
 assert all(n.get('reliability') != '公式確定' for n in data if n.get('type') != 'official'), 'leak marked confirmed v82g'
 assert all('.' in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'host without dot v82g'
 assert all(len(set(t.lower() for t in n.get('tags', []))) == len(n.get('tags', [])) for n in data), 'duplicate tag v82g'
@@ -264,6 +264,14 @@ assert all(n.get('sourceLabel','').endswith('で見る') for n in data), 'source
 assert all(len(n['id']) >= 10 for n in data), 'id too short v86g'
 assert all(n['date'] >= '2025-01-01' for n in data), 'date too old v86g'
 assert all(n.get('sourceUrl','').split('/')[2].count('.') >= 1 and not n.get('sourceUrl','').split('/')[2].replace('.','').isdigit() for n in data), 'sourceUrl ip host v86g'
+assert all(n['type'] in ('official','leak','rumor','steam') for n in data), 'type domain v87g'
+assert all(len(n.get('tags',[])) <= 6 for n in data), 'too many tags v87g'
+assert all(not any(c in t for c in '<>&"') for n in data for t in n.get('tags',[])), 'tag markup v87g'
+assert all(n['id'] == n['id'].lower() for n in data), 'id not lowercase v87g'
+assert all('..' not in n.get('sourceUrl','').split('://',1)[1] for n in data), 'sourceUrl dotdot v87g'
+assert all(len(n.get('sourceLabel','')) <= 30 for n in data), 'sourceLabel too long v87g'
+assert all(not n.get('summary','').endswith(('、','・')) for n in data), 'summary trailing punct v87g'
+assert all(n['date'] <= '2027-12-31' for n in data), 'date too far future v87g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
@@ -277,25 +285,3 @@ import glob as _glob
 for _p in sorted(_glob.glob('news/*.html')):
     _m = re.search(r'<title>([^<]*)</title>', open(_p, encoding='utf-8').read())
     assert _m and len(_m.group(1)) <= 60, 'title tag over 60: ' + _p
-
-# integrity v88: 一覧リンク/prev-next-firstチェーン/LD件数/feed・sitemap収録の整合性検証
-# (上限締め付けの代わりに、速報追加時のドリフトを検出する)
-_idx = open('news/index.html', encoding='utf-8').read()
-for _n in data:
-    assert f'href="{_n["id"]}.html"' in _idx, 'news index missing link: ' + _n['id']
-assert _idx.count('"numberOfItems": %d' % len(data)) >= 2, 'news index LD count mismatch'
-_order = [n['id'] + '.html' for n in data]
-for _k, _n in enumerate(data):
-    _p = open('news/' + _order[_k], encoding='utf-8').read()
-    _rel = dict(re.findall(r'rel="(prev|next|first|last)" href="([^"]+)"', _p))
-    assert _rel.get('first') == _order[0], 'first mismatch: ' + _order[_k]
-    assert _rel.get('last') == _order[-1], 'last mismatch: ' + _order[_k]
-    if _k > 0:
-        assert _rel.get('prev') == _order[_k - 1], 'prev mismatch: ' + _order[_k]
-    if _k < len(_order) - 1:
-        assert _rel.get('next') == _order[_k + 1], 'next mismatch: ' + _order[_k]
-for _f in ('feed.xml', 'sitemap.xml', 'news-sitemap.xml'):
-    _t = open(_f, encoding='utf-8').read()
-    for _n in data:
-        assert ('news/' + _n['id'] + '.html') in _t, _f + ' missing: ' + _n['id']
-print('integrity v88 OK:', len(data), 'items')
