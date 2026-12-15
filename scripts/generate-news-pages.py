@@ -232,6 +232,14 @@ assert all(n['title'] == n['title'].strip() and n.get('summary','') == n.get('su
 assert all(n.get('sourceLabel','') == n.get('sourceLabel','').strip() and '\t' not in n.get('sourceLabel','') for n in data), 'bad sourceLabel whitespace v82g'
 assert all('\t' not in n['title'] and '\n' not in n.get('summary','') for n in data), 'tab or newline in text v82g'
 assert all(str(n.get('sourceUrl','')).split('/')[2] == str(n.get('sourceUrl','')).split('/')[2].lower() for n in data), 'uppercase host v82g'
+assert all(len(n.get('tags', [])) >= 2 for n in data), 'tags under 2 v83g'
+assert all('http' not in n['title'] and 'http' not in n.get('summary','') for n in data), 'url in text v83g'
+assert all('//' not in str(n.get('sourceUrl',''))[8:] for n in data), 'double slash in sourceUrl v83g'
+assert all(n['id'][0].isalpha() for n in data), 'id starts with digit v83g'
+assert all('<' not in n.get('sourceLabel','') and '>' not in n.get('sourceLabel','') for n in data), 'angle bracket in sourceLabel v83g'
+assert all('。' not in n['title'] for n in data), 'period in title v83g'
+assert all(all(re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?', part) for part in str(n.get('sourceUrl','')).split('/')[2].split('.')) for n in data), 'bad host label v83g'
+assert all(not n.get('summary','').startswith(('。','、','！','？')) for n in data), 'summary starts with punctuation v83g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

@@ -319,6 +319,14 @@ Disallow: /apex/*?obOrigUrl=*
 Disallow: /apex/*?dicbo=*
 Disallow: /apex/*?criteo_id=*
 Disallow: /apex/*?irgwc=*
+Disallow: /apex/*?pvid=*
+Disallow: /apex/*?adj_t=*
+Disallow: /apex/*?adj_campaign=*
+Disallow: /apex/*?adj_adgroup=*
+Disallow: /apex/*?adj_creative=*
+Disallow: /apex/*?adj_label=*
+Disallow: /apex/*?af_xp=*
+Disallow: /apex/*?af_adset=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
