@@ -224,6 +224,14 @@ assert all('?' not in str(n.get('sourceUrl','')).split('/')[2] for n in data), '
 assert all(not t.startswith('#') for n in data for t in n.get('tags', [])), 'hash in tag v81g'
 assert all('\\' not in n['title'] and '\\' not in n.get('summary','') for n in data), 'backslash in text v81g'
 assert all(len(n.get('sourceLabel','')) >= 12 for n in data), 'sourceLabel under 12 v81g'
+assert all(n.get('reliability') != '公式確定' for n in data if n.get('type') != 'official'), 'leak marked confirmed v82g'
+assert all('.' in str(n.get('sourceUrl','')).split('/')[2] for n in data), 'host without dot v82g'
+assert all(len(set(t.lower() for t in n.get('tags', []))) == len(n.get('tags', [])) for n in data), 'duplicate tag v82g'
+assert all('-' in n['id'] for n in data), 'id without hyphen v82g'
+assert all(n['title'] == n['title'].strip() and n.get('summary','') == n.get('summary','').strip() for n in data), 'edge whitespace v82g'
+assert all(n.get('sourceLabel','') == n.get('sourceLabel','').strip() and '\t' not in n.get('sourceLabel','') for n in data), 'bad sourceLabel whitespace v82g'
+assert all('\t' not in n['title'] and '\n' not in n.get('summary','') for n in data), 'tab or newline in text v82g'
+assert all(str(n.get('sourceUrl','')).split('/')[2] == str(n.get('sourceUrl','')).split('/')[2].lower() for n in data), 'uppercase host v82g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

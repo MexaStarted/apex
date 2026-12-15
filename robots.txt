@@ -311,6 +311,14 @@ Disallow: /apex/*?uetmsclkid=*
 Disallow: /apex/*?aqs=*
 Disallow: /apex/*?oq=*
 Disallow: /apex/*?gs_lp=*
+Disallow: /apex/*?gad_campaignid=*
+Disallow: /apex/*?tblci=*
+Disallow: /apex/*?itm_source=*
+Disallow: /apex/*?itm_medium=*
+Disallow: /apex/*?obOrigUrl=*
+Disallow: /apex/*?dicbo=*
+Disallow: /apex/*?criteo_id=*
+Disallow: /apex/*?irgwc=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
