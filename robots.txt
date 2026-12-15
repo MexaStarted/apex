@@ -235,6 +235,18 @@ Disallow: /apex/*?uact=*
 Disallow: /apex/*?sxsrf=*
 Disallow: /apex/*?ei=*
 Disallow: /apex/*?iflsig=*
+Disallow: /apex/*?ajs_uid=*
+Disallow: /apex/*?ajs_aid=*
+Disallow: /apex/*?ajs_event=*
+Disallow: /apex/*?vgo_ee=*
+Disallow: /apex/*?iterbl_campaign=*
+Disallow: /apex/*?wzrk_c=*
+Disallow: /apex/*?wzrk_id=*
+Disallow: /apex/*?moe_campaign=*
+Disallow: /apex/*?onesignal_id=*
+Disallow: /apex/*?braze_id=*
+Disallow: /apex/*?xnpe_id=*
+Disallow: /apex/*?dy_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

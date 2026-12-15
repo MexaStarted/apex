@@ -147,6 +147,14 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if ((n.tags || []).some(t => String(t).length > 16)) { console.error('existing tag over 16 v73g', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').split('/').slice(3).join('/').length < 15) { console.error('existing sourceUrl path under 15 v73g', n.id); process.exit(1); }
   if (String(n.sourceUrl || '').length < 40) { console.error('existing sourceUrl under 40 v73g', n.id); process.exit(1); }
+  if (String(n.title || '').length < 15) { console.error('existing title under 15 v74g', n.id); process.exit(1); }
+  if (String(n.summary || '').length > 250) { console.error('existing summary over 250 v74g', n.id); process.exit(1); }
+  if (String(n.id || '').length > 32) { console.error('existing id over 32 v74g', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '').length > 32) { console.error('existing sourceLabel over 32 v74g', n.id); process.exit(1); }
+  if ((n.tags || []).length > 8) { console.error('existing tags over 8 v74g', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').length > 150) { console.error('existing sourceUrl over 150 v74g', n.id); process.exit(1); }
+  if (!(String(n.sourceLabel || '').includes('公式') || String(n.sourceLabel || '').startsWith('出典：'))) { console.error('existing sourceLabel attribution v74g', n.id); process.exit(1); }
+  if (!/^(official-|leak-|rumor-|steam-)/.test(String(n.id || ''))) { console.error('existing id prefix v74g', n.id); process.exit(1); }
   if (String(n.title || '') !== String(n.title || '').trim()) { console.error('existing title edge space v72g', n.id); process.exit(1); }
   if (String(n.summary || '') !== String(n.summary || '').trim()) { console.error('existing summary edge space v72g', n.id); process.exit(1); }
   if (!n.tags.every(t => t && t === String(t).trim())) { console.error('existing tag edge space v72g', n.id); process.exit(1); }
