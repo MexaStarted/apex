@@ -20,7 +20,7 @@
 <meta name="rating" content="general"><meta name="dc.title" content="APEX激やばツール"><meta name="dc.creator" content="沼サイト製作所"><meta name="dc.language" content="ja"><meta name="dcterms.language" content="ja"><meta name="dcterms.date" content="2025-09-01">
 <meta name="dcterms.created" content="2025-09-01">
 <meta name="dcterms.issued" content="2025-09-01">
-<meta name="dcterms.audience" content="Apex Legendsプレイヤー"><meta name="dcterms.educationLevel" content="general"><meta name="dcterms.mediator" content="APEX激やばツール"><meta name="distribution" content="global"><meta name="dcterms.isVersionOf" content="https://mexastarted.github.io/apex/">
+<meta name="dcterms.audience" content="Apex Legendsプレイヤー"><meta name="dcterms.educationLevel" content="general"><meta name="dcterms.mediator" content="APEX激やばツール"><meta name="distribution" content="global">
 <meta name="dcterms.spatial" content="Japan"><meta name="dcterms.modified" content="2026-12-14"><meta name="dcterms.dateAccepted" content="2026-12-14"><meta name="dcterms.dateCopyrighted" content="2026-12-14"><meta name="dcterms.dateSubmitted" content="2026-12-14">
 <meta name="theme-color" content="#06070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
@@ -48,7 +48,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:see_also" content="https://mexastarted.github.io/apex/news/">
-<meta property="og:updated_time" content="2026-12-15T10:46:00+09:00">
+<meta property="og:updated_time" content="2026-12-15T07:46:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:domain" content="mexastarted.github.io">
 <meta name="twitter:site" content="@omosirosaito120">
@@ -4190,7 +4190,6 @@ setTimeout(function(){try{var _h=document.getElementById('home');if(_h&&_h.style
 
 /* ===== サイト更新情報＆赤丸通知 ===== */
 var SITEUPD=[
-   {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第46弾）',x:'公開ページへ正規URLとの版関係メタ、速報記事へ一覧との参照・目次関係メタと構造化データの同一URL・編集方針・利用条件・コンテンツ評価を補完しました。非公開系ページの対象レベル等のメタ、フィードの版関係と配信地域の明示、Segment・Iterable・CleverTap等の計測パラメータ付き重複URLのクロール除外とキャッシュ非保存、速報生成・自動更新スクリプトの出典表記とID接頭辞などの検証強化、速報個別ページ1件のタグ不一致修正も実施しています。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第45弾）',x:'全ページへタップハイライト無効化、公開ページへ対象レベル・仲介者・配信範囲のメタ情報を補完しました。速報記事の構造化データへアクセシビリティ概要・対象レベル・コメント数、目次リンク、フィードへコメント数の明示を補完。Eloqua・Pardot・Salesforce・Google検索系の計測パラメータ付き重複URLのクロール除外とキャッシュ非保存、速報生成・自動更新スクリプトのタイトル／要約／出典ラベルの長さ検証強化、検索エンジン登録用の検索例追加も実施しています。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第44弾）',x:'全ページのCSPへWebRTC遮断（webrtc block）を明示し、WindowsタイルロゴとiOS全画面宣言を補完しました。速報記事の構造化データへ構造化データ発行者・対話形式・学習リソース種別、フィードへライセンス・状態・画像ハッシュを補完。Branch・Kochava・Singular・Tenjin等の計測パラメータ付き重複URLのクロール除外とキャッシュ非保存、速報生成・自動更新スクリプトのURL混入拒否・タグ総量上限等の検証強化も実施しています。あわせて速報19件目（12/14公式）の表示・フィード・サイトマップへの反映を復旧しました。新機能の追加はありません。'},
    {d:'2026-12-15',tag:'fix',f:'news',t:'セキュリティ・SEO改善（第43弾）',x:'使っていない動画の小窓表示とDRMメディア再生を全ページで無効化しました。各ページへ来歴・ライセンス等のメタ情報、速報記事の構造化データへ対象地域・公開状態・版、フィードへ対象地域・対象期間・権利者を補完。Matomo旧名・Adobe Analytics等の計測パラメータ付き重複URLのクロール除外、同パラメータ付きURLのキャッシュ非保存、速報生成・自動更新スクリプトの前後空白混入の検証強化も実施しています。新機能の追加はありません。'},
@@ -13184,6 +13183,21 @@ try{
 /* ===== アプデ＆リーク速報 2026-12-12（データはNEWS_DATAを差し替えれば更新可能） ===== */
 var NEWS_NEXT={label:'Season 31 Split 2 開始予定',at:'2026-12-16T03:00:00+09:00',note:'予定・リーク情報に基づく（未公式・変更の可能性あり）'};
 var NEWS_DATA=[
+ {
+  "id": "official-20261214-network",
+  "date": "2026-12-14",
+  "type": "official",
+  "reliability": "公式確定",
+  "title": "一部プレイヤーのネットワーク接続問題を公式が調査中（12/14）",
+  "summary": "Respawnが12/14（日本時間12/15未明）に、一部プレイヤーに影響するネットワーク接続の問題を調査中と公式に発表しました。現時点では影響の範囲と度合いは限定的とみられています。原因や対象プラットフォーム、復旧見込みは発表されていません。接続できない場合は公式の続報をご確認ください。",
+  "sourceUrl": "https://store.steampowered.com/news/app/1172470/view/737064457493022649",
+  "tags": [
+   "公式",
+   "障害情報",
+   "ネットワーク"
+  ],
+  "sourceLabel": "Steam公式ニュースで見る"
+ },
  {
   "id": "official-20261214",
   "date": "2026-12-14",
