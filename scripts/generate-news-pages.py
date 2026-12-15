@@ -240,6 +240,14 @@ assert all('<' not in n.get('sourceLabel','') and '>' not in n.get('sourceLabel'
 assert all('。' not in n['title'] for n in data), 'period in title v83g'
 assert all(all(re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?', part) for part in str(n.get('sourceUrl','')).split('/')[2].split('.')) for n in data), 'bad host label v83g'
 assert all(not n.get('summary','').startswith(('。','、','！','？')) for n in data), 'summary starts with punctuation v83g'
+assert all(not n['title'].startswith(('。','、','！','？','：')) for n in data), 'title starts with punctuation v84g'
+assert all(len(n['title']) >= 10 for n in data), 'title too short v84g'
+assert all('  ' not in n['title'] and '  ' not in n.get('summary','') for n in data), 'double space v84g'
+assert all(str(n.get('sourceUrl','')).startswith('https://') for n in data), 'sourceUrl not https v84g'
+assert all(len(str(n.get('sourceUrl','')).split('/')[2].split('.')) >= 2 for n in data), 'host without dot v84g'
+assert all(all(2 <= len(t) <= 15 for t in n.get('tags', [])) for n in data), 'tag length range v84g'
+assert all(not n.get('sourceLabel','').startswith(('。','、')) for n in data), 'sourceLabel starts with punctuation v84g'
+assert len(set(n['title'] for n in data)) == len(data), 'duplicate title v84g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

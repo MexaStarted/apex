@@ -327,6 +327,14 @@ Disallow: /apex/*?adj_creative=*
 Disallow: /apex/*?adj_label=*
 Disallow: /apex/*?af_xp=*
 Disallow: /apex/*?af_adset=*
+Disallow: /apex/*?af_ad=*
+Disallow: /apex/*?af_campaign=*
+Disallow: /apex/*?af_dp=*
+Disallow: /apex/*?af_force_deeplink=*
+Disallow: /apex/*?af_lookback_window=*
+Disallow: /apex/*?af_media_type=*
+Disallow: /apex/*?af_prt=*
+Disallow: /apex/*?af_retargeting=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
