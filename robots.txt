@@ -259,6 +259,18 @@ Disallow: /apex/*?share_tag=*
 Disallow: /apex/*?ref_src=*
 Disallow: /apex/*?ref_url=*
 Disallow: /apex/*?pp=*
+Disallow: /apex/*?mc_tc=*
+Disallow: /apex/*?kx=*
+Disallow: /apex/*?tt_medium=*
+Disallow: /apex/*?tt_content=*
+Disallow: /apex/*?adobe_mc_sdid=*
+Disallow: /apex/*?trk_contact=*
+Disallow: /apex/*?trk_msg=*
+Disallow: /apex/*?embeds_referring_euri=*
+Disallow: /apex/*?embeds_referring_origin=*
+Disallow: /apex/*?share_medium=*
+Disallow: /apex/*?NaPm=*
+Disallow: /apex/*?openExternalBrowser=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

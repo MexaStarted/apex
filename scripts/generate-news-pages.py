@@ -176,6 +176,14 @@ assert all(n['date'] >= '2026-01-01' for n in data), 'date before 2026 v75g'
 assert all(len(str(n.get('sourceUrl',''))) >= 48 for n in data), 'sourceUrl under 48 v75g'
 assert all(all(len(t) >= 2 for t in n.get('tags',[])) for n in data), 'tag under 2 v75g'
 assert all(n['title'].count('（') == n['title'].count('）') for n in data), 'title paren mismatch v75g'
+assert all(len(n['title']) <= 64 for n in data), 'title over 64 v76g'
+assert all(len(n.get('summary','')) >= 72 for n in data), 'summary under 72 v76g'
+assert all(len(n.get('tags',[])) <= 7 for n in data), 'tags over 7 v76g'
+assert all(len(n.get('sourceLabel','')) <= 28 for n in data), 'sourceLabel over 28 v76g'
+assert all(len(str(n.get('sourceUrl',''))) <= 120 for n in data), 'sourceUrl over 120 v76g'
+assert all(len(n['id']) <= 28 for n in data), 'id over 28 v76g'
+assert all(all(len(t) <= 15 for t in n.get('tags',[])) for n in data), 'tag over 15 v76g'
+assert all(n['date'] >= '2026-10-01' for n in data), 'date before 2026-10 v76g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
