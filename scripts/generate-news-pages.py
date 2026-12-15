@@ -183,3 +183,9 @@ for n in data:
     assert len(n.get('sourceUrl','')) <= 2048, 'sourceUrl too long'
     assert not any(ord(c) < 32 for c in n.get('summary','')), 'control char in summary'
 print(f"{len(data)} items: " + ", ".join(n['id'] for n in data))
+
+# title-tag-length v75
+import glob as _glob
+for _p in sorted(_glob.glob('news/*.html')):
+    _m = re.search(r'<title>([^<]*)</title>', open(_p, encoding='utf-8').read())
+    assert _m and len(_m.group(1)) <= 60, 'title tag over 60: ' + _p
