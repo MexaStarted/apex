@@ -342,6 +342,18 @@ Disallow: /apex/*?n_keyword=*
 Disallow: /apex/*?n_query=*
 Disallow: /apex/*?n_rank=*
 Disallow: /apex/*?sccid=*
+Disallow: /apex/*?token=*
+Disallow: /apex/*?auth=*
+Disallow: /apex/*?session=*
+Disallow: /apex/*?password=*
+Disallow: /apex/*?api_key=*
+Disallow: /apex/*?access_token=*
+Disallow: /apex/*?code=*
+Disallow: /apex/*?otp=*
+Disallow: /apex/*?sid=*
+Disallow: /apex/*?sessionid=*
+Disallow: /apex/*?jsessionid=*
+Disallow: /apex/*?auth_token=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

@@ -256,6 +256,14 @@ assert all(len(n['id']) <= 40 for n in data), 'id too long v85g'
 assert all(not n['title'].endswith(('、','・','：')) for n in data), 'title ends with punctuation v85g'
 assert all(len(set(n['title'])) >= 8 for n in data), 'title low variety v85g'
 assert len(set(n.get('summary','') for n in data)) == len(data), 'duplicate summary v85g'
+assert all(set(n.keys()) == {'date','id','reliability','sourceLabel','sourceUrl','summary','tags','title','type'} for n in data), 'unexpected keys v86g'
+assert all(len(n['title']) <= 70 for n in data), 'title too long v86g'
+assert all(len(n.get('summary','')) <= 300 for n in data), 'summary too long v86g'
+assert all(len(n.get('tags',[])) >= 2 for n in data), 'too few tags v86g'
+assert all(n.get('sourceLabel','').endswith('で見る') for n in data), 'sourceLabel suffix v86g'
+assert all(len(n['id']) >= 10 for n in data), 'id too short v86g'
+assert all(n['date'] >= '2025-01-01' for n in data), 'date too old v86g'
+assert all(n.get('sourceUrl','').split('/')[2].count('.') >= 1 and not n.get('sourceUrl','').split('/')[2].replace('.','').isdigit() for n in data), 'sourceUrl ip host v86g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
