@@ -320,3 +320,17 @@ for _n in data:
     assert 'Content-Security-Policy' in _p, 'CSP missing v88g: ' + _n['id']
     assert 'rel="license"' in _p, 'license link missing v88g: ' + _n['id']
 print('integrity v88g OK:', len(data), 'items')
+# integrity v89g: copyright/publisher/determiner/widgets-csp/citation/feed-via/sitemap-license 整合性
+_feed89 = open('feed.xml', encoding='utf-8').read()
+_sm89 = open('sitemap.xml', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'rel="copyright"' in _p, 'copyright link missing v89g: ' + _n['id']
+    assert 'rel="publisher"' in _p, 'publisher link missing v89g: ' + _n['id']
+    assert 'property="og:determiner"' in _p, 'og:determiner missing v89g: ' + _n['id']
+    assert 'name="twitter:widgets:csp" content="on"' in _p, 'twitter widgets csp missing v89g: ' + _n['id']
+    assert 'name="citation_abstract"' in _p, 'citation_abstract missing v89g: ' + _n['id']
+    assert 'name="citation_date"' in _p, 'citation_date missing v89g: ' + _n['id']
+    assert _feed89.count('rel="via"') >= len(data), 'feed via missing v89g: ' + _n['id']
+    assert '<image:license>' in _sm89, 'sitemap image license missing v89g'
+print('integrity v89g OK:', len(data), 'items')

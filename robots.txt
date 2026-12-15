@@ -370,6 +370,14 @@ Disallow: /apex/*?signature=*
 Disallow: /apex/*?client_secret=*
 Disallow: /apex/*?payment_intent=*
 Disallow: /apex/*?checkout_session=*
+Disallow: /apex/*?aff_id=*
+Disallow: /apex/*?affid=*
+Disallow: /apex/*?sub_id=*
+Disallow: /apex/*?transaction_id=*
+Disallow: /apex/*?offer_id=*
+Disallow: /apex/*?publisher_id=*
+Disallow: /apex/*?advertiser_id=*
+Disallow: /apex/*?irpid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
