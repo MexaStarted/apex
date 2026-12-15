@@ -362,6 +362,14 @@ Disallow: /apex/*?birthdate=*
 Disallow: /apex/*?user_id=*
 Disallow: /apex/*?member_id=*
 Disallow: /apex/*?customer_id=*
+Disallow: /apex/*?reset_token=*
+Disallow: /apex/*?verification_token=*
+Disallow: /apex/*?invite_token=*
+Disallow: /apex/*?jwt=*
+Disallow: /apex/*?signature=*
+Disallow: /apex/*?client_secret=*
+Disallow: /apex/*?payment_intent=*
+Disallow: /apex/*?checkout_session=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

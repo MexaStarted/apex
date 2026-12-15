@@ -307,3 +307,16 @@ for _f in ('feed.xml', 'sitemap.xml', 'news-sitemap.xml'):
     for _n in data:
         assert ('news/' + _n['id'] + '.html') in _t, _f + ' missing: ' + _n['id']
 print('integrity v88 OK:', len(data), 'items')
+# integrity v88g: canonical/og:url/公開日時/出典URL/feed/robots/CSP/license の記事単位整合性
+_feed = open('feed.xml', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert ('rel="canonical" href="https://mexastarted.github.io/apex/news/' + _n['id'] + '.html"') in _p, 'canonical mismatch v88g: ' + _n['id']
+    assert ('property="og:url" content="https://mexastarted.github.io/apex/news/' + _n['id'] + '.html"') in _p, 'og:url mismatch v88g: ' + _n['id']
+    assert ('property="article:published_time" content="' + _n['date']) in _p, 'published_time mismatch v88g: ' + _n['id']
+    assert _n['sourceUrl'] in _p, 'sourceUrl missing in page v88g: ' + _n['id']
+    assert ('news/' + _n['id'] + '.html') in _feed, 'feed missing v88g: ' + _n['id']
+    assert 'name="robots" content="index' in _p or 'name="robots" content="noindex' in _p, 'robots meta missing v88g: ' + _n['id']
+    assert 'Content-Security-Policy' in _p, 'CSP missing v88g: ' + _n['id']
+    assert 'rel="license"' in _p, 'license link missing v88g: ' + _n['id']
+print('integrity v88g OK:', len(data), 'items')
