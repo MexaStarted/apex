@@ -334,3 +334,18 @@ for _n in data:
     assert _feed89.count('rel="via"') >= len(data), 'feed via missing v89g: ' + _n['id']
     assert '<image:license>' in _sm89, 'sitemap image license missing v89g'
 print('integrity v89g OK:', len(data), 'items')
+# integrity v90g: widgets-theme/link-color/X5-UC meta/msapplication-window/article種別/feed-generator/share_target 整合性
+_feed90 = open('feed.xml', encoding='utf-8').read()
+_man90 = open('manifest_apex.json', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="twitter:widgets:theme" content="dark"' in _p, 'widgets theme missing v90g: ' + _n['id']
+    assert 'name="twitter:widgets:link-color"' in _p, 'widgets link-color missing v90g: ' + _n['id']
+    assert 'name="browsermode" content="application"' in _p, 'browsermode missing v90g: ' + _n['id']
+    assert 'name="layoutmode" content="fitscreen"' in _p, 'layoutmode missing v90g: ' + _n['id']
+    assert 'name="msapplication-window"' in _p, 'msapplication-window missing v90g: ' + _n['id']
+    assert 'property="article:opinion" content="false"' in _p, 'article opinion missing v90g: ' + _n['id']
+    assert 'property="article:content_tier" content="free"' in _p, 'article content_tier missing v90g: ' + _n['id']
+    assert '<atom:generator' in _feed90, 'feed atom generator missing v90g'
+    assert 'share_target' in _man90, 'manifest share_target missing v90g'
+print('integrity v90g OK:', len(data), 'items')

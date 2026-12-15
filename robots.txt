@@ -378,6 +378,12 @@ Disallow: /apex/*?offer_id=*
 Disallow: /apex/*?publisher_id=*
 Disallow: /apex/*?advertiser_id=*
 Disallow: /apex/*?irpid=*
+Disallow: /apex/*?PHPSESSID=*
+Disallow: /apex/*?ASPSESSIONID=*
+Disallow: /apex/*?cfid=*
+Disallow: /apex/*?cftoken=*
+Disallow: /apex/*?sessid=*
+Disallow: /apex/*?session_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
