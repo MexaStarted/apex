@@ -168,6 +168,14 @@ assert all(len(n.get('tags',[])) <= 8 for n in data), 'tags over 8 v74g'
 assert all(len(str(n.get('sourceUrl',''))) <= 150 for n in data), 'sourceUrl over 150 v74g'
 assert all(('公式' in n.get('sourceLabel','') or n.get('sourceLabel','').startswith('出典：')) for n in data), 'sourceLabel attribution v74g'
 assert all(n['id'].startswith(('official-','leak-','rumor-','steam-')) for n in data), 'id prefix v74g'
+assert all(len(n['title']) >= 16 for n in data), 'title under 16 v75g'
+assert all(len(n.get('summary','')) <= 240 for n in data), 'summary over 240 v75g'
+assert all(len(n.get('tags',[])) >= 2 for n in data), 'tags under 2 v75g'
+assert all(len(n.get('sourceLabel','')) >= 12 for n in data), 'sourceLabel under 12 v75g'
+assert all(n['date'] >= '2026-01-01' for n in data), 'date before 2026 v75g'
+assert all(len(str(n.get('sourceUrl',''))) >= 48 for n in data), 'sourceUrl under 48 v75g'
+assert all(all(len(t) >= 2 for t in n.get('tags',[])) for n in data), 'tag under 2 v75g'
+assert all(n['title'].count('（') == n['title'].count('）') for n in data), 'title paren mismatch v75g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

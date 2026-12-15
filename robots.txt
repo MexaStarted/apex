@@ -247,6 +247,18 @@ Disallow: /apex/*?onesignal_id=*
 Disallow: /apex/*?braze_id=*
 Disallow: /apex/*?xnpe_id=*
 Disallow: /apex/*?dy_id=*
+Disallow: /apex/*?vd_source=*
+Disallow: /apex/*?share_source=*
+Disallow: /apex/*?from_source=*
+Disallow: /apex/*?buvid=*
+Disallow: /apex/*?spmid=*
+Disallow: /apex/*?share_plat=*
+Disallow: /apex/*?share_session_id=*
+Disallow: /apex/*?unique_k=*
+Disallow: /apex/*?share_tag=*
+Disallow: /apex/*?ref_src=*
+Disallow: /apex/*?ref_url=*
+Disallow: /apex/*?pp=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
