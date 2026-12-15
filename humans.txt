@@ -4,7 +4,7 @@ Contact: https://mexastarted.github.io/links/
 Language: Japanese
 
 /* SITE */
-Last update: 2026-12-14
+Last update: 2026-12-16
 Technology: GitHub Pages, Service Worker
 Standards: HTML5, CSS3, JavaScript
 Thanks: Apex Legends community

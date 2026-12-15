@@ -3,3 +3,4 @@ Expires: 2027-12-13T00:00:00+09:00
 Preferred-Languages: ja, en
 Canonical: https://mexastarted.github.io/apex/.well-known/security.txt
 Policy: https://mexastarted.github.io/apex/?v=links
+Acknowledgments: https://mexastarted.github.io/apex/?v=links

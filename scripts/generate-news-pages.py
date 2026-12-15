@@ -349,3 +349,19 @@ for _n in data:
     assert '<atom:generator' in _feed90, 'feed atom generator missing v90g'
     assert 'share_target' in _man90, 'manifest share_target missing v90g'
 print('integrity v90g OK:', len(data), 'items')
+# integrity v91g: citation_public_url/external/atom・jsonfeed alternate/sitemap caption/robots amp 整合性
+_atom91 = open('atom.xml', encoding='utf-8').read()
+_json91 = open('feed.json', encoding='utf-8').read()
+_sm91 = open('sitemap.xml', encoding='utf-8').read()
+_rb91 = open('robots.txt', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="citation_public_url"' in _p, 'citation_public_url missing v91g: ' + _n['id']
+    assert 'rel="external noopener noreferrer"' in _p, 'source rel external missing v91g: ' + _n['id']
+    assert 'application/atom+xml' in _p, 'atom alternate missing v91g: ' + _n['id']
+    assert 'application/feed+json' in _p, 'jsonfeed alternate missing v91g: ' + _n['id']
+    assert ('news/' + _n['id'] + '.html') in _atom91, 'atom entry missing v91g: ' + _n['id']
+    assert ('news/' + _n['id'] + '.html') in _json91, 'jsonfeed item missing v91g: ' + _n['id']
+    assert _sm91.count('<image:caption>') >= _sm91.count('<image:image>'), 'sitemap caption missing v91g'
+    assert 'Disallow: /apex/*?amp=*' in _rb91, 'robots amp missing v91g'
+print('integrity v91g OK:', len(data), 'items')

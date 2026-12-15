@@ -384,6 +384,14 @@ Disallow: /apex/*?cfid=*
 Disallow: /apex/*?cftoken=*
 Disallow: /apex/*?sessid=*
 Disallow: /apex/*?session_id=*
+Disallow: /apex/*?amp=*
+Disallow: /apex/*?output=*
+Disallow: /apex/*?format=*
+Disallow: /apex/*?print=*
+Disallow: /apex/*?embed=*
+Disallow: /apex/*?download=*
+Disallow: /apex/*?export=*
+Disallow: /apex/*?amp$
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

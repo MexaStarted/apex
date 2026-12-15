@@ -146,5 +146,11 @@
       "text": "q",
       "url": "url"
     }
-  }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+apex",
+      "url": "/apex/?v=find&q=%s"
+    }
+  ]
 }
