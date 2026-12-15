@@ -248,6 +248,14 @@ assert all(len(str(n.get('sourceUrl','')).split('/')[2].split('.')) >= 2 for n i
 assert all(all(2 <= len(t) <= 15 for t in n.get('tags', [])) for n in data), 'tag length range v84g'
 assert all(not n.get('sourceLabel','').startswith(('。','、')) for n in data), 'sourceLabel starts with punctuation v84g'
 assert len(set(n['title'] for n in data)) == len(data), 'duplicate title v84g'
+assert all(n.get('reliability') == '公式確定' for n in data if n.get('type') == 'official'), 'official reliability v85g'
+assert all(n.get('reliability') == '未確認' for n in data if n.get('type') == 'rumor'), 'rumor reliability v85g'
+assert all(len(n.get('summary','')) >= 50 for n in data), 'summary too short v85g'
+assert all(len(n.get('sourceLabel','')) >= 4 for n in data), 'sourceLabel too short v85g'
+assert all(len(n['id']) <= 40 for n in data), 'id too long v85g'
+assert all(not n['title'].endswith(('、','・','：')) for n in data), 'title ends with punctuation v85g'
+assert all(len(set(n['title'])) >= 8 for n in data), 'title low variety v85g'
+assert len(set(n.get('summary','') for n in data)) == len(data), 'duplicate summary v85g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:

@@ -335,6 +335,13 @@ Disallow: /apex/*?af_lookback_window=*
 Disallow: /apex/*?af_media_type=*
 Disallow: /apex/*?af_prt=*
 Disallow: /apex/*?af_retargeting=*
+Disallow: /apex/*?qclid=*
+Disallow: /apex/*?af_siteid=*
+Disallow: /apex/*?n_ad=*
+Disallow: /apex/*?n_keyword=*
+Disallow: /apex/*?n_query=*
+Disallow: /apex/*?n_rank=*
+Disallow: /apex/*?sccid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
