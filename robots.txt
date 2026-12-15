@@ -287,6 +287,14 @@ Disallow: /apex/*?_cb=*
 Disallow: /apex/*?cachebuster=*
 Disallow: /apex/*?nocache=*
 Disallow: /apex/*?timestamp=*
+Disallow: /apex/*?at_preview_token=*
+Disallow: /apex/*?at_preview_index=*
+Disallow: /apex/*?at_preview_listed_activities_only=*
+Disallow: /apex/*?mboxSession=*
+Disallow: /apex/*?mboxPC=*
+Disallow: /apex/*?at_qa_mode=*
+Disallow: /apex/*?optimizely_x=*
+Disallow: /apex/*?optimizely_token=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

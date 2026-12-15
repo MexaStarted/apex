@@ -200,6 +200,14 @@ assert all(len(str(n.get('sourceUrl',''))) <= 110 for n in data), 'sourceUrl ove
 assert all(len(n['id']) <= 26 for n in data), 'id over 26 v78g'
 assert all(len(n['id']) >= 14 for n in data), 'id under 14 v78g'
 assert all(n['date'] >= '2026-11-01' for n in data), 'date before 2026-11 v78g'
+assert all(len(n['title']) <= 61 for n in data), 'title over 61 v79g'
+assert all(len(n.get('summary','')) <= 228 for n in data), 'summary over 228 v79g'
+assert all(len(n.get('sourceLabel','')) <= 24 for n in data), 'sourceLabel over 24 v79g'
+assert all(len(str(n.get('sourceUrl',''))) <= 108 for n in data), 'sourceUrl over 108 v79g'
+assert all('<' not in n['title'] and '<' not in n.get('summary','') for n in data), 'angle bracket in text v79g'
+assert all(' ' not in str(n.get('sourceUrl','')) for n in data), 'space in sourceUrl v79g'
+assert all('--' not in n['id'] and not n['id'].endswith('-') for n in data), 'bad id hyphen v79g'
+assert all(n.get('reliability') in ('公式確定','有力リーク','未確認') for n in data), 'bad reliability v79g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
