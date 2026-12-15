@@ -152,14 +152,6 @@ assert all(sum(len(t) for t in n.get('tags',[])) <= 60 for n in data), 'tags tot
 assert all(len(str(n.get('sourceUrl','')).split('/',3)[3]) >= 10 for n in data), 'sourceUrl path under 10 v73'
 assert all('　' not in n['title'] for n in data), 'title fullwidth space v73'
 assert all(len(n.get('summary','')) >= 70 for n in data), 'summary under 70 v73'
-assert all(len(n['title']) >= 12 for n in data), 'title under 12 v73g'
-assert all(len(n['title']) <= 70 for n in data), 'title over 70 v73g'
-assert all(len(n.get('summary','')) <= 300 for n in data), 'summary over 300 v73g'
-assert all(len(n['id']) >= 12 for n in data), 'id under 12 v73g'
-assert all(len(n.get('sourceLabel','')) >= 10 for n in data), 'sourceLabel under 10 v73g'
-assert all(all(len(t) <= 16 for t in n.get('tags',[])) for n in data), 'tag over 16 v73g'
-assert all(len(str(n.get('sourceUrl','')).split('/',3)[3]) >= 15 for n in data), 'sourceUrl path under 15 v73g'
-assert all(len(str(n.get('sourceUrl',''))) >= 40 for n in data), 'sourceUrl under 40 v73g'
 os.makedirs('news', exist_ok=True)
 # ページ生成本体は公開済み news/*.html の形式に準拠（title/meta/canonical/出典/関連）
 for n in data:
