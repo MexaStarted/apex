@@ -139,6 +139,14 @@ for (const n of existing) { if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(n.id ||
   if (String(n.sourceUrl || '').split('/').slice(3).join('/').length < 10) { console.error('existing sourceUrl path under 10 v73', n.id); process.exit(1); }
   if (String(n.title || '').includes('　')) { console.error('existing title fullwidth space v73', n.id); process.exit(1); }
   if (String(n.summary || '').length < 70) { console.error('existing summary under 70 v73', n.id); process.exit(1); }
+  if (String(n.title || '').length < 12) { console.error('existing title under 12 v73g', n.id); process.exit(1); }
+  if (String(n.title || '').length > 70) { console.error('existing title over 70 v73g', n.id); process.exit(1); }
+  if (String(n.summary || '').length > 300) { console.error('existing summary over 300 v73g', n.id); process.exit(1); }
+  if (String(n.id || '').length < 12) { console.error('existing id under 12 v73g', n.id); process.exit(1); }
+  if (String(n.sourceLabel || '').length < 10) { console.error('existing sourceLabel under 10 v73g', n.id); process.exit(1); }
+  if ((n.tags || []).some(t => String(t).length > 16)) { console.error('existing tag over 16 v73g', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').split('/').slice(3).join('/').length < 15) { console.error('existing sourceUrl path under 15 v73g', n.id); process.exit(1); }
+  if (String(n.sourceUrl || '').length < 40) { console.error('existing sourceUrl under 40 v73g', n.id); process.exit(1); }
   if (String(n.title || '') !== String(n.title || '').trim()) { console.error('existing title edge space v72g', n.id); process.exit(1); }
   if (String(n.summary || '') !== String(n.summary || '').trim()) { console.error('existing summary edge space v72g', n.id); process.exit(1); }
   if (!n.tags.every(t => t && t === String(t).trim())) { console.error('existing tag edge space v72g', n.id); process.exit(1); }
