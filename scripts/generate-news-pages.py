@@ -392,3 +392,17 @@ for _n in data:
 assert 'Disallow: /apex/*?preview=*' in _rb93, 'robots preview missing v93g'
 assert 'Disallow: /apex/*?search=*' in _rb93, 'robots search missing v93g'
 print('integrity v93g OK:', len(data), 'items')
+# integrity v94g: schema.dc/dcterms・describedby・cite-as・prism:publicationName/url/teaser・診断226・robots debug 整合性
+_rb94 = open('robots.txt', encoding='utf-8').read()
+_idx94 = open('index.html', encoding='utf-8').read()
+for _m in ('rel="schema.dc"','rel="schema.dcterms"','rel="describedby"','rel="cite-as"'):
+    assert _m in _idx94, 'index link missing v94g: ' + _m
+assert '診断226種' in _idx94, 'diag count 226 missing v94g'
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'prism:publicationName' in _p, 'prism publicationName missing v94g: ' + _n['id']
+    assert 'prism:url' in _p, 'prism url missing v94g: ' + _n['id']
+    assert 'prism:teaser' in _p, 'prism teaser missing v94g: ' + _n['id']
+assert 'Disallow: /apex/*?debug=*' in _rb94, 'robots debug missing v94g'
+assert 'Disallow: /apex/*?admin=*' in _rb94, 'robots admin missing v94g'
+print('integrity v94g OK:', len(data), 'items')

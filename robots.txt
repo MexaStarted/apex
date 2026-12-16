@@ -408,6 +408,14 @@ Disallow: /apex/*?author=*
 Disallow: /apex/*?archive=*
 Disallow: /apex/*?feed=*
 Disallow: /apex/*?preview=*
+Disallow: /apex/*?debug=*
+Disallow: /apex/*?test=*
+Disallow: /apex/*?staging=*
+Disallow: /apex/*?dev=*
+Disallow: /apex/*?admin=*
+Disallow: /apex/*?edit=*
+Disallow: /apex/*?action=*
+Disallow: /apex/*?callback=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
