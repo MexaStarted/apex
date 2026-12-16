@@ -492,6 +492,14 @@ Disallow: /apex/*?algo_pvid=*
 Disallow: /apex/*?algo_expid=*
 Disallow: /apex/*?pdp_npi=*
 Disallow: /apex/*?gatewayAdapt=*
+Disallow: /apex/*?trkCampaign=*
+Disallow: /apex/*?trkContact=*
+Disallow: /apex/*?trkModule=*
+Disallow: /apex/*?trkSid=*
+Disallow: /apex/*?sc_medium=*
+Disallow: /apex/*?sc_outcome=*
+Disallow: /apex/*?sc_content=*
+Disallow: /apex/*?sc_country=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

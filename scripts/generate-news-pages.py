@@ -547,3 +547,17 @@ assert 'Disallow: /apex/*?gatewayAdapt=*' in _rb104, 'robots gatewayAdapt missin
 assert 'name="petalbot"' in _idx104, 'petalbot missing v104g'
 assert 'name="mojeekbot"' in _idx104, 'mojeekbot missing v104g'
 print('integrity v104g OK:', len(data), 'items')
+# integrity v105g: eprints.document_url/sailthru.keywords等・facebookexternalhit/twitterbot・robots計測系
+_rb105 = open('robots.txt', encoding='utf-8').read()
+_idx105 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="eprints.document_url"' in _p, 'eprints document_url missing v105g: ' + _n['id']
+    assert 'name="sailthru.keywords"' in _p, 'sailthru keywords missing v105g: ' + _n['id']
+    assert 'name="sailthru.vertical"' in _p, 'sailthru vertical missing v105g: ' + _n['id']
+    assert 'name="prism:subtitle"' in _p, 'prism subtitle missing v105g: ' + _n['id']
+assert 'Disallow: /apex/*?trkCampaign=*' in _rb105, 'robots trkCampaign missing v105g'
+assert 'Disallow: /apex/*?sc_country=*' in _rb105, 'robots sc_country missing v105g'
+assert 'name="facebookexternalhit"' in _idx105, 'facebookexternalhit missing v105g'
+assert 'name="twitterbot"' in _idx105, 'twitterbot missing v105g'
+print('integrity v105g OK:', len(data), 'items')
