@@ -114,5 +114,15 @@
   },
   "note_taking": {
     "new_note_url": "/apex/?v=watch"
-  }
+  },
+  "file_handlers": [
+    {
+      "action": "/apex/?v=watch",
+      "accept": {
+        "application/json": [
+          ".json"
+        ]
+      }
+    }
+  ]
 }

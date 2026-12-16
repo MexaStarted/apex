@@ -400,6 +400,14 @@ Disallow: /apex/*?limit=*
 Disallow: /apex/*?offset=*
 Disallow: /apex/*?view=*
 Disallow: /apex/*?lang=*
+Disallow: /apex/*?search=*
+Disallow: /apex/*?filter=*
+Disallow: /apex/*?category=*
+Disallow: /apex/*?tag=*
+Disallow: /apex/*?author=*
+Disallow: /apex/*?archive=*
+Disallow: /apex/*?feed=*
+Disallow: /apex/*?preview=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
