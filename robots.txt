@@ -439,6 +439,14 @@ Disallow: /apex/*?__gpi=*
 Disallow: /apex/*?DSID=*
 Disallow: /apex/*?IDE=*
 Disallow: /apex/*?test_cookie=*
+Disallow: /apex/*?dm_t=*
+Disallow: /apex/*?sfmc_subscriber_id=*
+Disallow: /apex/*?nb_adid=*
+Disallow: /apex/*?nbt=*
+Disallow: /apex/*?deep_link_value=*
+Disallow: /apex/*?af_sub6=*
+Disallow: /apex/*?sb_referer_host=*
+Disallow: /apex/*?gcl_au=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

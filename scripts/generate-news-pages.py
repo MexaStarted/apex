@@ -449,3 +449,17 @@ assert 'Disallow: /apex/*?__gads=*' in _rb97, 'robots __gads missing v97g'
 assert 'rel="alternate" type="text/plain"' in _idx97, 'humans alternate missing v97g'
 assert 'x5-page-mode' in _idx97, 'x5 page-mode missing v97g'
 print('integrity v97g OK:', len(data), 'items')
+# integrity v98g: rel=me整合・eprints.abstract/official_url・prism:publisher・geo.country・robots計測系
+_rb98 = open('robots.txt', encoding='utf-8').read()
+_idx98 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'x.com/MexaStated' not in _p, 'rel=me mismatch v98g: ' + _n['id']
+    assert 'rel="me" href="https://x.com/omosirosaito120"' in _p, 'rel=me missing v98g: ' + _n['id']
+    assert 'eprints.abstract' in _p, 'eprints abstract missing v98g: ' + _n['id']
+    assert 'eprints.official_url' in _p, 'eprints official_url missing v98g: ' + _n['id']
+    assert 'prism:publisher' in _p, 'prism publisher missing v98g: ' + _n['id']
+assert 'Disallow: /apex/*?deep_link_value=*' in _rb98, 'robots deep_link_value missing v98g'
+assert 'Disallow: /apex/*?sfmc_subscriber_id=*' in _rb98, 'robots sfmc missing v98g'
+assert 'name="geo.country"' in _idx98, 'geo.country missing v98g'
+print('integrity v98g OK:', len(data), 'items')
