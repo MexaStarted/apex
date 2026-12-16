@@ -484,6 +484,14 @@ Disallow: /apex/*?ck_source=*
 Disallow: /apex/*?ck_term=*
 Disallow: /apex/*?ck_content=*
 Disallow: /apex/*?ck_email=*
+Disallow: /apex/*?ali_trackid=*
+Disallow: /apex/*?ali_refid=*
+Disallow: /apex/*?ws_ab_test=*
+Disallow: /apex/*?btsid=*
+Disallow: /apex/*?algo_pvid=*
+Disallow: /apex/*?algo_expid=*
+Disallow: /apex/*?pdp_npi=*
+Disallow: /apex/*?gatewayAdapt=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

@@ -533,3 +533,17 @@ assert 'Disallow: /apex/*?ck_email=*' in _rb103, 'robots ck_email missing v103g'
 assert 'name="msnbot"' in _idx103, 'msnbot missing v103g'
 assert 'name="seznambot"' in _idx103, 'seznambot missing v103g'
 print('integrity v103g OK:', len(data), 'items')
+# integrity v104g: prism:alternateTitle/eprints.publisher等・petalbot/yeti/mojeekbot・robots計測系
+_rb104 = open('robots.txt', encoding='utf-8').read()
+_idx104 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="prism:alternateTitle"' in _p, 'prism alternateTitle missing v104g: ' + _n['id']
+    assert 'name="eprints.publisher"' in _p, 'eprints publisher missing v104g: ' + _n['id']
+    assert 'name="eprints.id_number" content="' + _n['id'] + '"' in _p, 'eprints id_number mismatch v104g: ' + _n['id']
+    assert 'name="prism:versionIdentifier"' in _p, 'prism versionIdentifier missing v104g: ' + _n['id']
+assert 'Disallow: /apex/*?ali_trackid=*' in _rb104, 'robots ali_trackid missing v104g'
+assert 'Disallow: /apex/*?gatewayAdapt=*' in _rb104, 'robots gatewayAdapt missing v104g'
+assert 'name="petalbot"' in _idx104, 'petalbot missing v104g'
+assert 'name="mojeekbot"' in _idx104, 'mojeekbot missing v104g'
+print('integrity v104g OK:', len(data), 'items')
