@@ -532,6 +532,14 @@ Disallow: /apex/*?campaignId=*
 Disallow: /apex/*?mailingId=*
 Disallow: /apex/*?messageId=*
 Disallow: /apex/*?bsft_eid=*
+Disallow: /apex/*?pgtype=*
+Disallow: /apex/*?afsrc=*
+Disallow: /apex/*?af_sub_siteid=*
+Disallow: /apex/*?af_keywords=*
+Disallow: /apex/*?shortlink=*
+Disallow: /apex/*?deep_link_sub1=*
+Disallow: /apex/*?af_web_dp=*
+Disallow: /apex/*?LSNSUBSITE=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

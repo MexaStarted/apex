@@ -620,3 +620,17 @@ assert 'steam-1848664643347036' in _sm109, 'orphan article missing in sitemap v1
 assert 'Disallow: /apex/*?bsft_eid=*' in _rb109, 'robots bsft_eid missing v109g'
 assert 'Disallow: /apex/*?campaignId=*' in _rb109, 'robots campaignId missing v109g'
 print('integrity v109g OK:', len(data), 'items')
+# integrity v110g: AIクローラmeta5種・atom contributor・feed.json attachments・robots計測系
+_rb110 = open('robots.txt', encoding='utf-8').read()
+_idx110 = open('index.html', encoding='utf-8').read()
+_atom110 = open('atom.xml', encoding='utf-8').read()
+_fj110 = open('feed.json', encoding='utf-8').read()
+assert 'name="Applebot-Extended"' in _idx110, 'Applebot-Extended missing v110g'
+assert 'name="Google-Extended"' in _idx110, 'Google-Extended missing v110g'
+assert 'name="OAI-SearchBot"' in _idx110, 'OAI-SearchBot missing v110g'
+assert 'name="meta-externalagent"' in _idx110, 'meta-externalagent missing v110g'
+assert _atom110.count('<contributor>') >= len(data), 'atom contributor missing v110g'
+assert _fj110.count('"attachments"') >= len(data), 'feed.json attachments missing v110g'
+assert 'Disallow: /apex/*?afsrc=*' in _rb110, 'robots afsrc missing v110g'
+assert 'Disallow: /apex/*?shortlink=*' in _rb110, 'robots shortlink missing v110g'
+print('integrity v110g OK:', len(data), 'items')
