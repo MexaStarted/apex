@@ -93,22 +93,6 @@
   },
   "related_applications": [],
   "handle_links": "preferred",
-  "share_target": {
-    "action": "./dashboard.html",
-    "method": "GET",
-    "enctype": "application/x-www-form-urlencoded",
-    "params": {
-      "title": "title",
-      "text": "q",
-      "url": "url"
-    }
-  },
-  "protocol_handlers": [
-    {
-      "protocol": "web+apex",
-      "url": "/apex/?v=find&q=%s"
-    }
-  ],
   "edge_side_panel": {
     "preferred_width": 400
   },
