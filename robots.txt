@@ -500,6 +500,14 @@ Disallow: /apex/*?sc_medium=*
 Disallow: /apex/*?sc_outcome=*
 Disallow: /apex/*?sc_content=*
 Disallow: /apex/*?sc_country=*
+Disallow: /apex/*?_ke=*
+Disallow: /apex/*?et_rid=*
+Disallow: /apex/*?et_cmp=*
+Disallow: /apex/*?pi_ad_id=*
+Disallow: /apex/*?at_recipient_id=*
+Disallow: /apex/*?at_recipient_list=*
+Disallow: /apex/*?wt_campaign=*
+Disallow: /apex/*?ck_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

@@ -561,3 +561,19 @@ assert 'Disallow: /apex/*?sc_country=*' in _rb105, 'robots sc_country missing v1
 assert 'name="facebookexternalhit"' in _idx105, 'facebookexternalhit missing v105g'
 assert 'name="twitterbot"' in _idx105, 'twitterbot missing v105g'
 print('integrity v105g OK:', len(data), 'items')
+# integrity v106g: dc.source/og:updated_time整合・sailthru.headline等・linkedinbot等・robots計測系
+_rb106 = open('robots.txt', encoding='utf-8').read()
+_idx106 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="dc.source" content="' + _n['sourceUrl'] + '"' in _p, 'dc.source mismatch v106g: ' + _n['id']
+    _mod106 = __import__('re').search(r'article:modified_time" content="([^"]*)"', _p).group(1)
+    assert 'property="og:updated_time" content="' + _mod106 + '"' in _p, 'og:updated_time mismatch v106g: ' + _n['id']
+    assert 'name="sailthru.headline"' in _p, 'sailthru headline missing v106g: ' + _n['id']
+    assert 'name="eprints.divisions"' in _p, 'eprints divisions missing v106g: ' + _n['id']
+    assert 'name="prism:issueType"' in _p, 'prism issueType missing v106g: ' + _n['id']
+assert 'Disallow: /apex/*?_ke=*' in _rb106, 'robots _ke missing v106g'
+assert 'Disallow: /apex/*?et_rid=*' in _rb106, 'robots et_rid missing v106g'
+assert 'name="linkedinbot"' in _idx106, 'linkedinbot missing v106g'
+assert 'name="discordbot"' in _idx106, 'discordbot missing v106g'
+print('integrity v106g OK:', len(data), 'items')
