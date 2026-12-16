@@ -519,3 +519,17 @@ assert 'Disallow: /apex/*?bta_tid=*' in _rb102, 'robots bta_tid missing v102g'
 assert 'name="teoma"' in _idx102, 'teoma missing v102g'
 assert 'name="ia_archiver"' in _idx102, 'ia_archiver missing v102g'
 print('integrity v102g OK:', len(data), 'items')
+# integrity v103g: standfirst/citation_section等・msnbot/seznambot・robots計測系
+_rb103 = open('robots.txt', encoding='utf-8').read()
+_idx103 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="standfirst"' in _p, 'standfirst missing v103g: ' + _n['id']
+    assert 'citation_section' in _p, 'citation_section missing v103g: ' + _n['id']
+    assert 'eprints.creators_name' in _p, 'eprints creators missing v103g: ' + _n['id']
+    assert 'sailthru.section' in _p, 'sailthru section missing v103g: ' + _n['id']
+assert 'Disallow: /apex/*?ck_subscriber_id=*' in _rb103, 'robots ck_subscriber_id missing v103g'
+assert 'Disallow: /apex/*?ck_email=*' in _rb103, 'robots ck_email missing v103g'
+assert 'name="msnbot"' in _idx103, 'msnbot missing v103g'
+assert 'name="seznambot"' in _idx103, 'seznambot missing v103g'
+print('integrity v103g OK:', len(data), 'items')

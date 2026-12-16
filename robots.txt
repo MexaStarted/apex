@@ -477,6 +477,13 @@ Disallow: /apex/*?elq_mid=*
 Disallow: /apex/*?elq_cid=*
 Disallow: /apex/*?bta_tid=*
 Disallow: /apex/*?bta_c=*
+Disallow: /apex/*?ck_cid=*
+Disallow: /apex/*?ck_campaign_id=*
+Disallow: /apex/*?ck_medium=*
+Disallow: /apex/*?ck_source=*
+Disallow: /apex/*?ck_term=*
+Disallow: /apex/*?ck_content=*
+Disallow: /apex/*?ck_email=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
