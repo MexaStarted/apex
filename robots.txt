@@ -455,6 +455,14 @@ Disallow: /apex/*?guce_referrer=*
 Disallow: /apex/*?guce_referrer_sig=*
 Disallow: /apex/*?lipi=*
 Disallow: /apex/*?otpToken=*
+Disallow: /apex/*?branch_match_id=*
+Disallow: /apex/*?gbraid_gclid=*
+Disallow: /apex/*?wbraid_gclid=*
+Disallow: /apex/*?ob_click_id=*
+Disallow: /apex/*?outbrain_click_id=*
+Disallow: /apex/*?taboola_click_id=*
+Disallow: /apex/*?mgid_click_id=*
+Disallow: /apex/*?yandex_click_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

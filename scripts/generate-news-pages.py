@@ -477,3 +477,17 @@ assert 'Disallow: /apex/*?otpToken=*' in _rb99, 'robots otpToken missing v99g'
 assert 'name="geo.position"' in _idx99, 'geo.position missing v99g'
 assert 'name="ICBM"' in _idx99, 'ICBM missing v99g'
 print('integrity v99g OK:', len(data), 'items')
+# integrity v100g: sailthru.*・duckduckbot/yandex・robots計測系
+_rb100 = open('robots.txt', encoding='utf-8').read()
+_idx100 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'sailthru.title' in _p, 'sailthru title missing v100g: ' + _n['id']
+    assert 'sailthru.url' in _p, 'sailthru url missing v100g: ' + _n['id']
+    assert 'sailthru.date' in _p, 'sailthru date missing v100g: ' + _n['id']
+    assert 'sailthru.tags' in _p, 'sailthru tags missing v100g: ' + _n['id']
+assert 'Disallow: /apex/*?branch_match_id=*' in _rb100, 'robots branch_match_id missing v100g'
+assert 'Disallow: /apex/*?yandex_click_id=*' in _rb100, 'robots yandex_click_id missing v100g'
+assert 'name="duckduckbot"' in _idx100, 'duckduckbot missing v100g'
+assert 'name="yandex"' in _idx100, 'yandex missing v100g'
+print('integrity v100g OK:', len(data), 'items')
