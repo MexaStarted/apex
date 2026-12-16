@@ -463,3 +463,17 @@ assert 'Disallow: /apex/*?deep_link_value=*' in _rb98, 'robots deep_link_value m
 assert 'Disallow: /apex/*?sfmc_subscriber_id=*' in _rb98, 'robots sfmc missing v98g'
 assert 'name="geo.country"' in _idx98, 'geo.country missing v98g'
 print('integrity v98g OK:', len(data), 'items')
+# integrity v99g: parsely-*・geo.position/ICBM・robots計測/同意系
+_rb99 = open('robots.txt', encoding='utf-8').read()
+_idx99 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'parsely-title' in _p, 'parsely title missing v99g: ' + _n['id']
+    assert 'parsely-link' in _p, 'parsely link missing v99g: ' + _n['id']
+    assert 'parsely-pub-date' in _p, 'parsely pub-date missing v99g: ' + _n['id']
+    assert 'parsely-section' in _p, 'parsely section missing v99g: ' + _n['id']
+assert 'Disallow: /apex/*?guce_referrer_sig=*' in _rb99, 'robots guce_referrer_sig missing v99g'
+assert 'Disallow: /apex/*?otpToken=*' in _rb99, 'robots otpToken missing v99g'
+assert 'name="geo.position"' in _idx99, 'geo.position missing v99g'
+assert 'name="ICBM"' in _idx99, 'ICBM missing v99g'
+print('integrity v99g OK:', len(data), 'items')

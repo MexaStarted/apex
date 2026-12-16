@@ -447,6 +447,14 @@ Disallow: /apex/*?deep_link_value=*
 Disallow: /apex/*?af_sub6=*
 Disallow: /apex/*?sb_referer_host=*
 Disallow: /apex/*?gcl_au=*
+Disallow: /apex/*?ICID=*
+Disallow: /apex/*?rb_source=*
+Disallow: /apex/*?sscid_c=*
+Disallow: /apex/*?guccounter=*
+Disallow: /apex/*?guce_referrer=*
+Disallow: /apex/*?guce_referrer_sig=*
+Disallow: /apex/*?lipi=*
+Disallow: /apex/*?otpToken=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
