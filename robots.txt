@@ -424,6 +424,13 @@ Disallow: /apex/*?grant_type=*
 Disallow: /apex/*?client_id=*
 Disallow: /apex/*?redirect_uri=*
 Disallow: /apex/*?relay_state=*
+Disallow: /apex/*?mtm_kwd=*
+Disallow: /apex/*?af_click_lookback=*
+Disallow: /apex/*?is_retargeting=*
+Disallow: /apex/*?ctv_clid=*
+Disallow: /apex/*?sclid=*
+Disallow: /apex/*?tt_placement=*
+Disallow: /apex/*?tt_campaign=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

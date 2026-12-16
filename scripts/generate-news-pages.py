@@ -420,3 +420,17 @@ assert 'Disallow: /apex/*?redirect_uri=*' in _rb95, 'robots redirect_uri missing
 assert 'Mon, 16 Dec 2026' not in _feed95, 'feed weekday wrong v95g'
 assert '<updated>2026-12-16T00:00:00+09:00</updated>' in _atom95, 'atom updated stale v95g'
 print('integrity v95g OK:', len(data), 'items')
+# integrity v96g: eprints/prism:genre・image_src/thumbnail・robots 広告計測・フッター日付 整合性
+_rb96 = open('robots.txt', encoding='utf-8').read()
+_idx96 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'eprints.title' in _p, 'eprints title missing v96g: ' + _n['id']
+    assert 'eprints.creator_name' in _p, 'eprints creator missing v96g: ' + _n['id']
+    assert 'prism:genre' in _p, 'prism genre missing v96g: ' + _n['id']
+    assert 'rel="image_src"' in _p, 'image_src missing v96g: ' + _n['id']
+assert 'Disallow: /apex/*?mtm_kwd=*' in _rb96, 'robots mtm_kwd missing v96g'
+assert 'Disallow: /apex/*?sclid=*' in _rb96, 'robots sclid missing v96g'
+assert '最終更新：<time datetime="2026-12-16">2026/12/16</time>' in _idx96, 'footer date stale v96g'
+assert 'name="revisit-after"' in _idx96, 'revisit-after missing v96g'
+print('integrity v96g OK:', len(data), 'items')
