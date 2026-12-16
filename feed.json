@@ -15,6 +15,27 @@
   ],
   "items": [
     {
+      "id": "https://mexastarted.github.io/apex/news/official-20261216-split2.html",
+      "url": "https://mexastarted.github.io/apex/news/official-20261216-split2.html",
+      "external_url": "https://www.sportskeeda.com/esports/best-legends-weapons-use-apex-legends-season-31-split-2",
+      "title": "Season 31 Split 2開始、ランクリセットと新バトルパス（12/16）",
+      "summary": "日本時間12月16日3時にSeason 31 Split 2が開始し、ランクがリセットされました。新バトルパスではMad MaggieとBallisticのレジェンダリースキン、R-301、リアクティブWingman「Hot Hand」が登場しています。レジェンド・武器のバランス変更は今回入っていないと報じられており、公式パッチノートは未公開です。",
+      "content_text": "日本時間12月16日3時にSeason 31 Split 2が開始し、ランクがリセットされました。新バトルパスではMad MaggieとBallisticのレジェンダリースキン、R-301、リアクティブWingman「Hot Hand」が登場しています。レジェンド・武器のバランス変更は今回入っていないと報じられており、公式パッチノートは未公開です。",
+      "image": "https://mexastarted.github.io/apex/ogp.png",
+      "date_published": "2026-12-16T00:00:00+09:00",
+      "tags": [
+        "公式",
+        "Split 2",
+        "バトルパス"
+      ],
+      "authors": [
+        {
+          "name": "APEX激やばツール",
+          "url": "https://mexastarted.github.io/apex/"
+        }
+      ]
+    },
+    {
       "id": "https://mexastarted.github.io/apex/news/official-20261214-network.html",
       "url": "https://mexastarted.github.io/apex/news/official-20261214-network.html",
       "external_url": "https://store.steampowered.com/news/app/1172470/view/737064457493022649",
@@ -397,26 +418,6 @@
       "content_text": "【公式発表】MAP CHANGERemoved E-District (night) from all map rotations, and rotating in E-District (day)Dev Note: We are working on a handful of high impact changes that improve visibility on E-District night. We still want to d…",
       "image": "https://mexastarted.github.io/apex/ogp.png",
       "date_published": "2026-11-07T00:00:00+09:00",
-      "tags": [
-        "公式",
-        "Steam"
-      ],
-      "authors": [
-        {
-          "name": "APEX激やばツール",
-          "url": "https://mexastarted.github.io/apex/"
-        }
-      ]
-    },
-    {
-      "id": "https://mexastarted.github.io/apex/news/steam-1848664643342057.html",
-      "url": "https://mexastarted.github.io/apex/news/steam-1848664643342057.html",
-      "external_url": "https://www.ea.com/ja/games/apex-legends/apex-legends/news/godzilla-event",
-      "title": "| Godzilla Event",
-      "summary": "【公式発表】Godzilla has attacked the Outlands and made Storm Point its stomping ground. You can’t defeat it, you can only survive. Gather your squad and fight your rivals in the destruction left in Godzilla’s wake, or dodge its …",
-      "content_text": "【公式発表】Godzilla has attacked the Outlands and made Storm Point its stomping ground. You can’t defeat it, you can only survive. Gather your squad and fight your rivals in the destruction left in Godzilla’s wake, or dodge its …",
-      "image": "https://mexastarted.github.io/apex/ogp.png",
-      "date_published": "2026-11-06T00:00:00+09:00",
       "tags": [
         "公式",
         "Steam"
