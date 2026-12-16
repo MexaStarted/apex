@@ -606,3 +606,17 @@ assert 'Disallow: /apex/*?afftrack=*' in _rb108, 'robots afftrack missing v108g'
 assert 'name="adidxbot"' in _idx108, 'adidxbot missing v108g'
 assert 'name="googlebot-image"' in _idx108, 'googlebot-image missing v108g'
 print('integrity v108g OK:', len(data), 'items')
+# integrity v109g: AIクローラmeta・atom content/enclosure・banner_image・孤立記事sitemap・robots計測系
+_rb109 = open('robots.txt', encoding='utf-8').read()
+_idx109 = open('index.html', encoding='utf-8').read()
+_atom109 = open('atom.xml', encoding='utf-8').read()
+_sm109 = open('sitemap.xml', encoding='utf-8').read()
+assert 'name="GPTBot"' in _idx109, 'GPTBot missing v109g'
+assert 'name="ClaudeBot"' in _idx109, 'ClaudeBot missing v109g'
+assert 'name="PerplexityBot"' in _idx109, 'PerplexityBot missing v109g'
+assert _atom109.count('<content type="text">') >= len(data), 'atom content missing v109g'
+assert _atom109.count('rel="enclosure"') >= len(data), 'atom enclosure missing v109g'
+assert 'steam-1848664643347036' in _sm109, 'orphan article missing in sitemap v109g'
+assert 'Disallow: /apex/*?bsft_eid=*' in _rb109, 'robots bsft_eid missing v109g'
+assert 'Disallow: /apex/*?campaignId=*' in _rb109, 'robots campaignId missing v109g'
+print('integrity v109g OK:', len(data), 'items')

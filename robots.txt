@@ -524,6 +524,14 @@ Disallow: /apex/*?sc_uid=*
 Disallow: /apex/*?iradid=*
 Disallow: /apex/*?cjdata=*
 Disallow: /apex/*?afftrack=*
+Disallow: /apex/*?trkSID=*
+Disallow: /apex/*?assetType=*
+Disallow: /apex/*?assetId=*
+Disallow: /apex/*?recipientId=*
+Disallow: /apex/*?campaignId=*
+Disallow: /apex/*?mailingId=*
+Disallow: /apex/*?messageId=*
+Disallow: /apex/*?bsft_eid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
