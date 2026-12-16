@@ -491,3 +491,17 @@ assert 'Disallow: /apex/*?yandex_click_id=*' in _rb100, 'robots yandex_click_id 
 assert 'name="duckduckbot"' in _idx100, 'duckduckbot missing v100g'
 assert 'name="yandex"' in _idx100, 'yandex missing v100g'
 print('integrity v100g OK:', len(data), 'items')
+# integrity v101g: bepress_citation_*・slurp/baiduspider・robots計測系
+_rb101 = open('robots.txt', encoding='utf-8').read()
+_idx101 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'bepress_citation_title' in _p, 'bepress title missing v101g: ' + _n['id']
+    assert 'bepress_citation_author' in _p, 'bepress author missing v101g: ' + _n['id']
+    assert 'bepress_citation_date' in _p, 'bepress date missing v101g: ' + _n['id']
+    assert 'bepress_citation_fulltext_url' in _p, 'bepress fulltext missing v101g: ' + _n['id']
+assert 'Disallow: /apex/*?wt.mc_id=*' in _rb101, 'robots wt.mc_id missing v101g'
+assert 'Disallow: /apex/*?logSource=*' in _rb101, 'robots logSource missing v101g'
+assert 'name="slurp"' in _idx101, 'slurp missing v101g'
+assert 'name="baiduspider"' in _idx101, 'baiduspider missing v101g'
+print('integrity v101g OK:', len(data), 'items')

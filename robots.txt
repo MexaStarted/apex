@@ -463,6 +463,14 @@ Disallow: /apex/*?outbrain_click_id=*
 Disallow: /apex/*?taboola_click_id=*
 Disallow: /apex/*?mgid_click_id=*
 Disallow: /apex/*?yandex_click_id=*
+Disallow: /apex/*?wt.mc_id=*
+Disallow: /apex/*?wt.z_mc=*
+Disallow: /apex/*?spJob=*
+Disallow: /apex/*?spMailingID=*
+Disallow: /apex/*?spReportId=*
+Disallow: /apex/*?spUserID=*
+Disallow: /apex/*?sp_rid=*
+Disallow: /apex/*?logSource=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
