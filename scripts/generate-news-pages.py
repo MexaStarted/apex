@@ -505,3 +505,17 @@ assert 'Disallow: /apex/*?logSource=*' in _rb101, 'robots logSource missing v101
 assert 'name="slurp"' in _idx101, 'slurp missing v101g'
 assert 'name="baiduspider"' in _idx101, 'baiduspider missing v101g'
 print('integrity v101g OK:', len(data), 'items')
+# integrity v102g: bepress_citation_*残り・teoma/ia_archiver・robots計測系
+_rb102 = open('robots.txt', encoding='utf-8').read()
+_idx102 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'bepress_citation_abstract"' in _p, 'bepress abstract missing v102g: ' + _n['id']
+    assert 'bepress_citation_keywords' in _p, 'bepress keywords missing v102g: ' + _n['id']
+    assert 'bepress_citation_language' in _p, 'bepress language missing v102g: ' + _n['id']
+    assert 'bepress_citation_html_url' in _p, 'bepress html_url missing v102g: ' + _n['id']
+assert 'Disallow: /apex/*?elqaid=*' in _rb102, 'robots elqaid missing v102g'
+assert 'Disallow: /apex/*?bta_tid=*' in _rb102, 'robots bta_tid missing v102g'
+assert 'name="teoma"' in _idx102, 'teoma missing v102g'
+assert 'name="ia_archiver"' in _idx102, 'ia_archiver missing v102g'
+print('integrity v102g OK:', len(data), 'items')

@@ -471,6 +471,12 @@ Disallow: /apex/*?spReportId=*
 Disallow: /apex/*?spUserID=*
 Disallow: /apex/*?sp_rid=*
 Disallow: /apex/*?logSource=*
+Disallow: /apex/*?elqaid=*
+Disallow: /apex/*?elqat=*
+Disallow: /apex/*?elq_mid=*
+Disallow: /apex/*?elq_cid=*
+Disallow: /apex/*?bta_tid=*
+Disallow: /apex/*?bta_c=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
