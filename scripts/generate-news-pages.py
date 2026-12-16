@@ -406,3 +406,17 @@ for _n in data:
 assert 'Disallow: /apex/*?debug=*' in _rb94, 'robots debug missing v94g'
 assert 'Disallow: /apex/*?admin=*' in _rb94, 'robots admin missing v94g'
 print('integrity v94g OK:', len(data), 'items')
+# integrity v95g: prism:copyright/channel・citation_fulltext_world_readable・robots OAuth・feed鮮度 整合性
+_rb95 = open('robots.txt', encoding='utf-8').read()
+_atom95 = open('atom.xml', encoding='utf-8').read()
+_feed95 = open('feed.xml', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'prism:copyright' in _p, 'prism copyright missing v95g: ' + _n['id']
+    assert 'prism:channel' in _p, 'prism channel missing v95g: ' + _n['id']
+    assert 'citation_fulltext_world_readable' in _p, 'citation world readable missing v95g: ' + _n['id']
+assert 'Disallow: /apex/*?state=*' in _rb95, 'robots state missing v95g'
+assert 'Disallow: /apex/*?redirect_uri=*' in _rb95, 'robots redirect_uri missing v95g'
+assert 'Mon, 16 Dec 2026' not in _feed95, 'feed weekday wrong v95g'
+assert '<updated>2026-12-16T00:00:00+09:00</updated>' in _atom95, 'atom updated stale v95g'
+print('integrity v95g OK:', len(data), 'items')

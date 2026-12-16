@@ -416,6 +416,14 @@ Disallow: /apex/*?admin=*
 Disallow: /apex/*?edit=*
 Disallow: /apex/*?action=*
 Disallow: /apex/*?callback=*
+Disallow: /apex/*?state=*
+Disallow: /apex/*?nonce=*
+Disallow: /apex/*?refresh_token=*
+Disallow: /apex/*?id_token=*
+Disallow: /apex/*?grant_type=*
+Disallow: /apex/*?client_id=*
+Disallow: /apex/*?redirect_uri=*
+Disallow: /apex/*?relay_state=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
