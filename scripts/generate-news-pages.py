@@ -577,3 +577,18 @@ assert 'Disallow: /apex/*?et_rid=*' in _rb106, 'robots et_rid missing v106g'
 assert 'name="linkedinbot"' in _idx106, 'linkedinbot missing v106g'
 assert 'name="discordbot"' in _idx106, 'discordbot missing v106g'
 print('integrity v106g OK:', len(data), 'items')
+# integrity v107g: sailthru.image/citation_copyright等・whatsappbot等・robots計測系
+_rb107 = open('robots.txt', encoding='utf-8').read()
+_idx107 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    _img107 = __import__('re').search(r'og:image" content="([^"]*)"', _p).group(1)
+    assert 'name="sailthru.image" content="' + _img107 + '"' in _p, 'sailthru.image mismatch v107g: ' + _n['id']
+    assert 'name="citation_copyright"' in _p, 'citation_copyright missing v107g: ' + _n['id']
+    assert 'name="eprints.copyright"' in _p, 'eprints.copyright missing v107g: ' + _n['id']
+    assert 'name="prism:copyrightYear"' in _p, 'prism copyrightYear missing v107g: ' + _n['id']
+assert 'Disallow: /apex/*?_ym_uid=*' in _rb107, 'robots _ym_uid missing v107g'
+assert 'Disallow: /apex/*?_fbp=*' in _rb107, 'robots _fbp missing v107g'
+assert 'name="whatsappbot"' in _idx107, 'whatsappbot missing v107g'
+assert 'name="amazonbot"' in _idx107, 'amazonbot missing v107g'
+print('integrity v107g OK:', len(data), 'items')

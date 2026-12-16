@@ -508,6 +508,14 @@ Disallow: /apex/*?at_recipient_id=*
 Disallow: /apex/*?at_recipient_list=*
 Disallow: /apex/*?wt_campaign=*
 Disallow: /apex/*?ck_id=*
+Disallow: /apex/*?_ym_uid=*
+Disallow: /apex/*?_ym_d=*
+Disallow: /apex/*?WT.mc_id=*
+Disallow: /apex/*?wt.mc_ev=*
+Disallow: /apex/*?_fbp=*
+Disallow: /apex/*?_fbc=*
+Disallow: /apex/*?sc_eh=*
+Disallow: /apex/*?sc_llid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
