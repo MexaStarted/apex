@@ -434,3 +434,18 @@ assert 'Disallow: /apex/*?sclid=*' in _rb96, 'robots sclid missing v96g'
 assert '最終更新：<time datetime="2026-12-16">2026/12/16</time>' in _idx96, 'footer date stale v96g'
 assert 'name="revisit-after"' in _idx96, 'revisit-after missing v96g'
 print('integrity v96g OK:', len(data), 'items')
+# integrity v97g: eprints.uri/subjects・x5メタ・humans alternate・robots Google広告計測・キーワード整合性
+_rb97 = open('robots.txt', encoding='utf-8').read()
+_idx97 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'eprints.uri' in _p, 'eprints uri missing v97g: ' + _n['id']
+    assert 'eprints.subjects' in _p, 'eprints subjects missing v97g: ' + _n['id']
+    _kw97 = __import__('re').search(r'name="citation_keywords" content="([^"]*)"', _p).group(1)
+    assert all(_t in _kw97 for _t in _n.get('tags', [])), 'citation_keywords/tags mismatch v97g: ' + _n['id']
+    assert 'x5-orientation' in _p, 'x5 meta missing v97g: ' + _n['id']
+assert 'Disallow: /apex/*?gac_ua=*' in _rb97, 'robots gac_ua missing v97g'
+assert 'Disallow: /apex/*?__gads=*' in _rb97, 'robots __gads missing v97g'
+assert 'rel="alternate" type="text/plain"' in _idx97, 'humans alternate missing v97g'
+assert 'x5-page-mode' in _idx97, 'x5 page-mode missing v97g'
+print('integrity v97g OK:', len(data), 'items')

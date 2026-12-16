@@ -431,6 +431,14 @@ Disallow: /apex/*?ctv_clid=*
 Disallow: /apex/*?sclid=*
 Disallow: /apex/*?tt_placement=*
 Disallow: /apex/*?tt_campaign=*
+Disallow: /apex/*?gac_ua=*
+Disallow: /apex/*?gac_gb=*
+Disallow: /apex/*?gac_dc=*
+Disallow: /apex/*?__gads=*
+Disallow: /apex/*?__gpi=*
+Disallow: /apex/*?DSID=*
+Disallow: /apex/*?IDE=*
+Disallow: /apex/*?test_cookie=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
