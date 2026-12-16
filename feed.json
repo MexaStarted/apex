@@ -15,6 +15,31 @@
   ],
   "items": [
     {
+      "id": "https://mexastarted.github.io/apex/news/official-20261216-anticheat.html",
+      "url": "https://mexastarted.github.io/apex/news/official-20261216-anticheat.html",
+      "external_url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
+      "title": "アンチチート取締り報告、コントローラーチート504人をBAN（12/16）",
+      "summary": "Respawnが12月16日にアンチチート取締りの進捗を公式発表しました。XboxとPlayStationで不正なコントローラーハードウェアを使っていたマスター・プレデター含む上位504人がハードウェアBANされ、関係アカウントからランクポイント6,065,437が剥奪されました。改変PS4は1,353件のハードウェアBAN、PCは過去30日で合計50,703件のBAN（うちハードウェアBAN 11,849件）と報告されています。",
+      "content_text": "Respawnが12月16日にアンチチート取締りの進捗を公式発表しました。XboxとPlayStationで不正なコントローラーハードウェアを使っていたマスター・プレデター含む上位504人がハードウェアBANされ、関係アカウントからランクポイント6,065,437が剥奪されました。改変PS4は1,353件のハードウェアBAN、PCは過去30日で合計50,703件のBAN（うちハードウェアBAN 11,849件）と報告されています。",
+      "image": "https://mexastarted.github.io/apex/ogp.png",
+      "date_published": "2026-12-16T00:00:00+09:00",
+      "tags": [
+        "公式",
+        "アンチチート",
+        "取締り"
+      ],
+      "authors": [
+        {
+          "name": "APEX激やばツール",
+          "url": "https://mexastarted.github.io/apex/"
+        }
+      ],
+      "date_modified": "2026-12-16T00:00:00+09:00",
+      "language": "ja",
+      "banner_image": "https://mexastarted.github.io/apex/ogp.png",
+      "content_html": "<p>Respawnが12月16日にアンチチート取締りの進捗を公式発表しました。XboxとPlayStationで不正なコントローラーハードウェアを使っていたマスター・プレデター含む上位504人がハードウェアBANされ、関係アカウントからランクポイント6,065,437が剥奪されました。改変PS4は1,353件のハードウェアBAN、PCは過去30日で合計50,703件のBAN（うちハードウェアBAN 11,849件）と報告されています。</p>"
+    },
+    {
       "id": "https://mexastarted.github.io/apex/news/official-20261216-split2.html",
       "url": "https://mexastarted.github.io/apex/news/official-20261216-split2.html",
       "external_url": "https://www.sportskeeda.com/esports/best-legends-weapons-use-apex-legends-season-31-split-2",
@@ -37,15 +62,7 @@
       "date_modified": "2026-12-16T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>日本時間12月16日3時にSeason 31 Split 2が開始し、ランクがリセットされました。新バトルパスではMad MaggieとBallisticのレジェンダリースキン、R-301、リアクティブWingman「Hot Hand」が登場しています。レジェンド・武器のバランス変更は今回入っておらず、公式のCipherミッドシーズンアップデートは2027年1月5日開始、パッチノートは1月4日公開予定と案内されています。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>日本時間12月16日3時にSeason 31 Split 2が開始し、ランクがリセットされました。新バトルパスではMad MaggieとBallisticのレジェンダリースキン、R-301、リアクティブWingman「Hot Hand」が登場しています。レジェンド・武器のバランス変更は今回入っておらず、公式のCipherミッドシーズンアップデートは2027年1月5日開始、パッチノートは1月4日公開予定と案内されています。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/official-20261215.html",
@@ -70,15 +87,7 @@
       "date_modified": "2026-12-15T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>12月15日（日本時間12月16日）の公式アップデートで、ランクマッチのマッチメイキングが一時的に使えなくなっていた問題、新規プレイヤー向け導入フローで試合に参加できない問題、Winter Express終了時に離脱ペナルティが付く問題、ショップのタブが空表示になる問題の4件が修正されました。Winter Expressの待ち時間を短くする調整も入っています。Cipherミッドシーズンアップデートは2027年1月5日開始、パッチノートは1月4日公開予定と公式に案内されています。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>12月15日（日本時間12月16日）の公式アップデートで、ランクマッチのマッチメイキングが一時的に使えなくなっていた問題、新規プレイヤー向け導入フローで試合に参加できない問題、Winter Express終了時に離脱ペナルティが付く問題、ショップのタブが空表示になる問題の4件が修正されました。Winter Expressの待ち時間を短くする調整も入っています。Cipherミッドシーズンアップデートは2027年1月5日開始、パッチノートは1月4日公開予定と公式に案内されています。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/official-20261214-network.html",
@@ -103,15 +112,7 @@
       "date_modified": "2026-12-14T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>Respawnが12/14（日本時間12/15未明）に、一部プレイヤーに影響するネットワーク接続の問題を調査中と公式に発表しました。現時点では影響の範囲と度合いは限定的とみられています。原因や対象プラットフォーム、復旧見込みは発表されていません。接続できない場合は公式の続報をご確認ください。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>Respawnが12/14（日本時間12/15未明）に、一部プレイヤーに影響するネットワーク接続の問題を調査中と公式に発表しました。現時点では影響の範囲と度合いは限定的とみられています。原因や対象プラットフォーム、復旧見込みは発表されていません。接続できない場合は公式の続報をご確認ください。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/official-20261214.html",
@@ -137,15 +138,7 @@
       "date_modified": "2026-12-14T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>Respawnが12/14に、NemesisとC.A.R.の弱体化理由を公式に説明しました。変更前は両武器の組み合わせが全プレイヤーの約14%に使われており、特定2武器への依存が武器バランス上不健全だったため緊急調整したとのことです。変更後は両武器への依存が下がり、他武器の使用が増えたとしています。今後は変更時にこうした背景もあわせて伝える方針です。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>Respawnが12/14に、NemesisとC.A.R.の弱体化理由を公式に説明しました。変更前は両武器の組み合わせが全プレイヤーの約14%に使われており、特定2武器への依存が武器バランス上不健全だったため緊急調整したとのことです。変更後は両武器への依存が下がり、他武器の使用が増えたとしています。今後は変更時にこうした背景もあわせて伝える方針です。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/leak-s31-split2-start.html",
@@ -169,15 +162,7 @@
       "date_modified": "2026-12-12T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>2026年12月15日 10:00 PST（日本時間12月16日3:00）開始予定と報じられています。なおCrypto・CAR SMG・Nemesisの弱体化はSplit 2の内容ではなく、12/9〜12/10の公式アップデートで既に実装済みです。開始日時は未公式のため変更の可能性があります。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>2026年12月15日 10:00 PST（日本時間12月16日3:00）開始予定と報じられています。なおCrypto・CAR SMG・Nemesisの弱体化はSplit 2の内容ではなく、12/9〜12/10の公式アップデートで既に実装済みです。開始日時は未公式のため変更の可能性があります。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/rumor-phantasm.html",
@@ -202,15 +187,7 @@
       "date_modified": "2026-12-12T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>霊体化して偵察するパッシブを持つ新レジェンド「Phantasm」がゲームファイルに出現したとのリークがあります。公式発表は無く、実装時期も未定です。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>霊体化して偵察するパッシブを持つ新レジェンド「Phantasm」がゲームファイルに出現したとのリークがあります。公式発表は無く、実装時期も未定です。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/official-20261210.html",
@@ -235,15 +212,7 @@
       "date_modified": "2026-12-10T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>12/10ホットフィックスで、CryptoのEMPはフルシールドへのダメージが50に調整されました。あわせてDiamond Goliathの経験値表示不具合や、Winter Expressでリスポーン直後の無敵中に攻撃できる問題が修正されています。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>12/10ホットフィックスで、CryptoのEMPはフルシールドへのダメージが50に調整されました。あわせてDiamond Goliathの経験値表示不具合や、Winter Expressでリスポーン直後の無敵中に攻撃できる問題が修正されています。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/official-20261209-balance.html",
@@ -269,15 +238,7 @@
       "date_modified": "2026-12-10T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>リークで伝えられていた弱体化は公式に実装済みです。12/9にCAR SMGのダメージ14→13・リロード延長・腰撃ち拡散増加、Nemesisのマガジン容量が全ティア-4発（20→16など）・リコイル増加。12/10ホットフィックスでCryptoのEMPはフルシールドへのダメージが50になりました。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>リークで伝えられていた弱体化は公式に実装済みです。12/9にCAR SMGのダメージ14→13・リロード延長・腰撃ち拡散増加、Nemesisのマガジン容量が全ティア-4発（20→16など）・リコイル増加。12/10ホットフィックスでCryptoのEMPはフルシールドへのダメージが50になりました。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1851095567593082.html",
@@ -301,15 +262,7 @@
       "date_modified": "2026-12-09T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 at…</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 at…</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1850460852987287.html",
@@ -333,15 +286,7 @@
       "date_modified": "2026-11-27T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】We have confirmed the use of modified PlayStation 4 consoles to gain an unfair advantage in Apex Legends. Our Anti-Cheat team has implemented dedicated detection measures to identify players using these modifications …</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】We have confirmed the use of modified PlayStation 4 consoles to gain an unfair advantage in Apex Legends. Our Anti-Cheat team has implemented dedicated detection measures to identify players using these modifications …</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1850460852982409.html",
@@ -365,15 +310,7 @@
       "date_modified": "2026-11-26T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】🗺️ MAP CHANGE E-District Night has returned to map rotations with the following improvements to address community feedback:Increased base exposureIncreased ambient brightnessRebalanced color correction for a more neu…</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】🗺️ MAP CHANGE E-District Night has returned to map rotations with the following improvements to address community feedback:Increased base exposureIncreased ambient brightnessRebalanced color correction for a more neu…</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/leak-s32-kings-canyon.html",
@@ -398,15 +335,7 @@
       "date_modified": "2026-11-24T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>リーカーOsatouの情報として、Season 32のKings Canyon Evolved（公式ロードマップで改修自体は予定）でSkull TownとThunderdomeが復活し、Spotted LakeにEvo Cache、The Pitに入口2つが追加されると報じられています。開始は2027年2月10日予定とのことですが、公式発表は無く未公式・変更の可能性があります。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>リーカーOsatouの情報として、Season 32のKings Canyon Evolved（公式ロードマップで改修自体は予定）でSkull TownとThunderdomeが復活し、Spotted LakeにEvo Cache、The Pitに入口2つが追加されると報じられています。開始は2027年2月10日予定とのことですが、公式発表は無く未公式・変更の可能性があります。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1849827110430249.html",
@@ -430,15 +359,7 @@
       "date_modified": "2026-11-20T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】Anti-Cheat UpdateWe want to acknowledge two issues that recently impacted some players.An update deployed yesterday inadvertently caused approximately 1,000 players to be incorrectly banned. We quickly identified the …</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】Anti-Cheat UpdateWe want to acknowledge two issues that recently impacted some players.An update deployed yesterday inadvertently caused approximately 1,000 players to be incorrectly banned. We quickly identified the …</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1849827110426441.html",
@@ -462,15 +383,7 @@
       "date_modified": "2026-11-19T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】FIXED:Resolved an issue causing Alter, Seer and Wattson Upgrades being misplaced in their upgrade trees.</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】FIXED:Resolved an issue causing Alter, Seer and Wattson Upgrades being misplaced in their upgrade trees.</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1849458702695438.html",
@@ -494,15 +407,7 @@
       "date_modified": "2026-11-18T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】FIXED:An issue causing a visual blur while the “Drain Gain” Wild Card is equipped</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】FIXED:An issue causing a visual blur while the “Drain Gain” Wild Card is equipped</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/leak-s31-split2-balance.html",
@@ -530,15 +435,7 @@
       "date_modified": "2026-11-16T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>リーカーOsatou_Apexの情報として、Split 2でAlterのLv2アップグレード2つがVoid Nexus強化系に置換、WattsonのLv2「Help Is Here」とRampartのLv2「Combat Reserve」が調整されると報じられています。詳細な数値は不明で、公式発表は無く未公式・変更の可能性があります。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>リーカーOsatou_Apexの情報として、Split 2でAlterのLv2アップグレード2つがVoid Nexus強化系に置換、WattsonのLv2「Help Is Here」とRampartのLv2「Combat Reserve」が調整されると報じられています。詳細な数値は不明で、公式発表は無く未公式・変更の可能性があります。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/leak-s31-split2-battlepass.html",
@@ -564,15 +461,7 @@
       "date_modified": "2026-11-15T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>リーカーOsatou_Apexの情報として、Split 2バトルパスにMad MaggieとBallisticのレジェンダリースキン、リアクティブWingman、R-301スキンが含まれると報じられています。HYPERMYSTもSplit 2パスにレジェンダリーR-301とリアクティブWingmanの色違いを挙げています。公式発表は無く未公式・変更の可能性があります。</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>リーカーOsatou_Apexの情報として、Split 2バトルパスにMad MaggieとBallisticのレジェンダリースキン、リアクティブWingman、R-301スキンが含まれると報じられています。HYPERMYSTもSplit 2パスにレジェンダリーR-301とリアクティブWingmanの色違いを挙げています。公式発表は無く未公式・変更の可能性があります。</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1849192144184669.html",
@@ -596,15 +485,7 @@
       "date_modified": "2026-11-13T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】✅FIXED:-An exploit that allowed players to fire the Akimbo Wingman faster than intended-A client crash issue triggered by incorrect dropship pathing</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】✅FIXED:-An exploit that allowed players to fire the Akimbo Wingman faster than intended-A client crash issue triggered by incorrect dropship pathing</p>"
     },
     {
       "id": "https://mexastarted.github.io/apex/news/steam-1849192144184215.html",
@@ -628,47 +509,7 @@
       "date_modified": "2026-11-13T00:00:00+09:00",
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】Competitive Integrity Update: Controller Cheating EnforcementWe have deployed enhanced controller cheating detections in all Apex Legends game modes, on all platforms. Players identified using unauthorized controller …</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
-    },
-    {
-      "id": "https://mexastarted.github.io/apex/news/steam-1848664643360717.html",
-      "url": "https://mexastarted.github.io/apex/news/steam-1848664643360717.html",
-      "external_url": "https://store.steampowered.com/news/app/1172470/view/1848664643360717",
-      "title": "Latest Update 11/10/2026",
-      "summary": "【公式発表】ADJUSTED:Crypto's drone is now able to scan through glassRevive is no longer interrupted and canceled if drone timer endsDev note: This is the next batch of Crypto changes we alluded to last week. While we are confide…",
-      "content_text": "【公式発表】ADJUSTED:Crypto's drone is now able to scan through glassRevive is no longer interrupted and canceled if drone timer endsDev note: This is the next batch of Crypto changes we alluded to last week. While we are confide…",
-      "image": "https://mexastarted.github.io/apex/ogp.png",
-      "date_published": "2026-11-11T00:00:00+09:00",
-      "tags": [
-        "公式",
-        "Steam"
-      ],
-      "authors": [
-        {
-          "name": "APEX激やばツール",
-          "url": "https://mexastarted.github.io/apex/"
-        }
-      ],
-      "date_modified": "2026-11-11T00:00:00+09:00",
-      "language": "ja",
-      "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】ADJUSTED:Crypto&#x27;s drone is now able to scan through glassRevive is no longer interrupted and canceled if drone timer endsDev note: This is the next batch of Crypto changes we alluded to last week. While we are confide…</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
+      "content_html": "<p>【公式発表】Competitive Integrity Update: Controller Cheating EnforcementWe have deployed enhanced controller cheating detections in all Apex Legends game modes, on all platforms. Players identified using unauthorized controller …</p>"
     }
   ]
 }
