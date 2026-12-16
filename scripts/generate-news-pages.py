@@ -365,3 +365,17 @@ for _n in data:
     assert _sm91.count('<image:caption>') >= _sm91.count('<image:image>'), 'sitemap caption missing v91g'
     assert 'Disallow: /apex/*?amp=*' in _rb91, 'robots amp missing v91g'
 print('integrity v91g OK:', len(data), 'items')
+# integrity v92g: fluid-icon/shortcut/precomposed/twitter:image:src/page-topic/prism/robots sort 整合性
+_rb92 = open('robots.txt', encoding='utf-8').read()
+_idx92 = open('index.html', encoding='utf-8').read()
+for _m in ('fluid-icon','shortcut icon','apple-touch-icon-precomposed','twitter:image:src','page-topic','page-type'):
+    assert _m in _idx92, 'index meta missing v92g: ' + _m
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'prism:publicationDate' in _p, 'prism date missing v92g: ' + _n['id']
+    assert 'prism:section' in _p, 'prism section missing v92g: ' + _n['id']
+    assert 'fluid-icon' in _p, 'fluid-icon missing v92g: ' + _n['id']
+    assert 'twitter:image:src' in _p, 'twitter image src missing v92g: ' + _n['id']
+assert 'Disallow: /apex/*?sort=*' in _rb92, 'robots sort missing v92g'
+assert 'Disallow: /apex/*?page=*' in _rb92, 'robots page missing v92g'
+print('integrity v92g OK:', len(data), 'items')

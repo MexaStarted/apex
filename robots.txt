@@ -392,6 +392,14 @@ Disallow: /apex/*?embed=*
 Disallow: /apex/*?download=*
 Disallow: /apex/*?export=*
 Disallow: /apex/*?amp$
+Disallow: /apex/*?sort=*
+Disallow: /apex/*?order=*
+Disallow: /apex/*?page=*
+Disallow: /apex/*?per_page=*
+Disallow: /apex/*?limit=*
+Disallow: /apex/*?offset=*
+Disallow: /apex/*?view=*
+Disallow: /apex/*?lang=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
