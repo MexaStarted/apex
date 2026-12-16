@@ -592,3 +592,17 @@ assert 'Disallow: /apex/*?_fbp=*' in _rb107, 'robots _fbp missing v107g'
 assert 'name="whatsappbot"' in _idx107, 'whatsappbot missing v107g'
 assert 'name="amazonbot"' in _idx107, 'amazonbot missing v107g'
 print('integrity v107g OK:', len(data), 'items')
+# integrity v108g: abstract/revised・adidxbot等・robots計測系・速報1215復旧
+_rb108 = open('robots.txt', encoding='utf-8').read()
+_idx108 = open('index.html', encoding='utf-8').read()
+for _n in data:
+    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
+    assert 'name="abstract"' in _p, 'abstract missing v108g: ' + _n['id']
+    assert 'name="revised"' in _p, 'revised missing v108g: ' + _n['id']
+assert 'official-20261215' in _idx108, 'official-20261215 missing in index v108g'
+assert '2027-01-05' in _idx108, 'countdown 2027-01-05 missing v108g'
+assert 'Disallow: /apex/*?cn-reloaded=*' in _rb108, 'robots cn-reloaded missing v108g'
+assert 'Disallow: /apex/*?afftrack=*' in _rb108, 'robots afftrack missing v108g'
+assert 'name="adidxbot"' in _idx108, 'adidxbot missing v108g'
+assert 'name="googlebot-image"' in _idx108, 'googlebot-image missing v108g'
+print('integrity v108g OK:', len(data), 'items')

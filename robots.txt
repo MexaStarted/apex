@@ -516,6 +516,14 @@ Disallow: /apex/*?_fbp=*
 Disallow: /apex/*?_fbc=*
 Disallow: /apex/*?sc_eh=*
 Disallow: /apex/*?sc_llid=*
+Disallow: /apex/*?cn-reloaded=*
+Disallow: /apex/*?share_id=*
+Disallow: /apex/*?trkEmail=*
+Disallow: /apex/*?sc_lid=*
+Disallow: /apex/*?sc_uid=*
+Disallow: /apex/*?iradid=*
+Disallow: /apex/*?cjdata=*
+Disallow: /apex/*?afftrack=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
