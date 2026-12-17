@@ -738,3 +738,16 @@ assert _atom119.count('<dc:rights>') == 20, 'atom dc:rights v119g'
 assert 'Disallow: /apex/*?_gac_au=*' in _rb119, 'robots _gac_au missing v119g'
 assert 'Disallow: /apex/*?at_term=*' in _rb119, 'robots at_term missing v119g'
 print('integrity v119g OK:', len(data), 'items')
+# integrity v121g: AI/SEOクローラmeta6種・atom dc:subject・robots計測系 整合性
+_rb121 = open('robots.txt', encoding='utf-8').read()
+_idx121 = open('index.html', encoding='utf-8').read()
+_atom121 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Ai2Bot"' in _idx121, 'Ai2Bot missing v121g'
+assert 'name="GoogleOther"' in _idx121, 'GoogleOther missing v121g'
+assert 'name="ImagesiftBot"' in _idx121, 'ImagesiftBot missing v121g'
+assert 'name="Omgilibot"' in _idx121, 'Omgilibot missing v121g'
+assert 'name="ICC-Crawler"' in _idx121, 'ICC-Crawler missing v121g'
+assert _atom121.count('<dc:subject>') == 20, 'atom dc:subject v121g'
+assert 'Disallow: /apex/*?hs_preview=*' in _rb121, 'robots hs_preview missing v121g'
+assert 'Disallow: /apex/*?subid1=*' in _rb121, 'robots subid1 missing v121g'
+print('integrity v121g OK:', len(data), 'items')

@@ -599,6 +599,12 @@ Disallow: /apex/*?_gac_gs=*
 Disallow: /apex/*?output_channel=*
 Disallow: /apex/*?app_link_data=*
 Disallow: /apex/*?at_term=*
+Disallow: /apex/*?hs_preview=*
+Disallow: /apex/*?_hssc=*
+Disallow: /apex/*?_hstc=*
+Disallow: /apex/*?im_ref=*
+Disallow: /apex/*?sharedid=*
+Disallow: /apex/*?subid1=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
