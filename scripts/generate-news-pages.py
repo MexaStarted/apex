@@ -699,3 +699,16 @@ assert _atom116.count('<dc:creator>') == 20, 'atom dc:creator v116g'
 assert 'Disallow: /apex/*?msockid=*' in _rb116, 'robots msockid missing v116g'
 assert 'Disallow: /apex/*?yadclid=*' in _rb116, 'robots yadclid missing v116g'
 print('integrity v116g OK:', len(data), 'items')
+# integrity v117g: 検索/SEOクローラmeta6種・atom dc:language・robots計測系 整合性
+_rb117 = open('robots.txt', encoding='utf-8').read()
+_idx117 = open('index.html', encoding='utf-8').read()
+_atom117 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Teoma"' in _idx117, 'Teoma missing v117g'
+assert 'name="Slurp"' in _idx117, 'Slurp missing v117g'
+assert 'name="TurnitinBot"' in _idx117, 'TurnitinBot missing v117g'
+assert 'name="SiteAuditBot"' in _idx117, 'SiteAuditBot missing v117g'
+assert 'name="Barkrowler"' in _idx117, 'Barkrowler missing v117g'
+assert _atom117.count('<dc:language>ja</dc:language>') == 20, 'atom dc:language v117g'
+assert 'Disallow: /apex/*?obOrigHost=*' in _rb117, 'robots obOrigHost missing v117g'
+assert 'Disallow: /apex/*?zanpid=*' in _rb117, 'robots zanpid missing v117g'
+print('integrity v117g OK:', len(data), 'items')

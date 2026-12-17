@@ -580,6 +580,13 @@ Disallow: /apex/*?seid=*
 Disallow: /apex/*?clid=*
 Disallow: /apex/*?etext=*
 Disallow: /apex/*?yadclid=*
+Disallow: /apex/*?obOrigHost=*
+Disallow: /apex/*?OutbrainClickId=*
+Disallow: /apex/*?widget_id=*
+Disallow: /apex/*?_gac=*
+Disallow: /apex/*?ppref=*
+Disallow: /apex/*?sms_click=*
+Disallow: /apex/*?ncxid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
