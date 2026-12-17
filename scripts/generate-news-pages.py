@@ -712,3 +712,16 @@ assert _atom117.count('<dc:language>ja</dc:language>') == 20, 'atom dc:language 
 assert 'Disallow: /apex/*?obOrigHost=*' in _rb117, 'robots obOrigHost missing v117g'
 assert 'Disallow: /apex/*?zanpid=*' in _rb117, 'robots zanpid missing v117g'
 print('integrity v117g OK:', len(data), 'items')
+# integrity v118g: 検索/SEOクローラmeta6種・atom dc:publisher・robots計測系 整合性
+_rb118 = open('robots.txt', encoding='utf-8').read()
+_idx118 = open('index.html', encoding='utf-8').read()
+_atom118 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Applebot"' in _idx118, 'Applebot missing v118g'
+assert 'name="Amazonbot"' in _idx118, 'Amazonbot missing v118g'
+assert 'name="Meta-ExternalFetcher"' in _idx118, 'Meta-ExternalFetcher missing v118g'
+assert 'name="Baiduspider"' in _idx118, 'Baiduspider missing v118g'
+assert 'name="SeznamBot"' in _idx118, 'SeznamBot missing v118g'
+assert _atom118.count('<dc:publisher>') == 20, 'atom dc:publisher v118g'
+assert 'Disallow: /apex/*?erid=*' in _rb118, 'robots erid missing v118g'
+assert 'Disallow: /apex/*?loc_physical_ms=*' in _rb118, 'robots loc_physical_ms missing v118g'
+print('integrity v118g OK:', len(data), 'items')

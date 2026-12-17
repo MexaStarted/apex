@@ -587,6 +587,12 @@ Disallow: /apex/*?_gac=*
 Disallow: /apex/*?ppref=*
 Disallow: /apex/*?sms_click=*
 Disallow: /apex/*?ncxid=*
+Disallow: /apex/*?erid=*
+Disallow: /apex/*?trk_campaign=*
+Disallow: /apex/*?ppid=*
+Disallow: /apex/*?li_medium=*
+Disallow: /apex/*?ab_channel=*
+Disallow: /apex/*?loc_physical_ms=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
