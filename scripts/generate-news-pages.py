@@ -751,3 +751,16 @@ assert _atom121.count('<dc:subject>') == 20, 'atom dc:subject v121g'
 assert 'Disallow: /apex/*?hs_preview=*' in _rb121, 'robots hs_preview missing v121g'
 assert 'Disallow: /apex/*?subid1=*' in _rb121, 'robots subid1 missing v121g'
 print('integrity v121g OK:', len(data), 'items')
+# integrity v123g: SNSプレビュー系クローラmeta6種・atom dc:type・robots計測系 整合性
+_rb123 = open('robots.txt', encoding='utf-8').read()
+_idx123 = open('index.html', encoding='utf-8').read()
+_atom123 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Pinterestbot"' in _idx123, 'Pinterestbot missing v123g'
+assert 'name="LinkedInBot"' in _idx123, 'LinkedInBot missing v123g'
+assert 'name="Twitterbot"' in _idx123, 'Twitterbot missing v123g'
+assert 'name="Slackbot"' in _idx123, 'Slackbot missing v123g'
+assert 'name="Discordbot"' in _idx123, 'Discordbot missing v123g'
+assert _atom123.count('<dc:type>') == 20, 'atom dc:type v123g'
+assert 'Disallow: /apex/*?irmclid=*' in _rb123, 'robots irmclid missing v123g'
+assert 'name="TelegramBot"' in _idx123, 'TelegramBot missing v123g'
+print('integrity v123g OK:', len(data), 'items')
