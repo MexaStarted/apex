@@ -16,6 +16,40 @@
   ],
   "items": [
     {
+      "id": "https://mexastarted.github.io/apex/news/official-20261216-rp-refund.html",
+      "url": "https://mexastarted.github.io/apex/news/official-20261216-rp-refund.html",
+      "external_url": "https://pley.gg/apex-legends/respawn-plan-rp-refunds-for-games-lost-to-cheaters/",
+      "title": "チーター戦で失ったRP返還を開発中、Season 32目標（12/16）",
+      "summary": "公式アカウントは12月16日、チーターとの試合で失ったランクポイント（RP）の返還プロセスを開発中と回答しました。目標は2027年2月のSeason 32ですが、時期を確定するには追加テストが必要としています。返還額の計算方法や対象期間は未発表です。",
+      "content_text": "公式アカウントは12月16日、チーターとの試合で失ったランクポイント（RP）の返還プロセスを開発中と回答しました。目標は2027年2月のSeason 32ですが、時期を確定するには追加テストが必要としています。返還額の計算方法や対象期間は未発表です。",
+      "image": "https://mexastarted.github.io/apex/ogp.png",
+      "date_published": "2026-12-16T00:00:00+09:00",
+      "tags": [
+        "公式",
+        "ランク",
+        "RP返還"
+      ],
+      "authors": [
+        {
+          "name": "APEX激やばツール",
+          "url": "https://mexastarted.github.io/apex/",
+          "avatar": "https://mexastarted.github.io/apex/icon-192.png"
+        }
+      ],
+      "date_modified": "2026-12-16T00:00:00+09:00",
+      "language": "ja",
+      "banner_image": "https://mexastarted.github.io/apex/ogp.png",
+      "content_html": "<p>公式アカウントは12月16日、チーターとの試合で失ったランクポイント（RP）の返還プロセスを開発中と回答しました。目標は2027年2月のSeason 32ですが、時期を確定するには追加テストが必要としています。返還額の計算方法や対象期間は未発表です。</p>",
+      "attachments": [
+        {
+          "url": "https://mexastarted.github.io/apex/ogp.png",
+          "mime_type": "image/png",
+          "size_in_bytes": 70035,
+          "title": "APEX激やばツール アプデ＆リーク速報"
+        }
+      ]
+    },
+    {
       "id": "https://mexastarted.github.io/apex/news/official-20261216-anticheat.html",
       "url": "https://mexastarted.github.io/apex/news/official-20261216-anticheat.html",
       "external_url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
@@ -650,39 +684,6 @@
       "language": "ja",
       "banner_image": "https://mexastarted.github.io/apex/ogp.png",
       "content_html": "<p>【公式発表】✅FIXED:-An exploit that allowed players to fire the Akimbo Wingman faster than intended-A client crash issue triggered by incorrect dropship pathing</p>",
-      "attachments": [
-        {
-          "url": "https://mexastarted.github.io/apex/ogp.png",
-          "mime_type": "image/png",
-          "size_in_bytes": 70035,
-          "title": "APEX激やばツール アプデ＆リーク速報"
-        }
-      ]
-    },
-    {
-      "id": "https://mexastarted.github.io/apex/news/steam-1849192144184215.html",
-      "url": "https://mexastarted.github.io/apex/news/steam-1849192144184215.html",
-      "external_url": "https://store.steampowered.com/news/app/1172470/view/1849192144184215",
-      "title": "An Update from the Anti-Cheat Team - 11/12/2026",
-      "summary": "【公式発表】Competitive Integrity Update: Controller Cheating EnforcementWe have deployed enhanced controller cheating detections in all Apex Legends game modes, on all platforms. Players identified using unauthorized controller …",
-      "content_text": "【公式発表】Competitive Integrity Update: Controller Cheating EnforcementWe have deployed enhanced controller cheating detections in all Apex Legends game modes, on all platforms. Players identified using unauthorized controller …",
-      "image": "https://mexastarted.github.io/apex/ogp.png",
-      "date_published": "2026-11-13T00:00:00+09:00",
-      "tags": [
-        "公式",
-        "Steam"
-      ],
-      "authors": [
-        {
-          "name": "APEX激やばツール",
-          "url": "https://mexastarted.github.io/apex/",
-          "avatar": "https://mexastarted.github.io/apex/icon-192.png"
-        }
-      ],
-      "date_modified": "2026-11-13T00:00:00+09:00",
-      "language": "ja",
-      "banner_image": "https://mexastarted.github.io/apex/ogp.png",
-      "content_html": "<p>【公式発表】Competitive Integrity Update: Controller Cheating EnforcementWe have deployed enhanced controller cheating detections in all Apex Legends game modes, on all platforms. Players identified using unauthorized controller …</p>",
       "attachments": [
         {
           "url": "https://mexastarted.github.io/apex/ogp.png",
