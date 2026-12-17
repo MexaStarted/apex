@@ -647,3 +647,16 @@ assert _feed112.find('official-20261215') < _feed112.find('official-20261214-net
 assert 'Disallow: /apex/*?aaid=*' in _rb112, 'robots aaid missing v112g'
 assert 'Disallow: /apex/*?branch_id=*' in _rb112, 'robots branch_id missing v112g'
 print('integrity v112g OK:', len(data), 'items')
+# integrity v113g: AI検索UA meta5種・atom xml:lang・robots gad系 整合性
+_rb113 = open('robots.txt', encoding='utf-8').read()
+_idx113 = open('index.html', encoding='utf-8').read()
+_atom113 = open('atom.xml', encoding='utf-8').read()
+assert 'name="ChatGPT-User"' in _idx113, 'ChatGPT-User missing v113g'
+assert 'name="Perplexity-User"' in _idx113, 'Perplexity-User missing v113g'
+assert 'name="Claude-SearchBot"' in _idx113, 'Claude-SearchBot missing v113g'
+assert 'name="DuckAssistBot"' in _idx113, 'DuckAssistBot missing v113g'
+assert 'name="YouBot"' in _idx113, 'YouBot missing v113g'
+assert _atom113.count('<entry xml:lang="ja">') == 20, 'atom entry xml:lang v113g'
+assert 'Disallow: /apex/*?gad_adgroupid=*' in _rb113, 'robots gad_adgroupid missing v113g'
+assert 'Disallow: /apex/*?gad_targetid=*' in _rb113, 'robots gad_targetid missing v113g'
+print('integrity v113g OK:', len(data), 'items')

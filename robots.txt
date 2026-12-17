@@ -548,6 +548,14 @@ Disallow: /apex/*?appsflyer_id=*
 Disallow: /apex/*?adjust_id=*
 Disallow: /apex/*?kochava_id=*
 Disallow: /apex/*?branch_id=*
+Disallow: /apex/*?gad_adgroupid=*
+Disallow: /apex/*?gad_keyword=*
+Disallow: /apex/*?gad_matchtype=*
+Disallow: /apex/*?gad_network=*
+Disallow: /apex/*?gad_device=*
+Disallow: /apex/*?gad_placement=*
+Disallow: /apex/*?gad_targetid=*
+Disallow: /apex/*?gad_loc_physical_ms=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
