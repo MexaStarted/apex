@@ -556,6 +556,14 @@ Disallow: /apex/*?gad_device=*
 Disallow: /apex/*?gad_placement=*
 Disallow: /apex/*?gad_targetid=*
 Disallow: /apex/*?gad_loc_physical_ms=*
+Disallow: /apex/*?hsLang=*
+Disallow: /apex/*?_gcl_gb=*
+Disallow: /apex/*?_gcl_gs=*
+Disallow: /apex/*?_gid=*
+Disallow: /apex/*?_gat=*
+Disallow: /apex/*?ltclid=*
+Disallow: /apex/*?loc_interest_ms=*
+Disallow: /apex/*?feeditem_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

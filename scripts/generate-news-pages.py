@@ -660,3 +660,16 @@ assert _atom113.count('<entry xml:lang="ja">') == 20, 'atom entry xml:lang v113g
 assert 'Disallow: /apex/*?gad_adgroupid=*' in _rb113, 'robots gad_adgroupid missing v113g'
 assert 'Disallow: /apex/*?gad_targetid=*' in _rb113, 'robots gad_targetid missing v113g'
 print('integrity v113g OK:', len(data), 'items')
+# integrity v114g: AI/SEOクローラmeta6種・atom dc:date・robots計測系 整合性
+_rb114 = open('robots.txt', encoding='utf-8').read()
+_idx114 = open('index.html', encoding='utf-8').read()
+_atom114 = open('atom.xml', encoding='utf-8').read()
+assert 'name="MistralAI-User"' in _idx114, 'MistralAI-User missing v114g'
+assert 'name="Google-CloudVertexBot"' in _idx114, 'Google-CloudVertexBot missing v114g'
+assert 'name="AhrefsBot"' in _idx114, 'AhrefsBot missing v114g'
+assert 'name="SemrushBot"' in _idx114, 'SemrushBot missing v114g'
+assert 'name="MJ12bot"' in _idx114, 'MJ12bot missing v114g'
+assert _atom114.count('<dc:date>') == 20, 'atom dc:date v114g'
+assert 'Disallow: /apex/*?ltclid=*' in _rb114, 'robots ltclid missing v114g'
+assert 'Disallow: /apex/*?feeditem_id=*' in _rb114, 'robots feeditem_id missing v114g'
+print('integrity v114g OK:', len(data), 'items')
