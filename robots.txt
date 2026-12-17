@@ -540,6 +540,14 @@ Disallow: /apex/*?shortlink=*
 Disallow: /apex/*?deep_link_sub1=*
 Disallow: /apex/*?af_web_dp=*
 Disallow: /apex/*?LSNSUBSITE=*
+Disallow: /apex/*?aaid=*
+Disallow: /apex/*?idfa=*
+Disallow: /apex/*?gaid=*
+Disallow: /apex/*?oaid=*
+Disallow: /apex/*?appsflyer_id=*
+Disallow: /apex/*?adjust_id=*
+Disallow: /apex/*?kochava_id=*
+Disallow: /apex/*?branch_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

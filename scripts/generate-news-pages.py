@@ -634,3 +634,16 @@ assert _fj110.count('"attachments"') >= len(data), 'feed.json attachments missin
 assert 'Disallow: /apex/*?afsrc=*' in _rb110, 'robots afsrc missing v110g'
 assert 'Disallow: /apex/*?shortlink=*' in _rb110, 'robots shortlink missing v110g'
 print('integrity v110g OK:', len(data), 'items')
+# integrity v112g: AIクローラmeta5種・feed曜日/順序・hreflang・robots端末ID系 整合性
+_rb112 = open('robots.txt', encoding='utf-8').read()
+_idx112 = open('index.html', encoding='utf-8').read()
+_feed112 = open('feed.xml', encoding='utf-8').read()
+assert 'name="anthropic-ai"' in _idx112, 'anthropic-ai missing v112g'
+assert 'name="Claude-Web"' in _idx112, 'Claude-Web missing v112g'
+assert 'name="cohere-ai"' in _idx112, 'cohere-ai missing v112g'
+assert 'name="Bytespider"' in _idx112, 'Bytespider missing v112g'
+assert 'hreflang="en"' not in _idx112, 'hreflang en contradiction v112g'
+assert _feed112.find('official-20261215') < _feed112.find('official-20261214-network'), 'feed order wrong v112g'
+assert 'Disallow: /apex/*?aaid=*' in _rb112, 'robots aaid missing v112g'
+assert 'Disallow: /apex/*?branch_id=*' in _rb112, 'robots branch_id missing v112g'
+print('integrity v112g OK:', len(data), 'items')
