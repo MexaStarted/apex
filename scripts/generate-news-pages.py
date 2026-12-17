@@ -725,3 +725,16 @@ assert _atom118.count('<dc:publisher>') == 20, 'atom dc:publisher v118g'
 assert 'Disallow: /apex/*?erid=*' in _rb118, 'robots erid missing v118g'
 assert 'Disallow: /apex/*?loc_physical_ms=*' in _rb118, 'robots loc_physical_ms missing v118g'
 print('integrity v118g OK:', len(data), 'items')
+# integrity v119g: AI/SEOクローラmeta6種・atom dc:rights・robots計測系 整合性
+_rb119 = open('robots.txt', encoding='utf-8').read()
+_idx119 = open('index.html', encoding='utf-8').read()
+_atom119 = open('atom.xml', encoding='utf-8').read()
+assert 'name="VelenPublicWebCrawler"' in _idx119, 'VelenPublicWebCrawler missing v119g'
+assert 'name="Webzio-Extended"' in _idx119, 'Webzio-Extended missing v119g'
+assert 'name="AwarioBot"' in _idx119, 'AwarioBot missing v119g'
+assert 'name="Seekr"' in _idx119, 'Seekr missing v119g'
+assert 'name="Brightbot"' in _idx119, 'Brightbot missing v119g'
+assert _atom119.count('<dc:rights>') == 20, 'atom dc:rights v119g'
+assert 'Disallow: /apex/*?_gac_au=*' in _rb119, 'robots _gac_au missing v119g'
+assert 'Disallow: /apex/*?at_term=*' in _rb119, 'robots at_term missing v119g'
+print('integrity v119g OK:', len(data), 'items')

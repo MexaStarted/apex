@@ -593,6 +593,12 @@ Disallow: /apex/*?ppid=*
 Disallow: /apex/*?li_medium=*
 Disallow: /apex/*?ab_channel=*
 Disallow: /apex/*?loc_physical_ms=*
+Disallow: /apex/*?_gac_au=*
+Disallow: /apex/*?_gac_gb=*
+Disallow: /apex/*?_gac_gs=*
+Disallow: /apex/*?output_channel=*
+Disallow: /apex/*?app_link_data=*
+Disallow: /apex/*?at_term=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 
