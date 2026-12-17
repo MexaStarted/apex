@@ -572,6 +572,14 @@ Disallow: /apex/*?rdt_uuid=*
 Disallow: /apex/*?cjaid=*
 Disallow: /apex/*?awinaffid=*
 Disallow: /apex/*?partner_id=*
+Disallow: /apex/*?adroll_id=*
+Disallow: /apex/*?adroll_sig=*
+Disallow: /apex/*?msockid=*
+Disallow: /apex/*?spm_id_from=*
+Disallow: /apex/*?seid=*
+Disallow: /apex/*?clid=*
+Disallow: /apex/*?etext=*
+Disallow: /apex/*?yadclid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

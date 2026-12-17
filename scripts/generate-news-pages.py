@@ -686,3 +686,16 @@ assert _atom115.count('<dc:identifier>') == 20, 'atom dc:identifier v115g'
 assert 'Disallow: /apex/*?rdt_uuid=*' in _rb115, 'robots rdt_uuid missing v115g'
 assert 'Disallow: /apex/*?partner_id=*' in _rb115, 'robots partner_id missing v115g'
 print('integrity v115g OK:', len(data), 'items')
+# integrity v116g: 検索/SEO/AIクローラmeta6種・atom dc:creator・robots計測系 整合性
+_rb116 = open('robots.txt', encoding='utf-8').read()
+_idx116 = open('index.html', encoding='utf-8').read()
+_atom116 = open('atom.xml', encoding='utf-8').read()
+assert 'name="360Spider"' in _idx116, '360Spider missing v116g'
+assert 'name="Sogou"' in _idx116, 'Sogou missing v116g'
+assert 'name="YisouSpider"' in _idx116, 'YisouSpider missing v116g'
+assert 'name="NaverBot"' in _idx116, 'NaverBot missing v116g'
+assert 'name="Coccocbot"' in _idx116, 'Coccocbot missing v116g'
+assert _atom116.count('<dc:creator>') == 20, 'atom dc:creator v116g'
+assert 'Disallow: /apex/*?msockid=*' in _rb116, 'robots msockid missing v116g'
+assert 'Disallow: /apex/*?yadclid=*' in _rb116, 'robots yadclid missing v116g'
+print('integrity v116g OK:', len(data), 'items')
