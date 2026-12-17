@@ -564,6 +564,14 @@ Disallow: /apex/*?_gat=*
 Disallow: /apex/*?ltclid=*
 Disallow: /apex/*?loc_interest_ms=*
 Disallow: /apex/*?feeditem_id=*
+Disallow: /apex/*?_cio_id=*
+Disallow: /apex/*?abVersionId=*
+Disallow: /apex/*?drip_email=*
+Disallow: /apex/*?mailing_id=*
+Disallow: /apex/*?rdt_uuid=*
+Disallow: /apex/*?cjaid=*
+Disallow: /apex/*?awinaffid=*
+Disallow: /apex/*?partner_id=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

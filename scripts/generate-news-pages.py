@@ -673,3 +673,16 @@ assert _atom114.count('<dc:date>') == 20, 'atom dc:date v114g'
 assert 'Disallow: /apex/*?ltclid=*' in _rb114, 'robots ltclid missing v114g'
 assert 'Disallow: /apex/*?feeditem_id=*' in _rb114, 'robots feeditem_id missing v114g'
 print('integrity v114g OK:', len(data), 'items')
+# integrity v115g: 検索/SEO/AIクローラmeta6種・atom dc:identifier・robots計測系 整合性
+_rb115 = open('robots.txt', encoding='utf-8').read()
+_idx115 = open('index.html', encoding='utf-8').read()
+_atom115 = open('atom.xml', encoding='utf-8').read()
+assert 'name="PetalBot"' in _idx115, 'PetalBot missing v115g'
+assert 'name="YandexBot"' in _idx115, 'YandexBot missing v115g'
+assert 'name="DuckDuckBot"' in _idx115, 'DuckDuckBot missing v115g'
+assert 'name="BLEXBot"' in _idx115, 'BLEXBot missing v115g'
+assert 'name="DataForSeoBot"' in _idx115, 'DataForSeoBot missing v115g'
+assert _atom115.count('<dc:identifier>') == 20, 'atom dc:identifier v115g'
+assert 'Disallow: /apex/*?rdt_uuid=*' in _rb115, 'robots rdt_uuid missing v115g'
+assert 'Disallow: /apex/*?partner_id=*' in _rb115, 'robots partner_id missing v115g'
+print('integrity v115g OK:', len(data), 'items')
