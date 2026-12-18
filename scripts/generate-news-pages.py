@@ -803,3 +803,16 @@ assert _atom128.count('<dc:source>') == 20, 'atom dc:source v128g'
 assert 'name="Google-Calendar-Importer"' in _idx128, 'Google-Calendar-Importer missing v128g'
 assert 'name="Google-Site-Verification"' in _idx128, 'Google-Site-Verification missing v128g'
 print('integrity v128g OK:', len(data), 'items')
+# integrity v131g: 検索・プレビュー系クローラーmeta6種・atom dc:relation・robots計測系 整合性
+_rb131 = open('robots.txt', encoding='utf-8').read()
+_idx131 = open('index.html', encoding='utf-8').read()
+_atom131 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Bingbot"' in _idx131, 'Bingbot missing v131g'
+assert 'name="BingPreview"' in _idx131, 'BingPreview missing v131g'
+assert 'name="DuckDuckGo-Favicons-Bot"' in _idx131, 'DuckDuckGo-Favicons-Bot missing v131g'
+assert 'name="YandexImages"' in _idx131, 'YandexImages missing v131g'
+assert _atom131.count('<dc:source>') == 20, 'atom dc:source v131g'
+assert _atom131.count('<dc:relation>') == 20, 'atom dc:relation v131g'
+assert 'name="Exabot"' in _idx131, 'Exabot missing v131g'
+assert 'name="archive.org_bot"' in _idx131, 'archive.org_bot missing v131g'
+print('integrity v131g OK:', len(data), 'items')
