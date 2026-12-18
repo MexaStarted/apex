@@ -842,3 +842,16 @@ assert _atom133.count('<dc:audience>') == 20, 'atom dc:audience v133g'
 assert 'name="YandexBlogs"' in _idx133, 'YandexBlogs missing v133g'
 assert 'name="YandexCatalog"' in _idx133, 'YandexCatalog missing v133g'
 print('integrity v133g OK:', len(data), 'items')
+# integrity v134g: 検索クローラーmeta6種・atom dc:abstract・robots計測系 整合性
+_rb134 = open('robots.txt', encoding='utf-8').read()
+_idx134 = open('index.html', encoding='utf-8').read()
+_atom134 = open('atom.xml', encoding='utf-8').read()
+assert 'name="GoogleOther-Image"' in _idx134, 'GoogleOther-Image missing v134g'
+assert 'name="GoogleOther-Video"' in _idx134, 'GoogleOther-Video missing v134g'
+assert 'name="YandexAdditionalBot"' in _idx134, 'YandexAdditionalBot missing v134g'
+assert 'name="YandexAntivirus"' in _idx134, 'YandexAntivirus missing v134g'
+assert _atom134.count('<dc:audience>') == 20, 'atom dc:audience v134g'
+assert _atom134.count('<dc:abstract>') == 20, 'atom dc:abstract v134g'
+assert 'name="YandexMetrika"' in _idx134, 'YandexMetrika missing v134g'
+assert 'name="YandexSitelinks"' in _idx134, 'YandexSitelinks missing v134g'
+print('integrity v134g OK:', len(data), 'items')
