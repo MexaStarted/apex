@@ -829,3 +829,16 @@ assert _atom132.count('<dc:coverage>') == 20, 'atom dc:coverage v132g'
 assert 'name="YandexFavicons"' in _idx132, 'YandexFavicons missing v132g'
 assert 'name="YandexWebmaster"' in _idx132, 'YandexWebmaster missing v132g'
 print('integrity v132g OK:', len(data), 'items')
+# integrity v133g: 検索クローラーmeta6種・atom dc:audience・robots計測系 整合性
+_rb133 = open('robots.txt', encoding='utf-8').read()
+_idx133 = open('index.html', encoding='utf-8').read()
+_atom133 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Googlebot-Image"' in _idx133, 'Googlebot-Image missing v133g'
+assert 'name="Googlebot-Video"' in _idx133, 'Googlebot-Video missing v133g'
+assert 'name="AdsBot-Google-Mobile"' in _idx133, 'AdsBot-Google-Mobile missing v133g'
+assert 'name="YandexNews"' in _idx133, 'YandexNews missing v133g'
+assert _atom133.count('<dc:coverage>') == 20, 'atom dc:coverage v133g'
+assert _atom133.count('<dc:audience>') == 20, 'atom dc:audience v133g'
+assert 'name="YandexBlogs"' in _idx133, 'YandexBlogs missing v133g'
+assert 'name="YandexCatalog"' in _idx133, 'YandexCatalog missing v133g'
+print('integrity v133g OK:', len(data), 'items')
