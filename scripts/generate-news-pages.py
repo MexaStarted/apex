@@ -790,3 +790,16 @@ assert _atom124.count('<dc:format>') == 20, 'atom dc:format v124g'
 assert 'Disallow: /apex/*?vmcid=*' in _rb124, 'robots vmcid missing v124g'
 assert 'name="vkShare"' in _idx124, 'vkShare missing v124g'
 print('integrity v124g OK:', len(data), 'items')
+# integrity v128g: Google系フェッチャーmeta6種・atom dc:source・robots計測系 整合性
+_rb128 = open('robots.txt', encoding='utf-8').read()
+_idx128 = open('index.html', encoding='utf-8').read()
+_atom128 = open('atom.xml', encoding='utf-8').read()
+assert 'name="FeedFetcher-Google"' in _idx128, 'FeedFetcher-Google missing v128g'
+assert 'name="DuplexWeb-Google"' in _idx128, 'DuplexWeb-Google missing v128g'
+assert 'name="Google-Read-Aloud"' in _idx128, 'Google-Read-Aloud missing v128g'
+assert 'name="Google-Safety"' in _idx128, 'Google-Safety missing v128g'
+assert _atom128.count('<dc:contributor>') == 20, 'atom dc:contributor v128g'
+assert _atom128.count('<dc:source>') == 20, 'atom dc:source v128g'
+assert 'name="Google-Calendar-Importer"' in _idx128, 'Google-Calendar-Importer missing v128g'
+assert 'name="Google-Site-Verification"' in _idx128, 'Google-Site-Verification missing v128g'
+print('integrity v128g OK:', len(data), 'items')
