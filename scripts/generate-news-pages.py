@@ -816,3 +816,16 @@ assert _atom131.count('<dc:relation>') == 20, 'atom dc:relation v131g'
 assert 'name="Exabot"' in _idx131, 'Exabot missing v131g'
 assert 'name="archive.org_bot"' in _idx131, 'archive.org_bot missing v131g'
 print('integrity v131g OK:', len(data), 'items')
+# integrity v132g: Yandex系クローラーmeta6種・atom dc:coverage・robots計測系 整合性
+_rb132 = open('robots.txt', encoding='utf-8').read()
+_idx132 = open('index.html', encoding='utf-8').read()
+_atom132 = open('atom.xml', encoding='utf-8').read()
+assert 'name="YandexMobileBot"' in _idx132, 'YandexMobileBot missing v132g'
+assert 'name="YandexAccessibilityBot"' in _idx132, 'YandexAccessibilityBot missing v132g'
+assert 'name="YandexVideo"' in _idx132, 'YandexVideo missing v132g'
+assert 'name="YandexMedia"' in _idx132, 'YandexMedia missing v132g'
+assert _atom132.count('<dc:relation>') == 20, 'atom dc:relation v132g'
+assert _atom132.count('<dc:coverage>') == 20, 'atom dc:coverage v132g'
+assert 'name="YandexFavicons"' in _idx132, 'YandexFavicons missing v132g'
+assert 'name="YandexWebmaster"' in _idx132, 'YandexWebmaster missing v132g'
+print('integrity v132g OK:', len(data), 'items')
