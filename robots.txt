@@ -606,6 +606,7 @@ Disallow: /apex/*?im_ref=*
 Disallow: /apex/*?sharedid=*
 Disallow: /apex/*?subid1=*
 Disallow: /apex/*?irmclid=*
+Disallow: /apex/*?vmcid=*
 Disallow: /apex/scripts/
 Allow: /apex/.well-known/security.txt
 

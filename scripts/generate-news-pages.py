@@ -764,3 +764,16 @@ assert _atom123.count('<dc:type>') == 20, 'atom dc:type v123g'
 assert 'Disallow: /apex/*?irmclid=*' in _rb123, 'robots irmclid missing v123g'
 assert 'name="TelegramBot"' in _idx123, 'TelegramBot missing v123g'
 print('integrity v123g OK:', len(data), 'items')
+# integrity v124g: リンクプレビュー系クローラmeta6種・atom dc:format・robots計測系 整合性
+_rb124 = open('robots.txt', encoding='utf-8').read()
+_idx124 = open('index.html', encoding='utf-8').read()
+_atom124 = open('atom.xml', encoding='utf-8').read()
+assert 'name="SkypeUriPreview"' in _idx124, 'SkypeUriPreview missing v124g'
+assert 'name="redditbot"' in _idx124, 'redditbot missing v124g'
+assert 'name="Embedly"' in _idx124, 'Embedly missing v124g'
+assert 'name="Iframely"' in _idx124, 'Iframely missing v124g'
+assert 'name="FlipboardProxy"' in _idx124, 'FlipboardProxy missing v124g'
+assert _atom124.count('<dc:format>') == 20, 'atom dc:format v124g'
+assert 'Disallow: /apex/*?vmcid=*' in _rb124, 'robots vmcid missing v124g'
+assert 'name="vkShare"' in _idx124, 'vkShare missing v124g'
+print('integrity v124g OK:', len(data), 'items')
