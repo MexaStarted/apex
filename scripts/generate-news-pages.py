@@ -764,6 +764,19 @@ assert _atom123.count('<dc:type>') == 20, 'atom dc:type v123g'
 assert 'Disallow: /apex/*?irmclid=*' in _rb123, 'robots irmclid missing v123g'
 assert 'name="TelegramBot"' in _idx123, 'TelegramBot missing v123g'
 print('integrity v123g OK:', len(data), 'items')
+# integrity v125g: Google系クローラmeta6種・atom dc:contributor・robots計測系 整合性
+_rb125 = open('robots.txt', encoding='utf-8').read()
+_idx125 = open('index.html', encoding='utf-8').read()
+_atom125 = open('atom.xml', encoding='utf-8').read()
+assert 'name="Googlebot-News"' in _idx125, 'Googlebot-News missing v125g'
+assert 'name="Storebot-Google"' in _idx125, 'Storebot-Google missing v125g'
+assert 'name="Google-InspectionTool"' in _idx125, 'Google-InspectionTool missing v125g'
+assert 'name="Mediapartners-Google"' in _idx125, 'Mediapartners-Google missing v125g'
+assert _atom125.count('<dc:creator>') == 20, 'atom dc:creator v125g'
+assert _atom125.count('<dc:contributor>') == 20, 'atom dc:contributor v125g'
+assert 'name="AdsBot-Google"' in _idx125, 'AdsBot-Google missing v125g'
+assert 'name="APIs-Google"' in _idx125, 'APIs-Google missing v125g'
+print('integrity v125g OK:', len(data), 'items')
 # integrity v124g: リンクプレビュー系クローラmeta6種・atom dc:format・robots計測系 整合性
 _rb124 = open('robots.txt', encoding='utf-8').read()
 _idx124 = open('index.html', encoding='utf-8').read()
