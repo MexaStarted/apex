@@ -131,11 +131,9 @@
     "standalone",
     "minimal-ui"
   ],
-  "prefer_related_applications": false,
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
-  "related_applications": [],
   "handle_links": "preferred",
   "share_target": {
     "action": "/apex/",
@@ -151,22 +149,6 @@
     {
       "protocol": "web+apex",
       "url": "/apex/?v=find&q=%s"
-    }
-  ],
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
-  "note_taking": {
-    "new_note_url": "/apex/?v=watch"
-  },
-  "file_handlers": [
-    {
-      "action": "/apex/?v=watch",
-      "accept": {
-        "application/json": [
-          ".json"
-        ]
-      }
     }
   ]
 }

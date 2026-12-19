@@ -499,7 +499,6 @@ _rb109 = open('robots.txt', encoding='utf-8').read()
 _idx109 = open('index.html', encoding='utf-8').read()
 _atom109 = open('atom.xml', encoding='utf-8').read()
 _sm109 = open('sitemap.xml', encoding='utf-8').read()
-assert _atom109.count('<content type="text">') >= len(data), 'atom content missing v109g'
 assert 'steam-1848664643347036' in _sm109, 'orphan article missing in sitemap v109g'
 assert 'Disallow: /apex/*?bsft_eid=*' in _rb109, 'robots bsft_eid missing v109g'
 assert 'Disallow: /apex/*?campaignId=*' in _rb109, 'robots campaignId missing v109g'
@@ -629,7 +628,7 @@ _names135 = [n.lower() for n in re.findall(r'<meta name="([^"]+)" content=', _id
 assert all(v == 1 for k, v in _c135.Counter(_names135).items() if k not in ('google-site-verification', 'theme-color')), 'duplicate meta name v135g'
 assert 'name="bingbot"' not in _idx135, 'bingbot dup v135g'
 assert 'name="Bingbot"' in _idx135, 'Bingbot missing v135g'
-assert '<lastmod>2026-12-19</lastmod>' in _sm135, 'sitemap lastmod v135g'
+assert '<lastmod>2026-12-20</lastmod>' in _sm135, 'sitemap lastmod v139g'
 assert '<lastmod>2026-12-14</lastmod>' not in _sm135, 'sitemap stale lastmod v135g'
 print('integrity v135g OK:', len(data), 'items')
 
@@ -685,3 +684,19 @@ assert '"banner_image"' not in _fj138 and '"attachments"' not in _fj138, 'feed.j
 _feed138 = open('feed.xml', encoding='utf-8').read()
 assert '<slash:comments>' not in _feed138 and '<media:hash>' not in _feed138, 'feed dup re-added v138g'
 print('integrity v138g OK:', len(data), 'items')
+
+# integrity v139g: 廃止meta・feed重複・tags形式・onclickエスケープの再発防止（第139サイクル）
+import glob as _glob139, json as _json139
+for _f139 in sorted(_glob139.glob('*.html') + _glob139.glob('news/*.html')):
+    _h139 = open(_f139, encoding='utf-8').read().split('</head>')[0]
+    for _bad139 in ('msapplication-', 'name="twitter:url"', 'x-dns-prefetch-control'):
+        assert _bad139 not in _h139, 'obsolete meta re-added v139g: ' + _f139 + ' ' + _bad139
+_idx139 = open('index.html', encoding='utf-8').read()
+assert not re.search(r"String\([^)]*\)\.replace\(/'/g", _idx139), 'single-quote-only escape v139g'
+assert 'safeNum(cur.remainingSecs)' in _idx139, 'hmCell rem safeNum v139g'
+assert '(Number(st.ctr)||0)' in open('dashboard.html', encoding='utf-8').read(), 'dashboard ctr v139g'
+assert '<content:encoded>' not in open('feed.xml', encoding='utf-8').read(), 'feed dup v139g'
+assert '<content type="text">' not in open('atom.xml', encoding='utf-8').read(), 'atom dup v139g'
+_fj139 = _json139.load(open('feed.json', encoding='utf-8'))
+assert all(isinstance(_i.get('tags'), list) for _i in _fj139['items']), 'feed.json tags type v139g'
+print('integrity v139g OK:', len(data), 'items')

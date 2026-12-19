@@ -55,7 +55,6 @@
   "description": "APEX激やばツールの解析ダッシュボード（運営用）",
   "dir": "ltr",
   "orientation": "portrait",
-  "prefer_related_applications": false,
   "categories": [
     "utilities"
   ],
@@ -91,22 +90,5 @@
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
-  "related_applications": [],
-  "handle_links": "preferred",
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
-  "note_taking": {
-    "new_note_url": "/apex/?v=watch"
-  },
-  "file_handlers": [
-    {
-      "action": "/apex/?v=watch",
-      "accept": {
-        "application/json": [
-          ".json"
-        ]
-      }
-    }
-  ]
+  "handle_links": "preferred"
 }
