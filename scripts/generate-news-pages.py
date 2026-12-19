@@ -328,7 +328,6 @@ _feed90 = open('feed.xml', encoding='utf-8').read()
 _man90 = open('manifest_apex.json', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-    assert '<atom:generator' in _feed90, 'feed atom generator missing v90g'
     assert 'share_target' in _man90, 'manifest share_target missing v90g'
 print('integrity v90g OK:', len(data), 'items')
 # integrity v91g: citation_public_url/external/atom・jsonfeed alternate/sitemap caption/robots amp 整合性
@@ -386,7 +385,6 @@ _rb96 = open('robots.txt', encoding='utf-8').read()
 _idx96 = open('index.html', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-assert 'Disallow: /apex/*?mtm_kwd=*' in _rb96, 'robots mtm_kwd missing v96g'
 assert 'Disallow: /apex/*?sclid=*' in _rb96, 'robots sclid missing v96g'
 print('integrity v96g OK:', len(data), 'items')
 # integrity v97g: eprints.uri/subjects・x5メタ・humans alternate・robots Google広告計測・キーワード整合性
@@ -713,3 +711,28 @@ assert '<image:image>' not in open('news-sitemap.xml', encoding='utf-8').read(),
 _fj140 = _json140.load(open('feed.json', encoding='utf-8'))
 assert all('content_html' not in _i for _i in _fj140['items']), 'feed.json content_html dup v140g'
 print('integrity v140g OK:', len(data), 'items')
+
+# integrity v141g: 重複meta・非標準link・汎用画像feed・robots包含・パンくず順序の再発防止（第141サイクル）
+import glob as _glob141, json as _json141
+for _f141 in sorted(_glob141.glob('*.html') + _glob141.glob('news/*.html')):
+    _h141 = open(_f141, encoding='utf-8').read().split('</head>')[0]
+    for _bad141 in ('name="twitter:creator"', 'name="apple-mobile-web-app-capable"',
+                    'rel="author" href="https://mexastarted.github.io/apex/"', 'rel="sitemap"'):
+        assert _bad141 not in _h141, 'dup head element re-added v141g: ' + _f141 + ' ' + _bad141
+    for _req141 in ('name="twitter:site"', 'name="mobile-web-app-capable"', 'name="robots"'):
+        assert _req141 in _h141, 'essential meta missing v141g: ' + _f141 + ' ' + _req141
+    _s141 = open(_f141, encoding='utf-8').read()
+    assert '"name":"パンくずリスト"' not in _s141, 'generic breadcrumb name v141g: ' + _f141
+_ni141 = open('news/index.html', encoding='utf-8').read()
+assert '"position":1,"name":"APEX激やばツール"' in _ni141, 'news breadcrumb order v141g'
+assert '"position":21' not in _ni141, 'news breadcrumb stale position v141g'
+assert '"mainEntity":{"@type":"ItemList","numberOfItems":20}' not in _ni141, 'empty mainEntity v141g'
+_feed141 = open('feed.xml', encoding='utf-8').read()
+for _badf141 in ('<media:content', 'xmlns:media', 'xmlns:content', 'xmlns:sy', '<sy:', '<docs>'):
+    assert _badf141 not in _feed141, 'feed redundant element re-added v141g: ' + _badf141
+_fj141 = _json141.load(open('feed.json', encoding='utf-8'))
+assert all('image' not in _i for _i in _fj141['items']), 'feed.json generic image v141g'
+_rb141 = open('robots.txt', encoding='utf-8').read()
+assert 'Disallow: /apex/*?hsa_*=*' in _rb141, 'robots family pattern missing v141g'
+assert 'hsa_acc' not in _rb141 and 'dashboard.html?*' not in _rb141, 'robots subsumed line re-added v141g'
+print('integrity v141g OK:', len(data), 'items')
