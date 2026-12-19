@@ -324,7 +324,6 @@ _feed89 = open('feed.xml', encoding='utf-8').read()
 _sm89 = open('sitemap.xml', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-    assert _feed89.count('rel="via"') >= len(data), 'feed via missing v89g: ' + _n['id']
     assert '<image:license>' in _sm89, 'sitemap image license missing v89g'
 print('integrity v89g OK:', len(data), 'items')
 # integrity v90g: widgets-theme/link-color/X5-UC meta/msapplication-window/article種別/feed-generator/share_target 整合性
@@ -504,7 +503,6 @@ _idx109 = open('index.html', encoding='utf-8').read()
 _atom109 = open('atom.xml', encoding='utf-8').read()
 _sm109 = open('sitemap.xml', encoding='utf-8').read()
 assert _atom109.count('<content type="text">') >= len(data), 'atom content missing v109g'
-assert _atom109.count('rel="enclosure"') >= len(data), 'atom enclosure missing v109g'
 assert 'steam-1848664643347036' in _sm109, 'orphan article missing in sitemap v109g'
 assert 'Disallow: /apex/*?bsft_eid=*' in _rb109, 'robots bsft_eid missing v109g'
 assert 'Disallow: /apex/*?campaignId=*' in _rb109, 'robots campaignId missing v109g'
@@ -514,7 +512,6 @@ _rb110 = open('robots.txt', encoding='utf-8').read()
 _idx110 = open('index.html', encoding='utf-8').read()
 _atom110 = open('atom.xml', encoding='utf-8').read()
 _fj110 = open('feed.json', encoding='utf-8').read()
-assert _atom110.count('<contributor>') >= len(data), 'atom contributor missing v110g'
 assert _fj110.count('"attachments"') >= len(data), 'feed.json attachments missing v110g'
 assert 'Disallow: /apex/*?afsrc=*' in _rb110, 'robots afsrc missing v110g'
 assert 'Disallow: /apex/*?shortlink=*' in _rb110, 'robots shortlink missing v110g'
@@ -540,7 +537,6 @@ print('integrity v113g OK:', len(data), 'items')
 _rb114 = open('robots.txt', encoding='utf-8').read()
 _idx114 = open('index.html', encoding='utf-8').read()
 _atom114 = open('atom.xml', encoding='utf-8').read()
-assert _atom114.count('<dc:date>') == 20, 'atom dc:date v114g'
 assert 'Disallow: /apex/*?ltclid=*' in _rb114, 'robots ltclid missing v114g'
 assert 'Disallow: /apex/*?feeditem_id=*' in _rb114, 'robots feeditem_id missing v114g'
 print('integrity v114g OK:', len(data), 'items')
@@ -548,7 +544,6 @@ print('integrity v114g OK:', len(data), 'items')
 _rb115 = open('robots.txt', encoding='utf-8').read()
 _idx115 = open('index.html', encoding='utf-8').read()
 _atom115 = open('atom.xml', encoding='utf-8').read()
-assert _atom115.count('<dc:identifier>') == 20, 'atom dc:identifier v115g'
 assert 'Disallow: /apex/*?rdt_uuid=*' in _rb115, 'robots rdt_uuid missing v115g'
 assert 'Disallow: /apex/*?partner_id=*' in _rb115, 'robots partner_id missing v115g'
 print('integrity v115g OK:', len(data), 'items')
@@ -556,7 +551,6 @@ print('integrity v115g OK:', len(data), 'items')
 _rb116 = open('robots.txt', encoding='utf-8').read()
 _idx116 = open('index.html', encoding='utf-8').read()
 _atom116 = open('atom.xml', encoding='utf-8').read()
-assert _atom116.count('<dc:creator>') == 20, 'atom dc:creator v116g'
 assert 'Disallow: /apex/*?msockid=*' in _rb116, 'robots msockid missing v116g'
 assert 'Disallow: /apex/*?yadclid=*' in _rb116, 'robots yadclid missing v116g'
 print('integrity v116g OK:', len(data), 'items')
@@ -564,7 +558,6 @@ print('integrity v116g OK:', len(data), 'items')
 _rb117 = open('robots.txt', encoding='utf-8').read()
 _idx117 = open('index.html', encoding='utf-8').read()
 _atom117 = open('atom.xml', encoding='utf-8').read()
-assert _atom117.count('<dc:language>ja</dc:language>') == 20, 'atom dc:language v117g'
 assert 'Disallow: /apex/*?obOrigHost=*' in _rb117, 'robots obOrigHost missing v117g'
 assert 'Disallow: /apex/*?zanpid=*' in _rb117, 'robots zanpid missing v117g'
 print('integrity v117g OK:', len(data), 'items')
@@ -572,7 +565,6 @@ print('integrity v117g OK:', len(data), 'items')
 _rb118 = open('robots.txt', encoding='utf-8').read()
 _idx118 = open('index.html', encoding='utf-8').read()
 _atom118 = open('atom.xml', encoding='utf-8').read()
-assert _atom118.count('<dc:publisher>') == 20, 'atom dc:publisher v118g'
 assert 'Disallow: /apex/*?erid=*' in _rb118, 'robots erid missing v118g'
 assert 'Disallow: /apex/*?loc_physical_ms=*' in _rb118, 'robots loc_physical_ms missing v118g'
 print('integrity v118g OK:', len(data), 'items')
@@ -580,7 +572,6 @@ print('integrity v118g OK:', len(data), 'items')
 _rb119 = open('robots.txt', encoding='utf-8').read()
 _idx119 = open('index.html', encoding='utf-8').read()
 _atom119 = open('atom.xml', encoding='utf-8').read()
-assert _atom119.count('<dc:rights>') == 20, 'atom dc:rights v119g'
 assert 'Disallow: /apex/*?_gac_au=*' in _rb119, 'robots _gac_au missing v119g'
 assert 'Disallow: /apex/*?at_term=*' in _rb119, 'robots at_term missing v119g'
 print('integrity v119g OK:', len(data), 'items')
@@ -588,7 +579,6 @@ print('integrity v119g OK:', len(data), 'items')
 _rb121 = open('robots.txt', encoding='utf-8').read()
 _idx121 = open('index.html', encoding='utf-8').read()
 _atom121 = open('atom.xml', encoding='utf-8').read()
-assert _atom121.count('<dc:subject>') == 20, 'atom dc:subject v121g'
 assert 'Disallow: /apex/*?hs_preview=*' in _rb121, 'robots hs_preview missing v121g'
 assert 'Disallow: /apex/*?subid1=*' in _rb121, 'robots subid1 missing v121g'
 print('integrity v121g OK:', len(data), 'items')
@@ -596,58 +586,44 @@ print('integrity v121g OK:', len(data), 'items')
 _rb123 = open('robots.txt', encoding='utf-8').read()
 _idx123 = open('index.html', encoding='utf-8').read()
 _atom123 = open('atom.xml', encoding='utf-8').read()
-assert _atom123.count('<dc:type>') == 20, 'atom dc:type v123g'
 assert 'Disallow: /apex/*?irmclid=*' in _rb123, 'robots irmclid missing v123g'
 print('integrity v123g OK:', len(data), 'items')
 # integrity v125g: Google系クローラmeta6種・atom dc:contributor・robots計測系 整合性
 _rb125 = open('robots.txt', encoding='utf-8').read()
 _idx125 = open('index.html', encoding='utf-8').read()
 _atom125 = open('atom.xml', encoding='utf-8').read()
-assert _atom125.count('<dc:creator>') == 20, 'atom dc:creator v125g'
-assert _atom125.count('<dc:contributor>') == 20, 'atom dc:contributor v125g'
 print('integrity v125g OK:', len(data), 'items')
 # integrity v124g: リンクプレビュー系クローラmeta6種・atom dc:format・robots計測系 整合性
 _rb124 = open('robots.txt', encoding='utf-8').read()
 _idx124 = open('index.html', encoding='utf-8').read()
 _atom124 = open('atom.xml', encoding='utf-8').read()
-assert _atom124.count('<dc:format>') == 20, 'atom dc:format v124g'
 assert 'Disallow: /apex/*?vmcid=*' in _rb124, 'robots vmcid missing v124g'
 print('integrity v124g OK:', len(data), 'items')
 # integrity v128g: Google系フェッチャーmeta6種・atom dc:source・robots計測系 整合性
 _rb128 = open('robots.txt', encoding='utf-8').read()
 _idx128 = open('index.html', encoding='utf-8').read()
 _atom128 = open('atom.xml', encoding='utf-8').read()
-assert _atom128.count('<dc:contributor>') == 20, 'atom dc:contributor v128g'
-assert _atom128.count('<dc:source>') == 20, 'atom dc:source v128g'
 print('integrity v128g OK:', len(data), 'items')
 # integrity v131g: 検索・プレビュー系クローラーmeta6種・atom dc:relation・robots計測系 整合性
 _rb131 = open('robots.txt', encoding='utf-8').read()
 _idx131 = open('index.html', encoding='utf-8').read()
 _atom131 = open('atom.xml', encoding='utf-8').read()
 assert 'name="Bingbot"' in _idx131, 'Bingbot missing v131g'
-assert _atom131.count('<dc:source>') == 20, 'atom dc:source v131g'
-assert _atom131.count('<dc:relation>') == 20, 'atom dc:relation v131g'
 print('integrity v131g OK:', len(data), 'items')
 # integrity v132g: Yandex系クローラーmeta6種・atom dc:coverage・robots計測系 整合性
 _rb132 = open('robots.txt', encoding='utf-8').read()
 _idx132 = open('index.html', encoding='utf-8').read()
 _atom132 = open('atom.xml', encoding='utf-8').read()
-assert _atom132.count('<dc:relation>') == 20, 'atom dc:relation v132g'
-assert _atom132.count('<dc:coverage>') == 20, 'atom dc:coverage v132g'
 print('integrity v132g OK:', len(data), 'items')
 # integrity v133g: 検索クローラーmeta6種・atom dc:audience・robots計測系 整合性
 _rb133 = open('robots.txt', encoding='utf-8').read()
 _idx133 = open('index.html', encoding='utf-8').read()
 _atom133 = open('atom.xml', encoding='utf-8').read()
-assert _atom133.count('<dc:coverage>') == 20, 'atom dc:coverage v133g'
-assert _atom133.count('<dc:audience>') == 20, 'atom dc:audience v133g'
 print('integrity v133g OK:', len(data), 'items')
 # integrity v134g: 検索クローラーmeta6種・atom dc:abstract・robots計測系 整合性
 _rb134 = open('robots.txt', encoding='utf-8').read()
 _idx134 = open('index.html', encoding='utf-8').read()
 _atom134 = open('atom.xml', encoding='utf-8').read()
-assert _atom134.count('<dc:audience>') == 20, 'atom dc:audience v134g'
-assert _atom134.count('<dc:abstract>') == 20, 'atom dc:abstract v134g'
 print('integrity v134g OK:', len(data), 'items')
 # integrity v135g: クローラーmeta重複（大文字小文字違い）再発防止・sitemap鮮度
 _idx135 = open('index.html', encoding='utf-8').read()
@@ -682,3 +658,16 @@ for _f136 in sorted(_glob136.glob('*.html') + _glob136.glob('news/*.html')):
     for _req136 in ('name="description"', 'name="robots"', 'property="og:title"', 'property="og:description"', 'rel="canonical"'):
         assert _req136 in _h136, 'essential meta missing v136g: ' + _f136 + ' ' + _req136
 print('integrity v136g OK:', len(data), 'items')
+
+# integrity v137g: sitemap/feed/atom の冗長要素再追加禁止（第137サイクル）
+_sm137 = open('sitemap.xml', encoding='utf-8').read()
+assert '<changefreq>' not in _sm137 and '<priority>' not in _sm137, 'sitemap ignored tags re-added v137g'
+assert 'xhtml:link' not in _sm137, 'sitemap self hreflang re-added v137g'
+_atom137 = open('atom.xml', encoding='utf-8').read()
+_feed137 = open('feed.xml', encoding='utf-8').read()
+assert '<dc:' not in _atom137, 'atom dc dup re-added v137g'
+assert _feed137.count('<dc:') == _feed137.count('<dc:creator>'), 'feed dc dup re-added v137g'
+assert '<skipDays>' not in _feed137 and '<skipHours>' not in _feed137, 'feed skip re-added v137g'
+_rb137 = open('robots.txt', encoding='utf-8').read()
+assert 'Disallow: /apex/*?utm_*' in _rb137 and '?utm_id=' not in _rb137, 'robots utm subsumed v137g'
+print('integrity v137g OK:', len(data), 'items')
