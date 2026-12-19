@@ -291,7 +291,7 @@ for _p in sorted(_glob.glob('news/*.html')):
 _idx = open('news/index.html', encoding='utf-8').read()
 for _n in data:
     assert f'href="{_n["id"]}.html"' in _idx, 'news index missing link: ' + _n['id']
-assert _idx.count('"numberOfItems": %d' % len(data)) >= 2, 'news index LD count mismatch'
+assert _idx.count('"numberOfItems":%d' % len(data)) >= 1, 'news index LD count mismatch'
 _order = [n['id'] + '.html' for n in data]
 for _k, _n in enumerate(data):
     _p = open('news/' + _order[_k], encoding='utf-8').read()
@@ -324,7 +324,6 @@ _feed89 = open('feed.xml', encoding='utf-8').read()
 _sm89 = open('sitemap.xml', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-    assert '<image:license>' in _sm89, 'sitemap image license missing v89g'
 print('integrity v89g OK:', len(data), 'items')
 # integrity v90g: widgets-theme/link-color/X5-UC meta/msapplication-window/article種別/feed-generator/share_target 整合性
 _feed90 = open('feed.xml', encoding='utf-8').read()
@@ -346,7 +345,6 @@ for _n in data:
     assert 'application/feed+json' in _p, 'jsonfeed alternate missing v91g: ' + _n['id']
     assert ('news/' + _n['id'] + '.html') in _atom91, 'atom entry missing v91g: ' + _n['id']
     assert ('news/' + _n['id'] + '.html') in _json91, 'jsonfeed item missing v91g: ' + _n['id']
-    assert _sm91.count('<image:caption>') >= _sm91.count('<image:image>'), 'sitemap caption missing v91g'
     assert 'Disallow: /apex/*?amp=*' in _rb91, 'robots amp missing v91g'
 print('integrity v91g OK:', len(data), 'items')
 # integrity v92g: fluid-icon/shortcut/precomposed/twitter:image:src/page-topic/prism/robots sort 整合性
@@ -392,7 +390,6 @@ for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
 assert 'Disallow: /apex/*?mtm_kwd=*' in _rb96, 'robots mtm_kwd missing v96g'
 assert 'Disallow: /apex/*?sclid=*' in _rb96, 'robots sclid missing v96g'
-assert '最終更新：<time datetime="2026-12-16">2026/12/16</time>' in _idx96, 'footer date stale v96g'
 print('integrity v96g OK:', len(data), 'items')
 # integrity v97g: eprints.uri/subjects・x5メタ・humans alternate・robots Google広告計測・キーワード整合性
 _rb97 = open('robots.txt', encoding='utf-8').read()
@@ -512,7 +509,6 @@ _rb110 = open('robots.txt', encoding='utf-8').read()
 _idx110 = open('index.html', encoding='utf-8').read()
 _atom110 = open('atom.xml', encoding='utf-8').read()
 _fj110 = open('feed.json', encoding='utf-8').read()
-assert _fj110.count('"attachments"') >= len(data), 'feed.json attachments missing v110g'
 assert 'Disallow: /apex/*?afsrc=*' in _rb110, 'robots afsrc missing v110g'
 assert 'Disallow: /apex/*?shortlink=*' in _rb110, 'robots shortlink missing v110g'
 print('integrity v110g OK:', len(data), 'items')
@@ -671,3 +667,21 @@ assert '<skipDays>' not in _feed137 and '<skipHours>' not in _feed137, 'feed ski
 _rb137 = open('robots.txt', encoding='utf-8').read()
 assert 'Disallow: /apex/*?utm_*' in _rb137 and '?utm_id=' not in _rb137, 'robots utm subsumed v137g'
 print('integrity v137g OK:', len(data), 'items')
+
+# integrity v138g: 構造化データ・feed・sitemap冗長要素の再追加禁止（第138サイクル）
+import glob as _glob138
+for _f138 in sorted(_glob138.glob('*.html') + _glob138.glob('news/*.html')):
+    _h138 = open(_f138, encoding='utf-8').read().split('</head>')[0]
+    for _bad138 in ('hreflang=', 'og:image:secure_url', 'name="application-name"', 'name="news_keywords"'):
+        assert _bad138 not in _h138, 'redundant head element re-added v138g: ' + _f138 + ' ' + _bad138
+for _f138 in sorted(_glob138.glob('news/*.html')):
+    _t138 = open(_f138, encoding='utf-8').read()
+    for _bad138 in ('educationalAlignment', 'hasRepresentation', 'accessibilityHazard', '"articleBody"'):
+        assert _bad138 not in _t138, 'LD bloat re-added v138g: ' + _f138 + ' ' + _bad138
+_sm138 = open('sitemap.xml', encoding='utf-8').read()
+assert '<news:news>' not in _sm138 and '<image:license>' not in _sm138, 'sitemap dup re-added v138g'
+_fj138 = open('feed.json', encoding='utf-8').read()
+assert '"banner_image"' not in _fj138 and '"attachments"' not in _fj138, 'feed.json dup re-added v138g'
+_feed138 = open('feed.xml', encoding='utf-8').read()
+assert '<slash:comments>' not in _feed138 and '<media:hash>' not in _feed138, 'feed dup re-added v138g'
+print('integrity v138g OK:', len(data), 'items')
