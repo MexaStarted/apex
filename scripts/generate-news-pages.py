@@ -855,3 +855,15 @@ assert _atom134.count('<dc:abstract>') == 20, 'atom dc:abstract v134g'
 assert 'name="YandexMetrika"' in _idx134, 'YandexMetrika missing v134g'
 assert 'name="YandexSitelinks"' in _idx134, 'YandexSitelinks missing v134g'
 print('integrity v134g OK:', len(data), 'items')
+
+# integrity v160s: noindexページのbot別meta矛盾とdescription過長を検出（第160サイクル）
+import glob as _glob160
+for _f160 in sorted(_glob160.glob('news/*.html')) + ['index.html', 'dashboard.html', '404.html']:
+    _t160 = open(_f160, encoding='utf-8').read()
+    _r160 = re.search(r'<meta name="robots" content="([^"]*)"', _t160)
+    if _r160 and 'noindex' in _r160.group(1):
+        _bad160 = re.findall(r'<meta name="([^"]+)" content="index[,"]', _t160)
+        assert not _bad160, f'noindex page has index bot meta {_bad160} in {_f160} v160s'
+    _d160 = re.search(r'<meta name="description" content="([^"]*)"', _t160)
+    assert _d160 and len(_d160.group(1)) <= 160, f'description too long in {_f160} v160s'
+print('integrity v160s OK:', len(data), 'items')
