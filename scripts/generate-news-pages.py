@@ -488,7 +488,7 @@ for _n in data:
     assert 'sailthru.tags' in _p, 'sailthru tags missing v100g: ' + _n['id']
 assert 'Disallow: /apex/*?branch_match_id=*' in _rb100, 'robots branch_match_id missing v100g'
 assert 'Disallow: /apex/*?yandex_click_id=*' in _rb100, 'robots yandex_click_id missing v100g'
-assert 'name="duckduckbot"' in _idx100, 'duckduckbot missing v100g'
+assert 'name="DuckDuckBot"' in _idx100, 'duckduckbot missing v100g'
 assert 'name="yandex"' in _idx100, 'yandex missing v100g'
 print('integrity v100g OK:', len(data), 'items')
 # integrity v101g: bepress_citation_*・slurp/baiduspider・robots計測系
@@ -502,8 +502,8 @@ for _n in data:
     assert 'bepress_citation_fulltext_url' in _p, 'bepress fulltext missing v101g: ' + _n['id']
 assert 'Disallow: /apex/*?wt.mc_id=*' in _rb101, 'robots wt.mc_id missing v101g'
 assert 'Disallow: /apex/*?logSource=*' in _rb101, 'robots logSource missing v101g'
-assert 'name="slurp"' in _idx101, 'slurp missing v101g'
-assert 'name="baiduspider"' in _idx101, 'baiduspider missing v101g'
+assert 'name="Slurp"' in _idx101, 'slurp missing v101g'
+assert 'name="Baiduspider"' in _idx101, 'baiduspider missing v101g'
 print('integrity v101g OK:', len(data), 'items')
 # integrity v102g: bepress_citation_*残り・teoma/ia_archiver・robots計測系
 _rb102 = open('robots.txt', encoding='utf-8').read()
@@ -516,7 +516,7 @@ for _n in data:
     assert 'bepress_citation_html_url' in _p, 'bepress html_url missing v102g: ' + _n['id']
 assert 'Disallow: /apex/*?elqaid=*' in _rb102, 'robots elqaid missing v102g'
 assert 'Disallow: /apex/*?bta_tid=*' in _rb102, 'robots bta_tid missing v102g'
-assert 'name="teoma"' in _idx102, 'teoma missing v102g'
+assert 'name="Teoma"' in _idx102, 'teoma missing v102g'
 assert 'name="ia_archiver"' in _idx102, 'ia_archiver missing v102g'
 print('integrity v102g OK:', len(data), 'items')
 # integrity v103g: standfirst/citation_section等・msnbot/seznambot・robots計測系
@@ -531,7 +531,7 @@ for _n in data:
 assert 'Disallow: /apex/*?ck_subscriber_id=*' in _rb103, 'robots ck_subscriber_id missing v103g'
 assert 'Disallow: /apex/*?ck_email=*' in _rb103, 'robots ck_email missing v103g'
 assert 'name="msnbot"' in _idx103, 'msnbot missing v103g'
-assert 'name="seznambot"' in _idx103, 'seznambot missing v103g'
+assert 'name="SeznamBot"' in _idx103, 'seznambot missing v103g'
 print('integrity v103g OK:', len(data), 'items')
 # integrity v104g: prism:alternateTitle/eprints.publisher等・petalbot/yeti/mojeekbot・robots計測系
 _rb104 = open('robots.txt', encoding='utf-8').read()
@@ -544,8 +544,8 @@ for _n in data:
     assert 'name="prism:versionIdentifier"' in _p, 'prism versionIdentifier missing v104g: ' + _n['id']
 assert 'Disallow: /apex/*?ali_trackid=*' in _rb104, 'robots ali_trackid missing v104g'
 assert 'Disallow: /apex/*?gatewayAdapt=*' in _rb104, 'robots gatewayAdapt missing v104g'
-assert 'name="petalbot"' in _idx104, 'petalbot missing v104g'
-assert 'name="mojeekbot"' in _idx104, 'mojeekbot missing v104g'
+assert 'name="PetalBot"' in _idx104, 'petalbot missing v104g'
+assert 'name="MojeekBot"' in _idx104, 'mojeekbot missing v104g'
 print('integrity v104g OK:', len(data), 'items')
 # integrity v105g: eprints.document_url/sailthru.keywords等・facebookexternalhit/twitterbot・robots計測系
 _rb105 = open('robots.txt', encoding='utf-8').read()
@@ -559,7 +559,7 @@ for _n in data:
 assert 'Disallow: /apex/*?trkCampaign=*' in _rb105, 'robots trkCampaign missing v105g'
 assert 'Disallow: /apex/*?sc_country=*' in _rb105, 'robots sc_country missing v105g'
 assert 'name="facebookexternalhit"' in _idx105, 'facebookexternalhit missing v105g'
-assert 'name="twitterbot"' in _idx105, 'twitterbot missing v105g'
+assert 'name="Twitterbot"' in _idx105, 'twitterbot missing v105g'
 print('integrity v105g OK:', len(data), 'items')
 # integrity v106g: dc.source/og:updated_time整合・sailthru.headline等・linkedinbot等・robots計測系
 _rb106 = open('robots.txt', encoding='utf-8').read()
@@ -574,8 +574,8 @@ for _n in data:
     assert 'name="prism:issueType"' in _p, 'prism issueType missing v106g: ' + _n['id']
 assert 'Disallow: /apex/*?_ke=*' in _rb106, 'robots _ke missing v106g'
 assert 'Disallow: /apex/*?et_rid=*' in _rb106, 'robots et_rid missing v106g'
-assert 'name="linkedinbot"' in _idx106, 'linkedinbot missing v106g'
-assert 'name="discordbot"' in _idx106, 'discordbot missing v106g'
+assert 'name="LinkedInBot"' in _idx106, 'linkedinbot missing v106g'
+assert 'name="Discordbot"' in _idx106, 'discordbot missing v106g'
 print('integrity v106g OK:', len(data), 'items')
 # integrity v107g: sailthru.image/citation_copyright等・whatsappbot等・robots計測系
 _rb107 = open('robots.txt', encoding='utf-8').read()
@@ -590,7 +590,7 @@ for _n in data:
 assert 'Disallow: /apex/*?_ym_uid=*' in _rb107, 'robots _ym_uid missing v107g'
 assert 'Disallow: /apex/*?_fbp=*' in _rb107, 'robots _fbp missing v107g'
 assert 'name="whatsappbot"' in _idx107, 'whatsappbot missing v107g'
-assert 'name="amazonbot"' in _idx107, 'amazonbot missing v107g'
+assert 'name="Amazonbot"' in _idx107, 'amazonbot missing v107g'
 print('integrity v107g OK:', len(data), 'items')
 # integrity v108g: abstract/revised・adidxbot等・robots計測系・速報1215復旧
 _rb108 = open('robots.txt', encoding='utf-8').read()
@@ -604,7 +604,7 @@ assert '2027-01-05' in _idx108, 'countdown 2027-01-05 missing v108g'
 assert 'Disallow: /apex/*?cn-reloaded=*' in _rb108, 'robots cn-reloaded missing v108g'
 assert 'Disallow: /apex/*?afftrack=*' in _rb108, 'robots afftrack missing v108g'
 assert 'name="adidxbot"' in _idx108, 'adidxbot missing v108g'
-assert 'name="googlebot-image"' in _idx108, 'googlebot-image missing v108g'
+assert 'name="Googlebot-Image"' in _idx108, 'googlebot-image missing v108g'
 print('integrity v108g OK:', len(data), 'items')
 # integrity v109g: AIクローラmeta・atom content/enclosure・banner_image・孤立記事sitemap・robots計測系
 _rb109 = open('robots.txt', encoding='utf-8').read()
@@ -855,6 +855,20 @@ assert _atom134.count('<dc:abstract>') == 20, 'atom dc:abstract v134g'
 assert 'name="YandexMetrika"' in _idx134, 'YandexMetrika missing v134g'
 assert 'name="YandexSitelinks"' in _idx134, 'YandexSitelinks missing v134g'
 print('integrity v134g OK:', len(data), 'items')
+# integrity v135g: クローラーmeta重複（大文字小文字違い）再発防止・sitemap鮮度
+_idx135 = open('index.html', encoding='utf-8').read()
+_sm135 = open('sitemap.xml', encoding='utf-8').read()
+import collections as _c135
+_names135 = [n.lower() for n in re.findall(r'<meta name="([^"]+)" content=', _idx135)]
+assert all(v == 1 for k, v in _c135.Counter(_names135).items() if k not in ('google-site-verification', 'theme-color')), 'duplicate meta name v135g'
+assert 'name="bingbot"' not in _idx135, 'bingbot dup v135g'
+assert 'name="duckduckbot"' not in _idx135, 'duckduckbot dup v135g'
+assert 'name="twitterbot"' not in _idx135, 'twitterbot dup v135g'
+assert 'name="Bingbot"' in _idx135, 'Bingbot missing v135g'
+assert 'name="DuckDuckBot"' in _idx135, 'DuckDuckBot missing v135g'
+assert '<lastmod>2026-12-19</lastmod>' in _sm135, 'sitemap lastmod v135g'
+assert '<lastmod>2026-12-14</lastmod>' not in _sm135, 'sitemap stale lastmod v135g'
+print('integrity v135g OK:', len(data), 'items')
 
 # integrity v160s: noindexページのbot別meta矛盾とdescription過長を検出（第160サイクル）
 import glob as _glob160
