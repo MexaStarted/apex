@@ -296,8 +296,6 @@ _order = [n['id'] + '.html' for n in data]
 for _k, _n in enumerate(data):
     _p = open('news/' + _order[_k], encoding='utf-8').read()
     _rel = dict(re.findall(r'rel="(prev|next|first|last)" href="([^"]+)"', _p))
-    assert _rel.get('first') == _order[0], 'first mismatch: ' + _order[_k]
-    assert _rel.get('last') == _order[-1], 'last mismatch: ' + _order[_k]
     if _k > 0:
         assert _rel.get('prev') == _order[_k - 1], 'prev mismatch: ' + _order[_k]
     if _k < len(_order) - 1:
@@ -603,7 +601,6 @@ print('integrity v128g OK:', len(data), 'items')
 _rb131 = open('robots.txt', encoding='utf-8').read()
 _idx131 = open('index.html', encoding='utf-8').read()
 _atom131 = open('atom.xml', encoding='utf-8').read()
-assert 'name="Bingbot"' in _idx131, 'Bingbot missing v131g'
 print('integrity v131g OK:', len(data), 'items')
 # integrity v132g: Yandex系クローラーmeta6種・atom dc:coverage・robots計測系 整合性
 _rb132 = open('robots.txt', encoding='utf-8').read()
@@ -627,7 +624,6 @@ import collections as _c135
 _names135 = [n.lower() for n in re.findall(r'<meta name="([^"]+)" content=', _idx135)]
 assert all(v == 1 for k, v in _c135.Counter(_names135).items() if k not in ('google-site-verification', 'theme-color')), 'duplicate meta name v135g'
 assert 'name="bingbot"' not in _idx135, 'bingbot dup v135g'
-assert 'name="Bingbot"' in _idx135, 'Bingbot missing v135g'
 assert '<lastmod>2026-12-20</lastmod>' in _sm135, 'sitemap lastmod v139g'
 assert '<lastmod>2026-12-14</lastmod>' not in _sm135, 'sitemap stale lastmod v135g'
 print('integrity v135g OK:', len(data), 'items')
@@ -700,3 +696,20 @@ assert '<content type="text">' not in open('atom.xml', encoding='utf-8').read(),
 _fj139 = _json139.load(open('feed.json', encoding='utf-8'))
 assert all(isinstance(_i.get('tags'), list) for _i in _fj139['items']), 'feed.json tags type v139g'
 print('integrity v139g OK:', len(data), 'items')
+
+# integrity v140g: 重複meta・非標準link・汎用画像sitemap・feed重複の再発防止（第140サイクル）
+import glob as _glob140, json as _json140
+for _f140 in sorted(_glob140.glob('*.html') + _glob140.glob('news/*.html')):
+    _h140 = open(_f140, encoding='utf-8').read().split('</head>')[0]
+    for _bad140 in ('name="twitter:title"', 'name="twitter:description"', 'name="twitter:image"',
+                    'name="googlebot"', 'name="Bingbot"', 'rel="first"', 'rel="last"'):
+        assert _bad140 not in _h140, 'dup head element re-added v140g: ' + _f140 + ' ' + _bad140
+    for _req140 in ('name="robots"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'):
+        assert _req140 in _h140, 'essential meta missing v140g: ' + _f140 + ' ' + _req140
+_sm140 = open('sitemap.xml', encoding='utf-8').read()
+assert '<image:image>' not in _sm140, 'sitemap generic image re-added v140g'
+assert 'steam-1849192144184215' in _sm140, 'orphan news missing from sitemap v140g'
+assert '<image:image>' not in open('news-sitemap.xml', encoding='utf-8').read(), 'news-sitemap generic image v140g'
+_fj140 = _json140.load(open('feed.json', encoding='utf-8'))
+assert all('content_html' not in _i for _i in _fj140['items']), 'feed.json content_html dup v140g'
+print('integrity v140g OK:', len(data), 'items')

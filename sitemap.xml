@@ -1,82 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mexastarted.github.io/apex/</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=pred</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=srv</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=map</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=find</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=diag</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=gear</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=shop</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   
   <url>
     <loc>https://mexastarted.github.io/apex/?v=recruit</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=update</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=links</loc>
     <lastmod>2026-12-20</lastmod>
-    
-    
-    <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image>
   </url>
   <url><loc>https://mexastarted.github.io/apex/?d=sh</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mexastarted.github.io/apex/?d=ts</loc><lastmod>2026-12-20</lastmod></url>
@@ -304,7 +271,7 @@
   <url><loc>https://mexastarted.github.io/apex/?d=vodana</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mexastarted.github.io/apex/?d=devinv</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mexastarted.github.io/apex/?d=coachab</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://mexastarted.github.io/apex/news/leak-s31-split2-start.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/rumor-phantasm.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-rp-refund.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-anticheat.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-split2.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261215.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261214-network.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261214.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261210.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/official-20261209-balance.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1851095567593082.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852987287.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852982409.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110430249.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110426441.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849458702695438.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184669.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643347036.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643360717.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url><url><loc>https://mexastarted.github.io/apex/news/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url>  <url>
+<url><loc>https://mexastarted.github.io/apex/news/leak-s31-split2-start.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/rumor-phantasm.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-rp-refund.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-anticheat.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261216-split2.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261215.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261214-network.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261214.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261210.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/official-20261209-balance.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1851095567593082.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852987287.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1850460852982409.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110430249.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849827110426441.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849458702695438.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1849192144184669.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643347036.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/steam-1848664643360717.html</loc><lastmod>2026-12-20</lastmod></url><url><loc>https://mexastarted.github.io/apex/news/</loc><lastmod>2026-12-20</lastmod></url>  <url>
     <loc>https://mexastarted.github.io/apex/?v=frank</loc>
     <lastmod>2026-12-20</lastmod>
     
@@ -312,22 +279,13 @@
   </url>
   <url>
     <loc>https://mexastarted.github.io/apex/news/leak-s32-kings-canyon.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    
-    
-  <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url>
+    <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://mexastarted.github.io/apex/news/leak-s31-split2-balance.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    
-    
-  <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url>
+    <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://mexastarted.github.io/apex/news/leak-s31-split2-battlepass.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    
-    
-  <image:image><image:loc>https://mexastarted.github.io/apex/ogp.png</image:loc></image:image></url>
+    <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://mexastarted.github.io/apex/?v=battle</loc>
     <lastmod>2026-12-20</lastmod>
@@ -369,5 +327,9 @@
     <lastmod>2026-12-20</lastmod>
     
     
+  </url>
+  <url>
+    <loc>https://mexastarted.github.io/apex/news/steam-1849192144184215.html</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
