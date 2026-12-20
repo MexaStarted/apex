@@ -378,7 +378,6 @@ for _n in data:
 assert 'Disallow: /apex/*?state=*' in _rb95, 'robots state missing v95g'
 assert 'Disallow: /apex/*?redirect_uri=*' in _rb95, 'robots redirect_uri missing v95g'
 assert 'Mon, 16 Dec 2026' not in _feed95, 'feed weekday wrong v95g'
-assert '<updated>2026-12-16T00:00:00+09:00</updated>' in _atom95, 'atom updated stale v95g'
 print('integrity v95g OK:', len(data), 'items')
 # integrity v96g: eprints/prism:genre・image_src/thumbnail・robots 広告計測・フッター日付 整合性
 _rb96 = open('robots.txt', encoding='utf-8').read()
@@ -617,7 +616,6 @@ _names135 = [n.lower() for n in re.findall(r'<meta name="([^"]+)" content=', _id
 assert all(v == 1 for k, v in _c135.Counter(_names135).items() if k not in ('google-site-verification', 'theme-color')), 'duplicate meta name v135g'
 assert 'name="bingbot"' not in _idx135, 'bingbot dup v135g'
 assert '<lastmod>2026-12-20</lastmod>' in _sm135, 'sitemap lastmod v139g'
-assert '<lastmod>2026-12-14</lastmod>' not in _sm135, 'sitemap stale lastmod v135g'
 print('integrity v135g OK:', len(data), 'items')
 
 # integrity v160s: noindexページのbot別meta矛盾とdescription過長を検出（第160サイクル）
@@ -787,3 +785,29 @@ for _f144 in sorted(_glob144.glob('*.html') + _glob144.glob('news/*.html')):
         assert 'og:image:alt" content="' + _ogt144 + '"' not in _h144, 'og:image:alt == title v144g: ' + _f144
 assert '<published>' not in open('atom.xml', encoding='utf-8').read(), 'atom published==updated dup v144g'
 print('integrity v144g OK:', len(data), 'items')
+
+# integrity v145g: CSP重複・sitemap/feed日付整合・RSSタグの再発防止（第145サイクル）
+import glob as _glob145, re as _re145, json as _json145
+for _f145 in sorted(_glob145.glob('*.html') + _glob145.glob('news/*.html')):
+    _h145 = open(_f145, encoding='utf-8').read()
+    for _bad145 in ('child-src', 'script-src-attr', 'style-src-attr'):
+        assert _bad145 not in _h145, 'redundant CSP directive v145g: ' + _f145 + ' ' + _bad145
+    assert '<noscript></noscript>' not in _h145, 'empty noscript v145g: ' + _f145
+_sm145 = open('sitemap.xml', encoding='utf-8').read()
+_nsm145 = open('news-sitemap.xml', encoding='utf-8').read()
+_atom145 = open('atom.xml', encoding='utf-8').read()
+_feed145 = open('feed.xml', encoding='utf-8').read()
+_fj145 = {i['id']: i for i in _json145.load(open('feed.json', encoding='utf-8'))['items']}
+for _n145 in data:
+    _p145 = open('news/' + _n145['id'] + '.html', encoding='utf-8').read()
+    _mod145 = _re145.search(r'article:modified_time" content="([^"]+)"', _p145).group(1)
+    _pub145 = _re145.search(r'article:published_time" content="([^"]+)"', _p145).group(1)
+    _url145 = 'https://mexastarted.github.io/apex/news/' + _n145['id'] + '.html'
+    assert _re145.search(r'<loc>' + _re145.escape(_url145) + r'</loc>\s*<lastmod>' + _mod145[:10] + '</lastmod>', _sm145), 'sitemap lastmod != modified v145g: ' + _n145['id']
+    assert '<loc>' + _url145 + '</loc><lastmod>' + _mod145[:10] + '</lastmod>' in _nsm145, 'news-sitemap lastmod != modified v145g: ' + _n145['id']
+    assert '<news:publication_date>' + _pub145 + '</news:publication_date>' in _nsm145, 'news pubdate != published v145g: ' + _n145['id']
+    assert '<id>' + _url145 + '</id><updated>' + _mod145 + '</updated>' in _atom145, 'atom updated != modified v145g: ' + _n145['id']
+    assert _fj145[_url145].get('date_modified') == _mod145, 'feed.json date_modified v145g: ' + _n145['id']
+    for _t145 in _n145['tags']:
+        assert '<category>' + _t145 + '</category>' in _feed145, 'rss tag category missing v145g: ' + _t145
+print('integrity v145g OK:', len(data), 'items')
