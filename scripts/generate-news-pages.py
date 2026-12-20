@@ -811,3 +811,24 @@ for _n145 in data:
     for _t145 in _n145['tags']:
         assert '<category>' + _t145 + '</category>' in _feed145, 'rss tag category missing v145g: ' + _t145
 print('integrity v145g OK:', len(data), 'items')
+
+# integrity v146g: CSP default-src重複・atom/feed.json区分カテゴリの再発防止（第146サイクル）
+import glob as _glob146, re as _re146, json as _json146
+for _f146 in sorted(_glob146.glob('*.html') + _glob146.glob('news/*.html')):
+    _h146 = open(_f146, encoding='utf-8').read()
+    _m146 = _re146.search(r'Content-Security-Policy" content="([^"]*)"', _h146)
+    _d146 = [d.strip() for d in _m146.group(1).split(';') if d.strip()]
+    if "default-src 'none'" in _d146:
+        for _bad146 in ('script-src','connect-src','frame-src','worker-src','object-src','font-src','media-src','manifest-src'):
+            assert _bad146 + " 'none'" not in _d146, 'csp none dup default v146g: ' + _f146 + ' ' + _bad146
+        assert any(d.startswith('base-uri') for d in _d146), 'base-uri missing v146g: ' + _f146
+        assert any(d.startswith('form-action') for d in _d146), 'form-action missing v146g: ' + _f146
+_atom146 = open('atom.xml', encoding='utf-8').read()
+_fj146 = {i['id']: i for i in _json146.load(open('feed.json', encoding='utf-8'))['items']}
+for _n146 in data:
+    _p146 = open('news/' + _n146['id'] + '.html', encoding='utf-8').read()
+    _sec146 = _re146.search(r'article:section" content="([^"]+)"', _p146).group(1)
+    _url146 = 'https://mexastarted.github.io/apex/news/' + _n146['id'] + '.html'
+    assert '<category term="' + _sec146 + '"/>' in _atom146, 'atom section category missing v146g: ' + _n146['id']
+    assert _fj146[_url146]['tags'][0] == _sec146, 'feed.json section tag missing v146g: ' + _n146['id']
+print('integrity v146g OK:', len(data), 'items')
