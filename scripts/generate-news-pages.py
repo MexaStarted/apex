@@ -710,7 +710,7 @@ for _f141 in sorted(_glob141.glob('*.html') + _glob141.glob('news/*.html')):
     for _bad141 in ('name="twitter:creator"', 'name="apple-mobile-web-app-capable"',
                     'rel="author" href="https://mexastarted.github.io/apex/"', 'rel="sitemap"'):
         assert _bad141 not in _h141, 'dup head element re-added v141g: ' + _f141 + ' ' + _bad141
-    for _req141 in ('name="twitter:site"', 'name="mobile-web-app-capable"', 'name="robots"'):
+    for _req141 in ('name="twitter:site"', 'name="robots"'):
         assert _req141 in _h141, 'essential meta missing v141g: ' + _f141 + ' ' + _req141
     _s141 = open(_f141, encoding='utf-8').read()
     assert '"name":"パンくずリスト"' not in _s141, 'generic breadcrumb name v141g: ' + _f141
@@ -832,3 +832,48 @@ for _n146 in data:
     assert '<category term="' + _sec146 + '"/>' in _atom146, 'atom section category missing v146g: ' + _n146['id']
     assert _fj146[_url146]['tags'][0] == _sec146, 'feed.json section tag missing v146g: ' + _n146['id']
 print('integrity v146g OK:', len(data), 'items')
+
+# integrity v147g: prev/next末尾・関連アンカー・分類重複・dns-prefetch・CSP/meta/Atom重複の再発防止（第147サイクル）
+import glob as _glob147, re as _re147, os as _os147, html as _html147
+_titles147 = {}
+for _f147 in _glob147.glob('news/*.html'):
+    _h147 = open(_f147, encoding='utf-8').read()
+    _m147 = _re147.search(r'<h1[^>]*>(.*?)</h1>', _h147, _re147.S)
+    if _m147:
+        _titles147[_os147.path.basename(_f147)] = _html147.unescape(_re147.sub(r'<[^>]+>', '', _m147.group(1))).strip()
+for _f147 in sorted(_glob147.glob('*.html') + _glob147.glob('news/*.html')):
+    _h147 = open(_f147, encoding='utf-8').read()
+    _head147 = _h147.split('</head>')[0]
+    for _bad147 in ('name="mobile-web-app-capable"', 'property="og:image:type"',
+                    'rel="apple-touch-icon" sizes='):
+        assert _bad147 not in _head147, 'dup head element re-added v147g: ' + _f147 + ' ' + _bad147
+    _csp147 = _re147.search(r'Content-Security-Policy" content="([^"]*)"', _head147).group(1)
+    _dirs147 = [d.strip() for d in _csp147.split(';') if d.strip()]
+    if "default-src 'self'" in _dirs147:
+        assert "worker-src 'self'" not in _dirs147, 'csp worker dup default v147g: ' + _f147
+        assert "manifest-src 'self'" not in _dirs147, 'csp manifest dup default v147g: ' + _f147
+    if _f147.startswith('news/') or _f147 == '404.html':
+        assert "img-src 'self'" in _dirs147, 'csp img-src data re-added v147g: ' + _f147
+    if _f147.startswith('news/') and _f147 != 'news/index.html':
+        assert 'rel="dns-prefetch"' not in _h147, 'news dns-prefetch re-added v147g: ' + _f147
+        _sec147 = _re147.search(r'article:section" content="([^"]+)"', _h147).group(1)
+        assert 'article:tag" content="' + _sec147 + '"' not in _h147, 'article:tag dup section v147g: ' + _f147
+        assert ', ' + _sec147 + '"' not in _h147.split('"keywords":"')[1].split('"')[0] + '"', 'ld keywords dup section v147g: ' + _f147
+        for _href147, _text147 in _re147.findall(r'<a href="([a-z0-9-]+\.html)">([^<]+)</a>', _h147):
+            if _href147 in _titles147 and _href147 != 'index.html' and _text147 and len(_text147) >= 10:
+                assert _text147 == _titles147[_href147], 'related anchor mismatch v147g: ' + _f147 + ' -> ' + _href147
+_rel147 = {}
+for _f147 in _glob147.glob('news/*.html'):
+    if _f147 == 'news/index.html':
+        continue
+    _rel147[_os147.path.basename(_f147)] = dict(_re147.findall(r'<link rel="(prev|next)" href="([^"]+)"', open(_f147, encoding='utf-8').read()))
+for _b147, _d147 in _rel147.items():
+    for _k147, _v147 in _d147.items():
+        _opp147 = 'next' if _k147 == 'prev' else 'prev'
+        assert _rel147.get(_v147, {}).get(_opp147) == _b147, 'prev/next asymmetry v147g: ' + _b147 + ' ' + _k147 + ' -> ' + _v147
+assert sum(1 for _d147 in _rel147.values() if 'prev' not in _d147) == 1, 'prev chain head count v147g'
+assert sum(1 for _d147 in _rel147.values() if 'next' not in _d147) == 1, 'next chain tail count v147g'
+_atom147 = open('atom.xml', encoding='utf-8').read()
+assert 'rel="alternate"' not in _atom147, 'atom default rel re-added v147g'
+assert 'type="text/html"' not in _atom147, 'atom advisory type re-added v147g'
+print('integrity v147g OK:', len(data), 'items')
