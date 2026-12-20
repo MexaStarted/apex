@@ -1,6 +1,4 @@
 Contact: https://mexastarted.github.io/apex/?v=links
 Expires: 2027-12-13T00:00:00+09:00
 Preferred-Languages: ja, en
-Policy: https://mexastarted.github.io/apex/?v=links
 Canonical: https://mexastarted.github.io/apex/security.txt
-Acknowledgments: https://mexastarted.github.io/apex/?v=links

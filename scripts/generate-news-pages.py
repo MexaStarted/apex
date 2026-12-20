@@ -401,7 +401,6 @@ _idx98 = open('index.html', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
     assert 'x.com/MexaStated' not in _p, 'rel=me mismatch v98g: ' + _n['id']
-    assert 'rel="me" href="https://x.com/omosirosaito120"' in _p, 'rel=me missing v98g: ' + _n['id']
 assert 'Disallow: /apex/*?deep_link_value=*' in _rb98, 'robots deep_link_value missing v98g'
 assert 'Disallow: /apex/*?sfmc_subscriber_id=*' in _rb98, 'robots sfmc missing v98g'
 print('integrity v98g OK:', len(data), 'items')
@@ -520,7 +519,6 @@ print('integrity v112g OK:', len(data), 'items')
 _rb113 = open('robots.txt', encoding='utf-8').read()
 _idx113 = open('index.html', encoding='utf-8').read()
 _atom113 = open('atom.xml', encoding='utf-8').read()
-assert _atom113.count('<entry xml:lang="ja">') == 20, 'atom entry xml:lang v113g'
 assert 'Disallow: /apex/*?gad_adgroupid=*' in _rb113, 'robots gad_adgroupid missing v113g'
 assert 'Disallow: /apex/*?gad_targetid=*' in _rb113, 'robots gad_targetid missing v113g'
 print('integrity v113g OK:', len(data), 'items')
@@ -655,7 +653,6 @@ assert 'xhtml:link' not in _sm137, 'sitemap self hreflang re-added v137g'
 _atom137 = open('atom.xml', encoding='utf-8').read()
 _feed137 = open('feed.xml', encoding='utf-8').read()
 assert '<dc:' not in _atom137, 'atom dc dup re-added v137g'
-assert _feed137.count('<dc:') == _feed137.count('<dc:creator>'), 'feed dc dup re-added v137g'
 assert '<skipDays>' not in _feed137 and '<skipHours>' not in _feed137, 'feed skip re-added v137g'
 _rb137 = open('robots.txt', encoding='utf-8').read()
 assert 'Disallow: /apex/*?utm_*' in _rb137 and '?utm_id=' not in _rb137, 'robots utm subsumed v137g'
@@ -736,3 +733,41 @@ _rb141 = open('robots.txt', encoding='utf-8').read()
 assert 'Disallow: /apex/*?hsa_*=*' in _rb141, 'robots family pattern missing v141g'
 assert 'hsa_acc' not in _rb141 and 'dashboard.html?*' not in _rb141, 'robots subsumed line re-added v141g'
 print('integrity v141g OK:', len(data), 'items')
+
+# integrity v142g: ライト前提theme-color・孤立PWA指定・重複link/meta・feed/opensearch重複の再発防止（第142サイクル）
+import glob as _glob142, json as _json142
+for _f142 in sorted(_glob142.glob('*.html') + _glob142.glob('news/*.html')):
+    _h142 = open(_f142, encoding='utf-8').read().split('</head>')[0]
+    for _bad142 in ('prefers-color-scheme: light', 'content="dark light"',
+                    'apple-mobile-web-app-status-bar-style', 'rel="mask-icon"', 'name="author"'):
+        assert _bad142 not in _h142, 'stale head element re-added v142g: ' + _f142 + ' ' + _bad142
+    assert _h142.count('name="theme-color"') == 1, 'theme-color not single v142g: ' + _f142
+    assert 'name="color-scheme" content="dark"' in _h142, 'color-scheme dark missing v142g: ' + _f142
+    if _f142 != 'index.html':
+        assert 'rel="me"' not in _h142, 'rel=me dup v142g: ' + _f142
+assert 'rel="me" href="https://x.com/omosirosaito120"' in open('index.html', encoding='utf-8').read(), 'rel=me home missing v142g'
+_feed142 = open('feed.xml', encoding='utf-8').read()
+assert '<dc:' not in _feed142 and 'xmlns:dc' not in _feed142, 'feed dc re-added v142g'
+_atom142 = open('atom.xml', encoding='utf-8').read()
+assert '<entry xml:lang' not in _atom142 and '<generator' not in _atom142, 'atom dup re-added v142g'
+_os142 = open('opensearch.xml', encoding='utf-8').read()
+for _bado142 in ('<AdultContent>', '<Developer>', 'moz:SearchForm', 'xmlns:moz'):
+    assert _bado142 not in _os142, 'opensearch dup re-added v142g: ' + _bado142
+_mf142 = _json142.load(open('manifest_apex.json', encoding='utf-8'))
+assert all(i.get('purpose') != 'any maskable' for i in _mf142['icons']), 'manifest purpose dup v142g'
+print('integrity v142g OK:', len(data), 'items')
+
+# integrity v143g: 死にPermissions-Policy meta・favicon sizes・feed重複・LD isPartOf参照の再発防止（第143サイクル）
+import glob as _glob143, json as _json143
+for _f143 in sorted(_glob143.glob('*.html') + _glob143.glob('news/*.html')):
+    _h143 = open(_f143, encoding='utf-8').read().split('</head>')[0]
+    assert 'http-equiv="Permissions-Policy"' not in _h143, 'dead permissions-policy meta v143g: ' + _f143
+    if _f143.startswith('news/'):
+        assert 'favicon.svg" sizes="any"' in _h143, 'favicon sizes missing v143g: ' + _f143
+        assert 'href="../feed.xml"' not in _h143, 'rss alternate relative v143g: ' + _f143
+assert '>こちら</a>' not in open('index.html', encoding='utf-8').read(), 'generic FAQ anchor v143g'
+assert 'scheme="https://mexastarted.github.io/apex/news/"' not in open('atom.xml', encoding='utf-8').read(), 'atom scheme dup v143g'
+assert 'isPermaLink="true"' not in open('feed.xml', encoding='utf-8').read(), 'feed guid default attr v143g'
+_fj143 = _json143.load(open('feed.json', encoding='utf-8'))
+assert all(_i.get('url') != _i.get('id') for _i in _fj143['items']), 'feed.json url==id v143g'
+print('integrity v143g OK:', len(data), 'items')
