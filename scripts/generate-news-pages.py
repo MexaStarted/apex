@@ -314,7 +314,7 @@ for _n in data:
     assert ('property="article:published_time" content="' + _n['date']) in _p, 'published_time mismatch v88g: ' + _n['id']
     assert _n['sourceUrl'] in _p, 'sourceUrl missing in page v88g: ' + _n['id']
     assert ('news/' + _n['id'] + '.html') in _feed, 'feed missing v88g: ' + _n['id']
-    assert 'name="robots" content="index' in _p or 'name="robots" content="noindex' in _p, 'robots meta missing v88g: ' + _n['id']
+    assert 'name="robots" content="' in _p, 'robots meta missing v88g/v149g: ' + _n['id']
     assert 'Content-Security-Policy' in _p, 'CSP missing v88g: ' + _n['id']
 print('integrity v88g OK:', len(data), 'items')
 # integrity v89g: copyright/publisher/determiner/widgets-csp/citation/feed-via/sitemap-license 整合性
@@ -337,7 +337,7 @@ _sm91 = open('sitemap.xml', encoding='utf-8').read()
 _rb91 = open('robots.txt', encoding='utf-8').read()
 for _n in data:
     _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-    assert 'rel="external noopener noreferrer"' in _p, 'source rel external missing v91g: ' + _n['id']
+    assert 'rel="noopener noreferrer"' in _p, 'source rel missing v91g/v149g: ' + _n['id']
     assert 'application/atom+xml' in _p, 'atom alternate missing v91g: ' + _n['id']
     assert 'application/feed+json' in _p, 'jsonfeed alternate missing v91g: ' + _n['id']
     assert ('news/' + _n['id'] + '.html') in _atom91, 'atom entry missing v91g: ' + _n['id']
@@ -636,8 +636,11 @@ for _f136 in sorted(_glob136.glob('*.html') + _glob136.glob('news/*.html')):
     assert _h136.count('<meta ') <= 60, 'head meta bloat v136g: ' + _f136
     for _bad136 in ('name="dc.', 'name="dcterms.', 'citation_', 'prism:', 'eprints.', 'sailthru.', 'bepress_', 'parsely-', 'http://purl.org', 'name="Google-Site-Verification"'):
         assert _bad136 not in _h136, 'removed meta re-added v136g: ' + _f136 + ' ' + _bad136
-    for _req136 in ('name="description"', 'name="robots"', 'property="og:title"', 'property="og:description"', 'rel="canonical"'):
+    for _req136 in ('name="description"', 'name="robots"'):
         assert _req136 in _h136, 'essential meta missing v136g: ' + _f136 + ' ' + _req136
+    if _f136 not in ('404.html', 'ad-rect.html', 'dashboard.html'):
+        for _req136 in ('property="og:title"', 'property="og:description"', 'rel="canonical"'):
+            assert _req136 in _h136, 'essential meta missing v136g: ' + _f136 + ' ' + _req136
 print('integrity v136g OK:', len(data), 'items')
 
 # integrity v137g: sitemap/feed/atom の冗長要素再追加禁止（第137サイクル）
@@ -693,8 +696,11 @@ for _f140 in sorted(_glob140.glob('*.html') + _glob140.glob('news/*.html')):
     for _bad140 in ('name="twitter:title"', 'name="twitter:description"', 'name="twitter:image"',
                     'name="googlebot"', 'name="Bingbot"', 'rel="first"', 'rel="last"'):
         assert _bad140 not in _h140, 'dup head element re-added v140g: ' + _f140 + ' ' + _bad140
-    for _req140 in ('name="robots"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'):
+    for _req140 in ('name="robots"',):
         assert _req140 in _h140, 'essential meta missing v140g: ' + _f140 + ' ' + _req140
+    if _f140 not in ('ad-rect.html', 'dashboard.html'):
+        for _req140 in ('property="og:title"', 'property="og:image"', 'name="twitter:card"'):
+            assert _req140 in _h140, 'essential meta missing v140g: ' + _f140 + ' ' + _req140
 _sm140 = open('sitemap.xml', encoding='utf-8').read()
 assert '<image:image>' not in _sm140, 'sitemap generic image re-added v140g'
 assert 'steam-1849192144184215' in _sm140, 'orphan news missing from sitemap v140g'
@@ -710,8 +716,10 @@ for _f141 in sorted(_glob141.glob('*.html') + _glob141.glob('news/*.html')):
     for _bad141 in ('name="twitter:creator"', 'name="apple-mobile-web-app-capable"',
                     'rel="author" href="https://mexastarted.github.io/apex/"', 'rel="sitemap"'):
         assert _bad141 not in _h141, 'dup head element re-added v141g: ' + _f141 + ' ' + _bad141
-    for _req141 in ('name="twitter:site"', 'name="robots"'):
+    for _req141 in ('name="robots"',):
         assert _req141 in _h141, 'essential meta missing v141g: ' + _f141 + ' ' + _req141
+    if _f141 not in ('ad-rect.html', 'dashboard.html'):
+        assert 'name="twitter:site"' in _h141, 'essential meta missing v141g: ' + _f141
     _s141 = open(_f141, encoding='utf-8').read()
     assert '"name":"パンくずリスト"' not in _s141, 'generic breadcrumb name v141g: ' + _f141
 _ni141 = open('news/index.html', encoding='utf-8').read()
@@ -919,3 +927,43 @@ assert 'type="image/png"' not in _os148, 'opensearch image type re-added v148g'
 assert 'Canonical: https://mexastarted.github.io/apex/.well-known/security.txt' in open('security.txt', encoding='utf-8').read(), 'security.txt canonical v148g'
 assert 'rel="self" type="application/rss+xml" title=' not in open('feed.xml', encoding='utf-8').read(), 'rss atom title dup re-added v148g'
 print('integrity v148g OK:', len(data), 'items')
+
+# integrity v149g: title重複/fetchpriority固定/robots既定値/陳腐化CSS/接続ヒント/ユーティリティメタ/manifest既定値の再発防止（第149サイクル）
+import glob as _glob149, re as _re149, json as _json149
+for _f149 in sorted(_glob149.glob('*.html') + _glob149.glob('news/*.html')):
+    _h149 = open(_f149, encoding='utf-8').read()
+    _r149 = _re149.search(r'name="robots" content="([^"]*)"', _h149)
+    assert _r149 and 'index,follow' not in _r149.group(1) and ',follow' not in _r149.group(1), 'robots defaults re-added v149g: ' + _f149
+    assert '-webkit-overflow-scrolling:' not in _h149, 'overflow-scrolling re-added v149g: ' + _f149
+    if _f149.startswith('news/') and _f149 != 'news/index.html':
+        assert 'rel="external' not in _h149, 'rel external re-added v149g: ' + _f149
+for _f149 in ('index.html', 'dashboard.html'):
+    _h149 = open(_f149, encoding='utf-8').read()
+    for _tag149 in _re149.findall(r'<(?:input|select|textarea)\b[^>]*>', _h149):
+        _a149 = _re149.search(r'aria-label="([^"]*)"', _tag149)
+        _t149 = _re149.search(r'\stitle="([^"]*)"', _tag149)
+        assert not (_a149 and _t149 and _a149.group(1) == _t149.group(1)), 'form title dup re-added v149g: ' + _f149
+_idx149 = open('index.html', encoding='utf-8').read()
+assert 'fetchpriority="' not in _idx149, 'fetchpriority pin re-added v149g'
+assert 'px.a8.net">' not in _idx149.split('</head>')[0] or 'rel="preconnect" href="https://px.a8.net"' not in _idx149, 'a8 preconnect re-added v149g'
+assert 'rel="dns-prefetch" href="https://rpx.a8.net"' not in _idx149, 'a8 dns-prefetch re-added v149g'
+assert 'thumbnail.image.rakuten.co.jp" crossorigin' not in _idx149, 'rakuten preconnect crossorigin re-added v149g'
+for _f149 in ('404.html', 'ad-rect.html', 'dashboard.html'):
+    _head149 = open(_f149, encoding='utf-8').read().split('</head>')[0]
+    assert 'rel="alternate"' not in _head149, 'utility feed alternate re-added v149g: ' + _f149
+    assert 'rel="search"' not in _head149, 'utility opensearch re-added v149g: ' + _f149
+    assert 'rel="canonical"' not in _head149, 'utility canonical re-added v149g: ' + _f149
+for _f149 in ('404.html', 'ad-rect.html'):
+    assert 'rel="manifest"' not in open(_f149, encoding='utf-8').read().split('</head>')[0], 'utility manifest re-added v149g: ' + _f149
+for _f149 in ('ad-rect.html', 'dashboard.html'):
+    _head149 = open(_f149, encoding='utf-8').read().split('</head>')[0]
+    assert 'property="og:' not in _head149 and 'name="twitter:' not in _head149, 'utility og/twitter re-added v149g: ' + _f149
+_head149 = open('ad-rect.html', encoding='utf-8').read().split('</head>')[0]
+assert 'rel="icon"' not in _head149 and 'apple-touch-icon' not in _head149, 'ad-rect icon re-added v149g'
+for _mf149 in ('manifest.json', 'manifest_apex.json'):
+    _m149 = _json149.load(open(_mf149, encoding='utf-8'))
+    assert _m149.get('id') != _m149.get('start_url'), 'manifest id default re-added v149g: ' + _mf149
+    assert 'scope' not in _m149 and 'display_override' not in _m149 and 'handle_links' not in _m149, 'manifest defaults re-added v149g: ' + _mf149
+assert 'Components: Service Worker' not in open('humans.txt', encoding='utf-8').read(), 'humans dup re-added v149g'
+assert 'Allow: /apex/.well-known/security.txt' not in open('robots.txt', encoding='utf-8').read(), 'robots allow dup re-added v149g'
+print('integrity v149g OK:', len(data), 'items')

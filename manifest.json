@@ -37,17 +37,11 @@
       "sizes": "180x180"
     }
   ],
-  "id": "./dashboard.html",
   "lang": "ja",
-  "scope": "./",
   "description": "APEX激やばツールの解析ダッシュボード（運営用）",
   "orientation": "portrait",
   "categories": [
     "utilities"
-  ],
-  "display_override": [
-    "standalone",
-    "minimal-ui"
   ],
   "screenshots": [
     {
@@ -73,6 +67,5 @@
   ],
   "launch_handler": {
     "client_mode": "navigate-existing"
-  },
-  "handle_links": "preferred"
+  }
 }
