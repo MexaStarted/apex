@@ -3,7 +3,6 @@
   "short_name": "激やばツール",
   "description": "Apex Legendsのプレデターボーダー・サーバー状態・マップローテ・戦績検索・226種の診断を無料で確認できるツール。",
   "lang": "ja",
-  "dir": "ltr",
   "start_url": "/apex/?utm_source=pwa",
   "scope": "/apex/",
   "display": "standalone",
@@ -18,44 +17,32 @@
   "icons": [
     {
       "src": "/apex/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "sizes": "any"
     },
     {
       "src": "/apex/favicon-32.png",
-      "sizes": "32x32",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "32x32"
     },
     {
       "src": "/apex/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "180x180"
     },
     {
       "src": "/apex/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "192x192"
     },
     {
       "src": "/apex/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "512x512"
     },
     {
       "src": "/apex/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
       "purpose": "maskable"
     },
     {
       "src": "/apex/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
       "purpose": "maskable"
     }
   ],
@@ -67,9 +54,7 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
+          "sizes": "192x192"
         }
       ],
       "description": "フレンド・ライバルのランクとRP差を確認",
@@ -81,9 +66,7 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
+          "sizes": "192x192"
         }
       ],
       "description": "戦績検索と戦闘力採点",
@@ -95,9 +78,7 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
+          "sizes": "192x192"
         }
       ],
       "description": "Apex診断・あそび全226種",
@@ -109,9 +90,7 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
+          "sizes": "192x192"
         }
       ],
       "description": "公式アップデートとリーク速報",
@@ -122,7 +101,6 @@
     {
       "src": "/apex/ogp.png",
       "sizes": "1200x630",
-      "type": "image/png",
       "form_factor": "wide",
       "label": "APEX激やばツール"
     }
@@ -137,8 +115,6 @@
   "handle_links": "preferred",
   "share_target": {
     "action": "/apex/",
-    "method": "GET",
-    "enctype": "application/x-www-form-urlencoded",
     "params": {
       "title": "title",
       "text": "q",

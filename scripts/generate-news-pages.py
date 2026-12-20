@@ -877,3 +877,45 @@ _atom147 = open('atom.xml', encoding='utf-8').read()
 assert 'rel="alternate"' not in _atom147, 'atom default rel re-added v147g'
 assert 'type="text/html"' not in _atom147, 'atom advisory type re-added v147g'
 print('integrity v147g OK:', len(data), 'items')
+
+# integrity v148g: dns-prefetch/未使用CSS変数・dir/icon type/manifest既定値・aria重複・security canonical再発防止（第148サイクル）
+import glob as _glob148, re as _re148, json as _json148
+for _f148 in sorted(_glob148.glob('*.html') + _glob148.glob('news/*.html')):
+    _h148 = open(_f148, encoding='utf-8').read()
+    assert 'dir="ltr"' not in _h148.split('>')[0] + '>', 'html dir ltr re-added v148g: ' + _f148
+    _head148 = _h148.split('</head>')[0]
+    assert not _re148.search(r'<link rel="icon"[^>]*type="image/', _head148), 'icon type re-added v148g: ' + _f148
+    if _f148.startswith('news/') and _f148 != 'news/index.html':
+        assert 'type="application/rss+xml" rel="alternate"' not in _h148, 'rss anchor type re-added v148g: ' + _f148
+_idx148 = open('news/index.html', encoding='utf-8').read()
+assert not _re148.search(r'<a href="[a-z0-9-]+\.html" aria-label=', _idx148), 'news index aria dup re-added v148g'
+_idx148b = open('index.html', encoding='utf-8').read()
+for _host148 in ('www.ea.com', 'store.steampowered.com', 'x.com'):
+    assert 'rel="dns-prefetch" href="https://' + _host148 + '"' not in _idx148b, 'index dns-prefetch link-only re-added v148g: ' + _host148
+for _var148 in ('--jbg', '--bg2', '--good', '--bad', '--pw-bg'):
+    assert _var148 not in _idx148b, 'unused css var re-added v148g: ' + _var148
+assert '--glow' not in open('dashboard.html', encoding='utf-8').read(), 'unused css var re-added v148g: --glow'
+for _xf148 in ('sitemap.xml', 'news-sitemap.xml', 'feed.xml', 'atom.xml', 'opensearch.xml'):
+    assert 'encoding="UTF-8"' not in open(_xf148, encoding='utf-8').read().split('?>')[0], 'xml encoding re-added v148g: ' + _xf148
+assert 'Doctype:' not in open('humans.txt', encoding='utf-8').read(), 'humans doctype dup re-added v148g'
+for _mf148 in ('manifest.json', 'manifest_apex.json'):
+    _m148 = _json148.load(open(_mf148, encoding='utf-8'))
+    assert 'dir' not in _m148, 'manifest dir re-added v148g: ' + _mf148
+    def _walk148(_o148):
+        if isinstance(_o148, dict):
+            assert _o148.get('purpose') != 'any', 'manifest purpose any re-added v148g: ' + _mf148
+            assert not ('type' in _o148 and isinstance(_o148.get('src'), str)), 'manifest icon type re-added v148g: ' + _mf148
+            for _v148 in _o148.values():
+                _walk148(_v148)
+        elif isinstance(_o148, list):
+            for _v148 in _o148:
+                _walk148(_v148)
+    _walk148(_m148)
+    _st148 = _m148.get('share_target') or {}
+    assert 'method' not in _st148 and 'enctype' not in _st148, 'share_target defaults re-added v148g'
+_os148 = open('opensearch.xml', encoding='utf-8').read()
+assert '<InputEncoding>' not in _os148 and 'method="get"' not in _os148, 'opensearch defaults re-added v148g'
+assert 'type="image/png"' not in _os148, 'opensearch image type re-added v148g'
+assert 'Canonical: https://mexastarted.github.io/apex/.well-known/security.txt' in open('security.txt', encoding='utf-8').read(), 'security.txt canonical v148g'
+assert 'rel="self" type="application/rss+xml" title=' not in open('feed.xml', encoding='utf-8').read(), 'rss atom title dup re-added v148g'
+print('integrity v148g OK:', len(data), 'items')

@@ -8,52 +8,39 @@
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c1220'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "sizes": "any"
     },
     {
       "src": "/apex/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
       "purpose": "maskable"
     },
     {
       "src": "/apex/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
       "purpose": "maskable"
     },
     {
       "src": "/apex/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "192x192"
     },
     {
       "src": "/apex/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "512x512"
     },
     {
       "src": "/apex/favicon-32.png",
-      "sizes": "32x32",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "32x32"
     },
     {
       "src": "/apex/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "180x180"
     }
   ],
   "id": "./dashboard.html",
   "lang": "ja",
   "scope": "./",
   "description": "APEX激やばツールの解析ダッシュボード（運営用）",
-  "dir": "ltr",
   "orientation": "portrait",
   "categories": [
     "utilities"
@@ -66,7 +53,6 @@
     {
       "src": "ogp.png",
       "sizes": "1200x630",
-      "type": "image/png",
       "form_factor": "wide",
       "label": "APEX激やばツール 解析ダッシュボード"
     }
@@ -80,9 +66,7 @@
       "icons": [
         {
           "src": "/apex/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png",
-          "purpose": "any"
+          "sizes": "192x192"
         }
       ]
     }
