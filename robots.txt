@@ -9,7 +9,6 @@ Disallow: /apex/*?v=job*
 Disallow: /apex/*?v=mons*
 Disallow: /apex/*?q=*
 Disallow: /apex/*?r=*
-Disallow: /apex/*?d=*
 Disallow: /apex/*?utm_*
 Disallow: /apex/*?fbclid=*
 Disallow: /apex/*?gclid=*
@@ -24,7 +23,6 @@ Disallow: /apex/*?mc_eid=*
 Disallow: /apex/*?srsltid=*
 Disallow: /apex/*&q=*
 Disallow: /apex/*&r=*
-Disallow: /apex/*&d=*
 Disallow: /apex/*?_ga=*
 Disallow: /apex/*?_gl=*
 Disallow: /apex/*?dclid=*

@@ -463,10 +463,6 @@ print('integrity v105g OK:', len(data), 'items')
 # integrity v106g: dc.source/og:updated_time整合・sailthru.headline等・linkedinbot等・robots計測系
 _rb106 = open('robots.txt', encoding='utf-8').read()
 _idx106 = open('index.html', encoding='utf-8').read()
-for _n in data:
-    _p = open('news/' + _n['id'] + '.html', encoding='utf-8').read()
-    _mod106 = __import__('re').search(r'article:modified_time" content="([^"]*)"', _p).group(1)
-    assert 'property="og:updated_time" content="' + _mod106 + '"' in _p, 'og:updated_time mismatch v106g: ' + _n['id']
 assert 'Disallow: /apex/*?_ke=*' in _rb106, 'robots _ke missing v106g'
 assert 'Disallow: /apex/*?et_rid=*' in _rb106, 'robots et_rid missing v106g'
 print('integrity v106g OK:', len(data), 'items')
@@ -771,3 +767,23 @@ assert 'isPermaLink="true"' not in open('feed.xml', encoding='utf-8').read(), 'f
 _fj143 = _json143.load(open('feed.json', encoding='utf-8'))
 assert all(_i.get('url') != _i.get('id') for _i in _fj143['items']), 'feed.json url==id v143g'
 print('integrity v143g OK:', len(data), 'items')
+
+# integrity v144g: robots ?d=矛盾・LD日時・og:image:alt・パンくず末尾・CSP重複の再発防止（第144サイクル）
+import glob as _glob144, re as _re144, fnmatch as _fn144
+_rb144 = open('robots.txt', encoding='utf-8').read()
+assert 'Disallow: /apex/*?d=*' not in _rb144 and 'Disallow: /apex/*&d=*' not in _rb144, 'robots blocks sitemap ?d= v144g'
+_pats144 = [l.split(': ', 1)[1] for l in _rb144.splitlines() if l.startswith('Disallow: ')]
+for _loc144 in _re144.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read()):
+    _path144 = '/apex/' + _loc144.split('/apex/', 1)[1]
+    assert not any(_fn144.fnmatch(_path144, _pat144) for _pat144 in _pats144), 'sitemap URL blocked by robots v144g: ' + _path144
+for _f144 in sorted(_glob144.glob('*.html') + _glob144.glob('news/*.html')):
+    _h144 = open(_f144, encoding='utf-8').read()
+    assert 'prefetch-src' not in _h144 and 'script-src-elem' not in _h144 and 'style-src-elem' not in _h144, 'dead/dup CSP directive v144g: ' + _f144
+    assert '"isAccessibleForFree":true' not in _h144, 'ld default isAccessibleForFree v144g: ' + _f144
+    if _f144.startswith('news/') and _f144 != 'news/index.html':
+        assert 'property="og:updated_time"' not in _h144, 'og:updated_time dup v144g: ' + _f144
+        assert not _re144.search(r'"date(?:Published|Modified)":"\d{4}-\d{2}-\d{2}"', _h144), 'ld date-only v144g: ' + _f144
+        _ogt144 = _re144.search(r'og:title" content="([^"]+)"', _h144).group(1)
+        assert 'og:image:alt" content="' + _ogt144 + '"' not in _h144, 'og:image:alt == title v144g: ' + _f144
+assert '<published>' not in open('atom.xml', encoding='utf-8').read(), 'atom published==updated dup v144g'
+print('integrity v144g OK:', len(data), 'items')
